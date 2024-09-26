@@ -33,10 +33,9 @@ const AuthWrapper: React.FC<Props> = ({children}) => {
           </StyledAuthMainContent>
           <StyledAuthWellAction>
             <StyledAuthWelContent>
-              <h2>Welcome to Crema!</h2>
+              <h2>Welcome to NepseTrends!</h2>
               <p>
-                Crema is purely based on Ant Design components and follows Ant
-                Design guidelines.
+              Revolutionizing Your Financial Experience.
               </p>
             </StyledAuthWelContent>
           </StyledAuthWellAction>
