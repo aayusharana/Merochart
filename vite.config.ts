@@ -19,6 +19,10 @@ export default defineConfig({
         find: "@crema",
         replacement: fileURLToPath(new URL("./src/@crema", import.meta.url)),
       },
+      {
+        find: "@component",
+        replacement: fileURLToPath(new URL("./src/shared/components", import.meta.url)),
+      },
     ],
   },
 });
