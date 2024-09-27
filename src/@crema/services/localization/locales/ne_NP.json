@@ -316,6 +316,8 @@
   "sidebar.application": "अनुप्रयोग",
   "sidebar.app.dashboard": "ड्यासबोर्ड",
   "sidebar.app.dashboard.crm": "सीआरएम",
+  "sidebar.app.dashboard.table": "तालिका",
+
   "sidebar.app.dashboard.crypto": "क्रिप्टो",
   "sidebar.app.metrics": "मेट्रिक",
   "sidebar.app.widgets": "विजेटहरू",
