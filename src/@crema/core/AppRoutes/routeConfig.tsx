@@ -16,6 +16,13 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/crm",
       },
+      {
+        id: "NormalInput",
+        title: "NormalInput",
+        messageId: "sidebar.app.dashboard.NormalInput",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/NormalInput",
+      },
     ],
   }, 
 ];
