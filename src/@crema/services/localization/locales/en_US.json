@@ -477,7 +477,12 @@
   "sidebar.application": "Application",
   "sidebar.app.dashboard": "Dashboards",
   "sidebar.app.dashboard.crm": "CRM",
+<<<<<<< HEAD
   "sidebar.app.dashboard.button": "Button",
+=======
+  "sidebar.app.dashboard.table": "Table",
+
+>>>>>>> 8718374c679c583fb29fdf0c97519a55fc3a992b
   "sidebar.app.dashboard.crypto": "Crypto",
   "sidebar.app.metrics": "Metrics",
   "sidebar.app.widgets": "Widgets",
