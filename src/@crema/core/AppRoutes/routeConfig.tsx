@@ -16,6 +16,13 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/crm",
       },
+      {
+        id: "button",
+        title: "Button",
+        messageId: "sidebar.app.dashboard.button",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/button",
+      },
     ],
   }, 
 ];
