@@ -23,6 +23,13 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/NormalInput",
       },
+      {
+        id: "table",
+        title: "Table",
+        messageId: "sidebar.app.dashboard.table",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/Table",
+      },
     ],
   }, 
 ];
