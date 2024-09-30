@@ -6,7 +6,7 @@ import {
   export const customersData: CustomersDataType[] = [
     {
       id: 1,
-      name: "Josh Rash",
+      name: "Anil",
       email: "josh@exmaple.com",
       lastItem: "Apple Watch",
       lastOrder: "26 Aug",

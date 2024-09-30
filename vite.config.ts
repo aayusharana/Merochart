@@ -20,7 +20,7 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./src/@crema", import.meta.url)),
       },
       {
-        find: "@component",
+        find: "@components",
         replacement: fileURLToPath(new URL("./src/shared/components", import.meta.url)),
       },
     ],

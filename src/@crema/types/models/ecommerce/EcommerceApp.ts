@@ -143,6 +143,9 @@ export type CustomersDataType = {
   balance: string;
   address: string;
   joinDate: string;
+  phoneNumber?: string; 
+  notes?: string;
+  
 };
 
 export enum VIEW_TYPE {
