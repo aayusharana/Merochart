@@ -1,4 +1,4 @@
-import InputField from '../NormalInput/InputField'
+import InputField from '../NormalInput'
 
 const index = () => {
   return (
