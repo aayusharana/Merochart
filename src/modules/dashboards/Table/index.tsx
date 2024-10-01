@@ -17,6 +17,10 @@ import CustomerComponent from "@components/Table";
 import { Input } from "antd";
 import Toaster from "@components/Toaster";
 import ServerSideTable from "@components/ServerSideTable";
+import Card from "@components/Card";
+import TabsPage from "../TabsPage";
+
+
 
 type OrderProps = {
   customers: CustomersDataType[];
@@ -45,13 +49,7 @@ const TablePage = () => {
     setSearchQuery(e.target.value);
     setPage(0);
   };
-  // const handleOk = () => {
-  //   setIsModalVisible(false);
-  // };
 
-  // const handleCancel = () => {
-  //   setIsModalVisible(false);
-  // };
 
   return (
     <>
@@ -97,7 +95,10 @@ const TablePage = () => {
 
       </AppsContainer>
 
-    
+      <div style={{ padding: '20px' }}>
+        <h1> Server Side Pagination Table ::</h1>
+        <ServerSideTable />
+      </div>
 
       <div style={{ padding: '20px' }}>
         <h1> Toaster Test here... </h1>
@@ -106,14 +107,67 @@ const TablePage = () => {
           gap: '20px',
           flexWrap: 'wrap'
         }}>
-          <Toaster type="success" message="Success!" description="This is a success message" position="top-left" />
-          <Toaster type="error" message="Error!" description="Something went wrong!" position="bottom-right" />
-          <Toaster type="promise" message="Promise in progress..." description="This will resolve soon." position="top-right" />
+          <Toaster text='Top right' type="success" message="Done" description="Here it is Top right Toaster" position="top-right" />
+          <Toaster text="Error Toast" type="error" message="Error!" description="Something went wrong!" position="bottom-right" />
+
+          <Toaster text="Success Toast" type="success" message="Success!" description="This is a success message" position="top-left" />
+          <Toaster text="Bottom left" type="error" message="Danger!" description="Error !!" position="bottom-left" />
+          <Toaster text="Bottom info" type="warning" message="Danger!" description="Error !!" position="bottom-left" />
+          <Toaster text="top center" type="success" message="Success!" description="Done !!" position="top-center" />
+          <Toaster text="Bottom center" type="success" message="Done!" description="Done !!" position="bottom-center" />
+          <Toaster text="Dipa" type="success" message="Done!" description="Done !!" position="bottom-center" />
+          <Toaster text="Anoj" type="success" message="Dude!" description="He is Hard working boy !!" position="bottom-center" />
+
+          <Toaster text="Promise Toast" type="promise" message="Promise in progress..." description="Please wait..." position="top-right" />
+        </div>
+      </div>
+
+
+      <div className="app" style={{ padding: '20px' }}>
+        <h1>Resuable Card :::</h1>
+        <div style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          display: 'flex',
+          gap: '20px',
+          flexWrap: 'wrap'
+        }}>
+          <Card
+            title="Heading here "
+            description="you can put Discription here in this reusable card"
+            image="https://t4.ftcdn.net/jpg/05/68/85/27/360_F_568852772_P4EmbKP8YPargzsPzNQAxUR1JIHFhMlt.jpg"
+            location="Loacation"
+            additionalInfo="Current Price: Rs. 150.25"
+          />
+          <Card
+            title="Head"
+            description="you can put Discription here in this reusable card."
+            image="https://img.freepik.com/free-photo/financial-investment-bull-market_587448-5068.jpg"
+            location="ITC"
+            additionalInfo="Current Price: Rs .700.30"
+          />
+          <Card
+            title="Headinf Of card "
+            description="you can put Discription here in this reusable card."
+            image="https://static.toiimg.com/thumb/msid-109150796,width-1280,height-720,resizemode-4/109150796.jpg"
+            location="Location"
+            additionalInfo="Current Price: Rs. 700.30"
+          />
+        </div>
+        <div className="app" style={{ padding: '20px' }}>
+          <h1>Resuable Tabs :::</h1>
+          <div style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            display: 'flex',
+            gap: '20px',
+            flexWrap: 'wrap'
+          }}>
+            <TabsPage/>
+          </div>
         </div>
 
-        <div>
-        <ServerSideTable />
-        </div>
+
       </div>
     </>
   )
