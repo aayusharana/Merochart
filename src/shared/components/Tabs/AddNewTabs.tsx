@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Tabs as AntTabs, Button } from 'antd';
 import type { TabsProps } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
-import CustomModal from '../Modal'; // Import reusable Modal component
+import CustomModal from '../Modal'; 
 import { StyledTabs } from './index.styled';
 
 type TabItem = {
@@ -35,7 +35,7 @@ const AddNewTabs: React.FC<CustomTabsProps> = ({ initialItems, defaultActiveKey 
     };
     setItems([...items, newTab]);
     setActiveKey(newKey);
-    setIsModalVisible(false); // Close modal after adding
+    setIsModalVisible(false);
   };
 
   const openModal = () => {
@@ -52,7 +52,6 @@ const AddNewTabs: React.FC<CustomTabsProps> = ({ initialItems, defaultActiveKey 
     children: content,
   }));
 
-  // Add the "New Tab" button at the end
   tabs.push({
     key: 'newTab',
     label: (

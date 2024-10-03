@@ -3,28 +3,27 @@ import type { TabsProps } from "antd";
 import { StyledTabs } from "./index.styled";
 
 type TabItem = {
-    key : string ; 
-    label:string ;
-    content : React.ReactNode ;
-}
-
-interface CustomerTabProps {
-    items :TabItem[] ;
-    defaultActiveKey?:string ;
-    onChange?:(key: string) => void ;
+    key : string ;
+    label : string ;
+    content: React.ReactNode;
 
 }
 
- const CustomTabs: React.FC<CustomerTabProps> = ({items, defaultActiveKey = '1' , onChange} ) => {
-    const tabs: TabsProps['items'] = items.map(({key, label, content}) => ({
- key , 
- label , 
- children: content
-    })); 
+interface CustomTabProps {
+    items:TabItem[]; 
+    defaultActiveKey? : string;
+    onChange?: (key:string) => void;
+}
 
-    console.log(tabs)
+const CustomTabs:React.FC <CustomTabProps> = ({ items , defaultActiveKey = '1' , onChange})=> {
+   const tabs : TabsProps ['items'] = items.map(({key , label , content}) =>({
+    key ,
+    label ,
+    children:content
+   }));
     return (
-        <StyledTabs defaultActiveKey={defaultActiveKey} items={tabs} onChange={onChange}/>
+  <StyledTabs defaultActiveKey={defaultActiveKey} items={tabs} onChange={onChange}/>
     )
- }
+}
+
  export default CustomTabs ;

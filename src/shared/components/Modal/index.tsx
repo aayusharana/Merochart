@@ -8,27 +8,28 @@ interface CustomModalProps {
   onSubmit: (tabName: string) => void;
 }
 
+
 const CustomModal: React.FC<CustomModalProps> = ({ isVisible, onClose, onSubmit }) => {
   const [tabName, setTabName] = React.useState('');
 
   const handleOk = () => {
     if (tabName.trim()) {
       onSubmit(tabName);
-      setTabName(''); 
+      setTabName('');
     }
   };
 
   const handleCancel = () => {
     onClose();
-    setTabName(''); 
+    setTabName('');
   };
-
+  
   return (
     <Modal
       title="Add New Tab"
       visible={isVisible}
       onCancel={handleCancel}
-      footer={null} 
+      footer={null}
     >
       <Input
         placeholder="Enter Tab Name"
@@ -45,5 +46,5 @@ const CustomModal: React.FC<CustomModalProps> = ({ isVisible, onClose, onSubmit 
     </Modal>
   );
 };
-
 export default CustomModal;
+

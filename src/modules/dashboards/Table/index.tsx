@@ -1,5 +1,5 @@
 import {
-  StyledCustomerFooterPagination,
+  // StyledCustomerFooterPagination,
   StyledCustomerHeader,
   StyledCustomerHeaderPagination,
   StyledCustomerHeaderRight,
@@ -19,6 +19,7 @@ import Toaster from "@components/Toaster";
 import ServerSideTable from "@components/ServerSideTable";
 import Card from "@components/Card";
 import TabsPage from "../TabsPage";
+import ModelPage from "../ModelPage";
 
 
 
@@ -159,11 +160,20 @@ const TablePage = () => {
           <div style={{
             justifyContent: 'center',
             alignItems: 'center',
-            display: 'flex',
             gap: '20px',
-            flexWrap: 'wrap'
           }}>
             <TabsPage/>
+          </div>
+        </div>
+        <div className="app" style={{ padding: '20px' }}>
+          <h1>Resuable Modal :::</h1>
+          <div style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: '20px',
+          }}>
+            hi
+            <ModelPage/>
           </div>
         </div>
 
