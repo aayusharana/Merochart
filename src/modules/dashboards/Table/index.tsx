@@ -20,6 +20,7 @@ import ServerSideTable from "@components/ServerSideTable";
 import Card from "@components/Card";
 import TabsPage from "../TabsPage";
 import ModelPage from "../ModelPage";
+import DropdownPage from "../DropdownPage";
 
 
 
@@ -172,13 +173,25 @@ const TablePage = () => {
             alignItems: 'center',
             gap: '20px',
           }}>
-            hi
+            
             <ModelPage/>
           </div>
         </div>
 
+        <div style={{ padding: '20px' }}>
+          <h1>Resuable Dropdown :::</h1>
+          <div style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: '20px',
+          
+          }}>
+            <DropdownPage/>
+          </div>
+        </div>
 
       </div>
+     
     </>
   )
 }
