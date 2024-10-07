@@ -40,6 +40,13 @@ const routesConfig = [
         url: "/dashboards/radiobutton",
       },
       {
+        id: "datepicker",
+        title: "DatePicker",
+        messageId: "sidebar.app.dashboard.datepicker",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/datepicker",
+      },
+      {
         id: "table",
         title: "Table",
         messageId: "sidebar.app.dashboard.table",
