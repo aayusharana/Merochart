@@ -24,6 +24,22 @@ const routesConfig = [
         url: "/dashboards/NormalInput",
       },
       {
+        id: "Navbar",
+        title: "Navbar",
+        messageId: "sidebar.app.dashboard.Navbar",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/Navbar",
+
+
+      },
+      {
+        id: "FormWizard",
+        title: "FormWizard",
+        messageId: "sidebar.app.dashboard.FormWizard",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/FormWizard",
+      },
+      {
         id: "table",
         title: "Table",
         messageId: "sidebar.app.dashboard.table",
