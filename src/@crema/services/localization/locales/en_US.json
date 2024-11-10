@@ -477,6 +477,9 @@
   "sidebar.application": "Application",
   "sidebar.app.dashboard": "Dashboards",
   "sidebar.app.dashboard.crm": "CRM",
+  "sidebar.app.dashboard.NormalInput": "NormalInput",
+  "sidebar.app.dashboard.FormWizard" : "FormWizard",
+  "sidebar.app.dashboard.Navbar" : "HorizontalNavigationBar",
   "sidebar.app.dashboard.table": "Table",
 
   "sidebar.app.dashboard.crypto": "Crypto",
