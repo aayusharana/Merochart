@@ -21,6 +21,7 @@ import Card from "@components/Card";
 import TabsPage from "../TabsPage";
 import ModelPage from "../ModelPage";
 import DropdownPage from "../DropdownPage";
+import FormInput from "@components/Form";
 
 
 
@@ -188,6 +189,9 @@ const TablePage = () => {
           }}>
             <DropdownPage/>
           </div>
+        </div>
+        <div className="">
+          <FormInput/>
         </div>
 
       </div>

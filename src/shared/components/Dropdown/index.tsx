@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Select, Table, Input, Dropdown, Button } from 'antd';
+import { Table, Input, Dropdown, Button } from 'antd';
 import { DownOutlined } from '@ant-design/icons';
 import { DropdownWrapper } from './index.styled';
 
@@ -10,12 +10,12 @@ interface Option {
 }
 
 interface DropdownWithTableProps {
-  options: Option[];
   placeholder?: string;
   label?: string;
   dataSource: any[];
   columns: any[];
   onSelect: (value: string) => void;
+  options: Option[];
 }
 
 const DropdownWithTable: React.FC<DropdownWithTableProps> = ({
@@ -29,21 +29,19 @@ const DropdownWithTable: React.FC<DropdownWithTableProps> = ({
   const [searchValue, setSearchValue] = useState('');
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
-  // Filtered options based on search input
   const filteredOptions = options.filter((option) =>
     option.label.toLowerCase().includes(searchValue.toLowerCase())
   );
 
-  // Dropdown overlay content
   const dropdownContent = (
-    <div style={{backgroundColor: 'gray'}}>
+    <div style={{ backgroundColor: 'gray' }}>
       <Input
         placeholder="Search options..."
         value={searchValue}
         onChange={(e) => setSearchValue(e.target.value)}
         style={{ marginBottom: '8px' }}
       />
-      <Table 
+      <Table
         dataSource={filteredOptions}
         columns={columns}
         pagination={false}
@@ -66,7 +64,7 @@ const DropdownWithTable: React.FC<DropdownWithTableProps> = ({
         visible={isDropdownVisible}
         onVisibleChange={setIsDropdownVisible}
         trigger={['click']}
-        
+        // placement="bottomLeft"
       >
         <Button onClick={() => setIsDropdownVisible(!isDropdownVisible)}>
           {placeholder} <DownOutlined />

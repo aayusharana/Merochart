@@ -5,7 +5,7 @@ export const StyledTabs = styled(AntTabs)`
   .ant-tabs-nav {
     margin-bottom: 16px;
     .ant-tabs-tab {
-      color: #1890ff; 
+      color: #1890ff;
     }
     .ant-tabs-tab-active {
       color: #52c41a; 

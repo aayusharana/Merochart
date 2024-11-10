@@ -2,17 +2,27 @@ import React, { useState } from 'react';
 import DropdownWithTable from '../../../shared/components/Dropdown';
 
 const DropdownPage: React.FC = () => {
- const options = [
-    { value: 'apple', label: 'Apple', key: '1' },
-    { value: 'banana', label: 'Banana', key: '2' },
-    { value: 'cherry', label: 'Cherry', key: '3' },
+  const dataSource = [
+    { id: '1', items: 'Apple', price: '$1', key: '1', value: '1', label: 'Apple' },
+    { id: '2', items: 'Banana', price: '$0.5', key: '2', value: '2', label: 'Banana' },
+    { id: '3', items: 'Cherry', price: '$2', key: '3', value: '3', label: 'Cherry' },
   ];
 
   const columns = [
     {
-      title: 'Label',
-      dataIndex: 'label',
-      key: 'label',
+      title: 'Id',
+      dataIndex: 'id',
+      key: 'id',
+    },
+    {
+      title: 'Items',
+      dataIndex: 'items',
+      key: 'items',
+    },
+    {
+      title: 'Price',
+      dataIndex: 'price',
+      key: 'price',
     },
   ];
 
@@ -28,16 +38,16 @@ const DropdownPage: React.FC = () => {
       <h1>Searchable Input with Dropdown in Table Format</h1>
       <p>Selected: {selectedValue}</p>
       <DropdownWithTable
-        options={options}
+        options={dataSource}
         placeholder="Choose an option"
         label="Select Fruit"
-        dataSource={options}
+        dataSource={dataSource}
         columns={columns}
         onSelect={handleSelect}
+        // placement="bottomLeft"
       />
     </div>
   );
 };
-
 
 export default DropdownPage;
