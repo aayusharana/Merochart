@@ -8,6 +8,7 @@ const navItems = [
     dropdownItems: [
       { label: 'KYC Update', href: '' },
       { label: 'Live Market', href: '' },
+      { label: 'Market Research', href: '' },
     ],
   },
   { label: 'Contact', href: '/contact' },

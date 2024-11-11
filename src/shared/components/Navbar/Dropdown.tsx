@@ -1,19 +1,51 @@
+// import React from 'react';
+// import { DropdownMenu, DropdownItem } from './index.styled';
+
+// interface DropdownProps {
+//   dropdownItems: { label: string; href: string }[];
+// }
+
+// const Dropdown: React.FC<DropdownProps> = ({ dropdownItems }) => {
+//   return (
+//     <DropdownMenu>
+//       {dropdownItems.map((dropdownItem) => (
+//         <DropdownItem key={dropdownItem.label} href={dropdownItem.href}>
+//           {dropdownItem.label}
+//         </DropdownItem>
+//       ))}
+//     </DropdownMenu>
+//   );
+// };
+
+// export default Dropdown;
+
 import React from 'react';
-import { DropdownMenu, DropdownItem } from './index.styled';
+import { NavItem, NavLink } from './index.styled';
 
 interface DropdownProps {
   dropdownItems: { label: string; href: string }[];
+  activeTab: string;
+  onTabClick: (label: string) => void;
 }
 
-const Dropdown: React.FC<DropdownProps> = ({ dropdownItems }) => {
+const Dropdown: React.FC<DropdownProps> = ({ dropdownItems, activeTab, onTabClick }) => {
   return (
-    <DropdownMenu>
+    <>
       {dropdownItems.map((dropdownItem) => (
-        <DropdownItem key={dropdownItem.label} href={dropdownItem.href}>
-          {dropdownItem.label}
-        </DropdownItem>
+        <NavItem key={dropdownItem.label}>
+          <NavLink
+            href={dropdownItem.href}
+            className={activeTab === dropdownItem.label ? 'active' : ''}
+            onClick={(e) => {
+              e.preventDefault();
+              onTabClick(dropdownItem.label);
+            }}
+          >
+            {dropdownItem.label}
+          </NavLink>
+        </NavItem>
       ))}
-    </DropdownMenu>
+    </>
   );
 };
 
