@@ -11,10 +11,10 @@ interface NavbarProps {
   items: {
     label: string;
     href?: string;
+    icon?: JSX.Element;
     dropdownItems?: { label: string; href: string }[];
   }[];
 }
-
 const NavbarItem: React.FC<NavbarProps> = ({ items }) => {
   const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
 
@@ -31,7 +31,7 @@ const NavbarItem: React.FC<NavbarProps> = ({ items }) => {
             href={item.href}
             onClick={() => item.dropdownItems && handleDropdownToggle(item.label)}
           >
-            {item.label}
+            {item.label} {item.icon && item.dropdownItems ? <span>{item.icon}</span> : null}
           </NavLink>
           {item.dropdownItems && dropdownOpen === item.label && (
             <Dropdown dropdownItems={item.dropdownItems} label={item.label}/>
