@@ -1,92 +1,52 @@
-// import styled from 'styled-components';
-
-// export const NavbarContainer = styled.nav`
-//   display: flex;
-//   align-items: center;
-//   background-color: #2051e6;
-//   padding: 0.5rem 1rem;
-// `;
-
-// export const NavItem = styled.div`
-//   position: relative;
-//   margin-right: 1.5rem;
-// `;
-
-// export const NavLink = styled.a`
-//   color: #fff;
-//   text-decoration: none;
-//   padding: 0.5rem 1rem;
-//   cursor: pointer;
-
-//   &:hover {
-//     background-color: #444;
-//   }
-// `;
-
-// export const DropdownMenu = styled.div`
-//   position: absolute;
-//   top: 150%;
-//   left: 0;
-//   background-color: #2051e6;
-//   min-width: 150px;
-//   border-radius: 4px;
-//   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-//   display: flex;
-//   flex-direction: column;
-//   z-index: 1000;
-// `;
-
-// export const DropdownItem = styled.a`
-//   color: #fff;
-//   text-decoration: none;
-//   padding: 0.5rem 1rem;
-//   cursor: pointer;
-
-//   &:hover {
-//     background-color: #555;
-//   }
-// `;
-import styled from 'styled-components';
-
+import styled from "styled-components";
 export const NavbarContainer = styled.nav`
   display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: #f5f7fa; /* Light background color */
-  padding: 0.5rem;
-  border-radius: 8px; /* Rounded corners */
+  background-color: #f5f7fa;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
 `;
-
 export const NavItem = styled.div`
-  margin: 0 1.5rem;
   padding: 0.5rem 0;
+  white-space: nowrap;
 `;
 
 export const NavLink = styled.a`
-  color: #555; /* Gray text */
+  color: #555;
+  background: #222
   text-decoration: none;
-  font-size: 1rem;
+  padding: 0.5rem 1rem;
   cursor: pointer;
-  position: relative;
+  font-size: 1rem;
 
   &:hover {
-    color: #2051e6; /* Blue color on hover */
+    color: #2051e6;
   }
+`;
 
-  /* Active state with blue underline */
-  &.active {
-    color: #2051e6; /* Active text color */
-  }
+export const DropdownMenu = styled.div`
+  position: fixed;
+  top: 85px;
+  margin-top: 75px;
+  min-width: 150px;
+  border-radius: 4px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+`;
 
-  &.active::after {
-    content: "";
-    position: absolute;
-    bottom: -8px; /* Position the underline */
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: #2051e6; /* Blue underline */
-    border-radius: 2px;
+export const DropdownItem = styled.a`
+  color: #555;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f0f0e4;
   }
 `;

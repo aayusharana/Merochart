@@ -24,7 +24,8 @@ const NavbarItem: React.FC<NavbarProps> = ({ items }) => {
 
   return (
     <NavbarContainer>
-      {items.map((item) => (
+      { items && items.map((item) => (
+        
         <NavItem key={item.label}>
           <NavLink
             href={item.href}
@@ -33,7 +34,7 @@ const NavbarItem: React.FC<NavbarProps> = ({ items }) => {
             {item.label}
           </NavLink>
           {item.dropdownItems && dropdownOpen === item.label && (
-            <Dropdown dropdownItems={item.dropdownItems} />
+            <Dropdown dropdownItems={item.dropdownItems} label={item.label}/>
           )}
         </NavItem>
       ))}
