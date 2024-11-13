@@ -8,7 +8,7 @@ const CRM = React.lazy(() => import('../../../modules/dashboards/CRM'));
 const InputField= React.lazy(() => import('../../../modules/dashboards/NormalInput'));
 const Table = React.lazy(() => import('../../../modules/dashboards/Table'));
 const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
-const Navbar = React.lazy(() => import('../../../modules/dashboards/HorizontalNavigationBar'));
+const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
 
 
 export const dashboardConfig = [
@@ -25,7 +25,7 @@ export const dashboardConfig = [
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/dashboards/horizontalnavigationbar',
+    path: '/dashboards/Navbar',
     element: <Navbar/>,
   },
   {
