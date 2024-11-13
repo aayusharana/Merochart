@@ -7,6 +7,7 @@ import AppRowContainer from "@crema/components/AppRowContainer";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
 import { FormType } from "@crema/types/models/dashboards/Form";
 import { useState } from "react";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 
 
 
@@ -22,6 +23,12 @@ const [data, setData] = useState({
 });
 console.log(data , "hdfhhdhdhdhd######")
 
+// const { fetchStart , fetchSuccess , fetchError} = useInfoViewActionsContext();
+// const handleInputChange =( field: string , value:string | number) => {
+//     setData((prevData) =>({
+
+//     }))
+// }
 const handleSubmit = async () => {
 
 }
