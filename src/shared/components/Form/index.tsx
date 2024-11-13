@@ -29,7 +29,8 @@ const FormInput = () => {
 
     return (
         <div>
-            <div style={{ gap: '20px', textAlign: 'center', alignItems: 'center' }}>
+           
+            <div  className="text-4xl text-green-800 font-bold text-center ">
                 Simple Form: (for API data post request)
             </div>
             <div style={{
