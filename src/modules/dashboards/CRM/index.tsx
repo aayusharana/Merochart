@@ -41,6 +41,7 @@ const CRM = () => {
               <Col key={data.id} xs={24} sm={12} lg={6}>
                 <StatsDirCard data={data} />
               </Col>
+          
             ))}
 
             <Col xs={24} lg={16} key={"a"}>
