@@ -482,6 +482,7 @@
   "sidebar.app.dashboard.radiobutton": "RadioButton",
   "sidebar.app.dashboard.datepicker": "Datepicker",
   "sidebar.app.dashboard.NormalInput": "NormalInput",
+  "sidebar.app.dashboard.Investor": "Investor",
   "sidebar.app.dashboard." : "FormWizard",
   "sidebar.app.dashboard.Navbar" : "Navbar",
   "sidebar.app.dashboard.table": "Table",

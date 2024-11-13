@@ -31,6 +31,13 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/checkbox",
       },
+      {
+        id: "Investor",
+        title: "Investor",
+        messageId: "sidebar.app.dashboard.Investor",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/Investor",
+      },
 
       {
         id: "radiobutton",
@@ -50,9 +57,9 @@ const routesConfig = [
       {
         id: "NormalInput",
         title: "NormalInput",
-        messageId: "sidebar.app.dashboard.",
+        messageId: "sidebar.app.dashboard.normalinput",
         icon: <RiCustomerService2Line />,
-        url: "/dashboards/NormalInput",
+        url: "/dashboards/normalinput",
       },
       {
         id: "Navbar",

@@ -4,6 +4,7 @@ import { RoutePermittedRole } from "@crema/constants/AppEnums";
 
 
 
+
 const CRM = React.lazy(() => import("../../../modules/dashboards/CRM"));
 const Button = React.lazy(() => import("../../../modules/dashboards/Button"));
 const CheckBox = React.lazy(() => import("../../../modules/dashboards/CheckBox"));
@@ -15,6 +16,7 @@ const Form = React.lazy(() => import('../../../modules/dashboards/Form'));
 const InputField= React.lazy(() => import('../../../modules/dashboards/NormalInput')); 
 const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
 const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
+const Investor = React.lazy(() => import('../../../modules/dashboards/Investor'));
 
 
 export const dashboardConfig = [
@@ -29,10 +31,16 @@ export const dashboardConfig = [
     path: '/dashboards/normalinput',
     element: <InputField/>,
   },
+
   {
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/Navbar',
     element: <Navbar/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Investor',
+    element: <Investor/>,
   },
   {
     permittedRole: RoutePermittedRole.User,
