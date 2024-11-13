@@ -961,7 +961,7 @@ const crmData: CRMType = {
   ticketSupportData: [
     {
       id: 1,
-      name: "Angelina Jow.",
+      name: "Anil yadav",
       ticketId: "344553",
       created: "23 Jan, 2019",
       contact: "+435-372-2718",

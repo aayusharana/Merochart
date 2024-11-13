@@ -481,7 +481,11 @@
   "sidebar.app.dashboard.checkbox": "CheckBox",
   "sidebar.app.dashboard.radiobutton": "RadioButton",
   "sidebar.app.dashboard.datepicker": "Datepicker",
+  "sidebar.app.dashboard.NormalInput": "NormalInput",
+  "sidebar.app.dashboard." : "FormWizard",
+  "sidebar.app.dashboard.Navbar" : "Navbar",
   "sidebar.app.dashboard.table": "Table",
+  "sidebar.app.dashboard.form": "Form",
 
   "sidebar.app.dashboard.crypto": "Crypto",
   "sidebar.app.metrics": "Metrics",

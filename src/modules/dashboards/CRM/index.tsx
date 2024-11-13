@@ -1,12 +1,17 @@
 import { Col } from "antd";
 import AppLoader from "@crema/components/AppLoader";
 import AppAnimate from "@crema/components/AppAnimate";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
 import AppRowContainer from "@crema/components/AppRowContainer";
+
+
+import type { CRMType } from "@crema/types/models/dashboards/CRM";
+import { useGetDataApi } from "@crema/hooks/APIHooks";
+import TicketSupport from "./TicketSupport";
+ 
+
 
 import SocialMediaAdvertise from "./SocialMediaAdvertise";
 import GoalProgress from "./GoalProgress";
-import TicketSupport from "./TicketSupport";
 import VisitorsPageViews from "./VisitorsPageViews";
 import EmailMarketing from "./EmailMarketing";
 import OpportunitiesWon from "./OpportunitiesWon";
@@ -18,8 +23,6 @@ import Timesheet from "./Timesheet";
 import ToDoLists from "./ToDoLists";
 import TopLeaders from "./TopLeaders";
 import TotalVisitor from "./TotalVisitor";
-
-import type { CRMType } from "@crema/types/models/dashboards/CRM";
 import StatsDirCard from "../CommonComponents/StatsDirCard";
 
 const CRM = () => {
@@ -33,6 +36,7 @@ const CRM = () => {
       ) : (
         <AppAnimate animation="transition.slideUpIn" delay={200}>
           <AppRowContainer delay={150}>
+            
             {crmData.stateData.map((data) => (
               <Col key={data.id} xs={24} sm={12} lg={6}>
                 <StatsDirCard data={data} />
@@ -98,6 +102,7 @@ const CRM = () => {
             <Col lg={24} xl={8}>
               <GoalProgress progressGraphData={crmData.progressGraphData} />
             </Col>
+         
           </AppRowContainer>
         </AppAnimate>
       )}

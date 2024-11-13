@@ -11,12 +11,35 @@ const DatePicker = React.lazy(() => import("../../../modules/dashboards/DatePick
 const RadioButton = React.lazy(() => import("../../../modules/dashboards/RadioButton"));
 const Table = React.lazy(() => import("../../../modules/dashboards/Table"));
 
+const Form = React.lazy(() => import('../../../modules/dashboards/Form'));
+const InputField= React.lazy(() => import('../../../modules/dashboards/NormalInput')); 
+const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
+const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
+
+
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/crm",
     element: <CRM />,
   },
+
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/normalinput',
+    element: <InputField/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Navbar',
+    element: <Navbar/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/FormWizard',
+    element: <FormWizard/>,
+  },
+
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/button",
@@ -42,5 +65,10 @@ export const dashboardConfig = [
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/table",
     element: <Table />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Form',
+    element: <Form />,
   },
 ];
