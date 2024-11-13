@@ -53,8 +53,6 @@ const Table = ({ customers, loading }: Props) => {
   ];
 
   const expandableContent = (record: CustomersDataType) => {
-    console.log(record);
-    console.log("hellsdfosd");
     return (
       <div style={{
         padding: '10px',

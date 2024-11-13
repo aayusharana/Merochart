@@ -17,6 +17,37 @@ const routesConfig = [
         url: "/dashboards/crm",
       },
       {
+        id: "button",
+        title: "Button",
+        messageId: "sidebar.app.dashboard.button",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/button",
+      },
+
+      {
+        id: "checkbox",
+        title: "CheckBox",
+        messageId: "sidebar.app.dashboard.checkbox",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/checkbox",
+      },
+
+      {
+        id: "radiobutton",
+        title: "RadioButton",
+        messageId: "sidebar.app.dashboard.radiobutton",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/radiobutton",
+      },
+      {
+        id: "datepicker",
+        title: "DatePicker",
+        messageId: "sidebar.app.dashboard.datepicker",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/datepicker",
+
+      },
+      {
         id: "NormalInput",
         title: "NormalInput",
         messageId: "sidebar.app.dashboard.",
@@ -44,7 +75,7 @@ const routesConfig = [
         title: "Table",
         messageId: "sidebar.app.dashboard.table",
         icon: <RiCustomerService2Line />,
-        url: "/dashboards/Table",
+        url: "/dashboards/table",
       },
       {
         id: "table",
