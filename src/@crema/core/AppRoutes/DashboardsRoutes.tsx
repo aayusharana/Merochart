@@ -8,7 +8,7 @@ const Table = React.lazy(() => import('../../../modules/dashboards/Table'));
 const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
 const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
 
-// this is test
+// this is test new 
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
