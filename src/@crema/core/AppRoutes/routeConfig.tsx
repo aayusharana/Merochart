@@ -10,6 +10,13 @@ const routesConfig = [
     type: "group",
     children: [ 
       {
+        id: "InvestmentSector",
+        title: "InvestmentSector",
+        messageId: "sidebar.app.dashboard.investmentSector",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/investmentSector",
+      },
+      {
         id: "crm",
         title: "CRM",
         messageId: "sidebar.app.dashboard.crm",

@@ -182,7 +182,6 @@ export type TicketSupportDataType = {
   contact: string;
   image: string;
 };
-
 export type CRMType = {
   progressGraphData: ProgressGraphDataType[];
   quickStatsData: QuickStatsDataType;
