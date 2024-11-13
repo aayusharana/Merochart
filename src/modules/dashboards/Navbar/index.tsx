@@ -1,8 +1,8 @@
 import { HiMiniChevronDown } from "react-icons/hi2";
 import NavbarItem from '../../../shared/components/Navbar';
 const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'Dashboard', href: '/' },
+  { label: 'Portfolio', href: '/about' },
   {
     label: 'Services',
     icon: < HiMiniChevronDown/>,
@@ -13,15 +13,23 @@ const navItems = [
     ],
   },
   {
-    label: 'Products',
+    label: 'Markets',
     icon: <HiMiniChevronDown  />,
     dropdownItems: [
       { label: 'Product A', href: '' },
       { label: 'Product B', href: '' },
     ],
   },
-
+  
   { label: 'Contact', href: '/contact' },
+  {
+    label: 'Account',
+    icon: <HiMiniChevronDown  />,
+    dropdownItems: [
+      { label: 'Profile Settings', href: '' },
+      { label: 'Security Settings', href: '' },
+    ],
+  },
 ];
 
 function Navbar() {
