@@ -481,6 +481,7 @@
   "sidebar.app.dashboard." : "FormWizard",
   "sidebar.app.dashboard.Navbar" : "Navbar",
   "sidebar.app.dashboard.table": "Table",
+  "sidebar.app.dashboard.form": "Form",
 
   "sidebar.app.dashboard.crypto": "Crypto",
   "sidebar.app.metrics": "Metrics",

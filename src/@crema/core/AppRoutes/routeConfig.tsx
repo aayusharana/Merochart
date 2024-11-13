@@ -46,6 +46,13 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/Table",
       },
+      {
+        id: "table",
+        title: "Table",
+        messageId: "sidebar.app.dashboard.form",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/Form",
+      },
     ],
   }, 
 ];

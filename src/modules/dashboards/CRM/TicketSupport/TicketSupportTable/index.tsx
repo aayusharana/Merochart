@@ -20,11 +20,11 @@ const columns: ColumnsType<TicketSupportDataType> = [
     key: "name",
     render: (name, record) => (
       <StyledTicketSupportUserInfo>
-        <Avatar src={record.image} />
-        <StyledTicketSupportUserInfoContent>
+         <Avatar src={record.image} />
+         <StyledTicketSupportUserInfoContent>
           <h3>{name}</h3>
-        </StyledTicketSupportUserInfoContent>
-      </StyledTicketSupportUserInfo>
+         </StyledTicketSupportUserInfoContent>
+       </StyledTicketSupportUserInfo>
     ),
   },
   {

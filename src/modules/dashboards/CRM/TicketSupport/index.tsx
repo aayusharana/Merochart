@@ -17,7 +17,7 @@ const TicketSupport: React.FC<TicketSupportProps> = ({ticketSupportData}) => {
       title={messages['dashboard.latestTicketSupport'] as string}
       extra={<a href='#'>{messages['common.viewAll'] as string}</a>}
     >
-      <TicketSupportTable ticketSupportData={ticketSupportData} />
+      <TicketSupportTable ticketSupportData={ticketSupportData} />``
     </AppCard>
   );
 };
