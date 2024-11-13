@@ -73,6 +73,7 @@ export const StyledCustomerTable = styled(AppTableContainer)`
 
   & .ant-table-thead > tr > th {
     font-size: 13px;
+    
     padding: 8px;
     font-weight: ${({theme}) => theme.font.weight.bold};
     background-color: transparent;
