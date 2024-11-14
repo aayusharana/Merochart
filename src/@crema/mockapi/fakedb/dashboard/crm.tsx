@@ -119,6 +119,73 @@ const crmData: CRMType = {
       color: "#FF5252",
     },
   ],
+
+
+
+  PortfolioData: [
+    {
+      id: 1,
+      name: "Investment",
+      duration: "in 30 days",
+      value: "Nrs. 2,00,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/user.svg",
+      color: "#0A8FDC",
+    },
+    {
+      id: 2,
+      name: "Market Value",
+      duration: "in 30 days",
+      value: "2759.3",
+      percentageChange: -4,
+      iconImg: "dashboard/deals_hand.svg",
+      color: "#F04F47",
+    },
+    {
+      id: 3,
+      name: "Net-worth",
+      duration: "in 30 days",
+      value: "50 Lakhs",
+      percentageChange: 7,
+      iconImg: "dashboard/campaign.svg",
+      color: "#11C15B",
+    },
+    {
+      id: 4,
+      name: "Daily Gain/Loss",
+      duration: " Today",
+      value: "Nrs. 40,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/wallet_yellow.svg",
+      color: "#FF5252",
+    },
+    {
+      id: 5,
+      name: "Realixed Gain/Loss",
+      duration: " Today",
+      value: "Nrs. 40,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/wallet_yellow.svg",
+      color: "#FF5252",
+    },
+    {
+      id: 6,
+      name: " Unrealised Gain/Loss",
+      duration: " Today",
+      value: "Nrs. 40,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/wallet_yellow.svg",
+      color: "#FF5252",
+    },
+  ],
+
+
+
+
+
+
+
+
   visitorPageView: [
     {
       name: "Jan",

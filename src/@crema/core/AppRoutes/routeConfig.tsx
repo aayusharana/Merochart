@@ -10,6 +10,13 @@ const routesConfig = [
     type: "group",
     children: [ 
       {
+        id: "portfolio",
+        title: "Portfolio",
+        messageId: "sidebar.app.dashboard.Portfolio",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/Portfolio",
+      },
+      {
         id: "crm",
         title: "CRM",
         messageId: "sidebar.app.dashboard.crm",
@@ -78,12 +85,13 @@ const routesConfig = [
         url: "/dashboards/table",
       },
       {
-        id: "table",
+        id: "form",
         title: "Table",
         messageId: "sidebar.app.dashboard.form",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/Form",
       },
+      
     ],
   }, 
 ];

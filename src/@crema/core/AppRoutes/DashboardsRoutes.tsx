@@ -2,8 +2,7 @@ import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 
 
-
-
+const PortfolioPage = React.lazy(()=> import ('../../../modules/dashboards/Portfolio'));
 const CRM = React.lazy(() => import("../../../modules/dashboards/CRM"));
 const Button = React.lazy(() => import("../../../modules/dashboards/Button"));
 const CheckBox = React.lazy(() => import("../../../modules/dashboards/CheckBox"));
@@ -18,6 +17,11 @@ const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
 
 // this is test new 
 export const dashboardConfig = [
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Portfolio',
+    element: <PortfolioPage />,
+  },
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/crm",
@@ -71,4 +75,5 @@ export const dashboardConfig = [
     path: '/dashboards/Form',
     element: <Form />,
   },
+  
 ];

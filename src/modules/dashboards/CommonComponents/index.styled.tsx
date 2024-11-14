@@ -27,7 +27,7 @@ export const StyledFlexWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px;
+  padding: 20px;
 `;
 
 export const StyledIconWrapper = styled.span`

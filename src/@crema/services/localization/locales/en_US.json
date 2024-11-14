@@ -486,6 +486,7 @@
   "sidebar.app.dashboard.Navbar" : "Navbar",
   "sidebar.app.dashboard.table": "Table",
   "sidebar.app.dashboard.form": "Form",
+  "sidebar.app.dashboard.Portfolio": "Portfolio",
 
   "sidebar.app.dashboard.crypto": "Crypto",
   "sidebar.app.metrics": "Metrics",

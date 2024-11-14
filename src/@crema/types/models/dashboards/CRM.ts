@@ -53,6 +53,17 @@ export type StateDataType = {
   hidePercent?: boolean;
   icon?: any;
 };
+export type PortfolioDataType = {
+  id: number;
+  name: string;
+  duration: string;
+  value: string;
+  percentageChange: number;
+  iconImg: string;
+  color: string;
+  hidePercent?: boolean;
+  icon?: any;
+};
 
 export type VisitorPageViewType = {
   name: string;
@@ -188,6 +199,8 @@ export type CRMType = {
   quickStatsData: QuickStatsDataType;
   revenueData: RevenueDataType;
   stateData: StateDataType[];
+  PortfolioData: PortfolioDataType[];
+
   visitorPageView: VisitorPageViewType[];
   opportunitiesWonGraphData: OpportunitiesWonGraphDataType[];
   teamStateData: TeamStateDataType[];
