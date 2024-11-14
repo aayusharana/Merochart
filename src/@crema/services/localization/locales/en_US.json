@@ -481,7 +481,7 @@
   "sidebar.app.dashboard.checkbox": "CheckBox",
   "sidebar.app.dashboard.radiobutton": "RadioButton",
   "sidebar.app.dashboard.datepicker": "Datepicker",
-  "sidebar.app.dashboard.NormalInput": "NormalInput",
+  "sidebar.app.dashboard.NormalInput": "Inputfield",
   "sidebar.app.dashboard.Investor": "Investor",
   "sidebar.app.dashboard." : "FormWizard",
   "sidebar.app.dashboard.Navbar" : "Navbar",

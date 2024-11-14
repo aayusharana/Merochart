@@ -32,6 +32,13 @@ const routesConfig = [
         url: "/dashboards/checkbox",
       },
       {
+        id: "normalInput",
+        title: "NormalInput",
+        messageId: "sidebar.app.dashboard.normalinput",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/normalinput",
+      },
+      {
         id: "Investor",
         title: "Investor",
         messageId: "sidebar.app.dashboard.Investor",
@@ -54,13 +61,7 @@ const routesConfig = [
         url: "/dashboards/datepicker",
 
       },
-      {
-        id: "NormalInput",
-        title: "NormalInput",
-        messageId: "sidebar.app.dashboard.normalinput",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/normalinput",
-      },
+      
       {
         id: "Navbar",
         title: "Navbar",
