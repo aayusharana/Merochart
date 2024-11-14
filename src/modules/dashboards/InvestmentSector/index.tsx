@@ -6,6 +6,7 @@ import { Col } from 'antd';
 import { useGetDataApi } from '@crema/hooks/APIHooks';
 import { CurrentInvestmentSectorType } from '@crema/types/models/dashboards/InvestmentSector';
 import InvestmentSectorCard from '../../../shared/components/InvestmentSectorCard';
+import Transaction from '../../../shared/components/Transactions';
 // 
 
 
@@ -21,10 +22,13 @@ const InvestmentSector = () => {
             ) : (
                 <AppAnimate animation="transition.slideUpIn" delay={500}>
                 <AppRowContainer>
-                    <Col span={24}>
-
-                   <InvestmentSectorCard />
-                    </Col>
+                   
+                    <div className='flex w-full justify-center h-[600px] bg-white border-2 rounded-lg space-y-8'>
+                    <div className='flex flex-col m-5 space-y-10 w-full'>
+                    <InvestmentSectorCard />
+                        <Transaction />
+                        </div>
+                        </div>
                 </AppRowContainer>
                 </AppAnimate>
             )}
