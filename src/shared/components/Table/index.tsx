@@ -10,11 +10,7 @@ type Props = {
 
 const Table = ({ customers, loading }: Props) => {
   const columns: ColumnsType<CustomersDataType> = [
-    // {
-    //   title:"Index",
-    //   key:"index",
-    //   render: (text, record, index) => (page - 1) * 10 + index + 1,
-    // },
+    
     {
       title: "Name",
       dataIndex: "name",

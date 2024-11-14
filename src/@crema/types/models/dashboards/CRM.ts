@@ -65,6 +65,21 @@ export type PortfolioDataType = {
   icon?: any;
 };
 
+export type InvestmentDataType ={
+  series : number ;
+  labels : string ;
+}
+
+export type MarketValueDataType = {
+  series : number ;
+  labels : string ;
+}
+
+
+
+
+
+
 export type VisitorPageViewType = {
   name: string;
   Visitor: number;
@@ -200,6 +215,8 @@ export type CRMType = {
   revenueData: RevenueDataType;
   stateData: StateDataType[];
   PortfolioData: PortfolioDataType[];
+  InvestmentData: InvestmentDataType[];
+  MarketValueData: MarketValueDataType[];
 
   visitorPageView: VisitorPageViewType[];
   opportunitiesWonGraphData: OpportunitiesWonGraphDataType[];

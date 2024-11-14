@@ -8,8 +8,10 @@ import {
   StyledFlexSuccessContainer,
   StyledToggleContainer,
   StyledTitleWrapper,
+  StyledIconWrapper,
 } from "../index.styled";
 import { PortfolioDataType } from "@crema/types/models/dashboards/CRM";
+import { getAssetsUrl } from "@crema/helpers/UrlHelper";
 
 type Props = {
   data: PortfolioDataType;
@@ -20,9 +22,21 @@ const PortfolioMiniCard = ({ data }: Props) => {
     <AppCard className="card-hover no-card-space "  >
       <StyledFlexWrapper>
         <StyledFlexContainer>
-          
+        <StyledIconWrapper
+            style={{
+              color: data.color,
+              backgroundColor: data.color + "22",
+            }}
+          >
+            {data?.icon ? (
+              data.icon
+            ) : (
+              <img src={getAssetsUrl(data.iconImg)} alt="" />
+            )}
+          </StyledIconWrapper>
 
-          <div style={{ marginRight: 8, overflow: "hidden" }}>
+
+          <div style={{ marginRight: 2, overflow: "hidden" }}>
             <Typography.Title level={5}>
               {data.value}
             </Typography.Title>

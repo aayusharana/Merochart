@@ -22,6 +22,7 @@ import TabsPage from "../TabsPage";
 import ModelPage from "../ModelPage";
 import DropdownPage from "../DropdownPage";
 import FormInput from "@components/Form";
+import Selector from "@components/SearchableSelector";
 
 
 
@@ -192,6 +193,9 @@ const TablePage = () => {
         </div>
         <div className="">
           <FormInput/>
+        </div>
+        <div className="">
+          <Selector/>
         </div>
 
       </div>

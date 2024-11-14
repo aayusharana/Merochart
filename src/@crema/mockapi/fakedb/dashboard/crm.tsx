@@ -81,6 +81,52 @@ const crmData: CRMType = {
       },
     ],
   },
+  InvestmentData:[
+    {
+      series : 44 ,
+      labels: "Bank" 
+    },
+    {
+      series : 44 ,
+      labels: "Hydropower" 
+    },
+    {
+      series : 44 ,
+      labels: "Finance" 
+    },
+    {
+      series : 44 ,
+      labels: "Agriculture"
+    },
+    {
+      series : 44 ,
+      labels: "Microfinance" 
+    }
+  ],
+
+  MarketValueData:[
+    {
+      series : 44 ,
+      labels: "Nepse" 
+    },
+    {
+      series : 58 ,
+      labels: "Gold" 
+    },
+    {
+      series : 23 ,
+      labels: "Cripto" 
+    },
+    {
+      series : 33 ,
+      labels: "Oil"
+    },
+    {
+      series : 10 ,
+      labels: "silver"
+    }
+  ],
+
   stateData: [
     {
       id: 1,
@@ -127,7 +173,7 @@ const crmData: CRMType = {
       id: 1,
       name: "Investment",
       duration: "in 30 days",
-      value: "Nrs. 2,00,000",
+      value: " 2,00,000",
       percentageChange: 5.9,
       iconImg: "dashboard/user.svg",
       color: "#0A8FDC",
