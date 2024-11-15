@@ -1,145 +1,10 @@
-// import React, { useState } from 'react';
-// import { Input, Select, Checkbox, Form } from 'antd';
-// import Buttons from '../Button';
-
-// interface InvestorFormProps {}
-
-// interface FormData {
-//   firstName: string;
-//   lastName: string;
-//   investorType: string;
-//   remark: string;
-//   isPrimaryInvestor: boolean;
-  
-// }
-
-// const { Option } = Select;
-
-// const InvestorForm: React.FC<InvestorFormProps> = () => {
-//   const [formData, setFormData] = useState<FormData>({
-//     firstName: '',
-//     lastName: '',
-//     investorType: '',
-//     remark: '',
-//     isPrimaryInvestor: false,
-    
-//   });
-
-
-//   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-//     const { name, value } = e.target;
-//     setFormData((prevData) => ({
-//       ...prevData,
-//       [name]: value,
-//     }));
-//   };
-
-//   const handleSelectChange = (value: string) => {
-//     setFormData((prevData) => ({
-//       ...prevData,
-//       investorType: value,
-//     }));
-//   };
-
-//   const handleCheckboxChange = (e: any) => {
-//     const { checked } = e.target;
-//     setFormData((prevData) => ({
-//       ...prevData,
-//       isPrimaryInvestor: checked,
-//     }));
-//   };
-
-//   const handleSubmit = () => {
-//     console.log(formData);
-    
-//   };
-
-//   return (
-//     <div>
-//       <Form className="space-y-4">
-//         <div>
-//           <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">
-//             First Name
-//           </label>
-//           <Input
-//             id="firstName"
-//             name="firstName"
-//             value={formData.firstName}
-//             onChange={handleChange}
-//             placeholder="Enter First Name"
-//           />
-//         </div>
-
-//         <div>
-//           <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">
-//             Last Name
-//           </label>
-//           <Input
-//             id="lastName"
-//             name="lastName"
-//             value={formData.lastName}
-//             onChange={handleChange}
-//             placeholder="Enter Last Name"
-           
-//           />
-//         </div>
-
-//         <div>
-//           <label htmlFor="investorType" className="block text-sm font-medium text-gray-700">
-//             Investor Type
-//           </label>
-//           <Select
-//             id="investorType"
-//             value={formData.investorType}
-//             onChange={handleSelectChange}
-//             placeholder="Select Investor Type"
-//             style={{ width: '100%' }}
-//           >
-//             <Option value="">Select Type</Option>
-//             <Option value="individual">Individual</Option>
-//             <Option value="corporate">Corporate</Option>
-//             <Option value="institutional">Institutional</Option>
-//           </Select>
-//         </div>
-
-//         <div>
-//           <label htmlFor="remark" className="block text-sm font-medium text-gray-700">
-//             Remark
-//           </label>
-//           <Input
-//             id="remark"
-//             name="remark"
-//             value={formData.remark}
-//             onChange={handleChange}
-//             placeholder="Enter Remark"
-//           />
-//         </div>
-
-//         <div className="flex items-center">
-//           <Checkbox
-//             id="isPrimaryInvestor"
-//             checked={formData.isPrimaryInvestor}
-//             onChange={handleCheckboxChange}
-//           >
-//             Is Primary Investor?
-//           </Checkbox>
-//         </div>
-
-//         <Buttons color="success" label="Add" variant="" onClick={handleSubmit} />
-//       </Form>
-
-    
-//     </div>
-//   );
-// };
-
-// export default InvestorForm;
-
 import React, { useState } from 'react';
 import { Input, Select, Checkbox, Form } from 'antd';
 import Buttons from '../Button';
 
-interface InvestorFormProps {}
+interface InvestorFormProps {
+  onSubmit: (data: FormData) => void;
+}
 
 interface FormData {
   firstName: string;
@@ -147,17 +12,19 @@ interface FormData {
   investorType: string;
   remark: string;
   isPrimaryInvestor: boolean;
+  
 }
 
 const { Option } = Select;
 
-const InvestorForm: React.FC<InvestorFormProps> = () => {
+const InvestorForm: React.FC<InvestorFormProps> = ({onSubmit}) => {
   const [formData, setFormData] = useState<FormData>({
     firstName: '',
     lastName: '',
     investorType: '',
     remark: '',
     isPrimaryInvestor: false,
+    
   });
 
   const handleSelectChange = (value: string) => {
@@ -175,8 +42,9 @@ const InvestorForm: React.FC<InvestorFormProps> = () => {
     }));
   };
 
-  const handleSubmit = (values: FormData) => {
-    console.log('Form Submitted:', values);
+  const handleSubmit = () => {
+    onSubmit(formData);
+
   };
 
   return (
@@ -241,7 +109,11 @@ const InvestorForm: React.FC<InvestorFormProps> = () => {
         </Form.Item>
 
         <Form.Item>
-          <Buttons color="success" label="Add" variant="" htmlType="submit" />
+          <Buttons
+           color="success" 
+          label="Add" 
+          variant="" 
+          htmlType="submit" />
         </Form.Item>
       </Form>
     </div>

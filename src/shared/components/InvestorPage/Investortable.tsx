@@ -59,7 +59,16 @@ const defaultColumns: TableProps<DataType>['columns'] = [
 ];
 
 const Investortable: React.FC<CustomTableProps> = ({ data, columns = defaultColumns, ...props }) => (
-  <Table<DataType> columns={columns} dataSource={data} rowKey="key" {...props} />
+  <div style={{ height: '100vh', width: '80vw', padding: '1rem' }}>
+    <Table<DataType>
+      columns={columns}
+      dataSource={data}
+      rowKey="key"
+      scroll={{ y: 'calc(100vh - 150px)' }} 
+      pagination={{ pageSize: 10 }}
+      {...props}
+    />
+  </div>
 );
 
 export default Investortable;
