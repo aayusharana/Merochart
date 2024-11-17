@@ -483,6 +483,7 @@
   "sidebar.app.dashboard.datepicker": "Datepicker",
   "sidebar.app.dashboard.NormalInput": "Inputfield",
   "sidebar.app.dashboard.Investor": "Investor",
+  "sidebar.app.dashboard.Capital": "Capital",
   "sidebar.app.dashboard." : "FormWizard",
   "sidebar.app.dashboard.Navbar" : "Navbar",
   "sidebar.app.dashboard.table": "Table",

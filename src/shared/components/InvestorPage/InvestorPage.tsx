@@ -6,7 +6,6 @@ import Investortable from "./Investortable";
 
 
 interface NewInvestor {
- 
   firstName: string;
   lastName: string;
   investorType: string;
@@ -59,12 +58,12 @@ const InvestorPage: React.FC = () => {
         <ThirdModel
           isOpen={isThirdModelOpen}
           onClose={() => setIsThirdModelOpen(false)}
-        >
+           >
           <InvestorForm onSubmit={addInvestor} />
         </ThirdModel>
         {investorData.length > 0 && <Investortable data={investorData} />}
       </div>
-    </>
+    </>  
   );
 };
 
