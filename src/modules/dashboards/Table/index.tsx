@@ -23,6 +23,8 @@ import ModelPage from "../ModelPage";
 import DropdownPage from "../DropdownPage";
 import FormInput from "@components/Form";
 import Selector from "@components/SearchableSelector";
+import { ModalView } from "@components/Modal/ModelType";
+
 
 
 
@@ -199,7 +201,9 @@ const TablePage = () => {
         </div>
 
       </div>
-     
+     <div className="">
+      <ModalView  open={false} cancelFn={() => {}} />
+     </div>
     </>
   )
 }

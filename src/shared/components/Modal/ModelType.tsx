@@ -23,8 +23,6 @@ interface ModalTypeProps {
 export const ModalView: React.FC<ModalTypeProps> = ({
   open,
   cancelFn,
-//   primaryFn,
-//   secondaryFn,
   closeIcon,
   content,
   titleContent,
