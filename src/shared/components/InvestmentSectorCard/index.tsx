@@ -2,6 +2,7 @@
 import Buttons from '../Button'
 import { useState } from 'react'
 import { ThirdModel } from '../Modal/ModelSize'
+import { FaPlusCircle } from 'react-icons/fa'
 
 
 const InvestmentSectorCard = () => {
@@ -37,9 +38,17 @@ const InvestmentSectorCard = () => {
                             color="success"
                             label="Add"
                             variant=""
+                            icon={<FaPlusCircle />}
                             onClick={() => setIsAddCurrentInvestorModelOpen(true)}
+                            
                         />
-                        <Buttons color="danger" label="Manage" variant="" onClick={() => setIsManageCurrentInvestorModelOpen(true)} />
+                        <Buttons 
+                        color="danger" 
+                        label="Manage" 
+                       
+                        variant="" 
+                        onClick={() => setIsManageCurrentInvestorModelOpen(true)}
+                        />
                     </div>
                 </div>
                 {/* second */}
