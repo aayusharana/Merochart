@@ -5,7 +5,7 @@ import { message } from "antd";
 
 
 const ModelPage: React.FC = () => {
-  const [isFirstModelOpen, setIsFirstModelOpen] = useState(true);
+  const [isFirstModelOpen, setIsFirstModelOpen] = useState(false);
   const [isSecondModelOpen, setIsSecondModelOpen] = useState(false);
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false)
   const [isFourthModelOpen, setFourthModelOpen] = useState(false)

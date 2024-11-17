@@ -10,7 +10,7 @@ type Props = {
 
 const Table = ({ customers, loading }: Props) => {
   const columns: ColumnsType<CustomersDataType> = [
-    
+
     {
       title: "Name",
       dataIndex: "name",
@@ -76,12 +76,11 @@ const Table = ({ customers, loading }: Props) => {
         data={customers}
         loading={loading}
         scroll={{ x: "auto" }}
+        
         expandable={{
           expandedRowRender: expandableContent,
         }}
-      // pagination={{
-      //   pageSize: 5,
-      // }}
+       
       />
     </>
   );

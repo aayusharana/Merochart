@@ -1,4 +1,4 @@
-import { Col } from "antd";
+import { App, Col } from "antd";
 import AppLoader from "@crema/components/AppLoader";
 import AppAnimate from "@crema/components/AppAnimate";
 import AppRowContainer from "@crema/components/AppRowContainer";
@@ -94,6 +94,17 @@ const PortfolioPage = () => {
                             </Col>
 
                         ))}
+                        <AppCard className=" w-full mx-4 mb-6">
+                            <div className=" flex items-center justify-between  ">
+                                <div className=" ">First card</div>
+                                <div className=" ">First card</div>
+                                <div className=" ">First card</div>
+                                <div className=" ">First card</div>
+                                <div className=" ">First card</div>
+                                <div className=" ">First card</div>
+                            </div>
+                        </AppCard>
+
                         <div className="w-full ">
                             <AppCard className="gap-2 mx-4 ">
                                 <div className=" justify-between flex ">
@@ -270,7 +281,7 @@ const PortfolioPage = () => {
                 </AppAnimate>
             )}
 
-            {/* <InvestorsAddPage /> */}
+            <InvestorsAddPage />
         </>
     )
 }
