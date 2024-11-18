@@ -128,7 +128,6 @@ const BonusDividendForm = () => {
 
 export default BonusDividendForm;
 
-
 // import Buttons from "../Button";
 // import { Input, Select } from "antd";
 // import DatePickers from "../DatePicker/DateRange";
