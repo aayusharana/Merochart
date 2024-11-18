@@ -64,7 +64,6 @@ const Investortable: React.FC<CustomTableProps> = ({ data, columns = defaultColu
       columns={columns}
       dataSource={data}
       rowKey="key"
-      scroll={{ y: 'calc(100vh - 150px)' }} 
       pagination={{ pageSize: 10 }}
       {...props}
     />

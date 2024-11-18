@@ -8,9 +8,8 @@ import DataTables from "./Tables";
 const CapitalPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [selectedModalType, setSelectedModalType] = useState<"capital" | "investmentSector" | null>(null);
-  const [capitalData, setCapitalData] = useState<any[]>([]); 
-  const [investmentSectorData, setInvestmentSectorData] = useState<any[]>([]); 
-  const [selectedTable, setSelectedTable] = useState<"capital" | "investmentSector" | null>(null); 
+  const [capitalData, setCapitalData] = useState<any[]>([]);
+  const [investmentSectorData, setInvestmentSectorData] = useState<any[]>([]);
 
   const handleButtonClick = (modalType: "capital" | "investmentSector") => {
     setSelectedModalType(modalType);
@@ -28,117 +27,76 @@ const CapitalPage: React.FC = () => {
   };
 
   const columnsForCapital = [
-    {
-      title: "Capital Type",
-      dataIndex: "capitalType",
-      key: "capitalType",
-    },
-    {
-      title: "Source",
-      dataIndex: "source",
-      key: "source",
-    },
-    {
-      title: "Amount",
-      dataIndex: "amount",
-      key: "amount",
-    },
-    {
-      title: "Remarks",
-      dataIndex: "remarks",
-      key: "remarks",
-    },
+    { title: "Capital Type", dataIndex: "capitalType", key: "capitalType" },
+    { title: "Source", dataIndex: "source", key: "source" },
+    { title: "Amount", dataIndex: "amount", key: "amount" },
+    { title: "Remarks", dataIndex: "remarks", key: "remarks" },
     {
       title: "Interest Rate",
       dataIndex: "hasInterestRate",
       key: "hasInterestRate",
-      render: (hasInterestRate) => (hasInterestRate ? "Yes" : "No"),
+      render: (hasInterestRate: boolean) => (hasInterestRate ? "Yes" : "No"),
     },
   ];
 
   const columnsForInvestmentSector = [
-    {
-      title: "Investment Sector Type",
-      dataIndex: "investmentSectorType",
-      key: "investmentSectorType",
-    },
-    {
-      title: "Amount",
-      dataIndex: "amount",
-      key: "amount",
-    },
-    {
-      title: "Interest %",
-      dataIndex: "interestPercentage",
-      key: "interestPercentage",
-    },
+    { title: "Investment Sector Type", dataIndex: "investmentSectorType", key: "investmentSectorType" },
+    { title: "Amount", dataIndex: "amount", key: "amount" },
+    { title: "Interest %", dataIndex: "interestPercentage", key: "interestPercentage" },
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 bg-gray-100">
-   <div>
-   {selectedTable === "capital" && capitalData.length > 0 && (
-        <DataTables columns={columnsForCapital} data={capitalData} />
-      )}
-   </div>
-      <div>
-      {selectedTable === "investmentSector" && investmentSectorData.length > 0 && (
-        <DataTables columns={columnsForInvestmentSector} data={investmentSectorData} />
-      )}
-
-      </div>
-      
-      <div
-        className={`mt-8 w-64 text-center ${
-          capitalData.length > 0 || investmentSectorData.length > 0 ? "mt-auto" : ""
-        }`}
-      >
-        <div className="text-xl mb-4">
-          {capitalData.length > 0 || investmentSectorData.length > 0
-            ? "Enter your capital to get started "
-            : "Enter your Investment  Plan sector wise"}
-        </div>
-        <Buttons
-          color="success"
-          label="Add Capital"
-          variant=""
-          onClick={() => {
-            setSelectedTable("capital");
-            handleButtonClick("capital");
-          }}
-          className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
-        />
-      </div>
-
-      <div
-        className={`mt-8 w-64 text-center ${
-          capitalData.length > 0 || investmentSectorData.length > 0 ? "mt-auto" : ""
-        }`}
-      >
-        <div className="text-xl mb-4">
-          {capitalData.length > 0 || investmentSectorData.length > 0
-            ? "Plan your investments by sector"
-            : "Enter your investment plan sector-wise"}
-        </div>
-        <Buttons
-          color="success"
-          label="Add Investment Sector"
-          variant=""
-          onClick={() => {
-            setSelectedTable("investmentSector");
-            handleButtonClick("investmentSector");
-          }}
-          className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
-        />
-      </div>
-
+    <div className="flex flex-col items-center  p-6 bg-gray-100">
      
+      <div className="w-full mb-8">
+        <div
+          className={`flex flex-col items-center ${
+            capitalData.length > 0 ? "lg:items-end" : "items-center"
+          }`}
+        >
+          
+          <div className="text-xl mb-2">Enter your capital to get started</div>
+          <Buttons
+            color="success"
+            label="Add Capital"
+            onClick={() => handleButtonClick("capital")}
+            className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
+          />
+        
+        {capitalData.length > 0 && (
+          <div className="mt-4">
+            <DataTables columns={columnsForCapital} data={capitalData} />
+          </div>
+        )}
+      </div>
+
+      
+      <div className="w-full mb-20">
+        <div
+          className={`flex flex-col items-center ${
+            investmentSectorData.length > 0 ? "lg:items-end" : "items-center"
+          }`}
+        >
+          <div className="text-xl  mt-4  mb-2">Plan your investments by sector</div>
+          <Buttons
+            color="success"
+            label="Add Investment Sector"
+            onClick={() => handleButtonClick("investmentSector")}
+            className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
+          />
+        </div>
+          </div>
+        {investmentSectorData.length > 0 && (
+          <div className="mt-2">
+            <DataTables columns={columnsForInvestmentSector} data={investmentSectorData} />
+          </div>
+        )}
+      </div>
+
+      
       <ThirdModel
         isOpen={isThirdModelOpen}
-        onClose={() => {
-          setIsThirdModelOpen(false);
-          setSelectedModalType(null);
-        }}
+        onClose={() => setIsThirdModelOpen(false)}
       >
         {selectedModalType === "capital" && <AddCapitalForm onSubmit={handleFormSubmit} />}
         {selectedModalType === "investmentSector" && <AddInvestmentSectorForm onSubmit={handleFormSubmit} />}

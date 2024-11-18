@@ -25,7 +25,7 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({ onSub
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const amount = parseFloat(e.target.value) || 0;
 
-    // Assuming a fixed interest rate of 1% for calculation
+    
     const interestPercentage = parseFloat((amount * 0.01).toFixed(2));
 
     setFormData((prevData) => ({

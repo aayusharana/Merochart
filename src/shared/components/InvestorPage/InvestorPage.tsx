@@ -50,7 +50,7 @@ const InvestorPage: React.FC = () => {
           label="Add investor"
           variant=""
           onClick={() => setIsThirdModelOpen(true)}
-          className="px-7 py-3 mr-3 bg-green-500 text-white rounded hover:bg-green-600 transition"
+          className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
         ></Buttons>
         </div>
 
