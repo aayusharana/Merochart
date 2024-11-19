@@ -76,7 +76,6 @@ const Table = ({ customers, loading }: Props) => {
         data={customers}
         loading={loading}
         scroll={{ x: "auto" }}
-        
         expandable={{
           expandedRowRender: expandableContent,
         }}

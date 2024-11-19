@@ -1,6 +1,6 @@
 import React from "react";
-import { Table as AntTable } from "antd";
 import type { TableProps, ColumnsType } from "antd/es/table";
+import { StyledCustomerTable } from "./index.styled";
 
 type ReusableTableProps<T> = {
   columns: ColumnsType<T>;
@@ -25,31 +25,44 @@ const TableCompo = <T extends object>({
   expandableContent,
   rowKey = "id",
   size = "middle",
-  tableColor = "white",
+  tableColor = "black",
   rowSelection,
   customEmptyText = "No data available",
 }: ReusableTableProps<T>) => {
   return (
     <div className={`rounded-lg border shadow-sm bg-${tableColor}`}>
-      <AntTable
+      <StyledCustomerTable
+        // columns={columns}
+        // dataSource={data}
+        // loading={loading}
+        // rowKey={rowKey}
+        //  pagination={pagination}
+        // size={size}
+        // rowSelection={rowSelection}
+        // expandable={
+        //   expandableContent
+        //     ? {
+        //         expandedRowRender: expandableContent,
+        //       }
+        //     : undefined
+        // }
+        // locale={{ emptyText: customEmptyText }}
+        // rowClassName={() =>
+        //   `hover:bg-${hoverColor} transition-colors duration-200`
+        // }
+        
+        hoverColor
         columns={columns}
         dataSource={data}
         loading={loading}
-        rowKey={rowKey}
+        scroll={{ x: "auto" }}
+        tableColor={tableColor}
+        
+        expandable={{
+          expandedRowRender: expandableContent,
+        }}
         pagination={pagination}
-        size={size}
-        rowSelection={rowSelection}
-        expandable={
-          expandableContent
-            ? {
-                expandedRowRender: expandableContent,
-              }
-            : undefined
-        }
-        locale={{ emptyText: customEmptyText }}
-        rowClassName={() =>
-          `hover:bg-${hoverColor} transition-colors duration-200`
-        }
+        
       />
     </div>
   );

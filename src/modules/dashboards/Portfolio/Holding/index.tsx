@@ -74,7 +74,7 @@ const HoldingStocks: HoldingStocksType[] = [
     },
 
 ];
-const columns: ColumnsType<CustomerType> = [
+const columns: ColumnsType<HoldingStocksType> = [
     { title: "SN", dataIndex: "SN", key: "SN" },
     { title: "symbol", dataIndex: "symbol", key: "symbol" },
     { title: "quantity", dataIndex: "quantity", key: "quantity" },
@@ -130,7 +130,7 @@ const MyHolding = () => {
                     />
                 </div>
             </span>
-            <TableCompo<CustomerType>
+            <TableCompo<HoldingStocksType>
                 columns={columns}
                 data={HoldingStocks}
                 loading={loading}

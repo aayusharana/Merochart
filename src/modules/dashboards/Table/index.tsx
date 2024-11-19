@@ -62,6 +62,8 @@ const TablePage = () => {
     <>
 
       <ResuableTablePage />
+
+      
       <AppPageMeta title="Table" />
       <AppsContainer
         title={messages["sidebar.app.dashboard.table"] as string}
