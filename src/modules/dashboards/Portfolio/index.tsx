@@ -15,6 +15,8 @@ import InvestorsAddPage from "../Test";
 import AppCard from "@crema/components/AppCard";
 import ProgressBarPage from "./ProgressBarPage";
 import InvestmentChart from "@components/PortfilioComponent/InvestmentChart.tsx";
+import MyHolding from "./Holding";
+import ScriptHistory from "./ScriptHistory";
 
 
 const PortfolioPage = () => {
@@ -263,18 +265,6 @@ const PortfolioPage = () => {
                         <ProgressBarPage />
 
 
-                        <div className=" w-full bg-gray-100 justify-between flex gap-8 p-4 h-[300px]">
-                            <div className=" bg-white rounded-xl p-4 w-1/2 ">
-                                <div className="  text-xl font-semibold">
-                                    OverAll Portfolio
-                                </div>
-                            </div>
-                            <div className="bg-white rounded-xl p-4 w-1/2 ">
-                                <div className=" text-xl font-semibold">
-                                    System Given
-                                </div>
-                            </div>
-                        </div>
 
 
                     </AppRowContainer>
@@ -282,6 +272,22 @@ const PortfolioPage = () => {
             )}
 
             <InvestorsAddPage />
+
+            < MyHolding />
+            {/* <ScriptHistory /> */}
+
+            <div className=" w-full  justify-between flex gap-8 p-4 h-[300px]">
+                <div className=" bg-white rounded-xl p-4 w-1/2 ">
+                    <div className="  text-xl font-semibold">
+                        OverAll Portfolio
+                    </div>
+                </div>
+                <div className="bg-white rounded-xl p-4 w-1/2 ">
+                    <div className=" text-xl font-semibold">
+                        System Given
+                    </div>
+                </div>
+            </div>
         </>
     )
 }

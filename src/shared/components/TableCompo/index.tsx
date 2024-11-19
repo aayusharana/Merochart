@@ -7,11 +7,13 @@ type ReusableTableProps<T> = {
   data: T[];
   loading?: boolean;
   pagination?: TableProps<T>["pagination"];
-  hoverColor?: boolean;
+  hoverColor?: string;
   expandableContent?: (record: T) => React.ReactNode;
   rowKey?: string;
   size?: "small" | "middle" | "large";
   tableColor?: string;
+  rowSelection?: TableProps<T>["rowSelection"];
+  customEmptyText?: string;
 };
 
 const TableCompo = <T extends object>({
@@ -19,21 +21,16 @@ const TableCompo = <T extends object>({
   data,
   loading = false,
   pagination = { pageSize: 10 },
-  hoverColor = false,
+  hoverColor = "#f0fdfa",
   expandableContent,
   rowKey = "id",
   size = "middle",
-  tableColor,
+  tableColor = "white",
+  rowSelection,
+  customEmptyText = "No data available",
 }: ReusableTableProps<T>) => {
   return (
-    <div
-      style={{
-        borderRadius: "8px",
-        overflow: "hidden",
-        border: `1px solid ${tableColor || "#FFFFFF"}`,
-        backgroundColor: tableColor || "#FFFFFF",
-      }}
-    >
+    <div className={`rounded-lg border shadow-sm bg-${tableColor}`}>
       <AntTable
         columns={columns}
         dataSource={data}
@@ -41,28 +38,19 @@ const TableCompo = <T extends object>({
         rowKey={rowKey}
         pagination={pagination}
         size={size}
+        rowSelection={rowSelection}
         expandable={
           expandableContent
             ? {
-              expandedRowRender: expandableContent,
-            }
+                expandedRowRender: expandableContent,
+              }
             : undefined
         }
-        rowClassName={(record, index) =>
-          hoverColor ? "hover-row" : ""
+        locale={{ emptyText: customEmptyText }}
+        rowClassName={() =>
+          `hover:bg-${hoverColor} transition-colors duration-200`
         }
-        style={{
-          borderRadius: "8px",
-          overflow: "hidden",
-        }}
       />
-      <style>
-        {`
-          .hover-row:hover {
-            background-color: ${hoverColor ? "##c8f7f6" : "inherit"} !important;
-          }
-        `}
-      </style>
     </div>
   );
 };

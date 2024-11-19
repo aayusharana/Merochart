@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { ModalView } from "../../../shared/components/Modal/ModelType";
 import { Table, message } from "antd";
+import AppCard from "@crema/components/AppCard";
+import TableCompo from "@components/TableCompo";
 
 interface Investor {
     id: number;
@@ -50,17 +52,19 @@ const InvestorsAddPage: React.FC = () => {
     ];
 
     return (
-        <div className="">
+        <AppCard className=" my-4">
             {!investors.length ? (
-                <div className="flex justify-center items-center">
+                <div className="flex justify-center items-center my-4 h-[80px]">
                     <button onClick={() => setModalOpen(true)} style={{ backgroundColor: "green", padding: "10px 20px", color: "white", borderRadius: "5px", cursor: 'pointer' }}>
                         Add Investor
                     </button>
                 </div>
             ) : (
-                <div className=" bg-white rounded-lg shadow-md p-4 w-full">
-                    <div className=" flex w-full justify-between ">
-                        <div className=""> Search..</div>
+                <div className=" space-y-4 p-4 w-full">
+                    <div className=" flex justify-between ">
+                        <div className="">
+                            Search..
+                        </div>
                         <div className="relative">
                             <button onClick={() => setModalOpen(true)} className=" bg-blue-700 hover:bg-green-500 position-absolute  text-white rounded-md p-2 " >
                                 Add Investor
@@ -69,7 +73,12 @@ const InvestorsAddPage: React.FC = () => {
                     </div>
 
                     <div >
-                        <Table dataSource={investors} columns={columns} rowKey="id" style={{ marginTop: '5px' }} />
+
+                        <TableCompo
+                            columns={columns}
+                            data={investors}
+                            pagination={{ pageSize: 3 }}
+                        />
                     </div>
                 </div>
             )}
@@ -98,7 +107,7 @@ const InvestorsAddPage: React.FC = () => {
                     },
                 ]}
             />
-        </div>
+        </AppCard>
     );
 };
 
