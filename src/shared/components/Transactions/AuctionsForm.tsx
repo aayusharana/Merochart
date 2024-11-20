@@ -5,9 +5,9 @@ import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 
-const ActionsForm = () => {
-    const [ipoData, setIPOData] = useState({
-        shareholder: '',
+const AuctionsForm = () => {
+    const [auctionData, setAuctionData] = useState({
+        shareholder: 'Sunita Shrestha',
         company: '',
         date: '',
         quantity: '',
@@ -16,9 +16,9 @@ const ActionsForm = () => {
     });
 
     // Handle changes in input fields
-    const handleIpoDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleAuctionDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setIPOData((prevData) => ({
+        setAuctionData((prevData) => ({
             ...prevData,
             [name]: value,
         }));
@@ -26,16 +26,16 @@ const ActionsForm = () => {
 
     // Automatically calculate total amount when quantity or rate changes
     useEffect(() => {
-        const total = parseFloat(ipoData.quantity) * parseFloat(ipoData.rate);
-        setIPOData((prevData) => ({
+        const total = parseFloat(auctionData.quantity) * parseFloat(auctionData.rate);
+        setAuctionData((prevData) => ({
             ...prevData,
             totalAmount: isNaN(total) ? '' : total.toFixed(2),
         }));
-    }, [ipoData.quantity, ipoData.rate]);
+    }, [auctionData.quantity, auctionData.rate]);
 
     // Handle Select component changes
     const handleCompanyChange = (value: string) => {
-        setIPOData((prevData) => ({
+        setAuctionData((prevData) => ({
             ...prevData,
             company: value,
         }));
@@ -43,7 +43,7 @@ const ActionsForm = () => {
 
     // Handle DatePickers component changes
     const handleDateChange = (date: dayjs.Dayjs | null) => {
-        setIPOData((prevData) => ({
+        setAuctionData((prevData) => ({
             ...prevData,
             date: date ? date.format('YYYY-MM-DD') : '',
         }));
@@ -51,7 +51,7 @@ const ActionsForm = () => {
 
     // Submit the form data
     const handleSubmit = () => {
-        console.log(ipoData);
+        console.log(auctionData);
     };
 
     return (
@@ -63,7 +63,7 @@ const ActionsForm = () => {
                     <Input
                         name="shareholder"
                         type="text"
-                        value={ipoData.shareholder}
+                        value={auctionData.shareholder}
                         readOnly
                         placeholder="Enter Shareholder Name"
                         />
@@ -73,7 +73,7 @@ const ActionsForm = () => {
                 <div className="flex flex-col">
                     <label className="font-medium">Company</label>
                     <Select
-                        value={ipoData.company}
+                        value={auctionData.company}
                         onChange={handleCompanyChange}
                         placeholder="Select Company"
                        
@@ -92,7 +92,7 @@ const ActionsForm = () => {
                     <DatePickers
                         pickerType="date"
                        
-                        value={ipoData.date ? dayjs(ipoData.date) : null}
+                        value={auctionData.date ? dayjs(auctionData.date) : null}
                         onChange={handleDateChange}
                         placeholder="Select Date"
                     />
@@ -104,8 +104,8 @@ const ActionsForm = () => {
                     <Input
                         name="quantity"
                         type="number"
-                        value={ipoData.quantity}
-                        onChange={handleIpoDataChange}
+                        value={auctionData.quantity}
+                        onChange={handleAuctionDataChange}
                         placeholder="Enter Quantity"
                        
                     />
@@ -117,8 +117,8 @@ const ActionsForm = () => {
                     <Input
                         name="rate"
                         type="number"
-                        value={ipoData.rate}
-                        onChange={handleIpoDataChange}
+                        value={auctionData.rate}
+                        onChange={handleAuctionDataChange}
                         placeholder="Enter Rate"
                        
                     />
@@ -130,7 +130,7 @@ const ActionsForm = () => {
                     <Input
                         name="totalAmount"
                         type="text"
-                        value={ipoData.totalAmount}
+                        value={auctionData.totalAmount}
                         readOnly
                         placeholder="Total Amount"
                        
@@ -152,7 +152,7 @@ const ActionsForm = () => {
     );
 };
 
-export default ActionsForm;
+export default AuctionsForm;
 
 
 // import Buttons from "../Button";
@@ -161,10 +161,10 @@ export default ActionsForm;
 // import { useState, useEffect } from "react";
 // import dayjs from "dayjs";
 // import { FiSave } from "react-icons/fi";
-// import Toaster from "../Toaster"; // Adjust import path for your Toaster component
+// import Toaster from "../Toaster";
 
 // const ActionsForm = () => {
-//   const [ipoData, setIPOData] = useState({
+//   const [auctionData, setAuctionData] = useState({
 //     shareholder: "",
 //     company: "",
 //     date: "",
@@ -173,15 +173,15 @@ export default ActionsForm;
 //     totalAmount: "",
 //   });
 
-//   const [showToaster, setShowToaster] = useState<boolean>(false);
-//   const [toasterType, setToasterType] = useState<"success" | "error">("success");
-//   const [toasterMessage, setToasterMessage] = useState<string>("");
-//   const [toasterDescription, setToasterDescription] = useState<string>("");
+//   //const [showToaster, setShowToaster] = useState<boolean>(false);
+// //   const [toasterType, setToasterType] = useState<"success" | "error">("success");
+// //   const [toasterMessage, setToasterMessage] = useState<string>("");
+// //   const [toasterDescription, setToasterDescription] = useState<string>("");
 
 //   // Handle changes in input fields
-//   const handleIpoDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+//   const handleAuctionDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 //     const { name, value } = e.target;
-//     setIPOData((prevData) => ({
+//     setAuctionData((prevData) => ({
 //       ...prevData,
 //       [name]: value,
 //     }));
@@ -189,16 +189,16 @@ export default ActionsForm;
 
 //   // Automatically calculate total amount when quantity or rate changes
 //   useEffect(() => {
-//     const total = parseFloat(ipoData.quantity) * parseFloat(ipoData.rate);
-//     setIPOData((prevData) => ({
+//     const total = parseFloat(auctionData.quantity) * parseFloat(auctionData.rate);
+//     setAuctionData((prevData) => ({
 //       ...prevData,
 //       totalAmount: isNaN(total) ? "" : total.toFixed(2),
 //     }));
-//   }, [ipoData.quantity, ipoData.rate]);
+//   }, [auctionData.quantity, auctionData.rate]);
 
 //   // Handle Select component changes
 //   const handleCompanyChange = (value: string) => {
-//     setIPOData((prevData) => ({
+//     setAuctionData((prevData) => ({
 //       ...prevData,
 //       company: value,
 //     }));
@@ -206,7 +206,7 @@ export default ActionsForm;
 
 //   // Handle DatePickers component changes
 //   const handleDateChange = (date: dayjs.Dayjs | null) => {
-//     setIPOData((prevData) => ({
+//     setAuctionData((prevData) => ({
 //       ...prevData,
 //       date: date ? date.format("YYYY-MM-DD") : "",
 //     }));
@@ -215,23 +215,23 @@ export default ActionsForm;
 //   // Submit the form data
 //   const handleSubmit = () => {
 //     if (
-//       ipoData.shareholder &&
-//       ipoData.company &&
-//       ipoData.date &&
-//       ipoData.quantity &&
-//       ipoData.rate
+//       auctionData.shareholder &&
+//       auctionData.company &&
+//       auctionData.date &&
+//       auctionData.quantity &&
+//       auctionData.rate
 //     ) {
-//       console.log("IPO Data Saved:", ipoData);
+//       console.log("IPO Data Saved:", auctionData);
 
 //       // Show success toaster
-//       setToasterType("success");
-//       setToasterMessage("Success!");
-//       setToasterDescription("Data saved successfully!");
-//       setShowToaster(true);
+//     //   setToasterType("success");
+//     //   setToasterMessage("Success!");
+//     //   setToasterDescription("Data saved successfully!");
+//     //   setShowToaster(true);
 
 //       // Clear the form and hide the toaster after a short delay
 //       setTimeout(() => {
-//         setIPOData({
+//         setAuctionData({
 //           shareholder: "",
 //           company: "",
 //           date: "",
@@ -239,16 +239,16 @@ export default ActionsForm;
 //           rate: "",
 //           totalAmount: "",
 //         });
-//         setShowToaster(false);
+//     //  setShowToaster(false);
 //       }, 3000);
 //     } else {
 //       // Show error toaster
-//       setToasterType("error");
-//       setToasterMessage("Error!");
-//       setToasterDescription("Please fill all required fields!");
-//       setShowToaster(true);
+//     //   setToasterType("error");
+//     //   setToasterMessage("Error!");
+//     //   setToasterDescription("Please fill all required fields!");
+//     //   setShowToaster(true);
 
-//       setTimeout(() => setShowToaster(false), 3000);
+//     //   setTimeout(() => setShowToaster(false), 3000);
 //     }
 //   };
 
@@ -261,7 +261,7 @@ export default ActionsForm;
 //           <Input
 //             name="shareholder"
 //             type="text"
-//             value={ipoData.shareholder}
+//             value={auctionData.shareholder}
 //             readOnly
 //             placeholder="Enter Shareholder Name"
 //           />
@@ -271,7 +271,7 @@ export default ActionsForm;
 //         <div className="flex flex-col">
 //           <label className="font-medium">Company</label>
 //           <Select
-//             value={ipoData.company}
+//             value={auctionData.company}
 //             onChange={handleCompanyChange}
 //             placeholder="Select Company"
 //           >
@@ -288,7 +288,7 @@ export default ActionsForm;
 //           <label className="font-medium">Date</label>
 //           <DatePickers
 //             pickerType="date"
-//             value={ipoData.date ? dayjs(ipoData.date) : null}
+//             value={auctionData.date ? dayjs(auctionData.date) : null}
 //             onChange={handleDateChange}
 //             placeholder="Select Date"
 //           />
@@ -300,8 +300,8 @@ export default ActionsForm;
 //           <Input
 //             name="quantity"
 //             type="number"
-//             value={ipoData.quantity}
-//             onChange={handleIpoDataChange}
+//             value={auctionData.quantity}
+//             onChange={handleAuctionDataChange}
 //             placeholder="Enter Quantity"
 //           />
 //         </div>
@@ -312,8 +312,8 @@ export default ActionsForm;
 //           <Input
 //             name="rate"
 //             type="number"
-//             value={ipoData.rate}
-//             onChange={handleIpoDataChange}
+//             value={auctionData.rate}
+//             onChange={handleAuctionDataChange}
 //             placeholder="Enter Rate"
 //           />
 //         </div>
@@ -324,7 +324,7 @@ export default ActionsForm;
 //           <Input
 //             name="totalAmount"
 //             type="text"
-//             value={ipoData.totalAmount}
+//             value={auctionData.totalAmount}
 //             readOnly
 //             placeholder="Total Amount"
 //           />
@@ -333,25 +333,27 @@ export default ActionsForm;
 
 //       {/* Submit Button */}
 //       <div className="flex justify-end p-4 m-2">
-//         <Buttons
+//       <Toaster
+//          text="hello"
+//           type={"error"}
+//           message="hello"
+//           description="hello"
+//           position="bottom-right"
+        
+//         />
+     
+//         {/* <Buttons
 //           color="success"
 //           label="Save Auctions Transaction"
 //           icon={<FiSave />}
 //           onClick={handleSubmit}
 //           className="bg-green-600 text-white px-4 py-2 rounded"
-//         />
+//         /> */}
 //       </div>
 
 //       {/* Toaster */}
-//       {showToaster && (
-//         <Toaster
-//          text={`${toasterType === "success" ? "Success Toast" : "Error Toast"}`}
-//           type={toasterType}
-//           message={toasterMessage}
-//           description={toasterDescription}
-//           position="bottom-right"
-//         />
-//       )}
+      
+       
 //     </div>
 //   );
 // };

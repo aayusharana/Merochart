@@ -291,10 +291,9 @@ import IPOForm from './IpoForm';
 import FPOForm from './FpoForm';
 import SIPForm from './SipForm';
 import RightsForm from './RightsForm';
-import ActionsForm from './AuctionsForm';
 import FormBrokerSMSForm from './FormBrokerSMSForm';
-import { ThirdModel } from '../Modal/ModelSize';
 import CSVUploadForm from './CSVform';
+import AuctionsForm from './AuctionsForm';
 
 const Transaction = () => {
     const [isAddTransactionModelOpen, setIsAddTransactionModelOpen] = useState(false);
@@ -392,7 +391,7 @@ const Transaction = () => {
                     Auctions
                 </span>
             ),
-            content: <ActionsForm />
+            content: <AuctionsForm />
         },
 
 
@@ -454,18 +453,20 @@ const Transaction = () => {
             >
                 <h2 className='font-bold'>Protfolio-Add Transaction</h2>
                 <p>Add Transaction to your protfolio</p>
-                <div className="flex flex-col border border-gray-200 my-1 p-2 bg-white shadow-lg h-[600px] rounded-lg ">
+                <div className="flex flex-col my-1 p-2 bg-white  h-[600px] overflow-y-auto ">
                     <CustomTabs items={items} defaultActiveKey='1' />
                 </div>
             </TransactionModel>
 
-            <ThirdModel isOpen={isImportPortfolioModelOpen} onClose={() => setIsImportPortfolioModelOpen(false)}>
-                <h3>Upload CSV</h3>
-                <div className="flex flex-col my-1 p-2 shadow-lg h-auto rounded-lg border-dotted border-2 border-gray-500 bg-gray-200">
+            <TransactionModel isOpen={isImportPortfolioModelOpen} onClose={() => setIsImportPortfolioModelOpen(false)}>
+            <h2 className="text-3xl font-bold">
+          Upload Your Recommended CSV file
+        </h2>
+                <div className="flex flex-col my-1 p-2 h-auto rounded-lg ">
                 <CSVUploadForm />
                 </div>
                
-            </ThirdModel>
+            </TransactionModel>
         </div>
     );
 };

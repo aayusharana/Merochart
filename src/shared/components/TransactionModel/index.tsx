@@ -57,7 +57,7 @@ interface ModalProps {
 const TransactionModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
   return isOpen ? (
     <div className="fixed top-0 left-0 w-screen h-screen bg-opacity-70 bg-black backdrop-blur-sm flex justify-center items-center z-[999] animate-fadeIn">
-      <div className="relative rounded-lg p-6 ml-[240px] mt-[100px] shadow-lg w-[1200px]  h-[620px] bg-gray-300 flex flex-col">
+      <div className="relative rounded-lg p-6 ml-[240px] mt-[100px] shadow-lg w-[1200px]  h-[620px] bg-white flex flex-col">
         <Buttons 
           type="link"
           icon={<RxCross2 />}
