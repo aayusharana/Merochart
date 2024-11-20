@@ -8,6 +8,7 @@ type AppLogoProps = {
 const AppLogo: React.FC<AppLogoProps> = ({hasSidebarColor}) => {
   const {sidebarColorSet} = useSidebarContext();
   return (
+    
     <StyledAppLogo>
       {hasSidebarColor && sidebarColorSet.mode === 'dark' ? (
         <img src='/assets/images/logo-white-with-name.png' alt='crema-logo' />

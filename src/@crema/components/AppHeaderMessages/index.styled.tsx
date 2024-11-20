@@ -5,28 +5,26 @@ import AppScrollbar from '../AppScrollbar';
 
 export const DropDownWrapper = styled.div`
   & .header-messages {
-    width: 260px;
+    width: 460px;
     padding: 0;
 
     .ant-dropdown-menu {
       padding: 0;
     }
     @media screen and (min-width: ${({theme}) => theme.breakpoints.sm}px) {
-      width: 300px;
+      width: 400px;
     }
 
     @media screen and (min-width: ${({theme}) => theme.breakpoints.xxl}px) {
-      width: 380px;
+      width: 400px;
     }
 
     & .ant-dropdown-menu-item {
       padding: 0;
       white-space: normal;
-
       &:hover {
         background-color: transparent;
       }
-
       & .header {
         padding: 12px 20px;
         font-weight: ${({theme}) => theme.font.weight.medium};
@@ -40,6 +38,7 @@ export const DropDownWrapper = styled.div`
     }
   }
 `;
+
 
 export const StyledAppScrollbar = styled(AppScrollbar)`
   height: 200px;
@@ -55,6 +54,7 @@ export const StyledHeaderMsgBtn = styled(Button)`
   width: 100%;
   text-transform: capitalize;
 `;
+
 
 export const StyledHeaderMsgLink = styled.a`
   width: 100%;

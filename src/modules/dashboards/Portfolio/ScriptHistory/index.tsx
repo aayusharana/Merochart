@@ -72,7 +72,7 @@ const scriptHistoryData: ScriptHistoryType[] = [
 const ScriptHistory = () => {
 
     return (
-        <AppCard className="mt-4">
+        <AppCard className=" my-6">
             <CustomTabs<ScriptHistoryType>
                 items={scriptHistoryData}
             />

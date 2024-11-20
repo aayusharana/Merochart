@@ -1,69 +1,61 @@
-import MessageItem from "./MessageItem";
-import IntlMessages from "@crema/helpers/IntlMessages";
-
-import { Dropdown, List } from "antd";
-import { AiOutlineMail } from "react-icons/ai";
+import  { useState } from "react";
+import AppItems from "./AppItems";
+import { IoApps } from "react-icons/io5";
 import {
   DropDownWrapper,
-  StyledAppScrollbar,
-  StyledHeaderMsgBtn,
   StyledHeaderMsgIcon,
   StyledHeaderMsgLink,
-  StyledHeaderMsgLinkText,
 } from "./index.styled";
-import { messages } from "@crema/mockapi/fakedb";
 
-const items = [
-  {
-    key: 1,
-    label: (
-      <div className="header">
-        <IntlMessages id="dashboard.messages" />({messages.length})
-      </div>
-    ),
-  },
-  {
-    key: 2,
-    label: (
-      <StyledAppScrollbar>
-        <List
-          dataSource={messages}
-          renderItem={(item) => {
-            return <MessageItem key={item.id} item={item} />;
-          }}
-        />
-      </StyledAppScrollbar>
-    ),
-  },
-  {
-    key: 3,
-    label: (
-      <StyledHeaderMsgBtn type="primary">
-        <IntlMessages id="common.viewAll" />
-      </StyledHeaderMsgBtn>
-    ),
-  },
-];
-const AppHeaderMessages = () => {
+const AppHeaderItems = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const items = [
+    {
+      id: 201,
+      image: "/assets/images/avatar/A19.jpg",
+      name: "Portfolio",
+    },
+    {
+      id: 202,
+      image: "/assets/images/avatar/A15.jpg",
+      name: "Dashboard",
+    },
+    {
+      id: 203,
+      image: "/assets/images/avatar/A21.jpg",
+      name: "Invertor",
+    },
+    {
+      id: 204,
+      image: "/assets/images/avatar/A25.jpg",
+      name: "Techenical",
+    },
+  ];
+
   return (
-    <DropDownWrapper>
-      <Dropdown
-        menu={{ items }}
-        overlayClassName="header-messages"
-        getPopupContainer={(triggerNode) => triggerNode}
-        trigger={["click"]}
-      >
-        <StyledHeaderMsgLink onClick={(e) => e.preventDefault()}>
+    <>
+      <DropDownWrapper>
+        <StyledHeaderMsgLink
+          onClick={() => setIsOpen(!isOpen)}
+          className="cursor-pointer"
+        >
           <StyledHeaderMsgIcon>
-            <AiOutlineMail />
+            <IoApps />
           </StyledHeaderMsgIcon>
-          <StyledHeaderMsgLinkText>
-            <IntlMessages id="dashboard.messages" />
-          </StyledHeaderMsgLinkText>
         </StyledHeaderMsgLink>
-      </Dropdown>
-    </DropDownWrapper>
+        {isOpen && (
+          <div
+            className="absolute right-0 mt-2 w-90 h-90 bg-gray-50 shadow-lg rounded-lg p-4 grid grid-cols-2 gap-0"
+          >
+            {items.map((item) => (
+              <AppItems key={item.id} item={item} />
+            ))}
+          </div>
+        )}
+      </DropDownWrapper>
+    </>
   );
 };
 
-export default AppHeaderMessages;
+export default AppHeaderItems;

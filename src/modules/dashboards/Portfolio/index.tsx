@@ -18,6 +18,7 @@ import ScriptHistory from "./ScriptHistory";
 import OverAllPortfolio from "./OverAllPortfolio";
 import SystemGiven from "./SystemGiven";
 import InvestmentAllocationChart from "./PortfolioCharts/InvestmentAllocationChart";
+import WatchListAddPage from "./WatchListAdd";
 
 
 const PortfolioPage = () => {
@@ -38,9 +39,9 @@ const PortfolioPage = () => {
 
             ) : (
                 <AppAnimate animation="transition.slideUpIn" delay={200}>
-                    <div className=" flex items-center justify-center text-3xl font-bold mb-4">
+                    {/* <div className=" flex items-center justify-center text-xl font-bold mb-4">
                         Investor Portfolio
-                    </div>
+                    </div> */}
                     <div className="flex w-full justify-between gap-4 p-2 mb-4 ">
                         <div className="text-gray-500 font-bold text-xl">Nepse :
                             <span className=" w-full justify-center items-center"> 2757.27 ( 0.81%) </span>
@@ -102,22 +103,11 @@ const PortfolioPage = () => {
                     </AppRowContainer>
                 </AppAnimate>
             )}
-            <InvestorsAddPage />
+            <WatchListAddPage />
             < MyHolding />
             <ScriptHistory />
 
-            <div className=" w-full  justify-between flex gap-8 p-4 h-[300px]">
-                <div className=" bg-white rounded-xl p-4 w-1/2 ">
-                    <div className="  text-xl font-semibold">
-                        OverAll Portfolio
-                    </div>
-                </div>
-                <div className="bg-white rounded-xl p-4 w-1/2 ">
-                    <div className=" text-xl font-semibold">
-                        System Given
-                    </div>
-                </div>
-            </div>
+           
         </>
     )
 }

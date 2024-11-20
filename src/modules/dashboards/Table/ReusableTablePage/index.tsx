@@ -1,6 +1,5 @@
 import { useState } from "react";
 import TableCompo from "@components/TableCompo";
-import { title } from "process";
 
 
 type ColumnsType = {
@@ -134,7 +133,7 @@ const TableComponentPage = () => {
       key: "paymentStatus",
       render: (paymentStatus: string) => (
         <span
-         
+
           style={{
             padding: "3px 10px", borderRadius: "10px", display: "inline-block",
             color: paymentStatusColor[paymentStatus] || paymentStatusColor['default'],
