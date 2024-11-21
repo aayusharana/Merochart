@@ -1,17 +1,12 @@
-import { App, Col } from "antd";
+import { Col } from "antd";
 import AppLoader from "@crema/components/AppLoader";
 import AppAnimate from "@crema/components/AppAnimate";
 import AppRowContainer from "@crema/components/AppRowContainer";
 
-
 import type { CRMType } from "@crema/types/models/dashboards/CRM";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
-import PortfolioMiniCard from "../CommonComponents/PortfolioMiniCard";
 // import DropdownPage from "../DropdownPage";
 import AppSelect from "@crema/components/AppSelect";
-import { useIntl } from "react-intl";
-import InvestorsAddPage from "../Test";
-import AppCard from "@crema/components/AppCard";
 import ProgressBarPage from "./ProgressBarPage";
 import MyHolding from "./Holding";
 import ScriptHistory from "./ScriptHistory";
@@ -19,6 +14,7 @@ import OverAllPortfolio from "./OverAllPortfolio";
 import SystemGiven from "./SystemGiven";
 import InvestmentAllocationChart from "./PortfolioCharts/InvestmentAllocationChart";
 import WatchListAddPage from "./WatchListAdd";
+import StatusMiniCard from "../CommonComponents/StatusMiniCard";
 
 
 const PortfolioPage = () => {
@@ -30,7 +26,6 @@ const PortfolioPage = () => {
     const handleSelectionType = (data: CRMType) => {
         console.log("data: ", data);
     };
-    const { messages } = useIntl();
 
     return (
         <>
@@ -78,7 +73,7 @@ const PortfolioPage = () => {
                     <AppRowContainer delay={150} >
                         {crmData.PortfolioData.map((data) => (
                             <Col key={data.id} xs={24} sm={8} lg={6} xl={4} >
-                                <PortfolioMiniCard
+                                <StatusMiniCard
                                     data={data}
                                 />
                             </Col>

@@ -1,10 +1,10 @@
-import  { useState } from "react";
+import { useState } from "react";
 import AppItems from "./AppItems";
 import { IoApps } from "react-icons/io5";
 import {
   DropDownWrapper,
-  StyledHeaderMsgIcon,
-  StyledHeaderMsgLink,
+  StyledHeaderAppIcon,
+  StyledHeaderAppLink,
 } from "./index.styled";
 
 const AppHeaderItems = () => {
@@ -15,46 +15,48 @@ const AppHeaderItems = () => {
       id: 201,
       image: "/assets/images/avatar/A19.jpg",
       name: "Portfolio",
+      link: "/dashboards/portfolio",
     },
     {
       id: 202,
       image: "/assets/images/avatar/A15.jpg",
       name: "Dashboard",
+      link: "/dashboards",
     },
     {
       id: 203,
       image: "/assets/images/avatar/A21.jpg",
-      name: "Invertor",
+      name: "Investor",
+      link: "/dashboards/investor",
     },
     {
       id: 204,
       image: "/assets/images/avatar/A25.jpg",
-      name: "Techenical",
+      name: "Technical",
+      link: "/dashboards/technical",
     },
   ];
 
   return (
-    <>
-      <DropDownWrapper>
-        <StyledHeaderMsgLink
-          onClick={() => setIsOpen(!isOpen)}
-          className="cursor-pointer"
+    <DropDownWrapper>
+      <StyledHeaderAppLink
+        onClick={() => setIsOpen(!isOpen)}
+        className="cursor-pointer"
+      >
+        <StyledHeaderAppIcon>
+          <IoApps />
+        </StyledHeaderAppIcon>
+      </StyledHeaderAppLink>
+      {isOpen && (
+        <div
+          className="absolute right-0 mt-2 w-80 bg-gray-100 shadow-lg rounded-lg p-4 grid grid-cols-2 gap-4"
         >
-          <StyledHeaderMsgIcon>
-            <IoApps />
-          </StyledHeaderMsgIcon>
-        </StyledHeaderMsgLink>
-        {isOpen && (
-          <div
-            className="absolute right-0 mt-2 w-90 h-90 bg-gray-50 shadow-lg rounded-lg p-4 grid grid-cols-2 gap-0"
-          >
-            {items.map((item) => (
-              <AppItems key={item.id} item={item} />
-            ))}
-          </div>
-        )}
-      </DropDownWrapper>
-    </>
+          {items.map((item) => (
+            <AppItems key={item.id} item={item} />
+          ))}
+        </div>
+      )}
+    </DropDownWrapper>
   );
 };
 

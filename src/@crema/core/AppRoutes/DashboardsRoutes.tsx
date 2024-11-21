@@ -1,6 +1,10 @@
 import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 
+const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));
+const BudgetDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Budget'));
+const ExpensesDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Expenses'));
+const FinancialDashboard = React.lazy(() => import('../../../modules/dashboards/Financial'));
 const PortfolioPage = React.lazy(() => import('../../../modules/dashboards/Portfolio'));
 const CRM = React.lazy(() => import("../../../modules/dashboards/CRM"));
 const Button = React.lazy(() => import("../../../modules/dashboards/Button"));
@@ -17,8 +21,28 @@ const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/dashboards/Portfolio',
+    path: 'Portfolio/dashboards',
     element: <PortfolioPage />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/dashboards',
+    element: <FinancialDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/Income',
+    element: <IncomeDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/Expenses',
+    element: <ExpensesDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/Budget',
+    element: <BudgetDashboard />,
   },
   {
     permittedRole: RoutePermittedRole.User,

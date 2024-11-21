@@ -10,15 +10,17 @@ import {
   StyledTitleWrapper,
   StyledIconWrapper,
 } from "../index.styled";
-import { PortfolioDataType } from "@crema/types/models/dashboards/CRM";
 import { getAssetsUrl } from "@crema/helpers/UrlHelper";
+import { FinanceStatusDataType } from "@crema/types/models/dashboards/Financial";
 
 type Props = {
-  data: PortfolioDataType;
+  data: FinanceStatusDataType;
 };
 
 const PortfolioMiniCard = ({ data }: Props) => {
+  console.log("data#############", data);
   return (
+    
     <AppCard className="card-hover no-card-space "  >
       <StyledFlexWrapper>
         <StyledFlexContainer>
