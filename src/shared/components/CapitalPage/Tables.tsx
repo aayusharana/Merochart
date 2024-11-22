@@ -9,7 +9,7 @@ interface TablesProps<T> {
 
 const Tables = <T extends object>({ columns, data }: TablesProps<T>) => {
   return (
-    <div style={{ height: "90vh", width: "70vw"}}>
+    <div style={{ height: "50vh", width: "71vw"}}>
       <Table<T> 
       columns={columns}
       dataSource={data}

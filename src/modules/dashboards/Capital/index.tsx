@@ -3,9 +3,12 @@ import CapitalPage from "../../../shared/components/CapitalPage/CapitalPage"
 
 const Capital: React.FC = () => {
   return (
-    <div>
-      <CapitalPage/>
-    </div>
+    <>
+<h2>Capital Setup</h2>
+   <div className='h-[450px] my-2'>
+   <CapitalPage  />
+   </div>
+    </>
   )
 }
 

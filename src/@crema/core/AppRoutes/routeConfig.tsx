@@ -52,6 +52,13 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/Capital",
       },
+      {
+        id: "Expenses",
+        title: "Expenses",
+        messageId: "sidebar.app.dashboard.Expenses",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/Expenses",
+      },
 
       {
         id: "radiobutton",

@@ -59,12 +59,13 @@ const defaultColumns: TableProps<DataType>['columns'] = [
 ];
 
 const Investortable: React.FC<CustomTableProps> = ({ data, columns = defaultColumns, ...props }) => (
-  <div style={{ height: '100vh', width: '80vw', padding: '1rem' }}>
+  <div style={{ height: '50vh', width: '71vw', padding: '1rem' }}>
     <Table<DataType>
       columns={columns}
       dataSource={data}
       rowKey="key"
-      pagination={{ pageSize: 10 }}
+      pagination={{ pageSize: 5 }}
+      
       {...props}
     />
   </div>

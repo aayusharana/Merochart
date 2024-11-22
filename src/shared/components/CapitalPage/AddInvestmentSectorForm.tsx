@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { Form, Input, Select } from 'antd';
-import Buttons from '../Button';
+import React, { useState } from "react";
+import { Form, Input, Select } from "antd";
+import {FaBuilding, FaMoneyBillWave} from "react-icons/fa";
+import Buttons from "../Button";
+import { MdDone } from "react-icons/md";
 
 const { Option } = Select;
 
@@ -8,9 +10,11 @@ interface AddInvestmentSectorFormProps {
   onSubmit: (data: any) => void;
 }
 
-const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({ onSubmit }) => {
+const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
+  onSubmit,
+}) => {
   const [formData, setFormData] = useState({
-    investmentSectorType: '',
+    investmentSectorType: "",
     amount: 0,
     interestPercentage: 0,
   });
@@ -24,8 +28,6 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({ onSub
 
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const amount = parseFloat(e.target.value) || 0;
-
-    
     const interestPercentage = parseFloat((amount * 0.01).toFixed(2));
 
     setFormData((prevData) => ({
@@ -40,61 +42,74 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({ onSub
   };
 
   return (
-    <Form
-      layout="vertical"
-      className="space-y-4"
-      onFinish={handleFinish}
-      initialValues={formData}
-    >
-      <Form.Item
-        label="Investment Sector Type"
-        name="investmentSectorType"
-        rules={[{ required: true, message: 'Please select a sector type!' }]}
-      >
-        <Select
-          placeholder="Select Sector Type"
-          onChange={handleSelectChange}
-          style={{ width: '100%' }}
-        >
-          <Option value="technology">Technology</Option>
-          <Option value="healthcare">Healthcare</Option>
-          <Option value="real-estate">Real Estate</Option>
-        </Select>
-      </Form.Item>
+    <div>
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
+          Add Investment Sector
+        </h2>
+      </div>
 
-      <Form.Item
-        label="Amount"
-        name="amount"
-        rules={[{ required: true, message: 'Please enter an amount!' }]}
+      <Form
+        layout="vertical"
+        className="space-y-4"
+        onFinish={handleFinish}
+        initialValues={formData}
       >
-        <Input 
-          type="number" 
-          placeholder="Enter Amount" 
-          onChange={handleAmountChange} 
-          value={formData.amount} 
-        />
-      </Form.Item>
+        <div className="grid grid-cols-2 gap-6">
+          <Form.Item
+            label="Investment Sector Type"
+            name="investmentSectorType"
+            rules={[
+              { required: true, message: "Please select a sector type!" },
+            ]}
+          >
+            <Select
+              placeholder="Select Sector Type"
+              suffixIcon={<FaBuilding className="text-gray-400" />}
+              onChange={handleSelectChange}
+            >
+              <Option value="technology">Technology</Option>
+              <Option value="healthcare">Healthcare</Option>
+              <Option value="real-estate">Real Estate</Option>
+            </Select>
+          </Form.Item>
 
-      <Form.Item
-        label="Interest %"
-        name="interestPercentage"
-      >
-        <Input 
-          type="number" 
-          value={formData.interestPercentage} 
-          readOnly 
-        />
-      </Form.Item>
+          <Form.Item
+            label="Amount"
+            name="amount"
+            rules={[{ required: true, message: "Please enter an amount!" }]}
+          >
+            <Input
+              type="number"
+              placeholder="Enter Amount"
+              suffix={<FaMoneyBillWave className="text-gray-400" />}
+              onChange={handleAmountChange}
+              value={formData.amount}
+            />
+          </Form.Item>
 
-      <Form.Item>
-        <Buttons
+          <Form.Item label="Interest %" name="interestPercentage">
+            <Input
+              type="number"
+              value={formData.interestPercentage}
+              readOnly
+              suffix={<FaMoneyBillWave className="text-gray-400" />}
+            />
+          </Form.Item>
+        </div>
+
+        <div className="flex justify-end items-center">
+          <Buttons
           color="success"
           label="Add"
           variant=""
           htmlType="submit"
-        />
-      </Form.Item>
-    </Form>
+          icon = {<MdDone size={15}/>}
+
+          />
+        </div>
+      </Form>
+    </div>
   );
 };
 
