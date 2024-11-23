@@ -15,13 +15,14 @@ const AppHeaderItems = () => {
       id: 201,
       image: "/assets/images/avatar/A19.jpg",
       name: "Portfolio",
-      link: "/dashboards/portfolio",
+      link: "/Portfolio/dashboards",
+      
     },
     {
       id: 202,
       image: "/assets/images/avatar/A15.jpg",
-      name: "Dashboard",
-      link: "/dashboards",
+      name: "Financial",
+      link: "/Financial/dashboards",
     },
     {
       id: 203,

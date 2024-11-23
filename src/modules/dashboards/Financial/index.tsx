@@ -29,27 +29,67 @@ const FinancialDashboard = () => {
               </Col>
             ))}
           </AppRowContainer>
+          <div className=" space-y-8">
+            <div className="gap-8 w-full flex flex-wrap lg:flex-nowrap">
+              <div className="w-full lg:w-2/3 xl:w-3/5">
+                <AppCard title="Income & Expenses" className="p-2">
+                  <SimpleLineChart
+                    data={financialData?.IncomeChartdata || []}
+                    xAxisKey="name"
+                    lines={[
+                      { key: "income", color: "#4299E1" },
+                      { key: "expenses", color: "#F04F47" },
+                    ]}
+                  />
+                </AppCard>
+              </div>
 
-          <Col xs={12} xl={16} className="mb-4">
-            <AppCard title="Income & Expenses" className=" p-4">
-              <SimpleLineChart
-                data={financialData?.IncomeChartdata || []}
-                xAxisKey="name"
-                lines={[
-                  { key: "income", color: "#4299E1" },
-                  { key: "expenses", color: "#F04F47" },
-                ]}
-              />
-            </AppCard>
-          </Col>
-          <Col xs={12} xl={8} className="mb-4">
-          hgg
-          </Col>
+              <div className="w-full lg:w-1/3 xl:w-2/5">
+                <AppCard title="Income & Expenses Stats" className="p-2">
+                  <div className="space-y-8">
+                    <div className="flex justify-between items-center w-full">
+                      <div>Income</div>
+                      <div>No</div>
+                    </div>
+                    <div className="flex justify-between items-center w-full">
+                      <div>Expenses</div>
+                      <div>No</div>
+                    </div>
+                    <div className="flex justify-between items-center w-full">
+                      <div>Saving</div>
+                      <div>No</div>
+                    </div>
+                    <div className="flex justify-between items-center w-full">
+                      <div>Investment</div>
+                      <div>- %</div>
+                    </div>
+                    <div className="flex justify-between items-center w-full">
+                      <div>Net-Worth</div>
+                      <div>- %</div>
+                    </div>
+                  </div>
+                </AppCard>
+              </div>
 
-          <div className="flex w-full gap-6">
-            <AppCard className="w-2/3">hello</AppCard>
-            <AppCard className="w-1/3">hello card</AppCard>
+            </div>
+            <div className="w-full pb-4">
+              <AppCard title="Saving growth/ Category-Wisse Spending" className="p-2 ">
+                <SimpleLineChart
+                  data={financialData?.IncomeChartdata || []}
+                  xAxisKey="name"
+                  height={320}
+                  lines={[
+                    { key: "income", color: "#4299E1" },
+                    { key: "expenses", color: "#F04F47" },
+                  ]}
+                />
+              </AppCard>
+            </div>
+           
           </div>
+
+
+
         </AppAnimate>
       )}
     </>

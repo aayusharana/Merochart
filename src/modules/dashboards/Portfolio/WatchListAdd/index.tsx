@@ -3,6 +3,7 @@ import { message } from "antd";
 import AppCard from "@crema/components/AppCard";
 import TableCompo from "@components/TableCompo";
 import { ModalView } from "@components/Modal/ModelType";
+import Input from "@components/Input";
 
 interface Investor {
     id: number;
@@ -109,12 +110,12 @@ const WatchListAddPage: React.FC = () => {
 
             <ModalView
                 open={modalOpen}
-                titleContent="Add New Investor"
+                titleContent="Add WatchList"
                 content={
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                        <input type="text" name="firstName" placeholder="First Name" value={formValues.firstName} onChange={handleInputChange} />
-                        <input type="text" name="lastName" placeholder="Last Name" value={formValues.lastName} onChange={handleInputChange} />
-                        <input type="text" name="investorType" placeholder="Investor Type" value={formValues.investorType} onChange={handleInputChange} />
+                        <Input type="text" name="firstName" placeholder="First Name" value={formValues.firstName} onChange={handleInputChange} />
+                        <Input type="text" name="lastName" placeholder="Last Name" value={formValues.lastName} onChange={handleInputChange} />
+                        <Input type="text" name="investorType" placeholder="Investor Type" value={formValues.investorType} onChange={handleInputChange} />
                     </div>
                 }
                 cancelFn={() => setModalOpen(false)}

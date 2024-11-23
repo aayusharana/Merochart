@@ -1,47 +1,45 @@
 import styled from 'styled-components';
+import { Input as AntInput } from 'antd';
 
-export const InputWrapper = styled.div`
-  margin-bottom: 15px;
-  border-radius: 5px;
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 10px;
-  border-radius: 5px;
-  
-`;
-export const Label = styled.label`
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
-`;
-
-export const StyledInput = styled.input`
-  width: 100%;
-  padding: 6px; 10px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 3px;
-   padding-left: 30px;
-`;
-
-export const ErrorText = styled.p`
-  color: red;
-  font-size: 12px;
-  margin-top: 5px;
-`;
-export const IconWrapper = styled.div<{ hasError?: boolean; position?: 'left' | 'right' }>`
-  position: absolute;
-  top: 18px;
-  transform: translateY(-50%);
-  
-  ${({ position }) => 
-    position === 'left' ? `
-    left: 10px;
-  ` : `
-    right: 10px;
-    cursor: pointer; 
-  `}
-  color: ${({ hasError }) => (hasError ? 'red' : '#ccc')};
+export const StyledInputContainer = styled.div`
   display: flex;
-  align-items: center;
-  `;
+  flex-direction: column;
+  margin-bottom: 0.5rem;
+  width: 100%;
+`;
+
+export const StyledLabel = styled.label`
+  font-size: 0.675rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: ${({ theme }) => theme.palette?.text?.primary || '#374151'};
+`;
+
+export const StyledAntInput = styled(AntInput)`
+  && {
+    padding: 0.75rem 1rem;
+    border: 1px solid ${({ theme }) => theme.palette?.borderColor || '#D1D5DB'};
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+      border-color: ${({ theme }) => theme.palette?.borderHover || '#A7AFB7'};
+    }
+
+    &:focus {
+      border-color: ${({ theme }) => theme.palette?.primary?.main || '#3B82F6'};
+      box-shadow: 0 0 0 2px ${({ theme }) => theme.palette?.primary?.light || '#BFDBFE'};
+    }
+
+    &::placeholder {
+      color: ${({ theme }) => theme.palette?.text?.secondary || '#9CA3AF'};
+    }
+  }
+
+  &.ant-input-disabled {
+    background-color: ${({ theme }) => theme.palette?.background?.disabled || '#F3F4F6'};
+    border-color: ${({ theme }) => theme.palette?.borderDisabled || '#D1D5DB'};
+    color: ${({ theme }) => theme.palette?.text?.disabled || '#9CA3AF'};
+  }
+`;
