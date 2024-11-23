@@ -1,9 +1,10 @@
 import React from 'react'
+import ExpensesPage from '../../../shared/components/Expenses/ExpensesPage'
 
-const Expenses= () => {
+const Expenses:React.FC= () => {
   return (
     <div>
-      My Expenses
+   <ExpensesPage/>
     </div>
   )
 }
