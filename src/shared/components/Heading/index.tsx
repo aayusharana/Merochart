@@ -7,7 +7,7 @@ interface HeadingProps {
 const Heading:React.FC<HeadingProps> = ({ title, children }) => {
   return (
     <div className="flex items-center justify-between p-4">
-      <div className="text-lg font-semibold text-gray-700">
+      <div className="text-[20px] font-semibold">
         {title}
       </div>
 

@@ -1,7 +1,7 @@
-import Buttons from '../Button'
+import Buttons from '../../../../shared/components/Button'
 import { FaPlus, FaSave, FaTrash } from 'react-icons/fa'
 import { Input, Select } from 'antd'
-import DatePickers from '../DatePicker/DateRange'
+import DatePickers from '../../../../shared/components/DatePicker/DateRange'
 import NepaliDate from 'nepali-date';
 import { useState } from 'react';
 import dayjs from 'dayjs';

@@ -1,6 +1,6 @@
-import Buttons from '../Button';
+import Buttons from '../../../../shared/components/Button';
 import { useState } from 'react';
-import Heading from '../Heading';
+import Heading from '../../../../shared/components/Heading';
 
 const InvestmentSectorCard = () => {
     const [data, setData] = useState<{ currentInvestmentSectors: string }>({
@@ -17,23 +17,23 @@ const InvestmentSectorCard = () => {
     };
 
     // Handle form submission
-    const handleSubmit = () => {
-        if (data.currentInvestmentSectors) {
-            setSubmittedData((prev) => [...prev, data.currentInvestmentSectors]);
-            setData({ currentInvestmentSectors: '' }); // Clear the select input
-        }
-    };
+    // const handleSubmit = () => {
+    //     if (data.currentInvestmentSectors) {
+    //         setSubmittedData((prev) => [...prev, data.currentInvestmentSectors]);
+    //         setData({ currentInvestmentSectors: '' }); // Clear the select input
+    //     }
+    // };
 
     return (
         <>
             <div>
                 <Heading title="Investment Sector">
                     <div className="flex flex-col space-y-2">
-                        <h2 className="text-center font-bold">Current Investment Sector</h2>
+                        <h4 className=" font-bold text-[18px]">Current Investment Sector</h4>
                         <select
                             value={data.currentInvestmentSectors}
                             onChange={handleSelectChange}
-                            className="p-2 border border-gray-300 rounded"
+                            className="p-1 border border-gray-300 rounded"
                         >
                             <option value="">Select Type</option>
                             <option value="IPO">IPO (Initial Public Offering)</option>
@@ -49,9 +49,9 @@ const InvestmentSectorCard = () => {
                             <option value="Hedge Funds">Hedge Funds</option>
                             <option value="Crowdfunding Investments">Crowdfunding Investments</option>
                         </select>
-                        <div className="text-end">
+                        {/* <div className="text-end">
                             <Buttons color="success" label="Submit" onClick={handleSubmit} />
-                        </div>
+                        </div> */}
                     </div>
                 </Heading>
             </div>

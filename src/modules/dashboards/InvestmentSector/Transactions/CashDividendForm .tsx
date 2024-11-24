@@ -183,9 +183,9 @@
 
 
 
-import Buttons from '../Button';
+import Buttons from '../../../../shared/components/Button';
 import { Input, Select } from 'antd';
-import DatePicker from '../DatePicker/DateRange';
+import DatePicker from '../../../../shared/components/DatePicker/DateRange';
 import { useState } from 'react';
 import dayjs from 'dayjs';
 import { FaSave } from 'react-icons/fa';

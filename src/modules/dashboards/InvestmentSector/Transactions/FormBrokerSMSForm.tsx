@@ -365,142 +365,6 @@
 // export default FormBrokerSMSForm;
 
 
-import React, { useState } from 'react';
-import { Select, Input } from 'antd';
-import Buttons from '../Button';
-import { FaEye } from 'react-icons/fa';
-import DataTable from './DataTable';
-
-// Define the type for the data
-interface DataSource {
-    id: number;
-    symbol: string;
-    buy_sell: string;
-    date: string;
-    quantity: number;
-    rate: number;
-    total_amount: number;
-}
-
-const FormBrokerSMSForm = () => {
-    const [formData, setFormData] = useState({
-        shareholder: '',
-        message: '',
-    });
-
-    const [isTableVisible, setIsTableVisible] = useState(false);
-
-    const [dataSource, setDataSource] = useState<DataSource[]>([
-        {
-            id: 1,
-            symbol: 'IBM',
-            buy_sell: 'BUY',
-            date: '2023-07-05',
-            quantity: 100,
-            rate: 100,
-            total_amount: 10000,
-        },
-        {
-            id: 2,
-            symbol: 'JBBL',
-            buy_sell: 'SELL',
-            date: '2023-09-09',
-            quantity: 60,
-            rate: 100,
-            total_amount: 6000,
-        },
-    ]);
-
-    const handleSelectChange = (value: string) => {
-        setFormData((prev) => ({ ...prev, shareholder: value }));
-    };
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-        const { value } = e.target;
-        setFormData((prev) => ({ ...prev, message: value }));
-    };
-
-    const handleToggleTable = () => {
-        setIsTableVisible((prev) => !prev);
-    };
-
-    const handleSaveData = (data: DataSource[]) => {
-        console.log('Saving data:', data); 
-    };
-
-    const handleInputEdit = (id: number, field: string, value: string | number) => {
-        setDataSource((prev) =>
-            prev.map((item) =>
-                item.id === id
-                    ? {
-                          ...item,
-                          [field]: value,
-                          total_amount:
-                              field === 'quantity' || field === 'rate'
-                                  ? (field === 'quantity' ? Number(value) : item.quantity) *
-                                    (field === 'rate' ? Number(value) : item.rate)
-                                  : item.total_amount,
-                      }
-                    : item
-            )
-        );
-    };
-
-    const handleDeleteRow = (id: number) => {
-        setDataSource((prev) => prev.filter((item) => item.id !== id));
-    };
-
-    return (
-        <div className="flex flex-col justify-start items-center w-full my-4 py-4 h-auto overflow-y-auto">
-            <div className="flex flex-col mb-4 w-1/2">
-                <label className="block font-medium mb-2">Shareholder:</label>
-                <Select
-                    placeholder="Select Share Holder"
-                    onChange={handleSelectChange}
-                    value={formData.shareholder}
-                >
-                    <Select.Option value="Shareholder A">Shareholder A</Select.Option>
-                    <Select.Option value="Shareholder B">Shareholder B</Select.Option>
-                    <Select.Option value="Shareholder C">Shareholder C</Select.Option>
-                </Select>
-            </div>
-
-            <div className="flex flex-col mb-4 w-1/2">
-                <label className="block font-medium mb-2">Message:</label>
-                <Input.TextArea
-                    placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
-                    rows={4}
-                    onChange={handleInputChange}
-                    value={formData.message}
-                    className="w-full"
-                />
-            </div>
-
-            <div className="flex justify-center items-center">
-                <Buttons
-                    color="success"
-                    label={isTableVisible ? 'Hide Transaction' : 'Preview Transaction'}
-                    icon={<FaEye />}
-                    className="bg-green-600 text-white p-2 rounded"
-                    onClick={handleToggleTable}
-                />
-            </div>
-
-            {isTableVisible && (
-                <div className="mt-6 w-full px-6">
-                    <DataTable
-                        dataSource={dataSource}
-                        onEdit={handleInputEdit}
-                        onDelete={handleDeleteRow}
-                        onSave={handleSaveData}
-                    />
-                </div>
-            )}
-        </div>
-    );
-};
-
-export default FormBrokerSMSForm;
 
 
 
@@ -600,3 +464,146 @@ export default FormBrokerSMSForm;
 // };
 
 // export default FormBrokerSMSForm;
+
+
+
+
+
+
+
+import React, { useState } from 'react';
+import { Select, Input } from 'antd';
+import Buttons from '../../../../shared/components/Button';
+import { FaEye } from 'react-icons/fa';
+import DataTable from './DataTable';
+
+// Define the type for the data
+interface DataSource {
+    id: number;
+    symbol: string;
+    buy_sell: string;
+    date: string;
+    quantity: number;
+    rate: number;
+    total_amount: number;
+}
+
+const FormBrokerSMSForm = () => {
+    const [formData, setFormData] = useState({
+        shareholder: '',
+        message: '',
+    });
+
+    const [isTableVisible, setIsTableVisible] = useState(false);
+
+    const [dataSource, setDataSource] = useState<DataSource[]>([
+        {
+            id: 1,
+            symbol: 'IBM',
+            buy_sell: 'BUY',
+            date: '2023-07-05',
+            quantity: 100,
+            rate: 100,
+            total_amount: 10000,
+        },
+        {
+            id: 2,
+            symbol: 'JBBL',
+            buy_sell: 'SELL',
+            date: '2023-09-09',
+            quantity: 60,
+            rate: 100,
+            total_amount: 6000,
+        },
+    ]);
+
+    const handleSelectChange = (value: string) => {
+        setFormData((prev) => ({ ...prev, shareholder: value }));
+    };
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+        const { value } = e.target;
+        setFormData((prev) => ({ ...prev, message: value }));
+    };
+
+    const handleToggleTable = () => {
+        setIsTableVisible((prev) => !prev);
+    };
+
+    const handleSaveData = (data: DataSource[]) => {
+        console.log('Saving data:', data); // For debugging
+    };
+
+    const handleInputEdit = (id: number, field: string, value: string | number) => {
+        setDataSource((prev) =>
+            prev.map((item) =>
+                item.id === id
+                    ? {
+                          ...item,
+                          [field]: value,
+                          total_amount:
+                              field === 'quantity' || field === 'rate'
+                                  ? (field === 'quantity' ? Number(value) : item.quantity) *
+                                    (field === 'rate' ? Number(value) : item.rate)
+                                  : item.total_amount,
+                      }
+                    : item
+            )
+        );
+    };
+
+    const handleDeleteRow = (id: number) => {
+        setDataSource((prev) => prev.filter((item) => item.id !== id));
+    };
+
+    return (
+        <div className="flex flex-col justify-start items-center w-full my-4 py-4">
+            <div className="flex flex-col mb-4 w-1/2">
+                <label className="block font-medium mb-2">Shareholder:</label>
+                <Select
+                    placeholder="Select Share Holder"
+                    onChange={handleSelectChange}
+                    value={formData.shareholder}
+                >
+                    <Select.Option value="Shareholder A">Shareholder A</Select.Option>
+                    <Select.Option value="Shareholder B">Shareholder B</Select.Option>
+                    <Select.Option value="Shareholder C">Shareholder C</Select.Option>
+                </Select>
+            </div>
+
+            <div className="flex flex-col mb-4 w-1/2">
+                <label className="block font-medium mb-2">Message:</label>
+                <Input.TextArea
+                    placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
+                    rows={4}
+                    onChange={handleInputChange}
+                    value={formData.message}
+                    className="w-full"
+                />
+            </div>
+
+            <div className="flex justify-center items-center">
+                <Buttons
+                    color="success"
+                    label={isTableVisible ? 'Hide Transaction' : 'Preview Transaction'}
+                    icon={<FaEye />}
+                    className="bg-green-600 text-white p-2 rounded"
+                    onClick={handleToggleTable}
+                />
+            </div>
+
+            {isTableVisible && (
+                <div className="mt-6 w-full px-6 ">
+                    <DataTable
+                        dataSource={dataSource}
+                        onEdit={handleInputEdit}
+                        onDelete={handleDeleteRow}
+                        onSave={handleSaveData}
+                    />
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default FormBrokerSMSForm;

@@ -1,12 +1,12 @@
-import Buttons from '../Button';
+import Buttons from '../../../../shared/components/Button';
 import { Input, Select } from 'antd';
-import DatePickers from '../DatePicker/DateRange';
+import DatePickers from '../../../../shared/components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 
-const FPOForm = () => {
-    const [fpoData, setFPOData] = useState({
+const RightsForm = () => {
+    const [ipoData, setIPOData] = useState({
         shareholder: '',
         company: '',
         date: '',
@@ -16,9 +16,9 @@ const FPOForm = () => {
     });
 
     // Handle changes in input fields
-    const handleFpoDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleIpoDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setFPOData((prevData) => ({
+        setIPOData((prevData) => ({
             ...prevData,
             [name]: value,
         }));
@@ -26,16 +26,16 @@ const FPOForm = () => {
 
     // Automatically calculate total amount when quantity or rate changes
     useEffect(() => {
-        const total = parseFloat(fpoData.quantity) * parseFloat(fpoData.rate);
-        setFPOData((prevData) => ({
+        const total = parseFloat(ipoData.quantity) * parseFloat(ipoData.rate);
+        setIPOData((prevData) => ({
             ...prevData,
             totalAmount: isNaN(total) ? '' : total.toFixed(2),
         }));
-    }, [fpoData.quantity, fpoData.rate]);
+    }, [ipoData.quantity, ipoData.rate]);
 
     // Handle Select component changes
     const handleCompanyChange = (value: string) => {
-        setFPOData((prevData) => ({
+        setIPOData((prevData) => ({
             ...prevData,
             company: value,
         }));
@@ -43,7 +43,7 @@ const FPOForm = () => {
 
     // Handle DatePickers component changes
     const handleDateChange = (date: dayjs.Dayjs | null) => {
-        setFPOData((prevData) => ({
+        setIPOData((prevData) => ({
             ...prevData,
             date: date ? date.format('YYYY-MM-DD') : '',
         }));
@@ -51,7 +51,7 @@ const FPOForm = () => {
 
     // Submit the form data
     const handleSubmit = () => {
-        console.log(fpoData);
+        console.log(ipoData);
     };
 
     return (
@@ -63,18 +63,17 @@ const FPOForm = () => {
                     <Input
                         name="shareholder"
                         type="text"
-                        value={fpoData.shareholder}
+                        value={ipoData.shareholder}
                         readOnly
                         placeholder="Enter Shareholder Name"
-                       
-                    />
+                        />
                 </div>
 
                 {/* Company Select Field */}
                 <div className="flex flex-col">
                     <label className="font-medium">Company</label>
                     <Select
-                        value={fpoData.company}
+                        value={ipoData.company}
                         onChange={handleCompanyChange}
                         placeholder="Select Company"
                        
@@ -93,7 +92,7 @@ const FPOForm = () => {
                     <DatePickers
                         pickerType="date"
                        
-                        value={fpoData.date ? dayjs(fpoData.date) : null}
+                        value={ipoData.date ? dayjs(ipoData.date) : null}
                         onChange={handleDateChange}
                         placeholder="Select Date"
                     />
@@ -105,8 +104,8 @@ const FPOForm = () => {
                     <Input
                         name="quantity"
                         type="number"
-                        value={fpoData.quantity}
-                        onChange={handleFpoDataChange}
+                        value={ipoData.quantity}
+                        onChange={handleIpoDataChange}
                         placeholder="Enter Quantity"
                        
                     />
@@ -118,8 +117,8 @@ const FPOForm = () => {
                     <Input
                         name="rate"
                         type="number"
-                        value={fpoData.rate}
-                        onChange={handleFpoDataChange}
+                        value={ipoData.rate}
+                        onChange={handleIpoDataChange}
                         placeholder="Enter Rate"
                        
                     />
@@ -131,10 +130,10 @@ const FPOForm = () => {
                     <Input
                         name="totalAmount"
                         type="text"
-                        value={fpoData.totalAmount}
+                        value={ipoData.totalAmount}
                         readOnly
                         placeholder="Total Amount"
-                        
+                       
                     />
                 </div>
             </div>
@@ -143,7 +142,7 @@ const FPOForm = () => {
             <div className="flex justify-end p-4 m-2">
                 <Buttons
                     color="success"
-                    label="Save FPO Transaction"
+                    label="Save Rights Transaction"
                     icon={<FiSave />}
                     onClick={handleSubmit}
                     className="bg-green-600 text-white px-4 py-2 rounded"
@@ -153,5 +152,4 @@ const FPOForm = () => {
     );
 };
 
-export default FPOForm;
-
+export default RightsForm;

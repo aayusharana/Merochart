@@ -1,35 +1,33 @@
 import React, { useState } from 'react';
-import Buttons from '../Button';
-import { ThirdModel } from '../Modal/ModelSize';
-import { FaPlusCircle } from 'react-icons/fa';
+import Buttons from '../../../../shared/components/Button';
+import { ThirdModel } from '../../../../shared/components/Modal/ModelSize';
+import { FaPlus, FaPlusCircle } from 'react-icons/fa';
+import TitleWithButtons from '../../../../shared/components/TitleWithButtons';
 
 const Investor = () => {
     const [isAddCurrentInvestorModelOpen, setIsAddCurrentInvestorModelOpen] = useState(false);
     const [isManageCurrentInvestorModelOpen, setIsManageCurrentInvestorModelOpen] = useState(false);
 
     return (
-        <div className="p-6">
+        <div>
+            <TitleWithButtons
+            title=' Add and Manage Current Investor'
+            buttons={[
+                <Buttons
+                    color="success"
+                    label="Add Current Investor"
+                    icon={<FaPlus />}
+                    onClick={() => setIsAddCurrentInvestorModelOpen(true)}
+                />,
+                <Buttons
+                    color="danger"
+                    label="Manage Current Investor"
+                    onClick={() => setIsManageCurrentInvestorModelOpen(true)}
+                />
+            ]}
+
+            />
             <div className="flex flex-col justify-center items-center mb-6">
-                <h2 className="p-4 font-bold text-xl text-center">
-                    Add and Manage Current Investor
-                </h2>
-                <div className="flex flex-row space-x-4">
-                    {/* Add Investor Button */}
-                    <Buttons
-                        color="success"
-                        label="Add Current Investor"
-                        icon={<FaPlusCircle />}
-                        onClick={() => setIsAddCurrentInvestorModelOpen(true)}
-                    />
-
-                    {/* Manage Investor Button */}
-                    <Buttons
-                        color="danger"
-                        label="Manage Current Investor"
-                        onClick={() => setIsManageCurrentInvestorModelOpen(true)}
-                    />
-                </div>
-
                 {/* Add Investor Modal */}
                 <ThirdModel
                     isOpen={isAddCurrentInvestorModelOpen}

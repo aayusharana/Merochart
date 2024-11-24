@@ -1,6 +1,6 @@
-import Buttons from '../Button';
+import Buttons from '../../../../shared/components/Button';
 import { Input, Select } from 'antd';
-import DatePickers from '../DatePicker/DateRange';
+import DatePickers from '../../../../shared/components/DatePicker/DateRange';
 import { useState } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
