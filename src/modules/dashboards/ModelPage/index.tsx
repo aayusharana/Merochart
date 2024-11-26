@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { FirstModel, SecondModel, ThirdModel, FourthModel } from "../../../shared/components/Modal/ModelSize";
 import { ModalView } from "../../../shared/components/Modal/ModelType";
 import { message } from "antd";
+import JayModal from "shared/components/Modal/JayModel";
+import AddIncomeForm from "../Financial/Income/IncomeForm/AddIncomeForm";
 
 
 const ModelPage: React.FC = () => {
@@ -82,6 +84,12 @@ const ModelPage: React.FC = () => {
           ]}
         />
       </div>
+
+     
+
+
+
+
     </>
   );
 };

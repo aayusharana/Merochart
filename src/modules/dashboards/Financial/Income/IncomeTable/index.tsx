@@ -8,6 +8,7 @@ interface IncomeTableProps {
 }
 
 const IncomeTable: React.FC<IncomeTableProps> = ({ data, onEdit, onDelete }) => {
+    
     const columns = [
         { title: 'ID', dataIndex: 'id', key: 'id' },
         { title: 'Income Title', dataIndex: 'incomeTitle', key: 'incomeTitle' },
