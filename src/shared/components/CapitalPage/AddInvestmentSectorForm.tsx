@@ -43,7 +43,7 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-2">
         <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
           Add Investment Sector
         </h2>
