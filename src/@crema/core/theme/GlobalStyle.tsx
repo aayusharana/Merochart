@@ -494,6 +494,7 @@ export const GlobalStyles = createGlobalStyle`
 
   .ant-layout .ant-layout-header {
     padding-inline: 30px;
+    z-index: 0;
 
     @media screen and (max-width: ${({ theme }: { theme: any }) =>
       theme.breakpoints.md}px) {
