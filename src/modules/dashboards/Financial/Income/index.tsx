@@ -50,7 +50,7 @@ const IncomeDashboard: React.FC = () => {
 
     return (
         <>
-            <AppCard className="my-4">
+            {/* <AppCard className="my-4">
                 <div className="text-gray-600 text-2xl font-semibold"> Add Income Here :</div>
                 {!investors.length ? (
                     <div className="flex justify-center items-center my-4 h-[80px]">
@@ -125,9 +125,9 @@ const IncomeDashboard: React.FC = () => {
                     width="50%"
                     height="auto"
                 />
-            )}
+            )} */}
             <CoolTextAnimation />
-            <FormPage />
+            {/* <FormPage /> */}
         </>
     );
 };

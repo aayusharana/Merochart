@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { NepaliDatePicker } from "nepali-datepicker-reactjs";
 import "nepali-datepicker-reactjs/dist/index.css";
 import NepaliDate from "nepali-date-converter";
-import { CalendarContainer, InputWrapper, InputLabel } from "./index.style";
+import { CalendarContainer, InputWrapper, InputLabel, DateInput, Title } from "./index.style";
+import "./index.css";
 
 interface NepaliCalendarProps {
   labelAD?: string;
@@ -33,9 +34,9 @@ const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   const handleBsChange = (value: string) => {
     setBsDate(value);
 
-    const [year, month, day] = value.split("-").map(Number); 
-    if (year && month && day) { 
-      const englishDate = new NepaliDate([year, month - 1, day]).getAD(); 
+    const [year, month, day] = value.split("-").map(Number);
+    if (year && month && day) {
+      const englishDate = new NepaliDate([year, month - 1, day]).getAD();
       const convertedAD = englishDate.toISOString().split("T")[0];
       setAdDate(convertedAD);
 
@@ -48,26 +49,31 @@ const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   };
 
   return (
-    <CalendarContainer>
-      <InputWrapper>
-        <InputLabel>{labelAD}</InputLabel>
-        <input
-          type="date"
-          value={adDate}
-          onChange={(e) => handleAdChange(e.target.value)}
-          className="ad-input"
-        />
-      </InputWrapper>
-      <InputWrapper>
-        <InputLabel>{labelBS}</InputLabel>
-        <NepaliDatePicker
-          inputClassName="form-control"
-          value={bsDate}
-          onChange={(value: string) => handleBsChange(value)}
-          options={{ calenderLocale: "ne", valueLocale: "en" }}
-        />
-      </InputWrapper>
-    </CalendarContainer>
+    <>
+      <Title>Nepali Calendar</Title>
+      <CalendarContainer>
+        <InputWrapper>
+          <InputLabel>{labelAD}</InputLabel>
+          <DateInput
+            type="date"
+            value={adDate}
+            onChange={(e) => handleAdChange(e.target.value)}
+          />
+        </InputWrapper>
+        <InputWrapper>
+          <InputLabel>{labelBS}</InputLabel>
+          <NepaliDatePicker
+            inputClassName="custom-input"
+            value={bsDate}
+            onChange={(value: string) => handleBsChange(value)}
+            options={{
+              calenderLocale: "ne",
+              valueLocale: "en",
+            }}
+          />
+        </InputWrapper>
+      </CalendarContainer>
+    </>
   );
 };
 
