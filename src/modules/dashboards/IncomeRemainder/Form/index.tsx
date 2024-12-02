@@ -174,15 +174,16 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
         layout='vertical'
         onFinish={handleSubmit}
       >
-        <div className="grid grid-cols-3 gap-x-4">
+        <div className="grid grid-cols-3 gap-6 ">
           <Form.Item
+          className='h-[50px]'
             name="incomeTitle"
             label="Income Title"
             rules={rules.incomeTitle}
           >
             <Input
               name="incomeTitle"
-              value={incomeRemainderData.incomeTitle || '-'}
+              value={incomeRemainderData.incomeTitle}
               onChange={handleInputChange}
               placeholder="Enter Income Title"
               required
@@ -191,12 +192,13 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
             name="incomeAccount"
             label="Income Account"
             rules={rules.incomeAccount}
           >
             <Select
-              value={incomeRemainderData.incomeAccount  || '-'}
+              value={incomeRemainderData.incomeAccount}
               onChange={(value) => handleSelectChange('incomeAccount', value)}
               placeholder="Select Income Account"
 
@@ -218,12 +220,13 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
             name="incomeCategory"
             label="Income Category"
             rules={rules.incomeCategory}
           >
             <Select
-              value={incomeRemainderData.incomeCategory || '-'}
+              value={incomeRemainderData.incomeCategory}
               onChange={(value) => handleSelectChange('incomeCategory', value)}
               placeholder="Select Income Category"
 
@@ -245,6 +248,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
             name="incomeAmount"
             label="Income Amount"
             rules={rules.incomeAmount}
@@ -252,7 +256,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
             <Input
               name="incomeAmount"
               type="number"
-              value={incomeRemainderData.incomeAmount || '-'}
+              value={incomeRemainderData.incomeAmount}
               onChange={handleInputChange}
               placeholder="Enter Income Amount"
 
@@ -260,31 +264,34 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
             name="dateReceivedAD"
             label="Received Date (AD)"
             rules={rules.dateReceivedAD}
           >
             <DatePickers
               pickerType="date"
-              value={incomeRemainderData.dateReceivedAD || '-' ? dayjs(incomeRemainderData.dateReceivedAD) : null}
+              value={incomeRemainderData.dateReceivedAD  ? dayjs(incomeRemainderData.dateReceivedAD) : null}
               onChange={handleEnglishDateChange}
               placeholder="Select Date"
             />
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
            // name="dateReceivedBS"
             label="Received Date (BS)"
           >
             <Input
               name="dateReceivedBS"
-              value={incomeRemainderData.dateReceivedBS || '-'}
+              value={incomeRemainderData.dateReceivedBS}
               placeholder="BS Date"
               disabled
             />
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
             name="paymentMethod"
             label="Payment Method"
             rules={rules.paymentMethod}
@@ -312,12 +319,13 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
             name="payeeName"
             label="Payee Name"
             rules={rules.payeeName}
           >
             <Select
-              value={incomeRemainderData.payeeName || '-'}
+              value={incomeRemainderData.payeeName}
               onChange={(value) => handleSelectChange('payeeName', value)}
               placeholder="Select Payment Name"
 
@@ -342,6 +350,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
           
           <Form.Item
+           className='h-[50px]'
             name="dateRemainderAD"
             label="Remainder Date(AD)"
             rules={rules.dateRemainderAD}
@@ -355,6 +364,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
+           className='h-[50px]'
             name="isRecurring"
             label="Regular Recurring Income"
 
@@ -367,8 +377,10 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
               Regular Recurring Income
             </Checkbox>
           </Form.Item>
+
           {incomeRemainderData.isRecurring && (
             <Form.Item
+             className='h-[50px]'
               name="incomeFrequency"
               label="Income Frequency"
               rules={rules.incomeFrequency}
@@ -390,6 +402,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
 
           <Form.Item
+           className='h-[50px]'
             name="withInterest"
             label="With Interest"
 
@@ -405,6 +418,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
           {incomeRemainderData.withInterest && (
             <Form.Item
+             className='h-[50px]'
               name="interestRate"
               label="Interest Rate (%)"
               rules={rules.interestRate}
@@ -420,6 +434,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
             </Form.Item>
           )}
            <Form.Item
+            className='h-[50px]'
             name="remarks"
             label="Remarks"
           >
@@ -430,7 +445,9 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
               placeholder="Enter Remarks"
             />
           </Form.Item>
+
            <Form.Item
+            className='h-[50px]'
             name="file"
             label="File"
           >
@@ -454,7 +471,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
          
 
         </div>
-        <div className="flex bottom-0 justify-end ">
+        <div className="flex bottom-0 justify-end p-4 m-2">
             <Buttons
               color="success"
               label="Submit Income Remainder"
