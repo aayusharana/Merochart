@@ -18,7 +18,7 @@ interface buttonProps {
   className?: string; 
   htmlType?: "submit" | "reset" | "button";
   size?: "small" | "middle" | "large";
-  color?: "default" | "primary" | "danger"|"success";
+  color?: "default" | "primary" | "danger"|"success" | string;
   onClick?: (event: React.MouseEvent<HTMLElement, MouseEvent>) => void;
 }
 

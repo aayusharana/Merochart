@@ -21,8 +21,8 @@ export const StyledButton = styled(Button)`
   ${(props) =>
     props.color === "success" &&
     css`
-      background-color: #52c41a;
-      border-color: #52c41a;
+      background-color: #87CEEB;
+      border-color:#87CEEB;
       color: white;
     `}
 

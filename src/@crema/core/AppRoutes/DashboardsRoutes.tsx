@@ -4,6 +4,7 @@ import { RoutePermittedRole } from "@crema/constants/AppEnums";
 
 
 const InvestmentSector = React.lazy(() => import("../../../modules/dashboards/InvestmentSector"));
+const IncomeRemainder = React.lazy(() => import("../../../modules/dashboards/IncomeRemainder"));
 const CRM = React.lazy(() => import("../../../modules/dashboards/CRM"));
 const Button = React.lazy(() => import("../../../modules/dashboards/Button"));
 const CheckBox = React.lazy(() => import("../../../modules/dashboards/CheckBox"));
@@ -23,6 +24,12 @@ export const dashboardConfig = [
     path: "/dashboards/investmentSector",
     element: <InvestmentSector />,
   },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/dashboards/incomeRemainder",
+    element: <IncomeRemainder />,
+  },
+  
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/crm",

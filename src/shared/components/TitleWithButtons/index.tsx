@@ -8,7 +8,7 @@ interface TitleWithButtonsProps {
 }
 const TitleWithButtons:React.FC<TitleWithButtonsProps> = ({ title, subTitle, buttons, children }) => {
   return (
-    <div className="flex flex-col justify-center items-center space-y-4">
+    <div className="flex flex-col justify-center items-center space-y-2 m-4">
       <h2 className='text-[20px] font-semibold'>
         {title}
       </h2>

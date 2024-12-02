@@ -17,6 +17,13 @@ const routesConfig = [
         url: "/dashboards/investmentSector",
       },
       {
+        id: "IncomeRemainder",
+        title: "IncomeRemainder",
+        messageId: "sidebar.app.dashboard.incomeRemainder",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/incomeRemainder",
+      },
+      {
         id: "crm",
         title: "CRM",
         messageId: "sidebar.app.dashboard.crm",

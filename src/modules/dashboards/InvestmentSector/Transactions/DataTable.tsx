@@ -133,13 +133,14 @@ interface TableRow {
 }
 
 interface DataTableProps {
+    scroll?: any;
     dataSource: TableRow[];
     onEdit: (id: number, field: string, value: string | number) => void;
     onDelete: (id: number) => void;
     onSave: (data: TableRow[]) => void;
 }
 
-const DataTable: React.FC<DataTableProps> = ({ dataSource, onEdit, onDelete, onSave }) => {
+const DataTable: React.FC<DataTableProps> = ({ scroll, dataSource, onEdit, onDelete, onSave }) => {
   
     const columns = [
         {

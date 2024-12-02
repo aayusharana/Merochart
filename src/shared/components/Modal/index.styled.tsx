@@ -31,37 +31,37 @@ export const StyledModal = styled.div<{ size: string }>`
     props.size === "small" &&
     css`
       width: 300px;
-      height: 200px;
+      height: auto;
     `}
 
   ${(props) =>
     props.size === "medium" &&
     css`
       width: 500px;
-      height: 300px;
+      height: auto;
     `}
 
   ${(props) =>
     props.size === "large" &&
     css`
       width: 700px;
-      height: 400px;
+      height: auto;
     `}
 
   ${(props) =>
     props.size === "extra-large" &&
     css`
       width: 900px;
-      height: 500px;
+      height: auto;
     `}
 
   .close-button {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 15px;
+    right: 15px;
     background: transparent;
     border: none;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     cursor: pointer;
     &:hover {
       color: red;

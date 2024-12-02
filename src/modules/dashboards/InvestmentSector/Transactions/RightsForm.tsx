@@ -1,12 +1,24 @@
 import Buttons from '../../../../shared/components/Button';
-import { Input, Select } from 'antd';
+import { Form, Input, Select } from 'antd';
 import DatePickers from '../../../../shared/components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
+import { Rules } from './Rules';
+import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
 
+
+interface rightsData {
+    shareholder: string;
+    company: string;
+    date: string;
+    quantity: string;
+    rate: string;
+    totalAmount: string;
+}
 const RightsForm = () => {
-    const [ipoData, setIPOData] = useState({
+    const [form] = Form.useForm();
+    const [rightsData, setrightsData] = useState<rightsData>({
         shareholder: '',
         company: '',
         date: '',
@@ -15,141 +27,158 @@ const RightsForm = () => {
         totalAmount: '',
     });
 
-    // Handle changes in input fields
-    const handleIpoDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handlerightsDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setIPOData((prevData) => ({
+        setrightsData((prevData) => ({
             ...prevData,
             [name]: value,
         }));
     };
 
-    // Automatically calculate total amount when quantity or rate changes
     useEffect(() => {
-        const total = parseFloat(ipoData.quantity) * parseFloat(ipoData.rate);
-        setIPOData((prevData) => ({
+        const total = parseFloat(rightsData.quantity) * parseFloat(rightsData.rate);
+        setrightsData((prevData) => ({
             ...prevData,
             totalAmount: isNaN(total) ? '' : total.toFixed(2),
         }));
-    }, [ipoData.quantity, ipoData.rate]);
+    }, [rightsData.quantity, rightsData.rate]);
 
-    // Handle Select component changes
-    const handleCompanyChange = (value: string) => {
-        setIPOData((prevData) => ({
+
+    const handleSelectChange = (name: string, value: string) => {
+        setrightsData((prevData) => ({
             ...prevData,
-            company: value,
+            name: value,
         }));
     };
 
-    // Handle DatePickers component changes
+   
+
+
     const handleDateChange = (date: dayjs.Dayjs | null) => {
-        setIPOData((prevData) => ({
+        setrightsData((prevData) => ({
             ...prevData,
             date: date ? date.format('YYYY-MM-DD') : '',
         }));
     };
 
-    // Submit the form data
+
     const handleSubmit = () => {
-        console.log(ipoData);
+        console.log(rightsData);
     };
 
     return (
-        <div className="w-full my-[4px] py-[4px] h-[400px] overflow-y-auto">
-            <div className="grid grid-cols-3 gap-2">
-                {/* Shareholder Field */}
-                <div className="flex flex-col">
-                    <label className="font-medium">Shareholder</label>
-                    <Input
-                        name="shareholder"
-                        type="text"
-                        value={ipoData.shareholder}
-                        readOnly
-                        placeholder="Enter Shareholder Name"
-                        />
-                </div>
+        <div>
+            <Form
+                form={form}
+                name='rights_form'
+                layout='vertical'
+                onFinish={handleSubmit}
+            >
+                <div className='w-full my-[4px] py-[4px] h-[300px]'>
+                    <div className="grid grid-cols-3 gap-6">
+                        <Form.Item
+                         className='h-[40px]'
+                            rules={Rules.shareholder}>
+                            <SelectWithCustomInput
+                                value={rightsData.shareholder}
+                                onChange={value=> handleSelectChange('shareholder', value)}
+                                options={["Sunita Shrestha", "John Doe"]}
+                                placeholder="Select or input a shareholder"
+                                name="shareholder"
+                                rules={Rules.shareholder}
+                            />
+                        </Form.Item>
+                        <Form.Item
+                         className='h-[40px]'
+                            name="company"
+                            label="Company"
+                            rules={Rules.company}
+                        >
+                            <Select
+                                value={rightsData.company}
+                                onChange={value=> handleSelectChange('company', value)}
+                                placeholder="Select Company"
+                            >
+                                <Select.Option value="jbbl">JBBL</Select.Option>
+                                <Select.Option value="nefra">NEFRA</Select.Option>
+                                <Select.Option value="hrl">HRL</Select.Option>
+                                <Select.Option value="ubsl">UBSL</Select.Option>
+                                <Select.Option value="nfs">NFS</Select.Option>
+                            </Select>
+                        </Form.Item>
 
-                {/* Company Select Field */}
-                <div className="flex flex-col">
-                    <label className="font-medium">Company</label>
-                    <Select
-                        value={ipoData.company}
-                        onChange={handleCompanyChange}
-                        placeholder="Select Company"
-                       
-                    >
-                        <Select.Option value="jbbl">JBBL</Select.Option>
-                        <Select.Option value="nefra">NEFRA</Select.Option>
-                        <Select.Option value="hrl">HRL</Select.Option>
-                        <Select.Option value="ubsl">UBSL</Select.Option>
-                        <Select.Option value="nfs">NFS</Select.Option>
-                    </Select>
-                </div>
+                        <Form.Item
+                         className='h-[40px]'
+                            name="date"
+                            label="Date"
+                            rules={Rules.date}
+                        >
+                            <DatePickers
+                                pickerType="date"
+                                value={rightsData.date ? dayjs(rightsData.date) : null}
+                                onChange={handleDateChange}
+                                placeholder="Select Date"
+                            />
+                        </Form.Item>
 
-                {/* Date Field */}
-                <div className="flex flex-col">
-                    <label className="font-medium">Date</label>
-                    <DatePickers
-                        pickerType="date"
-                       
-                        value={ipoData.date ? dayjs(ipoData.date) : null}
-                        onChange={handleDateChange}
-                        placeholder="Select Date"
-                    />
-                </div>
+                        <Form.Item
+                            name="quantity"
+                            label="Quantity"
+                            rules={Rules.quantity}
+                        >
+                            <Input
+                                name="quantity"
+                                type="number"
+                                value={rightsData.quantity}
+                                onChange={handlerightsDataChange}
+                                placeholder="Enter Quantity"
 
-                {/* Quantity Field */}
-                <div className="flex flex-col">
-                    <label className="font-medium">Quantity</label>
-                    <Input
-                        name="quantity"
-                        type="number"
-                        value={ipoData.quantity}
-                        onChange={handleIpoDataChange}
-                        placeholder="Enter Quantity"
-                       
-                    />
-                </div>
+                            />
+                        </Form.Item>
 
-                {/* Rate Field */}
-                <div className="flex flex-col">
-                    <label className="font-medium">Rate</label>
-                    <Input
-                        name="rate"
-                        type="number"
-                        value={ipoData.rate}
-                        onChange={handleIpoDataChange}
-                        placeholder="Enter Rate"
-                       
-                    />
-                </div>
+                        <Form.Item
+                            name="rate"
+                            label="Rate"
+                            rules={Rules.rate}
+                        >
+                            <Input
+                                name="rate"
+                                type="number"
+                                value={rightsData.rate}
+                                onChange={handlerightsDataChange}
+                                placeholder="Enter Rate"
 
-                {/* Total Amount Field */}
-                <div className="flex flex-col">
-                    <label className="font-medium">Total Amount</label>
-                    <Input
-                        name="totalAmount"
-                        type="text"
-                        value={ipoData.totalAmount}
-                        readOnly
-                        placeholder="Total Amount"
-                       
-                    />
+                            />
+                        </Form.Item>
+
+                        <Form.Item
+                            //name="totalAmount"
+                            label="Total Amount"
+                            rules={Rules.totalAmount}
+                        >
+                            <Input
+                                name="totalAmount"
+                                type="text"
+                                value={rightsData.totalAmount}
+                                readOnly
+                                placeholder="Total Amount"
+
+                            />                            
+                        </Form.Item>
+                    </div>
                 </div>
+                <div className="flex justify-end p-4 m-2">
+        <Buttons
+            color="success"
+            label="Save Rights Transaction"
+            variant=""
+            htmlType='submit'
+            icon={<FiSave />}
+           
+        />
+    </div>
+            </Form>
             </div>
-
-            {/* Submit Button */}
-            <div className="flex justify-end p-4 m-2">
-                <Buttons
-                    color="success"
-                    label="Save Rights Transaction"
-                    icon={<FiSave />}
-                    onClick={handleSubmit}
-                    className="bg-green-600 text-white px-4 py-2 rounded"
-                />
-            </div>
-        </div>
-    );
-};
-
-export default RightsForm;
+    )
+}
+export default RightsForm

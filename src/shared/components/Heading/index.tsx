@@ -2,7 +2,7 @@ import React from 'react'
 
 interface HeadingProps {
   title: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 const Heading:React.FC<HeadingProps> = ({ title, children }) => {
   return (

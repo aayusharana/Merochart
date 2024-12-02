@@ -54,18 +54,20 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
-const TransactionModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+const TransactionModel: React.FC<ModalProps> = ({  isOpen, onClose, children }) => {
   return isOpen ? (
-    <div className="fixed top-0 left-0 right-0 bottom-0 w-screen h-screen bg-opacity-70 bg-black backdrop-blur-sm flex justify-center items-center z-[999] animate-fadeIn">
-      <div className="relative rounded-lg p-6 ml-[240px] mt-[100px] shadow-lg w-[1200px]  h-[620px] bg-white flex flex-col">
+    <div className="fixed right-0 bottom-0 w-screen h-screen bg-opacity-70 bg-black backdrop-blur-sm flex justify-center items-center">
+      <div className="relative rounded-lg shadow-lg bg-white flex flex-col justify-center items-center">
         <Buttons 
           type="link"
           icon={<RxCross2 />}
           onClick={onClose} 
           className="absolute top-2.5 right-2.5 bg-transparent border-none text-xl cursor-pointer"
         />
-        
-        {children}
+      <div>
+      {children}
+      </div>
+       
       </div>
     </div>
   ) : null;
