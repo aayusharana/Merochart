@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Buttons from "../Button";
-import { ThirdModel } from "../Modal/ModelSize";
+import { FourthModel, ThirdModel } from "../Modal/ModelSize";
 import AddCapitalForm from "./AddCapitalForm";
 import AddInvestmentSectorForm from "./AddInvestmentSectorForm";
 import DataTables from "./Tables";

@@ -51,12 +51,12 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
 
       <Form
         layout="vertical"
-        className="space-y-4"
         onFinish={handleFinish}
         initialValues={formData}
       >
         <div className="grid grid-cols-2 gap-6">
           <Form.Item
+           style={{ height: "35px", }}
             label="Investment Sector Type"
             name="investmentSectorType"
             rules={[
@@ -64,8 +64,8 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
             ]}
           >
             <Select
+             style={{ height: "35px", }}
               placeholder="Select Sector Type"
-              suffixIcon={<FaBuilding className="text-gray-400" />}
               onChange={handleSelectChange}
             >
               <Option value="technology">Technology</Option>
@@ -75,14 +75,15 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
           </Form.Item>
 
           <Form.Item
+           style={{ height: "35px", }}
             label="Amount"
             name="amount"
             rules={[{ required: true, message: "Please enter an amount!" }]}
           >
             <Input
+             style={{ height: "35px", }}
               type="number"
               placeholder="Enter Amount"
-              suffix={<FaMoneyBillWave className="text-gray-400" />}
               onChange={handleAmountChange}
               value={formData.amount}
             />
@@ -90,10 +91,10 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
 
           <Form.Item label="Interest %" name="interestPercentage">
             <Input
+             style={{ height: "35px", }}
               type="number"
               value={formData.interestPercentage}
               readOnly
-              suffix={<FaMoneyBillWave className="text-gray-400" />}
             />
           </Form.Item>
         </div>

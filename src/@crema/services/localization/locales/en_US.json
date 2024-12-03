@@ -485,6 +485,7 @@
   "sidebar.app.dashboard.Investor": "Investor",
   "sidebar.app.dashboard.Capital": "Capital",
   "sidebar.app.dashboard.Expenses": "Expenses",
+  "sidebar.app.dashboard.ExpensesReminder": "ExpensesReminder",
   "sidebar.app.dashboard.FormWizard" : "FormWizard",
   "sidebar.app.dashboard.Navbar" : "Navbar",
   "sidebar.app.dashboard.table": "Table",

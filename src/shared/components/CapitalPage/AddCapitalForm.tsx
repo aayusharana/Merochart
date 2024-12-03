@@ -51,18 +51,18 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
         layout="vertical"
         onFinish={handleSubmit}
         initialValues={formData}
-        className="space-y-4"
       >
         <div className="grid grid-cols-2 gap-6">
           <Form.Item
+          style={{ height: "35px", }}
             label="Capital Type"
             name="capitalType"
             rules={[{ required: true, message: "Please select a capital type!" }]}
           
           >
             <Select
+              style={{ height: "35px", }}
               placeholder="Select Capital Type"
-              suffixIcon={<FaBuilding className="text-gray-400" />}
               onChange={(value) => handleInputChange("capitalType", value)}
             >
               <Option value="individual">Individual</Option>
@@ -72,14 +72,15 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
+            style={{ height: "35px", }}
             label="Source"
             name="source"
             rules={[{ required: true, message: "Please select a source!" }]}
        
           >
             <Select
+              style={{ height: "35px", }}
               placeholder="Select Source"
-              suffixIcon={<FaPiggyBank className="text-gray-400" />}
               onChange={(value) => handleInputChange("source", value)}
             >
               <Option value="savings">Savings</Option>
@@ -89,6 +90,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
+            style={{ height: "35px", }}
             label="Amount"
             name="amount"
             rules={[{ required: true, message: "Please enter an amount!" }]}
@@ -96,12 +98,13 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
             <Input
               type="number"
               placeholder="Enter Amount"
-              suffix={<FaMoneyBillWave className="text-gray-400" />}
               onChange={(e) => handleInputChange("amount", Number(e.target.value))}
             />
           </Form.Item>
 
-          <Form.Item label="Remarks" name="remarks">
+          <Form.Item
+            style={{ height: "35px", }}
+          label="Remarks" name="remarks">
             <Input
               placeholder="Enter Remarks"
               onChange={(e) => handleInputChange("remarks", e.target.value)}

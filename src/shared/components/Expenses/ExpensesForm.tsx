@@ -1,249 +1,418 @@
-import React, { useState } from "react";
-import { Input, Select, DatePicker, Upload, Form } from "antd";
-import { FaFileInvoice, FaCalendarAlt, FaDollarSign, FaFileUpload } from "react-icons/fa";
-import Buttons from "../Button";
-import { MdDone } from "react-icons/md";
-import DataTables from "../CapitalPage/Tables";
+import { useState } from 'react';
+import { Input, Select, Modal, Form, DatePicker} from 'antd';
+import Buttons from '../Button';
+import { MdDone } from 'react-icons/md';
+import dayjs from 'dayjs';
 
-interface FormData {
-  key: number; // Unique key for each row
-  expenseTitle: string;
-  account: string;
-  payeeName: string;
+interface expensesFormProps {
+  expensesTitle: string;
+  expensesAccount: string;
+  expensesCategory: string;
+  expensesAmount: string;
+  dateReceivedAD: string;
+  dateReceivedBS: string;
   paymentMethod: string;
-  category: string;
-  amount: string;
-  dateOfPayment: string;
+  payeeName: string;
+  file: File | null;
   remarks: string;
-  attachedFile: string | null;
+  dateRemainderAD: string;
+  expensesFrequency: string;
+  withInterest: boolean;
+  interestRate: string;
 }
 
-const { Option } = Select;
+interface expensesRemainderFormProps {
+  onSubmit: (data: expensesFormProps) => void;
+}
 
-const ExpenseForm: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({
-    key: 0,
-    expenseTitle: "",
-    account: "",
-    payeeName: "",
-    paymentMethod: "",
-    category: "",
-    amount: "",
-    dateOfPayment: "",
-    remarks: "",
-    attachedFile: null,
+const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
+
+  const [expensesData, setexpensesData] = useState<expensesFormProps>({
+    expensesTitle: '',
+    expensesAccount: '',
+    expensesCategory: '',
+    expensesAmount: '',
+    dateReceivedAD: '',
+    dateReceivedBS: '',
+    paymentMethod: '',
+    payeeName: '',
+    file: null,
+    remarks: '',
+    dateRemainderAD: '',
+    expensesFrequency: '',
+    withInterest: false,
+    interestRate: '',
+
   });
 
-  const [currentStep, setCurrentStep] = useState(1);
-  const [tableData, setTableData] = useState<FormData[]>([]);
+  const [expensesAccounts, setexpensesAccounts] = useState(['0125437873498', '0012356578901', '0012356578901']);
+  const [expensesCategories, setexpensesCategories] = useState(['Cash', 'Bank', 'Investment']);
+  const [paymentMethods, setPaymentMethods] = useState(['Cheque', 'Bank Transfer', 'PhonePay', 'ESewa']);
+  const [payeeNames, setpayeeNames] = useState(['sunita', 'b','sunita']);
 
-  const handleInputChange = (key: keyof FormData, value: any) => {
-    setFormData((prevData) => ({
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [newOption, setNewOption] = useState('');
+  const [targetSelect, setTargetSelect] = useState('');
+  const [dragging, setDragging] = useState(false);
+
+
+
+
+const handleDateChange = (date:any) => {
+    setexpensesData((prev) => ({
+        ...prev,
+        dateRemainderAD: date ? date.format('YYYY-MM-DD') : null,
+    }));
+};
+
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setexpensesData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+
+
+  const handleSelectChange = (key: string, value: any) => {
+    setexpensesData((prevData) => ({
       ...prevData,
       [key]: value,
     }));
   };
 
-  const handleFileUpload = (file: File) => {
-    setFormData((prevData) => ({
+  const showAddNewModal = (selectKey: string) => {
+    setTargetSelect(selectKey);
+    setNewOption('');
+    setIsModalVisible(true);
+  };
+
+  const handleAddNewOption = () => {
+    if (newOption.trim()) {
+      switch (targetSelect) {
+        case 'expensesAccount':
+          setexpensesAccounts([...expensesAccounts, newOption]);
+          break;
+        case 'expensesCategory':
+          setexpensesCategories([...expensesCategories, newOption]);
+          break;
+        case 'paymentMethod':
+          setPaymentMethods([...paymentMethods, newOption]);
+          break;
+        case 'payeeName':
+          setpayeeNames([...payeeNames, newOption]);
+          break;
+        default:
+          break;
+      }
+    }
+    setIsModalVisible(false);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null; 
+    setexpensesData((prevData) => ({
       ...prevData,
-      attachedFile: file.name,
+      file: file,
     }));
   };
 
-  const handleSubmit = () => {
-    setTableData((prevData) => [
-      ...prevData,
-      { ...formData, key: Date.now() }, // Generate a unique key
-    ]);
-    setFormData({
-      key: 0,
-      expenseTitle: "",
-      account: "",
-      payeeName: "",
-      paymentMethod: "",
-      category: "",
-      amount: "",
-      dateOfPayment: "",
-      remarks: "",
-      attachedFile: null,
-    });
-    setCurrentStep(1);
+  const handleFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setDragging(false);
+
+    const files = e.dataTransfer.files;
+    if (files && files[0]) {
+      setExpensesData((prevData) => ({
+        ...prevData,
+        file: files[0],
+      }));
+    }
   };
 
-  const columns = [
-    { title: "Expense Title", dataIndex: "expenseTitle", key: "expenseTitle" },
-    { title: "Account", dataIndex: "account", key: "account" },
-    { title: "Payee Name", dataIndex: "payeeName", key: "payeeName" },
-    { title: "Payment Method", dataIndex: "paymentMethod", key: "paymentMethod" },
-    { title: "Category", dataIndex: "category", key: "category" },
-    { title: "Amount", dataIndex: "amount", key: "amount" },
-    { title: "Date of Payment", dataIndex: "dateOfPayment", key: "dateOfPayment" },
-    { title: "Remarks", dataIndex: "remarks", key: "remarks" },
-    { title: "Attached File", dataIndex: "attachedFile", key: "attachedFile" },
-  ];
+  const handleFileDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setDragging(true);
+  };
 
-  const nextStep = () => setCurrentStep((prev) => prev + 1);
-  const prevStep = () => setCurrentStep((prev) => prev - 1);
+  const handleFileDragLeave = () => {
+    setDragging(false);
+  };
+
+
+
+  const handleSubmit = () => {
+
+    onSubmit(expensesData);
+
+  };
+  const rules = {
+    expensesTitle: [{ required: true, message: 'Please enter expenses title!' }],
+    expensesAccount: [{ required: true, message: 'Please enter expenses account!' }],
+    expensesCategory: [{ required: true, message: 'Please enter expenses category!' }],
+    expensesAmount: [
+      { required: true, message: 'Please enter expenses amount!' },
+      {
+        pattern: /^[0-9]+(\.[0-9]{1,2})?$/,
+        message: 'Please enter a valid amount!',
+      },
+    ],
+    dateReceivedAD: [{ required: true, message: 'Please enter expenses received date (AD)!' }],
+    paymentMethod: [{ required: true, message: 'Please enter payment method!' }],
+    payeeName: [{ required: true, message: 'Please enter payment name!' }],
+    dateRemainderAD: [{ required: true, message: 'Please enter expenses remainder date (AD)!' }],
+    expensesFrequency: [{ required: true, message: 'Please enter expenses frequency!' }],
+    interestRate: [{ required: true, message: 'Please enter interest rate!' }],
+  };
+
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between mb-2">
-        <h2 className="text-lg font-semibold text-gray-700">Add Expense</h2>
-      </div>
-      <div className="overflow-y-auto px-4 py-2">
-        <Form
-          layout="vertical"
-          onFinish={handleSubmit} // Ensure this triggers the form submission
-          className="space-y-4"
-        >
-          {currentStep === 1 && (
-            <div className="grid grid-cols-2 gap-6">
-              <Form.Item
-                label="Expense Title"
-                name="expenseTitle"
-                rules={[{ required: true, message: "Please select an expense title!" }]}
-              >
-                <Select
-                  placeholder="Select Expense Title"
-                  suffixIcon={<FaFileInvoice className="text-gray-500" />}
-                  onChange={(value) => handleInputChange("expenseTitle", value)}
-                >
-                  <Option value="office">Office Supplies</Option>
-                  <Option value="travel">Travel Expenses</Option>
-                  <Option value="utilities">Utilities</Option>
-                </Select>
-              </Form.Item>
-              <Form.Item
-                label="Account"
-                name="account"
-                rules={[{ required: true, message: "Please select an account!" }]}
-              >
-                <Select
-                  placeholder="Select Account"
-                  onChange={(value) => handleInputChange("account", value)}
-                >
-                  <Option value="savings">Savings</Option>
-                  <Option value="business">Business</Option>
-                </Select>
-              </Form.Item>
-              <Form.Item
-                label="Payee Name"
-                name="payeeName"
-                rules={[{ required: true, message: "Please enter the payee's name!" }]}
-              >
-                <Input
-                  placeholder="Enter Payee Name"
-                  onChange={(e) => handleInputChange("payeeName", e.target.value)}
-                />
-              </Form.Item>
-              <Form.Item
-                label="Payment Method"
-                name="paymentMethod"
-                rules={[{ required: true, message: "Please select a payment method!" }]}
-              >
-                <Select
-                  placeholder="Select Payment Method"
-                  onChange={(value) => handleInputChange("paymentMethod", value)}
-                >
-                  <Option value="cash">Cash</Option>
-                  <Option value="credit">Credit Card</Option>
-                  <Option value="bankTransfer">Bank Transfer</Option>
-                </Select>
-              </Form.Item>
+    <div>
+      
+      <Form
+        name='expenses_remainder_form'
+        layout='vertical'
+        initialValues={expensesData}
+        onFinish={handleSubmit}
+        
+      >
+        <div className="grid grid-cols-2 gap-6 h-[400px] overflow-y-scroll scrollbar-none">
+          <Form.Item
+            style={{ height: "35px", }}
+            name="expensesTitle"
+            label="Expenses Title"
+            rules={rules.expensesTitle}
+          >
+            <Input
+              style={{ height: "35px", }}
+              name="ExpensesTitle"
+              value={expensesData.expensesTitle}
+              onChange={handleInputChange}
+              placeholder="Enter expenses title"
+              required
+
+            />
+          </Form.Item>
+
+          <Form.Item
+            style={{ height: "35px", }}
+            name="expensesAccount"
+            label="Expenses Account"
+            rules={rules.expensesAccount}
+          >
+            <Select
+              style={{ height: "35px", }}
+              value={expensesData.expensesAccount}
+              onChange={(value) => handleSelectChange('expensesAccount', value)}
+              placeholder="Select expenses Account"
+
+              dropdownRender={(menu) => (
+                <>
+                  {menu}
+                  <div className="px-2 py-1 text-blue-500 cursor-pointer" onClick={() => showAddNewModal('expensesAccount')}>
+                    + Add New
+                  </div>
+                </>
+              )}
+            >
+              {expensesAccounts.map((account) => (
+                <Select.Option key={account} value={account}>
+                  {account}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
+
+          <Form.Item
+            style={{ height: "35px", }}
+            name="expensesCategory"
+            label="Expenses Category"
+            rules={rules.expensesCategory}
+          >
+            <Select
+              style={{ height: "35px", }}
+              value={expensesData.expensesCategory}
+              onChange={(value) => handleSelectChange('expensesCategory', value)}
+              placeholder="Select expenses category"
+
+              dropdownRender={(menu) => (
+                <>
+                  {menu}
+                  <div className="px-2 py-1 text-blue-500 cursor-pointer" onClick={() => showAddNewModal('expensesCategory')}>
+                    + Add New
+                  </div>
+                </>
+              )}
+            >
+              {expensesCategories.map((category) => (
+                <Select.Option key={category} value={category}>
+                  {category}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
+
+          <Form.Item
+            style={{ height: "35px", }}
+            name="ExpensesAmount"
+            label="Expenses Amount"
+            rules={rules.expensesAmount}
+          >
+            <Input
+              style={{ height: "35px", }}
+              name="ExpensesAmount"
+              type="number"
+              value={expensesData.expensesAmount}
+              onChange={handleInputChange}
+              placeholder="Enter expenses amount"
+
+            />
+          </Form.Item>
+
+  
+          <Form.Item
+            style={{ height: "35px", }}
+            name="dateRemainderAD"
+            label="Remainder Date(AD)"
+            rules={rules.dateRemainderAD}
+          >
+          <DatePicker
+          onChange={handleDateChange}
+          value={expensesData.dateRemainderAD ? dayjs(expensesData.dateRemainderAD) : null} />
+          </Form.Item>
+
+          <Form.Item
+            style={{ height: "35px", }}
+            name="paymentMethod"
+            label="Payment Method"
+            rules={rules.paymentMethod}
+          >
+            <Select
+              value={expensesData.paymentMethod}
+              onChange={(value) => handleSelectChange('paymentMethod', value)}
+              placeholder="Select Payment Method"
+
+              dropdownRender={(menu) => (
+                <>
+                  {menu}
+                  <div className="px-2 py-1 text-blue-500 cursor-pointer" onClick={() => showAddNewModal('paymentMethod')}>
+                    + Add New
+                  </div>
+                </>
+              )}
+            >
+              {paymentMethods.map((method) => (
+                <Select.Option key={method} value={method}>
+                  {method}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
+
+          <Form.Item
+            style={{ height: "35px", }}
+            name="payeeName"
+            label="Payee Name"
+            rules={rules.payeeName}
+          >
+            <Select
+              style={{ height: "35px", }}
+              value={expensesData.payeeName}
+              onChange={(value) => handleSelectChange('payeeName', value)}
+              placeholder="Select Payee Name"
+
+              dropdownRender={(menu) => (
+                <>
+                  {menu}
+                  <div className="px-2 py-1 text-blue-500 cursor-pointer" onClick={() => showAddNewModal('payeeName')}>
+                    + Add New
+                  </div>
+                </>
+              )}
+            >
+              {payeeNames.map((name) => (
+                <Select.Option key={name} value={name}>
+                  {name}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
+
+          <Form.Item
+            name="file"
+            label="File"
+          >
+            <div
+ 
+           onDrop={handleFileDrop}
+            onDragOver={handleFileDragOver}
+            onDragLeave={handleFileDragLeave}
+            // className={`border-dashed border-2 p-4 text-center ${
+            //   dragging ? 'border-blue-500 bg-blue-100' : 'border-gray-300'
+            // }`}
+            >
+               {expensesData.file ? (
+      <p>{expensesData.file.name}</p>
+    ) : (
+  <p></p>
+    )}
             </div>
-          )}
-          {currentStep === 2 && (
-            <div className="grid grid-cols-2 gap-6">
-              <Form.Item
-                label="Expense Category"
-                name="category"
-                rules={[{ required: true, message: "Please select a category!" }]}
-              >
-                <Select
-                  placeholder="Select Category"
-                  onChange={(value) => handleInputChange("category", value)}
-                >
-                  <Option value="marketing">Marketing</Option>
-                  <Option value="operations">Operations</Option>
-                </Select>
-              </Form.Item>
-              <Form.Item
-                label="Amount"
-                name="amount"
-                rules={[{ required: true, message: "Please enter an amount!" }]}
-              >
-                <Input
-                  type="number"
-                  suffix={<FaDollarSign className="text-gray-500" />}
-                  placeholder="Enter Amount"
-                  onChange={(e) => handleInputChange("amount", e.target.value)}
-                />
-              </Form.Item>
-            </div>
-          )}
-          {currentStep === 3 && (
-            <div className="grid grid-cols-2 gap-6">
-              <Form.Item
-                label="Date of Payment"
-                name="dateOfPayment"
-                rules={[{ required: true, message: "Please select a date!" }]}
-              >
-                <DatePicker
-                  style={{ width: "100%" }}
-                  suffixIcon={<FaCalendarAlt className="text-gray-500" />}
-                  onChange={(date, dateString) =>
-                    handleInputChange("dateOfPayment", dateString)
-                  }
-                />
-              </Form.Item>
-              <Form.Item label="Attach File" name="attachedFile">
-                <Upload
-                  beforeUpload={(file) => {
-                    handleFileUpload(file);
-                    return false;
-                  }}
-                  maxCount={1}
-                >
-                  <Buttons
-                    color="success"
-                    label="Upload"
-                    icon={<FaFileUpload />}
-                    className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
-                  />
-                </Upload>
-              </Form.Item>
-              <Form.Item label="Remarks" name="remarks">
-                <Input.TextArea
-                  rows={3}
-                  placeholder="Enter remarks"
-                  onChange={(e) => handleInputChange("remarks", e.target.value)}
-                />
-              </Form.Item>
-            </div>
-          )}
-          <div className="flex justify-between items-center mt-4">
-            {currentStep > 1 && (
-              <Buttons color="success" label="Previous" onClick={prevStep} />
-            )}
-            {currentStep < 3 ? (
-              <Buttons color="success" label="Next" onClick={nextStep} />
-            ) : (
-              <Buttons
-                color="success"
-                label="Add"
-                htmlType="submit" // Ensure this triggers form submission
-                icon={<MdDone size={15} />}
-              />
-            )}
+            <Input
+              style={{ height: "35px", }}
+              name="file"
+              type="file"
+              onChange={handleFileChange}
+              placeholder="Select File"
+              className="hidden"
+                id="fileInput"
+            />
+          </Form.Item>
+
+          <Form.Item
+            style={{ height: "35px", }}
+            name="remarks"
+            label="Remarks"
+          >
+            <Input
+              style={{ height: "35px", }}
+              name="remarks"
+              value={expensesData.remarks}
+              onChange={handleInputChange}
+              placeholder="Enter Remarks"
+            />
+          </Form.Item>
+          
+
+        </div>
+        <div className="flex justify-end bottom-0">
+            <Buttons
+              color="success"
+              label="Add"
+              variant=''
+              icon={< MdDone size={15}/>}
+             htmlType='submit'
+              
+            />
           </div>
-        </Form>
-      </div>
-      <div className="mt-6">
-        {tableData.length > 0 && <DataTables columns={columns} data={tableData} />}
-      </div>
+
+      </Form>
+
+      <Modal
+        title={`Add New ${targetSelect}`}
+        visible={isModalVisible}
+        onOk={handleAddNewOption}
+        onCancel={() => setIsModalVisible(false)}
+      >
+        <Input
+          value={newOption}
+          onChange={(e) => setNewOption(e.target.value)}
+          placeholder="Enter new value"
+        />
+      </Modal>
     </div>
   );
 };
 
-export default ExpenseForm;
+export default ExpensesForm;

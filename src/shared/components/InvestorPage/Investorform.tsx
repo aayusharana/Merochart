@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Input, Select, Checkbox, Form } from "antd";
-import { FaBuilding, FaUser} from "react-icons/fa";
-import Buttons from "../Button"
+import Buttons from "../Button";
 import { MdDone } from "react-icons/md";
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
@@ -62,10 +61,11 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         layout="vertical"
         onFinish={handleSubmit}
         initialValues={formData}
-        className="space-y-4"
+        
       >
         <div className="grid grid-cols-2 gap-6">
           <Form.Item
+            style={{ height: "35px", }}
             label="First Name"
             name="firstName"
             rules={[
@@ -73,8 +73,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             ]}
           >
             <Input
-              suffix={<FaUser
-                 className="text-gray-500" />}
+              style={{ height: "35px", }}
               onChange={(e) =>
                 setFormData({ ...formData, firstName: e.target.value })
               }
@@ -82,6 +81,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
+            style={{ height: "35px", }}
             label="Last Name"
             name="lastName"
             rules={[
@@ -89,8 +89,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             ]}
           >
             <Input
-            className="text-gray-800"
-              suffix={<FaUser className="text-gray-500" />}
+              style={{ height: "35px" }}
               onChange={(e) =>
                 setFormData({ ...formData, lastName: e.target.value })
               }
@@ -98,6 +97,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
+          
             label="Investor Type"
             name="investorType"
             rules={[
@@ -105,8 +105,8 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             ]}
           >
             <Select
+              style={{ height: "35px" }}
               placeholder="Select Investor Type"
-              suffixIcon={<FaBuilding className=" text-gray-500" />}
               onChange={(value) => handleSelectChange(value, "investorType")}
             >
               <Option value="individual">Individual</Option>
@@ -116,6 +116,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           </Form.Item>
           <Form.Item label="Remark" name="remark">
             <Input
+              style={{ height: "35px" }}
               placeholder="Enter Remarks"
               onChange={(e) => handleInputChange("remark", e.target.value)}
             />
@@ -124,13 +125,14 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         <Form.Item name="isPrimaryInvestor" valuePropName="checked">
           <Checkbox onChange={handleCheckboxChange}>Primary Investor?</Checkbox>
         </Form.Item>
-        <div className="flex justify-end items-center ">
+        <div className="flex justify-end items-center">
           <Buttons
-          color="success"
-          label="Add"
-          variant=""
-          htmlType="submit"
-          icon ={<MdDone size={15}/>}
+          className=""
+            color="success"
+            label="Add"
+            variant=""
+            htmlType="submit"
+            icon={<MdDone size={15} />}
           />
         </div>
       </Form>

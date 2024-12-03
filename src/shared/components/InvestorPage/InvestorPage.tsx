@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Buttons from "../Button";
-import { ThirdModel } from "../Modal/ModelSize";
+import {ThirdModel} from "../Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import Investortable from "./Investortable";
 import { FaPlus } from "react-icons/fa";
@@ -22,6 +22,7 @@ interface Investor extends NewInvestor {
 const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
+  
 
   const addInvestor = (newInvestor: NewInvestor) => {
     setInvestorData([
@@ -71,6 +72,7 @@ const InvestorPage: React.FC = () => {
           <InvestorForm onSubmit={addInvestor} />
         </ThirdModel>
         {investorData.length > 0 && <Investortable data={investorData} />}
+        
       </div>
     </AppCard>
   );
