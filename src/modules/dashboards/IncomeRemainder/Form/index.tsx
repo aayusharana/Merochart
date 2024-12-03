@@ -174,9 +174,9 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
         layout='vertical'
         onFinish={handleSubmit}
       >
-        <div className="grid grid-cols-3 gap-6 ">
+        <div className="grid grid-cols-2 gap-6 ">
           <Form.Item
-          className='h-[50px]'
+          className='h-[30px]'
             name="incomeTitle"
             label="Income Title"
             rules={rules.incomeTitle}
@@ -192,7 +192,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="incomeAccount"
             label="Income Account"
             rules={rules.incomeAccount}
@@ -220,7 +220,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="incomeCategory"
             label="Income Category"
             rules={rules.incomeCategory}
@@ -248,7 +248,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="incomeAmount"
             label="Income Amount"
             rules={rules.incomeAmount}
@@ -264,7 +264,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="dateReceivedAD"
             label="Received Date (AD)"
             rules={rules.dateReceivedAD}
@@ -278,7 +278,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
            // name="dateReceivedBS"
             label="Received Date (BS)"
           >
@@ -291,7 +291,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="paymentMethod"
             label="Payment Method"
             rules={rules.paymentMethod}
@@ -319,7 +319,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="payeeName"
             label="Payee Name"
             rules={rules.payeeName}
@@ -350,7 +350,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
           
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="dateRemainderAD"
             label="Remainder Date(AD)"
             rules={rules.dateRemainderAD}
@@ -364,7 +364,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="isRecurring"
             label="Regular Recurring Income"
 
@@ -380,7 +380,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
           {incomeRemainderData.isRecurring && (
             <Form.Item
-             className='h-[50px]'
+             className='h-[30px]'
               name="incomeFrequency"
               label="Income Frequency"
               rules={rules.incomeFrequency}
@@ -402,7 +402,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
 
           <Form.Item
-           className='h-[50px]'
+           className='h-[30px]'
             name="withInterest"
             label="With Interest"
 
@@ -418,7 +418,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
           {incomeRemainderData.withInterest && (
             <Form.Item
-             className='h-[50px]'
+             className='h-[30px]'
               name="interestRate"
               label="Interest Rate (%)"
               rules={rules.interestRate}
@@ -434,7 +434,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
             </Form.Item>
           )}
            <Form.Item
-            className='h-[50px]'
+            className='h-[30px]'
             name="remarks"
             label="Remarks"
           >
@@ -447,7 +447,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
            <Form.Item
-            className='h-[50px]'
+            className='h-[30px]'
             name="file"
             label="File"
           >
