@@ -40,7 +40,7 @@ const CustomModal: React.FC<CustomModalProps> = ({ isVisible, onClose, onSubmit 
       <StyledModalFooter>
         <Button onClick={handleCancel}>Cancel</Button>
         <Button type="primary" onClick={handleOk}>
-          Add Tab
+          Add Tab anil
         </Button>
       </StyledModalFooter>
     </Modal>

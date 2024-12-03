@@ -24,7 +24,7 @@ export const StyledCard = styled(Card)`
 
     & .ant-card-head-title {
       line-height: 1.4993rem;
-      padding: 12px 0 0 0;
+      padding: 2px 0 0 0;
     }
 
     & .ant-card-extra {

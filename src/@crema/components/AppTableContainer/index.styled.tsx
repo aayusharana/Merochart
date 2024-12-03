@@ -1,4 +1,4 @@
-import {rgba} from 'polished';
+import {rgba, saturate} from 'polished';
 import styled from 'styled-components';
 import {Table} from 'antd';
 
@@ -32,7 +32,7 @@ export const StyledQueueAnim = styled(Table)`
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 3px 10px 0 ${() => rgba('black', 0.2)};
-        background-color: ${({theme}) => rgba(theme.palette.primary.main, 0.1)};
+        background-color: #dbf3f3;
       }
     }
 

@@ -14,7 +14,7 @@ const ToDoLists = ({ data }: Props) => {
   return (
     <AppCard
       title={messages["dashboard.crm.toDoLists"] as string}
-      className="no-card-space-ltr-rtl"
+      className=""
       extra={<a href="#">{messages["common.viewAll"] as string}</a>}
     >
       <AppScrollbar style={{ paddingLeft: 20, paddingRight: 20 }}>

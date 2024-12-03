@@ -13,6 +13,7 @@ interface ModalProps {
       <StyledModal size="medium">
         <button className="close-button" onClick={onClose}>X</button>
         {children}
+
       </StyledModal>
     </StyledOverlay>
   ) : null;
