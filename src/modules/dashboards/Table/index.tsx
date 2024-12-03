@@ -22,6 +22,10 @@ import TabsPage from "../TabsPage";
 import ModelPage from "../ModelPage";
 import DropdownPage from "../DropdownPage";
 import FormInput from "@components/Form";
+import Selector from "@components/SearchableSelector";
+import { ModalView } from "@components/Modal/ModelType";
+import ResuableTablePage from "./ReusableTablePage";
+
 
 
 
@@ -56,6 +60,10 @@ const TablePage = () => {
 
   return (
     <>
+
+      <ResuableTablePage />
+
+      
       <AppPageMeta title="Table" />
       <AppsContainer
         title={messages["sidebar.app.dashboard.table"] as string}
@@ -87,16 +95,19 @@ const TablePage = () => {
             <CustomerComponent loading={loading} customers={apiData?.customers} />
             <StyledCustomerHeaderRight>
               <StyledCustomerHeaderPagination
-                pageSize={10}
+                pageSize={4}
                 count={apiData?.customerCount || 0}
                 page={page}
                 onChange={onChange}
+                pagi
               />
             </StyledCustomerHeaderRight>
           </AppsContent>
         )}
 
       </AppsContainer>
+
+
 
       <div style={{ padding: '20px' }}>
         <h1> Server Side Pagination Table ::</h1>
@@ -164,7 +175,7 @@ const TablePage = () => {
             alignItems: 'center',
             gap: '20px',
           }}>
-            <TabsPage/>
+            <TabsPage />
           </div>
         </div>
         <div className="app" style={{ padding: '20px' }}>
@@ -174,8 +185,8 @@ const TablePage = () => {
             alignItems: 'center',
             gap: '20px',
           }}>
-            
-            <ModelPage/>
+
+            <ModelPage />
           </div>
         </div>
 
@@ -185,17 +196,22 @@ const TablePage = () => {
             justifyContent: 'center',
             alignItems: 'center',
             gap: '20px',
-          
+
           }}>
-            <DropdownPage/>
+            <DropdownPage />
           </div>
         </div>
         <div className="">
-          <FormInput/>
+          <FormInput />
+        </div>
+        <div className="">
+          <Selector />
         </div>
 
       </div>
-     
+      <div className="">
+        <ModalView open={false} cancelFn={() => { }} />
+      </div>
     </>
   )
 }

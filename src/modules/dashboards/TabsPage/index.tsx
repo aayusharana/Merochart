@@ -75,6 +75,8 @@ const TabPage:React.FC = () => {
     <div>
       <h2>My Page with Tabs</h2>
       <CustomTabs items={items} />
+
+      
       <h2>My Page with Tabs</h2>
       <CustomTabs items={itemsForDisableTabs} />
       <h2>My Page with Tabs</h2>

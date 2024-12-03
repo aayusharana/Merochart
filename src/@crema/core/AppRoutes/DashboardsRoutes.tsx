@@ -1,14 +1,10 @@
 import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
-
-
-
-
-
-
-
-
-
+const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));
+const BudgetDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Budget'));
+const ExpensesDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Expenses'));
+const FinancialDashboard = React.lazy(() => import('../../../modules/dashboards/Financial'));
+const PortfolioPage = React.lazy(() => import('../../../modules/dashboards/Portfolio'));
 const CRM = React.lazy(() => import("../../../modules/dashboards/CRM"));
 const Button = React.lazy(() => import("../../../modules/dashboards/Button"));
 const CheckBox = React.lazy(() => import("../../../modules/dashboards/CheckBox"));
@@ -17,7 +13,7 @@ const RadioButton = React.lazy(() => import("../../../modules/dashboards/RadioBu
 const Table = React.lazy(() => import("../../../modules/dashboards/Table"));
 
 const Form = React.lazy(() => import('../../../modules/dashboards/Form'));
-const InputField= React.lazy(() => import('../../../modules/dashboards/NormalInput')); 
+const InputField = React.lazy(() => import('../../../modules/dashboards/NormalInput'));
 const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
 const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
 const Investor = React.lazy(() => import('../../../modules/dashboards/Investor'));
@@ -27,20 +23,49 @@ const ExpensesReminder = React.lazy(() => import('../../../modules/dashboards/Ex
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
+    path: 'Portfolio/dashboards',
+    element: <PortfolioPage />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/dashboards',
+    element: <FinancialDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/Income',
+    element: <IncomeDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/Expenses',
+    element: <ExpensesDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: 'Financial/Budget',
+    element: <BudgetDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
     path: "/dashboards/crm",
     element: <CRM />,
   },
-
   {
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/Normalinputfield',
-    element: <InputField/>,
+    element: <InputField/>
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/normalinput',
+    element: <InputField />,
   },
 
   {
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/Navbar',
-    element: <Navbar/>,
+    element: <Navbar />,
   },
   {
     permittedRole: RoutePermittedRole.User,
@@ -65,7 +90,7 @@ export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/FormWizard',
-    element: <FormWizard/>,
+    element: <FormWizard />,
   },
 
   {
@@ -99,4 +124,5 @@ export const dashboardConfig = [
     path: '/dashboards/Form',
     element: <Form />,
   },
+
 ];

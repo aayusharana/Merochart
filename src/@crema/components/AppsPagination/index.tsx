@@ -27,7 +27,7 @@ const AppsPagination: React.FC<AppsPaginationProps> = ({
   page,
   onChange,
   className = '',
-  pageSize = 15,
+  pageSize = 5,
 }) => {
   return (
     <StyledPagination
