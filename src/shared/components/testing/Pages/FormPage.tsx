@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-// import { validateEmail, validatePassword } from "../components/Validation/validators";
 import { FaUser, FaLock } from "react-icons/fa";
 import Input from "../JayInput";
 import { validateEmail, validatePassword } from "../Validation/validators";
@@ -9,7 +8,6 @@ const FormPage: React.FC = () => {
     email: "",
     password: "",
   });
-
   const handleInputChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -25,7 +23,6 @@ const FormPage: React.FC = () => {
       className=" bg-white flex flex-col items-center w-full max-w-md mx-auto p-4 border rounded-lg shadow"
     >
       <h1 className="mb-4 text-xl font-semibold text-gray-800">Login Form</h1>
-
       <Input
         type="email"
         label="Email Address"

@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { message } from "antd";
 import AppCard from "@crema/components/AppCard";
 import TableCompo from "@components/TableCompo";
-import { ModalView } from "@components/Modal/ModelType";
 import Input from "@components/Input";
+import JayModal from "@components/Modal/JayModel";
 
 interface Investor {
     id: number;
@@ -72,7 +72,7 @@ const WatchListAddPage: React.FC = () => {
                     </button>
                 </span>
             ),
-            
+
         },
     ];
 
@@ -81,7 +81,7 @@ const WatchListAddPage: React.FC = () => {
             {!investors.length ? (
                 <div className="flex justify-center items-center my-4 h-[80px]">
                     <button onClick={() => setModalOpen(true)} style={{ backgroundColor: "green", padding: "10px 20px", color: "white", borderRadius: "5px", cursor: 'pointer' }}>
-                        Add Investor
+                        Add WatchList
                     </button>
                 </div>
             ) : (
@@ -92,12 +92,12 @@ const WatchListAddPage: React.FC = () => {
                         </div>
                         <div className="relative">
                             <button onClick={() => setModalOpen(true)} className=" bg-blue-700 hover:bg-green-500 position-absolute  text-white rounded-md p-2 " >
-                                Add Investor
+                                Add WatchList
                             </button>
                         </div>
                     </div>
 
-                    <div >
+                    <div>
 
                         <TableCompo
                             columns={columns}
@@ -108,7 +108,7 @@ const WatchListAddPage: React.FC = () => {
                 </div>
             )}
 
-            <ModalView
+            <JayModal
                 open={modalOpen}
                 titleContent="Add WatchList"
                 content={
@@ -131,6 +131,8 @@ const WatchListAddPage: React.FC = () => {
                         type: 'primary',
                     },
                 ]}
+                width="40%"
+                height="auto"
             />
         </AppCard>
     );

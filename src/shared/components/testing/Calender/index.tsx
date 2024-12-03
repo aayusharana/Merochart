@@ -44,13 +44,13 @@ const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
         onDateChange(convertedAD, value);
       }
     } else {
-      console.error("Invalid BS date format:", value);
+      console.error("Dosent converted :::", value);
     }
   };
 
   return (
     <>
-      <Title>Nepali Calendar</Title>
+
       <CalendarContainer>
         <InputWrapper>
           <InputLabel>{labelAD}</InputLabel>
@@ -68,7 +68,7 @@ const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
             onChange={(value: string) => handleBsChange(value)}
             options={{
               calenderLocale: "ne",
-              valueLocale: "en",
+              valueLocale: "ne",
             }}
           />
         </InputWrapper>

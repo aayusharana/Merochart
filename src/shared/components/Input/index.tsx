@@ -42,7 +42,7 @@ const Input: React.FC<InputProps> = ({
         </StyledLabel>
       )}
       <StyledAntInput
-      name={name}
+        name={name}
         type={type}
         placeholder={placeholder}
         value={value}

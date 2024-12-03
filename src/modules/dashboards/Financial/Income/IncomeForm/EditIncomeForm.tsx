@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { message } from "antd";
 import Input from "@components/Input";
 
 interface EditIncomeFormProps {
@@ -10,8 +9,7 @@ interface EditIncomeFormProps {
 
 const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
   initialValues,
-  onCancel,
-  onSubmit,
+ 
 }) => {
   const [formValues, setFormValues] = useState(initialValues);
 
@@ -20,13 +18,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
     setFormValues({ ...formValues, [name]: value });
   };
 
-  const handleFormSubmit = () => {
-    if (Object.values(formValues).some((value) => !value)) {
-      message.error("Please fill all fields.");
-      return;
-    }
-    onSubmit(formValues);
-  };
+ 
 
   return (
     <>
@@ -43,7 +35,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       ))}
      
     </div>
-    <div className="flex gap-4 justify-end mt-2">
+    {/* <div className="flex gap-4 justify-end mt-2">
         <button
           onClick={onCancel}
           className="bg-gray-400 text-white rounded-md p-2"
@@ -56,7 +48,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
         >
           Update
         </button>
-      </div>
+      </div> */}
     </>
   );
 };

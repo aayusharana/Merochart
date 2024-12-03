@@ -1,78 +1,132 @@
-import React, { useState } from "react";
-import { message } from "antd";
+import React from "react";
+import { Upload, Button } from "antd";
+import { FcUpload } from "react-icons/fc";
 import Input from "@components/Input";
-
-interface FormValues {
-  incomeTitle: string;
-  account: string;
-  category: string;
-  amount: string;
-  recivedAD: string;
-  recivedBS: string;
-  paymentMethod: string;
-  payerName: string;
-  attachments: string;
-}
+import NepaliCalendar from "@components/testing/Calender";
+import AppSelect from "@crema/components/AppSelect";
+import AddNewSelect from "@crema/components/AddNewSelect";
 
 interface AddIncomeFormProps {
   onCancel: () => void;
   onSubmit: (values: FormValues) => void;
 }
 
-const AddIncomeForm: React.FC<AddIncomeFormProps> = ({ onCancel, onSubmit }) => {
-  const [formValues, setFormValues] = useState<FormValues>({
-    incomeTitle: "",
-    account: "",
-    category: "",
-    amount: "",
-    recivedAD: "",
-    recivedBS: "",
-    paymentMethod: "",
-    payerName: "",
-    attachments: "",
-  });
+
+const AddIncomeForm: React.FC<AddIncomeFormProps> = ({ formValues, setFormValues }: any) => {
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormValues({ ...formValues, [name]: value });
   };
 
-  const handleFormSubmit = () => {
-    if (Object.values(formValues).some((value) => !value)) {
-      message.error("Please fill all fields.");
-      return;
-    }
-    onSubmit(formValues); 
+
+
+  const handleDateChange = (adDate: string, bsDate: string) => {
+    setFormValues({ ...formValues, recivedAD: adDate, recivedBS: bsDate });
+  };
+
+  const handleSelectionType = (field: keyof FormValues , value: string) => {
+    setFormValues({ ...formValues, [field]: value });
+  };
+
+  const handleFileChange = (file: any) => {
+    setFormValues({ ...formValues, attachments: file.name });
+    console.log("file: ", file);
+  };
+
+  const handleAddNewSelectChange = (value: string) => {
+    console.log("Selected Value from AddNewSelect: ", value);
   };
 
   return (
-    <div className="grid grid-cols-2 gap-2">
-      {(Object.keys(formValues) as Array<keyof FormValues>).map((key) => (
+    <div className="p-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Input
-          key={key}
-          name={key}
-          type="text"
-          placeholder={`Enter ${key}`}
-          value={formValues[key]}
+          placeholder="Enter Income Title"
+          label="Income Title"
+          name="incomeTitle"
+          value={formValues.incomeTitle}
           onChange={handleInputChange}
         />
-      ))}
-      <span className=" flex-col">
-        <div className="flex gap-4 p-3">
-          <button
-            onClick={onCancel}
-            className="bg-gray-400 text-white rounded-md p-2"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={handleFormSubmit}
-            className="bg-green-400 text-white rounded-md p-2"
-          >
-            Save
-          </button>
+        <div className="flex flex-col space-y-1">
+          <label className="text-gray-700 font-semibold ml-2 text-xl">Account:</label>
+          <AppSelect
+            menus={["Account 1", "Account 2", "Account 3"]}
+            defaultValue="Account 1"
+            onChange={(value) => handleSelectionType("account", value)}
+          />
         </div>
-      </span>
+        <div className="flex flex-col space-y-1">
+          <label className="text-gray-700 font-semibold ml-2 text-xl">Category:</label>
+          <AppSelect
+            menus={["Category 1", "Category 2", "Category 3"]}
+            defaultValue="Category 1"
+            onChange={(value) => handleSelectionType("category", value)}
+          />
+        </div>
+        <Input
+          label="Amount"
+          name="amount"
+          value={formValues.amount}
+          onChange={handleInputChange}
+        />
+      </div>
+      <div className="my-2">
+        <NepaliCalendar onDateChange={handleDateChange} />
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex flex-col space-y-1">
+          <label className="text-gray-700 font-semibold text-xl ml-2">Choose Investor:</label>
+          <AddNewSelect
+            menus={["All Investors", "Top Investors", "New Investors", "Returning Investors"]}
+            defaultValue="All Investors"
+            onChange={handleAddNewSelectChange}
+            fieldName="Investor"
+          />
+        </div>
+        <div className="flex flex-col space-y-1">
+          <label className="text-gray-700 font-semibold text-xl ml-2">Payment Method:</label>
+          <AppSelect
+            menus={["Cash", "Bank", "Mobile"]}
+            defaultValue="Bank"
+            onChange={(value) => handleSelectionType("paymentMethod", value)}
+          />
+        </div>
+        <div className="flex flex-col space-y-1">
+          <label className="text-gray-700 font-semibold text-xl ml-2">Payer Name:</label>
+          <AppSelect
+            menus={["Anil", "Jay", "John"]}
+            defaultValue="Jay"
+            onChange={(value) => handleSelectionType("payerName", value)}
+          />
+        </div>
+        <div className="flex flex-col space-y-1">
+          <label className="text-gray-700 font-semibold text-xl ml-2">Attachment:</label>
+          <Upload
+            customRequest={({ file }) => {
+              handleFileChange(file);
+            }}
+            showUploadList={false}
+          >
+            <Button icon={<FcUpload />}>Upload Attachment</Button>
+          </Upload>
+        </div>
+        <Input
+          label="Remarks"
+          name="remarks"
+          value={formValues.remarks}
+          onChange={handleInputChange}
+        />
+      </div>
+      {/* <div className="flex flex-wrap justify-end gap-4 mt-4">
+        <Button onClick={onCancel} className="bg-gray-400 text-white rounded-md px-4 py-2">
+          Cancel
+        </Button>
+        <Button onClick={handleFormSubmit} className="bg-green-500 text-white rounded-md px-4 py-2">
+          Save
+        </Button>
+      </div> */}
     </div>
   );
 };

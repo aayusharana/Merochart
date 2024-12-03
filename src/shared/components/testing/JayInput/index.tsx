@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import { IconType } from "react-icons";
-import "./Input.styled.css"; // CSS module for animations
+import {
+  InputWrapper,
+  Label,
+  InputContainer,
+  StyledInput,
+  ErrorMessage,
+} from "./index.styled";
 
 interface InputProps {
   type: "text" | "email" | "password" | "number";
@@ -8,7 +14,7 @@ interface InputProps {
   placeholder?: string;
   icon?: IconType;
   validators?: ((value: string) => string | null)[];
-  errorMessage?: string; // Fallback if no validators are provided
+  errorMessage?: string;
   className?: string;
   style?: React.CSSProperties;
   value?: string;
@@ -36,7 +42,6 @@ const Input: React.FC<InputProps> = ({
     setValue(newValue);
     if (onChange) onChange(newValue);
 
-    // Validate the value
     for (const validator of validators) {
       const validationError = validator(newValue);
       if (validationError) {
@@ -52,31 +57,20 @@ const Input: React.FC<InputProps> = ({
   };
 
   return (
-    <div className={`relative flex flex-col w-full ${className}`} style={style}>
-      {label && (
-        <label className="mb-1 text-sm font-medium text-gray-700">{label}</label>
-      )}
-      <div
-        className={`flex items-center border-2 rounded-md px-3 py-2 ${
-          error && touched
-            ? "border-red-500"
-            : "border-gray-300 focus-within:border-blue-500"
-        } transition-all`}
-      >
+    <InputWrapper className={className} style={style}>
+      {label && <Label>{label}</Label>}
+      <InputContainer hasError={!!error && touched}>
         {Icon && <Icon className="mr-2 text-gray-400" />}
-        <input
+        <StyledInput
           type={type}
           value={value}
           onChange={handleChange}
           onBlur={handleBlur}
           placeholder={placeholder}
-          className="w-full outline-none text-sm text-gray-700 bg-transparent"
         />
-      </div>
-      {touched && error && (
-        <span className="text-xs text-red-500 mt-1">{error}</span>
-      )}
-    </div>
+      </InputContainer>
+      {touched && error && <ErrorMessage>{error}</ErrorMessage>}
+    </InputWrapper>
   );
 };
 

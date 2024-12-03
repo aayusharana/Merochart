@@ -9,7 +9,7 @@ export const StyledInputContainer = styled.div`
 `;
 
 export const StyledLabel = styled.label`
-  font-size: 0.675rem;
+  font-size: 1.175rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
   color: ${({ theme }) => theme.palette?.text?.primary || '#374151'};
@@ -17,7 +17,7 @@ export const StyledLabel = styled.label`
 
 export const StyledAntInput = styled(AntInput)`
   && {
-    padding: 0.75rem 1rem;
+    padding: 0.35rem 1rem;
     border: 1px solid ${({ theme }) => theme.palette?.borderColor || '#D1D5DB'};
     border-radius: 0.375rem;
     font-size: 1rem;

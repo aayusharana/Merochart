@@ -1,19 +1,27 @@
 import NepaliCalendar from "../Calender";
+import NepaliCalenderConverter from "../NepaliCalender";
+import NpCalender from "../NpCalender";
 
-const TextAnimation = () => {
+const TextAnimation = ( ) => {
   const handleDateChange = (adDate: string, bsDate: string) => {
     console.log("Selected Date (AD):", adDate);
     console.log("Selected Date (BS):", bsDate);
   };
-
   return (
+    <>
     <div>
-      <h1>Nepali Calendar</h1>
       <NepaliCalendar onDateChange={handleDateChange} />
     </div>
+    <div className="">
+      <NepaliCalenderConverter />
+    </div>
+    <div className="">
+      <NpCalender/>
+      
+    </div>
+    </>
   );
 };
-
 export default TextAnimation;
 
 

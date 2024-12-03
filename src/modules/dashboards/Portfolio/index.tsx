@@ -21,7 +21,7 @@ const PortfolioPage = () => {
     const [{ apiData: crmData, loading }] =
         useGetDataApi<CRMType>("/dashboard/crm");
 
-   
+
 
     const handleSelectionType = (data: CRMType) => {
         console.log("data: ", data);
@@ -78,17 +78,6 @@ const PortfolioPage = () => {
                                 />
                             </Col>
                         ))}
-                        {/* <AppCard className=" w-full mx-4 mb-6">
-                            <div className=" flex items-center justify-between  ">
-                                <div className=" ">First card</div>
-                                <div className=" ">First card</div>
-                                <div className=" ">First card</div>
-                                <div className=" ">First card</div>
-                                <div className=" ">First card</div>
-                                <div className=" ">First card</div>
-                            </div>
-                        </AppCard> */}
-
                         <InvestmentAllocationChart />
                         <div className=" w-full flex gap-6 p-6">
                             < OverAllPortfolio />
@@ -102,7 +91,7 @@ const PortfolioPage = () => {
             < MyHolding />
             <ScriptHistory />
 
-           
+
         </>
     )
 }
