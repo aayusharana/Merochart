@@ -34,7 +34,18 @@ const IPOForm = () => {
             [name]: value,
         }));
     };
-
+    const handleCompanyChange = (value: string) => {
+        setIPOData((prevData) => ({
+            ...prevData,
+            company: value,
+        }));
+    };
+    const handleShareholderChange = (value: string) => {
+        setIPOData((prevData) => ({
+            ...prevData,
+            shareholder: value,
+        }));
+    };
     useEffect(() => {
         const total = parseFloat(ipoData.quantity) * parseFloat(ipoData.rate);
         setIPOData((prevData) => ({
@@ -44,12 +55,12 @@ const IPOForm = () => {
     }, [ipoData.quantity, ipoData.rate]);
 
 
-    const handleSelectChange = (name: string, value: string) => {
-        setIPOData((prevData) => ({
-            ...prevData,
-            name: value,
-        }));
-    };
+    // const handleSelectChange = (name: string, value: string) => {
+    //     setIPOData((prevData) => ({
+    //         ...prevData,
+    //         name: value,
+    //     }));
+    // };
 
    
 
@@ -81,7 +92,7 @@ const IPOForm = () => {
                             rules={Rules.shareholder}>
                             <SelectWithCustomInput
                                 value={ipoData.shareholder}
-                                onChange={value=> handleSelectChange('shareholder', value)}
+                                onChange={value=> handleShareholderChange(value)}
                                 options={["Sunita Shrestha", "John Doe"]}
                                 placeholder="Select or input a shareholder"
                                 name="shareholder"
@@ -96,7 +107,7 @@ const IPOForm = () => {
                         >
                             <Select
                                 value={ipoData.company}
-                                onChange={value=> handleSelectChange('company', value)}
+                                onChange={value=> handleCompanyChange(value)}
                                 placeholder="Select Company"
                             >
                                 <Select.Option value="jbbl">JBBL</Select.Option>

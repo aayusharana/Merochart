@@ -22,7 +22,18 @@ const BonusDividendForm = () => {
     company: '',
     bonusShareQuantity: '',
   });
-
+  const handleCompanyChange = (value: string) => {
+    setBonusDividendData((prevData) => ({
+        ...prevData,
+        company: value,
+    }));
+};
+const handleShareholderChange = (value: string) => {
+  setBonusDividendData((prevData) => ({
+        ...prevData,
+        shareholder: value,
+    }));
+};
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     if (!name) return;
@@ -34,12 +45,12 @@ const BonusDividendForm = () => {
 
 
 
-  const handleSelectChange = (name: string, value: string) => {
-    setBonusDividendData((prevData) => ({
-      ...prevData,
-      name: value,
-    }));
-  };
+  // const handleSelectChange = (name: string, value: string) => {
+  //   setBonusDividendData((prevData) => ({
+  //     ...prevData,
+  //     name: value,
+  //   }));
+  // };
   
 
   const handleDateChange = (date: Dayjs | null) => {
@@ -69,7 +80,7 @@ const BonusDividendForm = () => {
               rules={Rules.shareholder}>   
               <SelectWithCustomInput
                 value={bonusDividendData.shareholder}
-                onChange={value=> handleSelectChange('shareholder', value)}
+                onChange={value=> handleShareholderChange(value)}
                 options={["Sunita Shrestha", "John Doe"]}
                 placeholder="Select or input a shareholder"
                 name="shareholder"
@@ -86,7 +97,7 @@ const BonusDividendForm = () => {
             >
               <Select
                 value={bonusDividendData.company}
-                onChange={value=> handleSelectChange('company', value)}
+                onChange={value=> handleCompanyChange(value)}
                 placeholder="Select Company"
 
               >

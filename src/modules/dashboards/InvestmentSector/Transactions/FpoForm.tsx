@@ -34,6 +34,7 @@ const FPOForm = () => {
             [name]: value,
         }));
     };
+    
 
     useEffect(() => {
         const total = parseFloat(fpoData.quantity) * parseFloat(fpoData.rate);

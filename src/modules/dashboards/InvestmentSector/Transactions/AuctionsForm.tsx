@@ -44,14 +44,25 @@ const AuctionsForm  = () => {
     }, [auctionData.quantity, auctionData.rate]);
 
 
-    const handleSelectChange = (name: string, value: string) => {
+    // const handleSelectChange = (name: string, value: string) => {
+    //     setAuctionData((prevData) => ({
+    //         ...prevData,
+    //         name: value,
+    //     }));
+    // };
+
+    const handleCompanyChange = (value: string) => {
         setAuctionData((prevData) => ({
             ...prevData,
-            name: value,
+            company: value,
         }));
     };
-
-   
+    const handleShareholderChange = (value: string) => {
+        setAuctionData((prevData) => ({
+            ...prevData,
+            shareholder: value,
+        }));
+    };
 
 
     const handleDateChange = (date: dayjs.Dayjs | null) => {
@@ -81,7 +92,7 @@ const AuctionsForm  = () => {
                             rules={Rules.shareholder}>
                             <SelectWithCustomInput
                                 value={auctionData.shareholder}
-                                onChange={value=> handleSelectChange('shareholder', value)}
+                                onChange={value=> handleShareholderChange(value)}
                                 options={["Sunita Shrestha", "John Doe"]}
                                 placeholder="Select or input a shareholder"
                                 name="shareholder"
@@ -96,7 +107,7 @@ const AuctionsForm  = () => {
                         >
                             <Select
                                 value={auctionData.company}
-                                onChange={value=> handleSelectChange('company', value)}
+                                onChange={value=> handleCompanyChange(value)}
                                 placeholder="Select Company"
                             >
                                 <Select.Option value="jbbl">JBBL</Select.Option>

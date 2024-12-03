@@ -32,10 +32,16 @@ const CashDividendForm = () => {
         }));
     };
 
-    const handleSelectChange = (name: string, value: string) => {
+    const handleCompanyChange = (value: string) => {
         setCashDividendData((prevData) => ({
             ...prevData,
-            name: value,
+            company: value,
+        }));
+    };
+    const handleShareholderChange = (value: string) => {
+        setCashDividendData((prevData) => ({
+            ...prevData,
+            shareholder: value,
         }));
     };
 
@@ -67,7 +73,7 @@ const CashDividendForm = () => {
                             rules={Rules.shareholder}>
                             <SelectWithCustomInput
                                 value={cashDividendData.shareholder}
-                                onChange={value=> handleSelectChange('shareholder', value)}
+                                onChange={value=> handleShareholderChange(value)}
                                 options={["Sunita Shrestha", "John Doe"]}
                                 placeholder="Select or input a shareholder"
                                 name="shareholder"
@@ -83,7 +89,7 @@ const CashDividendForm = () => {
                         >
                             <Select
                                 value={cashDividendData.company}
-                                onChange={value => handleSelectChange('company', value)}
+                                onChange={value => handleCompanyChange(value)}
                                 placeholder="Select Company"
                             >
                                 <Select.Option value="jbbl">JBBL</Select.Option>

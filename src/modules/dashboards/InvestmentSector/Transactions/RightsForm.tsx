@@ -44,13 +44,24 @@ const RightsForm = () => {
     }, [rightsData.quantity, rightsData.rate]);
 
 
-    const handleSelectChange = (name: string, value: string) => {
+    // const handleSelectChange = (name: string, value: string) => {
+    //     setrightsData((prevData) => ({
+    //         ...prevData,
+    //         name: value,
+    //     }));
+    // };
+    const handleCompanyChange = (value: string) => {
         setrightsData((prevData) => ({
             ...prevData,
-            name: value,
+            company: value,
         }));
     };
-
+    const handleShareholderChange = (value: string) => {
+        setrightsData((prevData) => ({
+            ...prevData,
+            shareholder: value,
+        }));
+    };
    
 
 
@@ -81,7 +92,7 @@ const RightsForm = () => {
                             rules={Rules.shareholder}>
                             <SelectWithCustomInput
                                 value={rightsData.shareholder}
-                                onChange={value=> handleSelectChange('shareholder', value)}
+                                onChange={value=> handleShareholderChange(value)}
                                 options={["Sunita Shrestha", "John Doe"]}
                                 placeholder="Select or input a shareholder"
                                 name="shareholder"
@@ -96,7 +107,7 @@ const RightsForm = () => {
                         >
                             <Select
                                 value={rightsData.company}
-                                onChange={value=> handleSelectChange('company', value)}
+                                onChange={value=> handleCompanyChange(value)}
                                 placeholder="Select Company"
                             >
                                 <Select.Option value="jbbl">JBBL</Select.Option>

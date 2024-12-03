@@ -39,7 +39,12 @@ const SIPForm = () => {
             [name]: value,
         }));
     };
-
+    const handleShareholderChange = (value: string) => {
+        setSIPData((prevData) => ({
+            ...prevData,
+            shareholder: value,
+        }));
+    };
     // Submit the form data
     const handleSubmit = () => {
         console.log(sipData);
@@ -60,7 +65,7 @@ const SIPForm = () => {
                             rules={Rules.shareholder}>
                             <SelectWithCustomInput
                                 value={sipData.shareholder}
-                                onChange={value => handleSelectChange('shareholder', value)}
+                                onChange={value => handleShareholderChange(value)}
                                 options={["Sunita Shrestha", "John Doe"]}
                                 placeholder="Select or input a shareholder"
                                 name="shareholder"
