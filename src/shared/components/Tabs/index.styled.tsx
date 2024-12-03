@@ -3,9 +3,9 @@ import { Tabs as AntTabs } from 'antd';
 
 export const StyledTabs = styled(AntTabs)`
   .ant-tabs-nav {
-    margin-bottom: 16px;
+    margin-bottom: 4px;
     .ant-tabs-tab {
-      color: #1890ff;
+      color: #09e818;
     }
     .ant-tabs-tab-active {
       color: #52c41a; 
@@ -15,8 +15,8 @@ export const StyledTabs = styled(AntTabs)`
     }
   }
   .ant-tabs-content {
-    padding: 16px;
-    background-color: #f5f5f5; 
+    padding: 2px;
+    background-color: #FFFFFF; 
   }
 `;
 
@@ -24,5 +24,5 @@ export const StyledAddTabWrapper = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  padding: 8px;
+  padding: 4px;
 `;

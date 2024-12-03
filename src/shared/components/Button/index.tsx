@@ -1,4 +1,3 @@
-
 import { StyledButton } from "./index.styled";
 
 interface buttonProps {
@@ -7,38 +6,41 @@ interface buttonProps {
   shape?: "default" | "circle" | "round";
   icon?: React.ReactNode;
   iconPosition?: "start" | "end";
-  loading?: boolean | {
-    delay?: number;
-};
+  loading?:
+    | boolean
+    | {
+        delay?: number;
+      };
   disabled?: boolean;
   variant?: any;
   ghost?: boolean;
   danger?: boolean;
   block?: boolean;
-  className?: string; 
+  className?: string;
   htmlType?: "submit" | "reset" | "button";
   size?: "small" | "middle" | "large";
-  color?: "default" | "primary" | "danger"|"success" | string;
+  color?: "default" | "primary" | "danger" | "success";
   onClick?: (event: React.MouseEvent<HTMLElement, MouseEvent>) => void;
 }
 
 const Buttons = (props: buttonProps) => {
   const {
-     label, 
-     onClick, 
-     htmlType = 'button', 
-     color = "default",
-     className,
-     ...restProps 
-    } = props;
+    label,
+    onClick,
+    htmlType = "button",
+    color = "default",
+    className,
+    ...restProps
+  } = props;
 
   return (
     <StyledButton
-     onClick={onClick} 
-    htmlType={htmlType} 
-    className={className}
-    color={color}
-    {...restProps}>
+      onClick={onClick}
+      htmlType={htmlType}
+      className={className}
+      color={color}
+      {...restProps}
+    >
       {label}
     </StyledButton>
   );

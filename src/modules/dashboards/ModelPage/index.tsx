@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { FirstModel, SecondModel, ThirdModel, FourthModel } from "../../../shared/components/Modal/ModelSize";
 import { ModalView } from "../../../shared/components/Modal/ModelType";
 import { message } from "antd";
+import JayModal from "shared/components/Modal/JayModel";
+import AddIncomeForm from "../Financial/Income/IncomeForm/AddIncomeForm";
 
 
 const ModelPage: React.FC = () => {
@@ -36,9 +38,15 @@ const ModelPage: React.FC = () => {
           <h1>Medium </h1>
           <p>This is the content of the second modal........</p>
         </FourthModel>
-
       </div>
+
+
+
+
+
+
       <h1> Modal With Buttons</h1>
+
       <div>
         <button onClick={() => setModalOpen(true)} style={{ backgroundColor: "green", display: "flex", cursor: 'pointer', borderRadius: "5px" }}>
           <h2 style={{ color: "white" }}>Click Me</h2>
@@ -53,7 +61,7 @@ const ModelPage: React.FC = () => {
               <p> Third Paragraph </p>
             </div>
           }
-          // position="top-right"
+          
           cancelFn={() => setModalOpen(false)}
           buttons={[
             {
@@ -62,18 +70,26 @@ const ModelPage: React.FC = () => {
               type: 'secondary',
             },
             {
-              label: 'Save',
-              onClick: () => message.success("Successfully Saved"),
+              label: 'Add',
+              onClick: () => { message.success("Successfully Saved"),
+              setModalOpen(false);
+            } ,
               type: 'primary',
             },
-            {
-              label: 'Delete',
-              onClick: () => message.success("Successfully Deleted"),
-              type: 'danger',
-            },
+            // {
+            //   label: 'Delete',
+            //   onClick: () => message.success("Successfully Deleted"),
+            //   type: 'danger',
+            // },
           ]}
         />
       </div>
+
+     
+
+
+
+
     </>
   );
 };

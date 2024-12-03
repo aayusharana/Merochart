@@ -1,59 +1,62 @@
-import React,{ useState } from 'react';
-import { FiEye, FiEyeOff, FiUser, FiMail, FiHash } from 'react-icons/fi';
-import { InputWrapper, Label, StyledInput, ErrorText, IconWrapper } from './index.styled';
+import React from 'react';
+import { StyledInputContainer, StyledLabel, StyledAntInput } from './index.styled';
 
 interface InputProps {
-  label: string;
-  type: string;
-  name: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  error: string;
-
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  type?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+  addonBefore?: React.ReactNode;
+  addonAfter?: React.ReactNode;
+  prefix?: React.ReactNode;
+  suffix?: React.ReactNode;
+  allowClear?: boolean;
+  name?: string;
 }
-const Index: React.FC<InputProps> = ({ label, type, name, value, onChange, error }) => {
-  const [showPassword, setShowPassword] = useState(false);
 
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  };
-  const getIcon = () => {
-    switch (name) {
-      case 'username':
-        return <FiUser />;
-      case 'email':
-        return <FiMail />;
-      case 'number':
-        return <FiHash />;
-      default:
-        return null;
-    }
-  };
-
+const Input: React.FC<InputProps> = ({
+  label,
+  placeholder = '',
+  value,
+  onChange,
+  name,
+  type = 'text',
+  error,
+  required = false,
+  disabled = false,
+  addonBefore,
+  addonAfter,
+  prefix,
+  suffix,
+  allowClear = false,
+}) => {
   return (
-   <InputWrapper>
-    <Label htmlFor={name}>{label}</Label>
-      <div style={{ position: 'relative' }}>
-        
-       <IconWrapper  position="left">{getIcon()}</IconWrapper>
-      
-        <StyledInput
-          type={type === 'password' ? (showPassword ? 'text' : 'password') : type}
-          value={value}
-          name={name}
-          onChange={onChange}
-          placeholder={label}
-          style={{ paddingLeft: '30px' }} 
-        />
-        {type === 'password' && (
-          <IconWrapper onClick={togglePasswordVisibility} style={{ cursor: 'pointer', right: '10px' }}>
-            {showPassword ? <FiEyeOff /> : <FiEye />}
-          </IconWrapper>
-        )}
-      </div>
-      {error && <ErrorText>{error}</ErrorText>}
-   </InputWrapper>
+    <StyledInputContainer>
+      {label && (
+        <StyledLabel>
+          {label} {required && <span className="text-red-500">*</span>}
+        </StyledLabel>
+      )}
+      <StyledAntInput
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        disabled={disabled}
+        addonBefore={addonBefore}
+        addonAfter={addonAfter}
+        prefix={prefix}
+        suffix={suffix}
+        allowClear={allowClear}
+      />
+      {error && <span className="text-red-500 text-sm mt-1">{error}</span>}
+    </StyledInputContainer>
   );
 };
 
-export default Index;
+export default Input;

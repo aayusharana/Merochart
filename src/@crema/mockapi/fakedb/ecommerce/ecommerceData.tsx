@@ -8,6 +8,7 @@ import {
   ProductColorsType,
   ProductDataType,
   RecentOrdersType,
+  InvestortableDataType,
 } from "@crema/types/models/ecommerce/EcommerceApp";
 
 export const brandData: BrandDataType[] = [
@@ -1455,4 +1456,19 @@ export const customersData: CustomersDataType[] = [
     joinDate: "23 Jan, 2015",
   },
 ];
+
+export const InvestortableData: InvestortableDataType[] = [
+  {
+    id: 1,
+    firstName: "Anil",
+    lastName: "Anil@gmail.com",
+    InvestorType: "Laptop",
+    Remarks: "26 Aug",
+    
+  },
+  
+  
+];
+
+
 export default ecommerceData;

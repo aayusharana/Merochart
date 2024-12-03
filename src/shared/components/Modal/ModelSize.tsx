@@ -14,6 +14,7 @@ interface ModalProps {
       <StyledModal size="medium">
         <button className="close-button" onClick={onClose}><RxCross2 /></button>
         {children}
+
       </StyledModal>
     </StyledOverlay>
   ) : null;
@@ -34,7 +35,7 @@ export const ThirdModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) 
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="large">
-        <button className="close-button" onClick={onClose}><RxCross2 /></button>
+        <button className="close-button" onClick={onClose}>{<RxCross2/>}</button>
         {children}
       </StyledModal>
     </StyledOverlay>
