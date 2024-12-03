@@ -1,6 +1,5 @@
 import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
-
 const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));
 const BudgetDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Budget'));
 const ExpensesDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Expenses'));
@@ -17,7 +16,10 @@ const Form = React.lazy(() => import('../../../modules/dashboards/Form'));
 const InputField = React.lazy(() => import('../../../modules/dashboards/NormalInput'));
 const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
 const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
-
+const Investor = React.lazy(() => import('../../../modules/dashboards/Investor'));
+const Capital = React.lazy(() => import('../../../modules/dashboards/Capital'));
+const Expenses = React.lazy(() => import('../../../modules/dashboards/Expenses'));
+const ExpensesReminder = React.lazy(() => import('../../../modules/dashboards/ExpensesReminder'));
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
@@ -51,13 +53,39 @@ export const dashboardConfig = [
   },
   {
     permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Normalinputfield',
+    element: <InputField/>
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
     path: '/dashboards/normalinput',
     element: <InputField />,
   },
+
   {
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/Navbar',
     element: <Navbar />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Investor',
+    element: <Investor/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Capital',
+    element: <Capital/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/Expenses',
+    element: <Expenses/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/ExpensesReminder',
+    element: <ExpensesReminder/>,
   },
   {
     permittedRole: RoutePermittedRole.User,

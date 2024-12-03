@@ -45,14 +45,14 @@ export const StyledModal = styled.div<{ size: string }>`
     props.size === "large" &&
     css`
       width: 700px;
-      height: 400px;
+      height: auto;
     `}
 
   ${(props) =>
     props.size === "extra-large" &&
     css`
       width: 900px;
-      height: 500px;
+      height: auto;
     `}
 
   .close-button {
