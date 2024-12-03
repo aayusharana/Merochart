@@ -12,7 +12,7 @@ interface ModalProps {
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="medium">
-        <button className="close-button" onClick={onClose}>X</button>
+        <button className="close-button" onClick={onClose}><RxCross2 /></button>
         {children}
 
       </StyledModal>
@@ -24,7 +24,7 @@ export const SecondModel: React.FC<ModalProps> = ({ isOpen, onClose, children })
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="small">
-        <button className="close-button" onClick={onClose}>X</button>
+        <button className="close-button" onClick={onClose}><RxCross2 /></button>
         {children}
       </StyledModal>
     </StyledOverlay>
@@ -46,7 +46,7 @@ export const FourthModel: React.FC<ModalProps> = ({ isOpen, onClose, children })
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="extra-large">
-        <button className="close-button" onClick={onClose}>{<RxCross2/>}</button>
+        <button className="close-button" onClick={onClose} ><RxCross2 /></button>
         {children}
       </StyledModal>
     </StyledOverlay>

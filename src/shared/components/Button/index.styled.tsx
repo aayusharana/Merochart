@@ -25,7 +25,6 @@ export const StyledButton = styled(Button)`
       border-color: #31abe8;
       color: white;
       padding: 20px 20px;
-
     `}
 
   ${(props) =>

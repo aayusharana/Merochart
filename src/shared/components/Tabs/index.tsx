@@ -4,7 +4,7 @@ import { StyledTabs } from "./index.styled";
 
 type TabItem = {
     key: string;
-    label: string;
+    label: React.ReactNode;
     content: React.ReactNode;
 }
 

@@ -1,0 +1,169 @@
+import React, { useState } from 'react';
+import { Select, Input, Form } from 'antd';
+import Buttons from '../../../../shared/components/Button';
+import { FaEye } from 'react-icons/fa';
+import DataTable from './DataTable';
+import { Rules } from './Rules';
+import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
+
+// Define the type for the data
+interface DataSource {
+    id: number;
+    symbol: string;
+    buy_sell: string;
+    date: string;
+    quantity: number;
+    rate: number;
+    total_amount: number;
+}
+
+const FormBrokerSMSForm = () => {
+    const [form] = Form.useForm();
+    const [formData, setFormData] = useState({
+        shareholder: '',
+        message: '',
+    });
+    const handleShareholderChange = (value: string) => {
+        setFormData((prevData) => ({
+            ...prevData,
+            shareholder: value,
+        }));
+    };
+
+
+    const [isTableVisible, setIsTableVisible] = useState(false);
+
+    const [dataSource, setDataSource] = useState<DataSource[]>([
+        {
+            id: 1,
+            symbol: 'IBM',
+            buy_sell: 'BUY',
+            date: '2023-07-05',
+            quantity: 100,
+            rate: 100,
+            total_amount: 10000,
+        },
+        {
+            id: 2,
+            symbol: 'JBBL',
+            buy_sell: 'SELL',
+            date: '2023-09-09',
+            quantity: 60,
+            rate: 100,
+            total_amount: 6000,
+        },
+    ]);
+
+    const handleSelectChange = (value: string) => {
+        setFormData((prev) => ({ ...prev, shareholder: value }));
+    };
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+        const { value } = e.target;
+        setFormData((prev) => ({ ...prev, message: value }));
+    };
+
+    const handleToggleTable = () => {
+        setIsTableVisible((prev) => !prev);
+    };
+
+    const handleSaveData = (data: DataSource[]) => {
+        console.log('Saving data:', data); // For debugging
+    };
+
+    const handleInputEdit = (id: number, field: string, value: string | number) => {
+        setDataSource((prev) =>
+            prev.map((item) =>
+                item.id === id
+                    ? {
+                        ...item,
+                        [field]: value,
+                        total_amount:
+                            field === 'quantity' || field === 'rate'
+                                ? (field === 'quantity' ? Number(value) : item.quantity) *
+                                (field === 'rate' ? Number(value) : item.rate)
+                                : item.total_amount,
+                    }
+                    : item
+            )
+        );
+    };
+
+    const handleDeleteRow = (id: number) => {
+        setDataSource((prev) => prev.filter((item) => item.id !== id));
+    };
+
+    return (
+        <div>
+            <Form
+                form={form}
+                name='form_broker_sms_form'
+                layout='vertical'
+            // onFinish={handleSubmit}
+            >
+                <div className="flex flex-col w-full">
+                    <Form.Item
+                       className='h-[70px]'
+                        rules={Rules.shareholder}>
+                        <SelectWithCustomInput
+                            value={formData.shareholder}
+                            onChange={handleShareholderChange}
+                            options={["Sunita Shrestha", "John Doe"]}
+                            placeholder="Select or input a shareholder"
+                            name="shareholder"
+                            rules={Rules.shareholder}
+                        />
+                    </Form.Item>
+                       
+                    <Form.Item
+                    className='h-[120px]'
+                    name="message"
+                    label="Message"
+                    >
+                    <Input.TextArea
+                    placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
+                    rows={4}
+                    onChange={handleInputChange}
+                    value={formData.message}
+                />
+                    </Form.Item>
+
+                </div>
+            </Form>
+
+            <div className="flex justify-center items-center">
+                <Buttons
+                    color="success"
+                    label={isTableVisible ? 'Hide Transaction' : 'Preview Transaction'}
+                    icon={<FaEye />}
+                    className="bg-green-600 text-white p-2 rounded"
+                    onClick={handleToggleTable}
+                />
+            </div>
+
+            {
+    isTableVisible && (
+        <div className="mt-2 w-full px-2 h-[100px] overflow-y-scroll scrollbar-none">
+            <DataTable
+               scroll={{ y: 400 }}
+                dataSource={dataSource}
+                onEdit={handleInputEdit}
+                onDelete={handleDeleteRow}
+                onSave={handleSaveData}
+            />
+        </div>
+    )
+}
+        </div>
+
+            
+                
+            
+           
+
+
+       
+    );
+};
+
+export default FormBrokerSMSForm;

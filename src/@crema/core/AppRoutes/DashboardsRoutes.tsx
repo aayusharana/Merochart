@@ -1,5 +1,7 @@
 import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
+const InvestmentSector = React.lazy(() => import("../../../modules/dashboards/InvestmentSector"));
+const IncomeRemainder = React.lazy(() => import("../../../modules/dashboards/IncomeRemainder"));
 const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));
 const BudgetDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Budget'));
 const ExpensesDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Expenses'));
@@ -23,6 +25,15 @@ const ExpensesReminder = React.lazy(() => import('../../../modules/dashboards/Ex
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
+    path: "/dashboards/investmentSector",
+    element: <InvestmentSector />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/dashboards/incomeRemainder",
+    element: <IncomeRemainder />,
+  },
+  {
     path: 'Portfolio/dashboards',
     element: <PortfolioPage />,
   },

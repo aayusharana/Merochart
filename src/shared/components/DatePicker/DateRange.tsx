@@ -1,38 +1,58 @@
 import React from "react";
-import { DatePickerProps } from "antd";
-import { RangePickerProps } from "antd/es/date-picker";
+import { DatePicker, DatePickerProps, RangePickerProps } from "antd";
 
 interface DatePickersProps {
-  DatePicker: React.FC<DatePickerProps>;
-  RangePicker?: React.FC<RangePickerProps>;
-  multiple?: boolean;
+  value?: DatePickerProps["value"];
+  onChange?: DatePickerProps["onChange"];
   pickerType?: "date" | "week" | "month" | "quarter" | "year";
   size?: "large" | "middle" | "small";
-
+  range?: boolean;
+  rangeValue?: RangePickerProps["value"];
+  onRangeChange?: RangePickerProps["onChange"];
+  placeholder?: string | [string, string];
+  disabled?: boolean;
+  style?: React.CSSProperties;
 }
 
-const onChange: DatePickerProps["onChange"] = (date, dateString) => {
-  console.log("Selected date:", date);
-  console.log("Formatted date string:", dateString);
-};
-
 const DatePickers: React.FC<DatePickersProps> = ({
-  DatePicker,
-  RangePicker,
+  value,
+  onChange,
   pickerType = "date",
-  multiple = false,
-   size = "middle",
-}: DatePickersProps) => {
+  size = "middle",
+  range = false,
+  rangeValue,
+  onRangeChange,
+  placeholder,
+  disabled = false,
+  style,
+}) => {
   return (
-    <div>
-      <DatePicker onChange={onChange} picker={pickerType} multiple={multiple} size={size} />
-
-      {RangePicker && <RangePicker picker={pickerType} size={size} />}
+    <div style={style}>
+      {range ? (
+        <DatePicker.RangePicker
+          picker={pickerType}
+          size={size}
+          value={rangeValue}
+          onChange={onRangeChange}
+          placeholder={
+            placeholder instanceof Array ? placeholder : ["Start Date", "End Date"]
+          }
+          disabled={disabled}
+          style={{ width: "100%" }}
+        />
+      ) : (
+        <DatePicker
+          picker={pickerType}
+          size={size}
+          value={value}
+          onChange={onChange}
+          placeholder={typeof placeholder === "string" ? placeholder : "Select Date"}
+          disabled={disabled}
+          style={{ width: "100%" }}
+        />
+      )}
     </div>
   );
 };
 
 export default DatePickers;
-
-
-
