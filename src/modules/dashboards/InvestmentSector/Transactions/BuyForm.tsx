@@ -7,6 +7,7 @@ import dayjs from 'dayjs';
 import { convertToAD, convertToBS } from '../../../../shared/components/DateConversion';
 import { Rules } from './Rules';
 import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
+import Selects from '../../../../shared/components/SelectField';
 
 
 const BuyForm = () => {
@@ -24,6 +25,31 @@ const BuyForm = () => {
             totalAmount: '',
         }
     ]);
+    const [shareholder, setShareholder] = useState([
+        { value: '1', label: 'Shareholder A' },
+        { value: '2', label: 'Shareholder B' },
+    ])
+
+    const [company, setCompany] = useState([
+        { value: '1', label: 'JBBL' },
+        { value: '2', label: 'NEFRA' },
+        { value: '3', label: 'HRL' },
+        { value: '4', label: 'UBSL' },
+        { value: '5', label: 'NFS' },
+        { value: '6', label: 'NIBLSF' },
+        { value: '7', label: 'NICADF' },
+        { value: '8', label: 'NMBSBFE' },
+        { value: '9', label: 'NIBLSF' },
+        { value: '10', label: 'NICADF' },
+    ])
+
+    const handleAddNewOption = (newOption: any) => {
+        setShareholder((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+        setCompany((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+    }
+
 
     const handleBuyDataChange = (index: number, e: any) => {
         const { name, value } = e.target;
@@ -120,19 +146,21 @@ const BuyForm = () => {
                 layout='vertical'
                 onFinish={handleBuyDataSubmit}
             >
-                <div className='w-full my-[4px] py-[4px] h-[300px] overflow-y-scroll scrollbar-none '>
+                <div className='h-[400px] overflow-y-scroll scrollbar-none '>
                     <div className='grid grid-cols-3 gap-6 h-[70px] '>
                         <Form.Item
-                        rules={Rules.shareholder}
+                            name='shareholder'
+                            label='Shareholder'
+                            rules={Rules.shareholder}
                         >
-                            <SelectWithCustomInput
+                            <Selects
+                                label='Shareholder'
+                                placeholder='select shareholder'
                                 value={buyDataList[0].shareholder}
-                                onChange={(value) => handleSelectChange(0, { target: { name: 'company', value } })}
-                                options={["Sunita Shrestha", "John Doe"]}
-                                placeholder="Select or input a shareholder"
-                                name="shareholder"
-                                rules={Rules.shareholder}
-                                
+                                onChange={(value) => handleSelectChange(0, { target: { name: 'shareholder', value } })}
+                                options={shareholder}
+                                onAddNewOption={handleAddNewOption}
+                                showSearch={true}
                             />
                         </Form.Item>
 
@@ -171,23 +199,20 @@ const BuyForm = () => {
                             <div className="flex flex-col">
                                 <div className="grid grid-cols-6 gap-6 h-[70px]">
                                     <Form.Item
-                                   
+
                                         name={`company_${index}`}
                                         label="Company"
                                         rules={Rules.company}
                                     >
-                                        <Select
+                                        <Selects
+                                            label="Company"
+                                            placeholder="Select Company"
                                             value={buyData.company}
                                             onChange={(value) => handleSelectChange(index, { target: { name: 'company', value } })}
-                                            placeholder="Select Company"
-                                            className="w-full"
-                                        >
-                                            <Select.Option value="jbbl">JBBL</Select.Option>
-                                            <Select.Option value="nefra">NEFRA</Select.Option>
-                                            <Select.Option value="hrl">HRL</Select.Option>
-                                            <Select.Option value="ubsl">UBSL</Select.Option>
-                                            <Select.Option value="nfs">NFS</Select.Option>
-                                        </Select>
+                                            options={company}
+                                            onAddNewOption={handleAddNewOption}
+                                            showSearch={true}
+                                        />
                                     </Form.Item>
                                     <Form.Item
                                         name={`quantity_${index}`}
@@ -253,7 +278,7 @@ const BuyForm = () => {
                                             type="text"
                                             name="totalAmount"
                                             value={buyData.totalAmount}
-                                             onChange={e => handleBuyDataChange(index, e)}
+                                            onChange={e => handleBuyDataChange(index, e)}
                                             placeholder="Enter Total Amount"
                                         />
                                     </Form.Item>
@@ -271,7 +296,7 @@ const BuyForm = () => {
                         </div>
                     ))}
                 </div>
-                <div className="flex justify-between items-center p-4 m-2">
+                <div className="flex justify-between items-center ">
                     <div className='mr-3'>
                         <Buttons
                             type=""
