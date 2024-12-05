@@ -4,8 +4,6 @@ import TableCompo from '@components/TableCompo';
 import AppSelect from '@crema/components/AppSelect';
 import { CRMType } from '@crema/types/models/dashboards/CRM';
 
-
-
 type HoldingStocksType = {
     SN: string;
     symbol: string;
@@ -135,6 +133,8 @@ const MyHolding = () => {
                 data={HoldingStocks}
                 loading={loading}
                 pagination={{ pageSize: 3 }}
+                tableColor="pink-50"
+                hoverColor
             />
         </AppCard>
     );

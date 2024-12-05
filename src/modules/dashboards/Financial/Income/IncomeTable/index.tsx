@@ -54,7 +54,12 @@ const IncomeTable: React.FC<IncomeTableProps> = ({ data, onEdit, onDelete }) => 
     },
   ];
 
-  return <TableCompo columns={columns} data={data} pagination={{ pageSize: 5 }} />;
+  return <TableCompo
+   columns={columns} 
+   data={data}
+    pagination={{ pageSize: 5 }} 
+     hoverColor
+    />;
 };
 
 export default IncomeTable;

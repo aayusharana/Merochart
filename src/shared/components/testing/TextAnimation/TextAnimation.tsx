@@ -1,4 +1,5 @@
 import NepaliCalendar from "../Calender";
+import DatePickerContainer from "../DatePickerContainer/DatePickerContainer";
 import NepaliCalenderConverter from "../NepaliCalender";
 import NpCalender from "../NpCalender";
 
@@ -18,6 +19,10 @@ const TextAnimation = ( ) => {
     <div className="">
       <NpCalender/>
       
+    </div>
+    <div className="">
+      gg
+      {/* <DatePickerContainer /> */}
     </div>
     </>
   );
