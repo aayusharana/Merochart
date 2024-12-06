@@ -172,16 +172,16 @@ const Transaction = () => {
                 ]}
             />
 
-            <FourthModel
+            <TransactionModel
+            title='Protfolio-Add Transaction'
+            subTitle='Add Transaction to your protfolio'
                 isOpen={isAddTransactionModelOpen}
                 onClose={() => setIsAddTransactionModelOpen(false)}
             >
-                <h2 className='font-bold'>Protfolio-Add Transaction</h2>
-                <p>Add Transaction to your protfolio</p>
-                <div className="flex flex-col my-1 p-2 h-[500px] ">
+                <div className="flex flex-col my-1 p-2 h-[500px]">
                     <CustomTabs items={items} defaultActiveKey='1' />
                 </div>
-            </FourthModel>
+            </TransactionModel>
 
             <FourthModel isOpen={isImportPortfolioModelOpen} onClose={() => setIsImportPortfolioModelOpen(false)}>
                 <h2 className="flex font-bold mb-4 justify-center">

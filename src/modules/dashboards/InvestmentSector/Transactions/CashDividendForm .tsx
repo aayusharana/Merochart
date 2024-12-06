@@ -6,6 +6,7 @@ import dayjs from 'dayjs';
 import { FaSave } from 'react-icons/fa';
 import { Rules } from './Rules';
 import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
+import Selects from '../../../../shared/components/SelectField';
 
 interface CashDividendData {
     shareholder: string;
@@ -22,7 +23,31 @@ const CashDividendForm = () => {
         company: '',
         cashDividend: '',
     });
-    
+    const [shareholder, setShareholder] = useState([
+        { value: '1', label: 'Shareholder A' },
+        { value: '2', label: 'Shareholder B' },
+    ])
+
+    const [company, setCompany] = useState([
+        { value: '1', label: 'JBBL' },
+        { value: '2', label: 'NEFRA' },
+        { value: '3', label: 'HRL' },
+        { value: '4', label: 'UBSL' },
+        { value: '5', label: 'NFS' },
+        { value: '6', label: 'NIBLSF' },
+        { value: '7', label: 'NICADF' },
+        { value: '8', label: 'NMBSBFE' },
+        { value: '9', label: 'NIBLSF' },
+        { value: '10', label: 'NICADF' },
+    ])
+
+    const handleAddNewOption = (newOption: any) => {
+        setShareholder((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+        setCompany((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+    }
+
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         if (!name) return;
@@ -66,38 +91,39 @@ const CashDividendForm = () => {
                 onFinish={handleSubmit}
 
             >
-                <div className='w-full my-[4px] py-[4px] h-[300px]'>
+                <div className='h-[400px]'>
                     <div className="grid grid-cols-2 gap-6 ">
                         <Form.Item
-                        className='h-[30px]'
+                            name='shareholder'
+                            label='Shareholder'
+                            className='h-[30px]'
                             rules={Rules.shareholder}>
-                            <SelectWithCustomInput
+                            <Selects
+                                label='Shareholder'
+                                placeholder='select shareholder'
                                 value={cashDividendData.shareholder}
-                                onChange={value=> handleShareholderChange(value)}
-                                options={["Sunita Shrestha", "John Doe"]}
-                                placeholder="Select or input a shareholder"
-                                name="shareholder"
-                                rules={Rules.shareholder}
+                                onChange={value => handleShareholderChange(value)}
+                                options={shareholder}
+                                onAddNewOption={handleAddNewOption}
+                                showSearch={true}
                             />
                         </Form.Item>
 
                         <Form.Item
-                        className='h-[40px]'
+                            className='h-[40px]'
                             name="company"
                             label="Company"
                             rules={Rules.company}
                         >
-                            <Select
-                                value={cashDividendData.company}
-                                onChange={value => handleCompanyChange(value)}
+                            <Selects
+                                label="Company"
                                 placeholder="Select Company"
-                            >
-                                <Select.Option value="jbbl">JBBL</Select.Option>
-                                <Select.Option value="nefra">NEFRA</Select.Option>
-                                <Select.Option value="hrl">HRL</Select.Option>
-                                <Select.Option value="ubsl">UBSL</Select.Option>
-                                <Select.Option value="nfs">NFS</Select.Option>
-                            </Select>
+                                value={cashDividendData.company}
+                                onChange={(value) => handleCompanyChange(value)}
+                                options={company}
+                                onAddNewOption={handleAddNewOption}
+                                showSearch={true}
+                            />
                         </Form.Item>
 
                         <Form.Item
@@ -129,7 +155,7 @@ const CashDividendForm = () => {
                         </Form.Item>
                     </div>
                 </div>
-                <div className="flex justify-end p-4 m-2">
+                <div className="flex justify-end ">
                     <Buttons
                         color="success"
                         label="Save Cash Dividend"

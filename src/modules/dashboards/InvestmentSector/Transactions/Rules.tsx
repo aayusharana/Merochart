@@ -1,4 +1,4 @@
-import shareholder from "./shareholder";
+
 
 
 export const Rules= {

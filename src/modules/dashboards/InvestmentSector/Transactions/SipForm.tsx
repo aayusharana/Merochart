@@ -6,6 +6,7 @@ import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
 import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
+import Selects from '../../../../shared/components/SelectField';
 
 const SIPForm = () => {
     const [form] = Form.useForm();
@@ -39,6 +40,17 @@ const SIPForm = () => {
             [name]: value,
         }));
     };
+    const [shareholder, setShareholder] = useState([
+        { value: '1', label: 'Shareholder A' },
+        { value: '2', label: 'Shareholder B' },
+    ])
+
+    const handleAddNewOption = (newOption: any) => {
+        setShareholder((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+
+    }
+
     const handleShareholderChange = (value: string) => {
         setSIPData((prevData) => ({
             ...prevData,
@@ -58,22 +70,26 @@ const SIPForm = () => {
                 layout='vertical'
                 onFinish={handleSubmit}
             >
-                <div className='w-full my-[4px] py-[4px] h-[300px]'>
-                <div className="grid grid-cols-3 gap-6">
-                <Form.Item
-                 className='h-[40px]'
+                <div className='h-[400px]'>
+                    <div className="grid grid-cols-3 gap-6">
+                        <Form.Item
+                            name='shareholder'
+                            label='Shareholder'
+                            className='h-[40px]'
                             rules={Rules.shareholder}>
-                            <SelectWithCustomInput
+                            <Selects
+                                label='Shareholder'
+                                placeholder='select shareholder'
                                 value={sipData.shareholder}
                                 onChange={value => handleShareholderChange(value)}
-                                options={["Sunita Shrestha", "John Doe"]}
-                                placeholder="Select or input a shareholder"
-                                name="shareholder"
-                                rules={Rules.shareholder}
+                                options={shareholder}
+                                onAddNewOption={handleAddNewOption}
+                                showSearch={true}
                             />
+
                         </Form.Item>
                         <Form.Item
-                         className='h-[40px]'
+                            className='h-[40px]'
                             name="receivedDate"
                             label="Received Date"
                             rules={Rules.receivedDate}
@@ -86,7 +102,7 @@ const SIPForm = () => {
                             />
                         </Form.Item>
                         <Form.Item
-                         className='h-[40px]'
+                            className='h-[40px]'
                             name="mutualFund"
                             label="Mutual Fund"
                             rules={Rules.mutualFund}
@@ -122,30 +138,30 @@ const SIPForm = () => {
                             name="shareQuantity"
                             label="Share Quantity"
                             rules={Rules.shareQuantity}
-                        >   
+                        >
                             <Input
                                 name="shareQuantity"
                                 type="number"
                                 value={sipData.shareQuantity}
                                 onChange={handleSipDataChange}
                                 placeholder="Enter Quantity"
-                                
+
                             />
                         </Form.Item>
 
                     </div>
-                    </div>
-                    <div className="flex justify-end p-4 m-2">
-                <Buttons
-                    color="success"
-                    label="Save SIP Transaction"
-                    icon={<FiSave />}
-                    htmlType='submit'
-                    variant=""
-                />
-            </div>
-                    </Form>
-                    </div>
+                </div>
+                <div className="flex justify-end ">
+                    <Buttons
+                        color="success"
+                        label="Save SIP Transaction"
+                        icon={<FiSave />}
+                        htmlType='submit'
+                        variant=""
+                    />
+                </div>
+            </Form>
+        </div>
     );
 };
 
