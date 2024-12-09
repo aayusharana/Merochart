@@ -23,6 +23,7 @@ const IncomeRemainder = () => {
                 <AppAnimate animation="transition.slideUpIn" delay={500}>
                     <AppRowContainer>
                         <div className="flex flex-col w-full">
+                            <Heading title="Income Remainder" />
                         <IncomeRemainderPage/>
                         </div>
                    

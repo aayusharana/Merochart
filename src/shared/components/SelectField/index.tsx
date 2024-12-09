@@ -105,7 +105,7 @@ interface SelectFieldProps {
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
   showSearch?: boolean;
-  onAddNewOption?: (newOption: string) => void; // Callback for adding new options
+  onAddNewOption?: (newOption: string) => void; 
 }
 
 const { Option } = Select;

@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { Select, Modal, Form, Checkbox, Input } from 'antd';
+import { Form, Checkbox, Input } from 'antd';
 import Buttons from '../../../../shared/components/Button';
 import DatePickers from '../../../../shared/components/DatePicker/DateRange';
 import dayjs from 'dayjs';
 import { CheckboxChangeEvent } from 'antd/es/checkbox';
 import { FiSave } from 'react-icons/fi';
 import { convertToBS } from '../../../../shared/components/DateConversion';
-import CSVUploadForm from '../../../../modules/dashboards/InvestmentSector/Transactions/CSVform';
 import Selects from '../../../../shared/components/SelectField';
+import FileUploader from '../../../../shared/components/FileUploader';
 
 
 
@@ -79,6 +79,13 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
     { value: 'XYZ', label: 'XYZ' },
     { value: 'DEF', label: 'DEF' },
   ]);
+  const[incomeFrequency,setincomeFrequency]=useState([
+    { value: 'Daily', label: 'Daily' },
+    { value: 'Weekly', label: 'Weekly' },
+    { value: 'Monthly', label: 'Monthly' },
+    { value: 'Quarterly', label: 'Quarterly' },
+    { value: 'Yearly', label: 'Yearly' },
+  ]);
 
 
   const handleAddNewOption = (newOption: string) => {
@@ -89,6 +96,8 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
     setIncomeAccounts((prev) => [
       ...prev, { value: newOption, label: newOption }]);
     setIncomeCategories((prev) => [
+      ...prev, { value: newOption, label: newOption }]);
+      setincomeFrequency((prev) => [
       ...prev, { value: newOption, label: newOption }]);
   };
 
@@ -137,19 +146,23 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
     }));
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null; // Get the file or fallback to null
-    setIncomeRemainderData((prevData) => ({
-      ...prevData,
-      file: file,
-    }));
-  };
-  // const handleFileUpload = async (file: File | null) => {
+  // const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const file = e.target.files?.[0] || null; // Get the file or fallback to null
   //   setIncomeRemainderData((prevData) => ({
   //     ...prevData,
-  //     file,
+  //     file: file,
   //   }));
   // };
+  
+  const handleFileChange = async (file: File | null) => {
+    if (file) {
+      setIncomeRemainderData((prevData) => ({
+        ...prevData,
+        file, // Set the selected file in the state
+      }));
+      console.log("File uploaded successfully:", file);
+    }
+  };
 
   const handleSubmit = () => {
     console.log(incomeRemainderData);
@@ -180,16 +193,16 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
 
   return (
-    <div className="w-full flex flex-col">
+    <div className="w-full flex flex-col my-2">
       <Form
         form={form}
         name='income_remainder_form'
         layout='vertical'
         onFinish={handleSubmit}
       >
-        <div className="grid grid-cols-2 gap-6 ">
+        <div className="grid grid-cols-3 gap-6 ">
           <Form.Item
-            className='h-[30px]'
+           className='h-[30px]'
             name="incomeTitle"
             label="Income Title"
             rules={rules.incomeTitle}
@@ -205,7 +218,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-            className='h-[30px]'
+           className='h-[30px]'
             name="incomeAccount"
             label="Income Account"
             rules={rules.incomeAccount}
@@ -219,15 +232,11 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
               onAddNewOption={handleAddNewOption}
               showSearch={true}
             />
-
-
-
-
           </Form.Item>
 
 
           <Form.Item
-            className='h-[30px]'
+           className='h-[30px]'
             name="incomeCategory"
             label="Income Category"
             rules={rules.incomeCategory}
@@ -288,7 +297,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
 
           <Form.Item
-            className='h-[30px]'
+            className='h-[50px]'
             name="paymentMethod"
             label="Payment Method"
             rules={rules.paymentMethod}
@@ -306,7 +315,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
 
           <Form.Item
-            className='h-[30px]'
+            className='h-[50px]'
             name="payeeName"
             label="Payee Name"
             rules={rules.payeeName}
@@ -323,7 +332,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
           </Form.Item>
 
           <Form.Item
-            className='h-[30px]'
+            className='h-[50px]'
             name="dateRemainderAD"
             label="Remainder Date(AD)"
             rules={rules.dateRemainderAD}
@@ -335,11 +344,11 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
               placeholder="Select Date"
             />
           </Form.Item>
-
+          </div>
+        <div className='grid grid-cols-2 my-3'>
           <Form.Item
-            className='h-[30px]'
             name="isRecurring"
-            label="Regular Recurring Income"
+            //label="Regular Recurring Income"
 
           >
             <Checkbox
@@ -353,31 +362,24 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
           {incomeRemainderData.isRecurring && (
             <Form.Item
-              className='h-[30px]'
+             className='h-[50px]'
               name="incomeFrequency"
               label="Income Frequency"
               rules={rules.incomeFrequency}
             >
-              <Select
-                value={incomeRemainderData.incomeFrequency}
-                onChange={(value) => handleSelectChange('incomeFrequency', value)}
-                placeholder="Select Frequency"
-
-              >
-                <Select.Option value="Daily">Daily</Select.Option>
-                <Select.Option value="Weekly">Weekly</Select.Option>
-                <Select.Option value="Monthly">Monthly</Select.Option>
-                <Select.Option value="Quarterly">Quarterly</Select.Option>
-                <Select.Option value="Yearly">Yearly</Select.Option>
-              </Select>
+              <Selects
+              label="Income Frequency"
+              placeholder="Select Income Frequency"
+              value={incomeRemainderData.incomeFrequency}
+              onChange={(value) => handleSelectChange('incomeFrequency', value)}
+              options={incomeCategories}
+              onAddNewOption={handleAddNewOption}
+            />
             </Form.Item>
           )}
-
-
           <Form.Item
-            className='h-[30px]'
             name="withInterest"
-            label="With Interest"
+            //label="With Interest"
 
           >
             <Checkbox
@@ -406,8 +408,10 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
             </Form.Item>
           )}
-          <Form.Item
-            className='h-[30px]'
+         
+        </div>
+        <div className='w-full'>
+        <Form.Item
             name="remarks"
             label="Remarks"
           >
@@ -417,38 +421,42 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
               showCount
               maxLength={100}
               onChange={handleTextAreaChange}
-              placeholder="disable resize"
-              style={{ height: 120, resize: 'none' }}
+              placeholder="Remarks"
+              style={{ height: 80, resize: 'none' }}
             />
           </Form.Item>
-
-          <Form.Item
-            className='h-[30px]'
+        <Form.Item
+        className='mt-[-50px]'
             name="file"
             label="File"
           >
-            <Input
+            {/* <Input
               name="file"
               type="file"
               onChange={handleFileChange}
               placeholder="Select File"
-            />
+            /> */}
+            {/* <FileUpload
+              onFileSubmit={handleFileChange}
+              onFileValidate={(file) => file?.type === "text/csv"} // Validate PDFs
+              supportedFormats="CSV"
+
+            /> */}
+             <FileUploader
+              onFileSubmit={handleFileChange}
+              onFileValidate={(file) => {
+                if (!file) return false;
+                const allowedTypes = ["image/png", "image/jpeg"];
+                return allowedTypes.includes(file.type);
+              }}
+              supportedFormats="PNG, JPG" 
+              height='150px'
+              width='860px'
+              />
+
           </Form.Item>
-
-          {/* <CSVUploadForm
-                        onFileSubmit={handleFileUpload}
-                        successMessage="CSV uploaded successfully!"
-                        errorMessage="Please upload a valid CSV file."
-                       // buttonLabel="Upload CSV"
-                      
-                       
-                    /> */}
-
-
-
-
-
         </div>
+       
         <div className="flex bottom-0 justify-end p-4 m-2">
           <Buttons
             color="success"

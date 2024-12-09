@@ -20,7 +20,7 @@ const TransactionModel: React.FC<ModalProps> = ({ title, subTitle, isOpen, onClo
         <div className='m-[10px]'>
         <div className="flex flex-row justify-between align-center">
         <div className='flex flex-col gap-2 w-full'>
-          <h3>{title}</h3>
+          <h3 className='text-xl font-bold'>{title}</h3>
         <p>{subTitle}</p>
         </div>
         

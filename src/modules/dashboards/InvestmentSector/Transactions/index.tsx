@@ -1,159 +1,43 @@
-
-
 import { useState } from 'react';
 import Buttons from '../../../../shared/components/Button';
 import TransactionModel from '../../../../shared/components/TransactionModel';
 import CustomTabs from '../../../../shared/components/Tabs';
 import 'nepali-datepicker-reactjs/dist/index.css';
-import { FaFileImport, FaGift, FaHandHoldingUsd, FaMinusCircle, FaMoneyBillWave, FaPercentage, FaPiggyBank, FaPlus, FaPlusCircle, FaRocket } from 'react-icons/fa';
-import { RiAuctionFill } from 'react-icons/ri';
-import { FaCommentSms } from "react-icons/fa6";
-import BuyForm from './BuyForm';
-import SellForm from './SellForm';
-import CashDividendForm from './CashDividendForm ';
-import BonusDividendForm from './BonusDividendForm';
-import IPOForm from './IpoForm';
-import FPOForm from './FpoForm';
-import SIPForm from './SipForm';
-import RightsForm from './RightsForm';
-import FormBrokerSMSForm from './FormBrokerSMSForm';
-import CSVUploadForm from './CSVform';
-import AuctionsForm from './AuctionsForm';
 import TitleWithButtons from '../../../../shared/components/TitleWithButtons';
 import { FourthModel } from '../../../../shared/components/Modal/ModelSize';
 import { MdFileDownloadDone } from 'react-icons/md';
+import { FaFileImport, FaPlus } from 'react-icons/fa';
+import { items } from './Items';
+import FileUploader from '../../../../shared/components/FileUploader';
 
 const Transaction = () => {
     const [isAddTransactionModelOpen, setIsAddTransactionModelOpen] = useState(false);
     const [isImportPortfolioModelOpen, setIsImportPortfolioModelOpen] = useState(false);
-    const [loading, setLoading] = useState<boolean>(false);
-    const items = [
-        {
-            key: '1',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaPlusCircle className='mr-2' />
-                    Buy
-                </span>
-            ),
-            content: <BuyForm />
+    const [file, setFile] = useState<File | null>(null);
+    const [loading, setLoading] = useState(false);
 
-        },
+    const handleFileSubmission = async () => {
+        if (!file) {
+            console.error("No file selected for submission");
+            return;
+        }
 
-
-
-        {
-            key: '2',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaMinusCircle className='mr-2' />
-                    Sell
-                </span>
-            ), content: <SellForm />
-
-
-        },
-        {
-            key: '3',
-            label: (
-                <span className='flex flex-row items-center hover:text-sky-400'>
-                    <FaMoneyBillWave className='mr-2' />
-                    Cash Dividend
-                </span>
-            ), content: <CashDividendForm />
-
-        },
-
-        {
-            key: '4',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaGift className='mr-2' />
-                    Bonus Dividend
-                </span>
-            ),
-            content: <BonusDividendForm />
-        },
-
-
-        {
-            key: '5',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaRocket className='mr-2' />
-                    IPO
-                </span>
-            ),
-            content: <IPOForm />
-        },
-
-
-        {
-            key: '6',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaPiggyBank className='mr-2' />
-                    SIP
-                </span>
-            ),
-            content: <SIPForm />
-        },
-
-
-        {
-            key: '7',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaHandHoldingUsd className='mr-2' />
-                    FPO
-                </span>
-            ),
-            content: <FPOForm />
-        },
-
-
-        {
-            key: '8',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <RiAuctionFill className='mr-2' />
-                    Auctions
-                </span>
-            ),
-            content: <AuctionsForm />
-        },
-
-
-        {
-            key: '9',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaPercentage className='mr-2' />
-                    Rights
-                </span>
-            ),
-            content: <RightsForm />
-        },
-
-
-        {
-            key: '10',
-            label: (
-                <span className='flex flex-row items-center  hover:text-sky-400'>
-                    <FaCommentSms className='mr-2' />
-                    Form Broker SMS
-                </span>
-            ),
-            content: <FormBrokerSMSForm />
-        },
-
-    ];
+        setLoading(true);
+        try {
+            // Simulate API call or handle file submission
+            console.log("Submitting file:", file);
+        } catch (error) {
+            console.error("File submission failed", error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div>
             <TitleWithButtons
                 title="Please Add some stocks to get started"
-                subTitle="Currently,we do not have any transactions in your portfolio"
+                subTitle="Currently, we do not have any transactions in your portfolio"
                 buttons={[
                     <Buttons
                         color="success"
@@ -168,48 +52,54 @@ const Transaction = () => {
                         variant=""
                         icon={<FaFileImport />}
                         onClick={() => setIsImportPortfolioModelOpen(true)}
-                    />
+                    />,
                 ]}
             />
 
             <TransactionModel
-            title='Protfolio-Add Transaction'
-            subTitle='Add Transaction to your protfolio'
+                title="Portfolio-Add Transaction"
+                subTitle="Add Transaction to your portfolio"
                 isOpen={isAddTransactionModelOpen}
                 onClose={() => setIsAddTransactionModelOpen(false)}
             >
                 <div className="flex flex-col my-1 p-2 h-[500px]">
-                    <CustomTabs items={items} defaultActiveKey='1' />
+                    <CustomTabs items={items} defaultActiveKey="1" />
                 </div>
             </TransactionModel>
 
-            <FourthModel isOpen={isImportPortfolioModelOpen} onClose={() => setIsImportPortfolioModelOpen(false)}>
-                <h2 className="flex font-bold mb-4 justify-center">
-                    Upload Your Recommended CSV file
-                </h2>
-                <div className='flex align-center justify-center'>
-                    <CSVUploadForm
-                        onFileSubmit={async (file) => {
+            <FourthModel
+                isOpen={isImportPortfolioModelOpen}
+                onClose={() => setIsImportPortfolioModelOpen(false)}
+            >
+                <div className="flex flex-col m-2">
+                    <div className='mb-4'>
+                    <h3>Import Portfolio</h3>
+                    <p>Upload your recommended CSV file</p>
+                    </div>
+                    
+                    <div className="flex flex-col justify-center items-center">
+                        <FileUploader
+                            onFileSubmit={(file) => {
+                                setFile(file); // Save file for later use
+                                return Promise.resolve();
+                            }}
+                            onFileValidate={(file) => file?.type === "text/csv"} // Validate CSV files
+                            supportedFormats="CSV"
+                        />
 
-                            await new Promise((resolve) => setTimeout(resolve, 1000));
-                            console.log("Uploaded file:", file?.name);
-                        }}
-                        successMessage="CSV uploaded successfully!"
-                        errorMessage="Please upload a valid CSV file."
-                        buttonLabel="Upload CSV"
-                    />
-                    {/* <div className="flex justify-end mb-4">
-          <Buttons
-            color="success"
-            label="Submit CSV file"
-            icon={<MdFileDownloadDone size={20} />}
-            htmlType="submit"
-            loading={loading}
-          />
-        </div> */}
-
+                        <div className="mt-4 w-full flex justify-end items-end">
+                            <Buttons
+                                color="primary"
+                                label="Submit file"
+                                icon={<MdFileDownloadDone size={20} />}
+                                htmlType="button"
+                                onClick={handleFileSubmission}
+                                loading={loading}
+                                disabled={!file}
+                            />
+                        </div>
+                    </div>
                 </div>
-
             </FourthModel>
         </div>
     );
