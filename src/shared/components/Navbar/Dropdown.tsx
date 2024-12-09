@@ -7,7 +7,7 @@ interface DropdownProps {
 
 const Dropdown: React.FC<DropdownProps> = ({ dropdownItems }) => {
   return (
-    <div className="absolute top-12 left-0 mt-2 min-w-[150px] bg-white rounded-md shadow-lg z-10">
+    <div className="absolute top-8 left-0 mt-2 min-w-[150px] bg-white rounded-md shadow-lg ">
       {dropdownItems.map((dropdownItem, index) => (
         <a
           key={dropdownItem.label + index}
