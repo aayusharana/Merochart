@@ -13,3 +13,5 @@ export const validateEmail = (value: string): string | null => {
     return /^\d+$/.test(value) ? null : "Only numeric values are allowed.";
   };
   
+  // hshshshsh
+  
