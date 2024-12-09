@@ -14,7 +14,7 @@ const Investor = () => {
             title=' Add and Manage Current Investor'
             buttons={[
                 <Buttons
-                    color="success"
+                    color="primary"
                     label="Add Current Investor"
                     icon={<FaPlus />}
                     onClick={() => setIsAddCurrentInvestorModelOpen(true)}

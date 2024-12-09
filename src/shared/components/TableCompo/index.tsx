@@ -25,7 +25,7 @@ const TableCompo = <T extends object>({
   expandableContent,
   rowKey = "id",
   size = "middle",
-  tableColor = "black",
+  tableColor = "white",
   rowSelection,
   customEmptyText = "No data available",
 }: ReusableTableProps<T>) => {
