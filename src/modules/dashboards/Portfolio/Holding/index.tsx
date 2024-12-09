@@ -1,20 +1,22 @@
-import AppCard from '@crema/components/AppCard';
 import { useState } from 'react';
+import { Row, Col } from 'antd'; 
+import AppCard from '@crema/components/AppCard';
 import TableCompo from '@components/TableCompo';
 import AppSelect from '@crema/components/AppSelect';
+import { ColumnsType } from 'antd/es/table'; 
 import { CRMType } from '@crema/types/models/dashboards/CRM';
 
 type HoldingStocksType = {
-    SN: string;
-    symbol: string;
-    quantity: number;
-    Investment: string;
-    PoV: string;
-    marketValue: string;
-    dailyGainLoss: string;
-    LTP: string;
-    Unrealised: string;
-    Realised: string;
+  SN: string;
+  symbol: string;
+  quantity: number;
+  Investment: string;
+  PoV: string;
+  marketValue: string;
+  dailyGainLoss: string;
+  LTP: string;
+  Unrealised: string;
+  Realised: string;
 };
 
 const HoldingStocks: HoldingStocksType[] = [
@@ -73,71 +75,67 @@ const HoldingStocks: HoldingStocksType[] = [
 
 ];
 const columns: ColumnsType<HoldingStocksType> = [
-    { title: "SN", dataIndex: "SN", key: "SN" },
-    { title: "symbol", dataIndex: "symbol", key: "symbol" },
-    { title: "quantity", dataIndex: "quantity", key: "quantity" },
-    { title: "LTP", dataIndex: "LTP", key: "LTP" },
-    { title: "Investment", dataIndex: "Investment", key: "Investment" },
-    { title: "PoV", dataIndex: "PoV", key: "PoV" },
-    { title: "marketValue", dataIndex: "marketValue", key: "marketValue" },
-    { title: "dailyGainLoss", dataIndex: "dailyGainLoss", key: "dailyGainLoss" },
-    { title: "Unrealised", dataIndex: "Unrealised", key: "Unrealised" },
-    { title: "Realised", dataIndex: "Realised", key: "Realised" },
-
+  { title: 'SN', dataIndex: 'SN', key: 'SN', responsive: ['xs', 'sm', 'md', 'lg'] },
+  { title: 'Symbol', dataIndex: 'symbol', key: 'symbol' },
+  { title: 'Quantity', dataIndex: 'quantity', key: 'quantity' },
+  { title: 'LTP', dataIndex: 'LTP', key: 'LTP' },
+  { title: 'Investment', dataIndex: 'Investment', key: 'Investment' },
+  { title: 'PoV', dataIndex: 'PoV', key: 'PoV' },
+  { title: 'Market Value', dataIndex: 'marketValue', key: 'marketValue' },
+  { title: 'Daily Gain/Loss', dataIndex: 'dailyGainLoss', key: 'dailyGainLoss' },
+  { title: 'Unrealised', dataIndex: 'Unrealised', key: 'Unrealised' },
+  { title: 'Realised', dataIndex: 'Realised', key: 'Realised' },
 ];
 
-
 const MyHolding = () => {
-    const [loading, setLoading] = useState(false);
-    const handleSelectionType = (data: CRMType) => {
-        console.log("data: ", data);
-    };
+  const [loading] = useState(false);
 
-    return (
+  const handleSelectionType = (data: CRMType) => {
+    console.log('Selected data:', data);
+  };
 
-        <AppCard 
-            title={<span className="text-xl font-semibold">My Holding</span>}
-            className=" mt-4 pt-4">
-            <span className="flex justify-end gap-4 p-2">
-                <div className="text-gray-500 font-bold text-xl">
-                    Sector:
-                    <AppSelect
-                        menus={[
-                            " Banking",
-                            "Microfinance",
-                            "Insurence",
-                            "Hotels",
-
-                        ]}
-                        defaultValue="All Investors"
-                        onChange={handleSelectionType}
-                    />
-                </div>
-                <div className="text-gray-500 font-bold text-xl">
-                    Company:
-                    <AppSelect
-                        menus={[
-                            "NFS",
-                            "HRL",
-                            " ULBSL",
-                            " Hathy",
-                            "SONA",
-                        ]}
-                        defaultValue="Individual"
-                        onChange={handleSelectionType}
-                    />
-                </div>
-            </span>
-            <TableCompo<HoldingStocksType>
-                columns={columns}
-                data={HoldingStocks}
-                loading={loading}
-                pagination={{ pageSize: 3 }}
-                tableColor="pink-50"
-                hoverColor
-            />
-        </AppCard>
-    );
+  return (
+    <AppCard className="mt-4 py-4 bg-white shadow-md">
+      <Row justify="space-between" className="mb-6">
+        <Col xs={24} sm={12} className="text-xl font-semibold text-gray-700">
+          My Holding
+        </Col>
+        <Col xs={24} sm={12}>
+          <Row justify="end" gutter={[16, 16]}>
+            <Col>
+              <div className="text-gray-500 font-medium">
+                Sector:
+                <AppSelect
+                  menus={['Banking', 'Microfinance', 'Insurance', 'Hotels']}
+                  defaultValue="All Investors"
+                  onChange={handleSelectionType}
+                />
+              </div>
+            </Col>
+            <Col>
+              <div className="text-gray-500 font-medium">
+                Company:
+                <AppSelect
+                  menus={['NFS', 'HRL', 'ULBSL', 'Hathy', 'SONA']}
+                  defaultValue="Individual"
+                  onChange={handleSelectionType}
+                />
+              </div>
+            </Col>
+          </Row>
+        </Col>
+      </Row>
+      <TableCompo<HoldingStocksType>
+        columns={columns}
+        data={HoldingStocks}
+        loading={loading}
+        pagination={{ pageSize: 3 }}
+        tableColor="pink-50"
+        hoverColor
+        responsive
+      />
+    </AppCard>
+  );
 };
 
 export default MyHolding;

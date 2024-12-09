@@ -12,14 +12,11 @@ import {
 } from "../index.styled";
 import { PortfolioDataType } from "@crema/types/models/dashboards/CRM";
 import { getAssetsUrl } from "@crema/helpers/UrlHelper";
-
 type Props = {
   data: PortfolioDataType;
 };
-
 const StatusMiniCard = ({ data }: Props) => {
   console.log(data, "hdfhdhhdhdhd")
-
   return (
     <AppCard className="card-hover no-card-space "  >
       <StyledFlexWrapper>
@@ -36,8 +33,6 @@ const StatusMiniCard = ({ data }: Props) => {
               <img src={getAssetsUrl(data.iconImg)} alt="" />
             )}
           </StyledIconWrapper>
-
-
           <div style={{ marginRight: 2, overflow: "hidden" }}>
             <Typography.Title level={5}>
               {data.value}

@@ -1,33 +1,85 @@
+import EnglishDatePicker from "@components/EnglishDatePicker";
+import NepaliDatePicker from "@components/NepaliDatePicker";
+import CalendarPicker from "@components/CalendarPicker";
 import NepaliCalendar from "../Calender";
-import DatePickerContainer from "../DatePickerContainer/DatePickerContainer";
-import NepaliCalenderConverter from "../NepaliCalender";
-import NpCalender from "../NpCalender";
 
-const TextAnimation = ( ) => {
+
+const TextAnimation = () => {
+  const handleEnglishDateChange = (adDate: string) => {
+    console.log("Selected English Date (AD):", adDate);
+  };
+
+  const handleNepaliDateChange = (bsDate: string) => {
+    console.log("Selected Nepali Date (BS):", bsDate);
+  };
+
   const handleDateChange = (adDate: string, bsDate: string) => {
     console.log("Selected Date (AD):", adDate);
     console.log("Selected Date (BS):", bsDate);
   };
+
+
   return (
     <>
-    <div>
+      <h1>Dynamic Calendar Example</h1>
+      <div className="flex flex-col items-center p-6 bg-gray-100">
+        <h1 className="text-2xl font-bold mb-6 text-gray-800">Single Calendar Picker Example</h1>
+        <div className="flex flex-col md:flex-row gap-6 bg-white p-8 shadow-md rounded-lg">
+          <div className="flex flex-col items-center gap-4">
+            <EnglishDatePicker
+              label="Select Date (AD)"
+              value=""
+              onChange={handleEnglishDateChange}
+              showEnglishPicker={true}
+              className="w-80"
+            />
+            
+          </div>
+          <div className="flex flex-col items-center gap-4">
+            <NepaliDatePicker
+              label="Select Date (BS)"
+              value=""
+              onChange={handleNepaliDateChange}
+              className="w-64"
+            />
+          </div>
+        </div>
+      </div>
+
+
+
+      {/* tala converted logic wala calender  and mathi ko seprate calender  */}
+      <div>
+        <h1>Combined Calendar Picker</h1>
+        <CalendarPicker
+          showEnglishPicker={true}
+          showNepaliPicker={true}
+          onEnglishDateChange={handleEnglishDateChange}
+          onNepaliDateChange={handleNepaliDateChange}
+          styles={{ gap: "2.5rem", padding: "1rem" }}
+        />
+      </div>
+
+
+      <div>
       <NepaliCalendar onDateChange={handleDateChange} />
-    </div>
-    <div className="">
-      <NepaliCalenderConverter />
-    </div>
-    <div className="">
-      <NpCalender/>
-      
-    </div>
-    <div className="">
-      gg
-      {/* <DatePickerContainer /> */}
     </div>
     </>
   );
 };
+
 export default TextAnimation;
+
+
+
+
+
+
+
+
+
+
+
 
 
 
