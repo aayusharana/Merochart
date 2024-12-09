@@ -2,10 +2,10 @@ import { Dropdown, Menu } from "antd";
 import { IoApps } from "react-icons/io5";
 import AppItems from "./AppItems";
 import {
-  DropDownWrapper,
   StyledHeaderAppIcon,
   StyledHeaderAppLink,
 } from "./index.styled";
+// import { DropDownWrapper } from "@crema/core/theme/GlobalStyle";
 
 const AppHeaderItems = () => {
   const items = [
@@ -41,20 +41,20 @@ const AppHeaderItems = () => {
   }));
 
   return (
-    <DropDownWrapper>
-      <Dropdown
-        menu={{ items: dropdownItems }}
-        trigger={["click"]}
-        overlayStyle={{ width: "auto", maxHeight: "fit-content", padding: "0" , zIndex: 1052 }}
-      >
-
-        <StyledHeaderAppLink className="cursor-pointer">
-          <StyledHeaderAppIcon>
-            <IoApps />
-          </StyledHeaderAppIcon>
-        </StyledHeaderAppLink>
-      </Dropdown>
-    </DropDownWrapper>
+    <div>
+    <Dropdown
+      menu={{ items: dropdownItems }}
+      trigger={["click"]}
+      overlayStyle={{ zIndex: 1052 }}
+      overlayClassName={'appHeader-icondropdown'}
+    >
+      <StyledHeaderAppLink className="cursor-pointer">
+        <StyledHeaderAppIcon>
+          <IoApps />
+        </StyledHeaderAppIcon>
+      </StyledHeaderAppLink>
+    </Dropdown>
+  </div>
   );
 };
 

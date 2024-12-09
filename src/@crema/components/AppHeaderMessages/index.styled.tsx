@@ -1,28 +1,7 @@
 import { darken, lighten } from "polished";
 import styled from "styled-components";
 
-export const DropDownWrapper = styled.div`
-  & .ant-dropdown-menu {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columns */
-    gap: 16px; /* Add spacing between items */
-    padding: 2px; /* Adjust padding for better layout */
-    width: 320px; /* Set dropdown width to accommodate grid layout */
 
-    @media screen and (min-width: ${({ theme }) => theme.breakpoints.sm}px) {
-      width: auto;
-    }
-  }
-
-   & .ant-dropdown-menu-item {
-    display: flex;
-    align-items: center;
-    justify-content: start;
-    height: auto; /* Allow the content to define the height */
-    padding: 8px; /* Reduce padding */
-    margin: 0;
-  }
-`;
 
 
 export const StyledHeaderAppLink = styled.a`

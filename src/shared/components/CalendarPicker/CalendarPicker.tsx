@@ -131,7 +131,7 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
 
   const handleBsChange = (value: string) => {
     const englishValue = convertToEnglishNumerals(value);
-    const [day, month, year] = englishValue.split("-");
+    const [year, month , day] = englishValue.split("-");
     if (year && month && day) {
       const nepaliDate = new NepaliDate(`${year}/${month}/${day}`);
       const englishDate: any = nepaliDate.getAD();

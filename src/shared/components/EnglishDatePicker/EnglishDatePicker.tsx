@@ -1,5 +1,6 @@
 import React from "react";
-import { InputWrapper, InputLabel, DateInput } from "./EnglishDatePicker.styles";
+import { InputWrapper, InputLabel, DateInput } from "../CalendarPicker/CalendarPicker.styles";
+import { DatePicker } from 'antd';
 
 interface EnglishDatePickerProps {
   label?: string;
@@ -19,6 +20,10 @@ const EnglishDatePicker: React.FC<EnglishDatePickerProps> = ({
       value={value}
       onChange={(e) => onChange(e.target.value)}
     />
+    {/* <DatePicker
+      value={value}
+       onChange={onChange}
+    /> */}
   </InputWrapper>
 );
 

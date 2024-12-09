@@ -1,7 +1,7 @@
 import React from "react";
 import { NepaliDatePicker as Picker } from "nepali-datepicker-reactjs";
 import "nepali-datepicker-reactjs/dist/index.css";
-import { InputWrapper, InputLabel } from "../EnglishDatePicker/EnglishDatePicker.styles";
+import { InputWrapper, InputLabel } from "../CalendarPicker/CalendarPicker.styles";
 
 interface NepaliDatePickerProps {
   label?: string;

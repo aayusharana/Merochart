@@ -165,7 +165,6 @@ const IncomeDashboard: React.FC = () => {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editData, setEditData] = useState<any>(null);
   const [incomeData, setIncomeData] = useState<any[]>([]);
-
   const [formValues, setFormValues] = useState<FormValues>({
     incomeTitle: "",
     account: "",

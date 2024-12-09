@@ -21,11 +21,12 @@ const TextAnimation = () => {
 
   return (
     <>
-      <h1>Dynamic Calendar Example</h1>
-      <div className="flex flex-col items-center p-6 bg-gray-100">
-        <h1 className="text-2xl font-bold mb-6 text-gray-800">Single Calendar Picker Example</h1>
-        <div className="flex flex-col md:flex-row gap-6 bg-white p-8 shadow-md rounded-lg">
-          <div className="flex flex-col items-center gap-4">
+      <h1>Dynamic Calendar </h1>
+      {/* single date piucker matrai use garnu pare ma , yo calender use gara  */}
+      <div className="flex flex-col ">
+        <h1 className="text-2xl font-bold mb-6 text-gray-800">Single Calendar Picker</h1>
+        <div className="flex flex-col rounded-lg">
+          {/* <div className="flex flex-col items-center gap-4">
             <EnglishDatePicker
               label="Select Date (AD)"
               value=""
@@ -33,8 +34,8 @@ const TextAnimation = () => {
               showEnglishPicker={true}
               className="w-80"
             />
-            
-          </div>
+
+          </div> */}
           <div className="flex flex-col items-center gap-4">
             <NepaliDatePicker
               label="Select Date (BS)"
@@ -59,11 +60,9 @@ const TextAnimation = () => {
           styles={{ gap: "2.5rem", padding: "1rem" }}
         />
       </div>
-
-
       <div>
-      <NepaliCalendar onDateChange={handleDateChange} />
-    </div>
+        <NepaliCalendar onDateChange={handleDateChange} />
+      </div>
     </>
   );
 };

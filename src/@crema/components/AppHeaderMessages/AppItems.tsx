@@ -3,8 +3,8 @@ import AppCard from "../AppCard";
 
 const AppItems = ({ item }: any) => {
   return (
-    <Link to={item.link} className="flex items-center p-2 rounded-md space-x-2  ">
-      <AppCard className="item-hover p-4 gap-2  ">
+    <Link to={item.link} className="flex items-center p-2 rounded-md   ">
+      <AppCard className="item-hover p-2 gap-2 ">
         <div className="flex justify-center items-center">
           <img
             src={item.image}

@@ -1,4 +1,4 @@
-import { createGlobalStyle } from "styled-components";
+import styled, { createGlobalStyle } from "styled-components";
 import { rgba, darken } from "polished";
 
 export const GlobalStyles = createGlobalStyle`
@@ -540,6 +540,13 @@ export const GlobalStyles = createGlobalStyle`
     background: ${({ theme }) => theme.palette.background.paper} !important;
      color: ${({ theme }: { theme: any }) => theme.palette.text.primary} !important;
   }
+      .appHeader-icondropdown > ul {
+    width: 330px ;
+    display: flex ;
+    flex-wrap: wrap ;
+    justify-content: space-around ;
+  }
+
 
   .ant-input::placeholder {
     color: ${({ theme }: { theme: any }) =>
@@ -811,3 +818,4 @@ export const GlobalStyles = createGlobalStyle`
   }
 
 `;
+
