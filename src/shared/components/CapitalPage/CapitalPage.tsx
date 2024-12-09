@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Buttons from "../Button";
-import { FourthModel, ThirdModel } from "../Modal/ModelSize";
+import { ThirdModel } from "../Modal/ModelSize";
 import AddCapitalForm from "./AddCapitalForm";
 import AddInvestmentSectorForm from "./AddInvestmentSectorForm";
 import DataTables from "./Tables";
@@ -29,13 +29,13 @@ const CapitalPage: React.FC = () => {
     { title: "Capital Type", dataIndex: "capitalType", key: "capitalType" },
     { title: "Source", dataIndex: "source", key: "source" },
     { title: "Amount", dataIndex: "amount", key: "amount" },
-    { title: "Remarks", dataIndex: "remarks", key: "remarks" },
     {
       title: "Interest Rate",
       dataIndex: "hasInterestRate",
       key: "hasInterestRate",
       render: (hasInterestRate: boolean) => (hasInterestRate ? "Yes" : "No"),
     },
+    { title: "Remarks", dataIndex: "remarks", key: "remarks" },
   ];
 
   const columnsForInvestmentSector = [
@@ -74,7 +74,6 @@ const CapitalPage: React.FC = () => {
             variant=""
             htmlType="submit"
             onClick={() => handleButtonClick("capital")}
-            className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
           />
           {capitalData.length > 0 && (
             <div className="mt-4">
@@ -94,7 +93,7 @@ const CapitalPage: React.FC = () => {
             Plan your investments by sector
           </div>
           <Buttons
-            color="success"
+            color="primary"
             label="Add Investment"
             icon={<FaPlus className="mr-2" />}
             variant=""

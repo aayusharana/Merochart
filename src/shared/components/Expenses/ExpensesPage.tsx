@@ -1,5 +1,5 @@
 import AppCard from '@crema/components/AppCard';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FourthModel } from '../Modal/ModelSize';
 import Buttons from '../Button';
 import { FaPlus } from 'react-icons/fa';
@@ -10,18 +10,25 @@ const ExpensesPage = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [expensesData, setExpensesData] = useState([]);
 
-  // Handle saving new expenses
+ 
   const handleSaveExpenses = (formData) => {
     console.log('Saved Expenses:', formData);
 
-    // Update state with new expense
     setExpensesData((prevData) => [...prevData, formData]);
 
-    // Close the modal
+  
     setIsThirdModelOpen(false);
   };
 
   const hasExpenses = expensesData.length > 0;
+  useEffect(() => {
+    {
+    document.body.style.overflow = 'auto';
+  }
+  return () => {
+    document.body.style.overflow = 'auto';
+  };
+}, [isThirdModelOpen]);
 
   return (
     <div>
@@ -29,8 +36,8 @@ const ExpensesPage = () => {
       <AppCard
         className="flex justify-center my-2 transition-all duration-300 ease-in-out"
         style={{
-          height: hasExpenses ? 'auto' : '350px',
-          overflowY: 'auto',
+          height: expensesData.length > 0? 'auto' : '350px',
+        
         }}
       >
         <div className="flex flex-col items-center justify-center p-6 h-full">
@@ -43,13 +50,13 @@ const ExpensesPage = () => {
           </div>
           <div className={hasExpenses ? 'self-end mb-6' : ''}>
             <Buttons
-              color="success"
+              color="primary"
               label="Add Expenses"
               icon={<FaPlus className="" />}
               variant=""
               htmlType="button"
               onClick={() => setIsThirdModelOpen(true)}
-              className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
+             
             />
           </div>
 

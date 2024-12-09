@@ -9,6 +9,7 @@ interface ModalProps {
 }
 
  export const FirstModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="medium">
@@ -21,6 +22,7 @@ interface ModalProps {
 };
 
 export const SecondModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="small">
@@ -32,6 +34,7 @@ export const SecondModel: React.FC<ModalProps> = ({ isOpen, onClose, children })
 };
 
 export const ThirdModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="large">
@@ -43,6 +46,7 @@ export const ThirdModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) 
 };
 
 export const FourthModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+
   return isOpen ? (
     <StyledOverlay>
       <StyledModal size="extra-large">

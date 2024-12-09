@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Form, Input, Select } from "antd";
-import {FaBuilding, FaMoneyBillWave} from "react-icons/fa";
 import Buttons from "../Button";
 import { MdDone } from "react-icons/md";
 
@@ -101,7 +100,7 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
 
         <div className="flex justify-end items-center">
           <Buttons
-          color="success"
+          color="primary"
           label="Add"
           variant=""
           htmlType="submit"

@@ -162,6 +162,13 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/Form",
       },
+      {
+        id: "ReusableInputs",
+        title: "ReusableInputs",
+        messageId: "sidebar.app.dashboard.ReusableInputs",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/ReusableInputs",
+      },
       
     ],
   }, 

@@ -178,7 +178,7 @@ const handleDateChange = (date:any) => {
         onFinish={handleSubmit}
         
       >
-        <div className="grid grid-cols-2 gap-6 h-[400px] overflow-y-scroll scrollbar-none">
+        <div className="grid grid-cols-2 gap-6 mb-[2px]">
           <Form.Item
             style={{ height: "35px", }}
             name="expensesTitle"
@@ -388,7 +388,7 @@ const handleDateChange = (date:any) => {
         </div>
         <div className="flex justify-end bottom-0">
             <Buttons
-              color="success"
+              color="primary"
               label="Add"
               variant=''
               icon={< MdDone size={15}/>}

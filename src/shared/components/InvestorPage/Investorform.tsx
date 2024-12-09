@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Input, Select, Checkbox, Form } from "antd";
+import { Input, Checkbox, Form, Select } from "antd";
 import Buttons from "../Button";
 import { MdDone } from "react-icons/md";
 interface InvestorFormProps {
@@ -57,15 +57,10 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           Add Investor
         </h2>
       </div>
-      <Form
-        layout="vertical"
-        onFinish={handleSubmit}
-        initialValues={formData}
-        
-      >
+      <Form layout="vertical" onFinish={handleSubmit} initialValues={formData}>
         <div className="grid grid-cols-2 gap-6">
           <Form.Item
-            style={{ height: "35px", }}
+            style={{ height: "35px" }}
             label="First Name"
             name="firstName"
             rules={[
@@ -73,7 +68,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             ]}
           >
             <Input
-              style={{ height: "35px", }}
+              style={{ height: "35px" }}
               onChange={(e) =>
                 setFormData({ ...formData, firstName: e.target.value })
               }
@@ -81,7 +76,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
-            style={{ height: "35px", }}
+            style={{ height: "35px" }}
             label="Last Name"
             name="lastName"
             rules={[
@@ -97,7 +92,6 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
-          
             label="Investor Type"
             name="investorType"
             rules={[
@@ -114,6 +108,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
               <Option value="institutional">Institutional</Option>
             </Select>
           </Form.Item>
+
           <Form.Item label="Remark" name="remark">
             <Input
               style={{ height: "35px" }}
@@ -127,7 +122,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         </Form.Item>
         <div className="flex justify-end items-center">
           <Buttons
-          className=""
+            className=""
             color="success"
             label="Add"
             variant=""
