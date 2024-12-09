@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import Buttons from '../../../../shared/components/Button';
 import { ThirdModel } from '../../../../shared/components/Modal/ModelSize';
-import { FaPlus, FaPlusCircle } from 'react-icons/fa';
-import TitleWithButtons from '../../../../shared/components/TitleWithButtons';
+import { FaPlus} from 'react-icons/fa';
 import InvestorForm from '../../../../shared/components/InvestorPage/Investorform';
 import Investortable from '../../../../shared/components/InvestorPage/Investortable';
-import AppCard from '@crema/components/AppCard';
+
 
 interface NewInvestor {
     firstName: string;
