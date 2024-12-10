@@ -79,13 +79,13 @@
 
 
 import React, { useState } from "react";
-import EnglishDatePicker from "../EnglishDatePicker";
-import NepaliDatePicker from "../NepaliDatePicker";
+import EnglishDatePicker from "../EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "../NepaliDatePicker/NepaliDatePicker";
 import NepaliDate from "nepali-date-converter";
 import { convertToEnglishNumerals, zeroPad, formatDate } from "../../../../src/utils/dateConversion";
 import styled from "styled-components";
 
-const CalendarContainer = styled.div<{ gap?: string; padding?: string }>`
+const CalendarContainer = styled.div<{ gap?: string; padding?: string;  }>`
   display: flex;
   gap: ${(props) => props.gap || "1rem"};
   padding: ${(props) => props.padding || "0"};

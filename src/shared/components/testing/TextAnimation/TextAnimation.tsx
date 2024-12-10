@@ -1,6 +1,6 @@
-import EnglishDatePicker from "@components/EnglishDatePicker";
-import NepaliDatePicker from "@components/NepaliDatePicker";
-import CalendarPicker from "@components/CalendarPicker";
+import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
+import CalendarPicker from "@components/CalendarPicker/CalendarPicker";
 import NepaliCalendar from "../Calender";
 
 
@@ -22,7 +22,7 @@ const TextAnimation = () => {
   return (
     <>
       <h1>Dynamic Calendar </h1>
-      {/* single date piucker matrai use garnu pare ma , yo calender use gara  */}
+      {/* single date picker matrai use garnu pare ma , yo calender use gara  */}
       <div className="flex flex-col ">
         <h1 className="text-2xl font-bold mb-6 text-gray-800">Single Calendar Picker</h1>
         <div className="flex flex-col rounded-lg">
