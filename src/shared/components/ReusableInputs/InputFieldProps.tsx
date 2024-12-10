@@ -1,11 +1,13 @@
 import React from "react";
 import { Form, Input } from "antd";
+import { validationRules } from "./ValidationRules";
+
 
 type InputFieldProps = {
   label: string;
   name: string;
   required?: boolean;
-  type?: "text" | "textarea" | "number";
+  type?: "text" | "textarea" | "number"|"password";
   placeholder?: string;
   onChange: (value: string | number) => void;
   rules?: Array<any>;
@@ -27,9 +29,7 @@ const InputField: React.FC<InputFieldProps> = ({
     </span>
   );
 
-  const baseRules = required
-    ? [{ required: true, message: `Please enter ${label.toLowerCase()}!` }]
-    : [];
+  const baseRules = required ? [validationRules.required(label)] : [];
 
   return (
     <Form.Item

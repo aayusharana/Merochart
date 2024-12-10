@@ -3,8 +3,9 @@ import { Input, Select, Modal, Form, Checkbox, DatePicker } from "antd";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 import dayjs from "dayjs";
 import { MdDone } from "react-icons/md";
-import Buttons from "../../../../shared/components/Button";
 import InputField from "../../../../shared/components/ReusableInputs/InputFieldProps";
+import Buttons from "../../../../shared/components/Button";
+
 
 interface expensesFormProps {
   expensesTitle: string;
@@ -366,15 +367,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             />
           </Form.Item>
 
-          <InputField
-            label="Remark"
-            name="remark"
-            type="textarea"
-            placeholder="Enter Remarks"
-            style={{ height: "auto" }}
-            onChange={(value) => handleInputChange("remark", value)}
-          />
-
           <Form.Item
             style={{ height: "35px" }}
             name="dateRemainderAD"
@@ -448,11 +440,21 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               label="Interest Rate (%)"
               name="interestRate"
               type="number"
-              onChange={(value) => handleInputChange("interestRate", value)}
               placeholder="Select Interest Rate"
+              onChange={(value) => handleInputChange("interestRate", value)}
+              
             />
           )}
         </div>
+        
+        <InputField
+            label="Remark"
+            name="remark"
+            type="textarea"
+            placeholder="Enter Remarks"
+            onChange={(value) => handleInputChange("remark", value)}
+          />
+
         <div className="flex justify-end bottom-0">
           <Buttons
             color="primary"

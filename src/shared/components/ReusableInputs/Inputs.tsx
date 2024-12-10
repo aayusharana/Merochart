@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Form, Button } from "antd";
 import InputField from "./InputFieldProps";
+import { validationRules } from "./ValidationRules";
 
 const Inputs: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -19,13 +20,12 @@ const Inputs: React.FC = () => {
       layout="vertical"
       requiredMark={false}
       onFinish={() => console.log("Form Submitted: ", formData)}
-      
     >
       <div className="grid grid-cols-2 gap-x-6">
+      
         <InputField
           label="First Name"
           name="firstName"
-          type="text"
           required
           placeholder="Enter First Name"
           onChange={(value) => handleInputChange("firstName", value)}
@@ -34,18 +34,9 @@ const Inputs: React.FC = () => {
         <InputField
           label="Last Name"
           name="lastName"
-          type="text"
           required
           placeholder="Enter Last Name"
           onChange={(value) => handleInputChange("lastName", value)}
-        />
-
-        <InputField
-          label="Remark"
-          name="remark"
-          type="textarea"
-          placeholder="Enter Remarks"
-          onChange={(value) => handleInputChange("remark", value)}
         />
 
         <InputField
@@ -54,15 +45,43 @@ const Inputs: React.FC = () => {
           type="number"
           required
           placeholder="Enter Number"
-          rules={[{ type: "number", min: 0, message: "Must be a valid number!" }]}
           onChange={(value) => handleInputChange("age", value)}
+        />
+        <InputField
+          label="Phone Number"
+          name="phoneNumber"
+          type="number"
+          required
+          placeholder="Enter Phone Number"
+          rules={[validationRules.phoneNumber]}
+          onChange={(value) => handleInputChange("phoneNumber", value)}
+        />
+        <InputField
+          label="Password"
+          name="password"
+          type="password"
+          required
+          placeholder="Enter Password"
+          rules={[validationRules.password]}
+          onChange={(value) => handleInputChange("password", value)}
+        />
+        <InputField
+          label="Remark"
+          name="remark"
+          type="textarea"
+          placeholder="Enter Remarks"
+          onChange={(value) => handleInputChange("remark", value)}
         />
       </div>
 
       <Button
         type="primary"
         htmlType="submit"
-        style={{ marginTop: "16px", backgroundColor: "#007acc", border: "none" }}
+        style={{
+          marginTop: "16px",
+          backgroundColor: "#007acc",
+          border: "none",
+        }}
       >
         Submit
       </Button>
