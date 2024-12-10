@@ -23,7 +23,7 @@ const Investor = React.lazy(() => import('../../../modules/dashboards/Investor')
 const Capital = React.lazy(() => import('../../../modules/dashboards/Capital'));
 const Expenses = React.lazy(() => import('../../../modules/dashboards/Expenses'));
 const ExpensesReminder = React.lazy(() => import('../../../modules/dashboards/ExpensesReminder'));
-const Inputs = React.lazy(() => import('../../../modules/dashboards/ReusableInputs/Inputs'));
+const Inputs = React.lazy(() => import('../../../shared/components/ReusableInputs/Inputs'));
 
 export const dashboardConfig = [
   {

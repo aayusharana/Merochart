@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Input, Select, Checkbox, Form } from "antd";
-import Buttons from "../Button";
+import Buttons from "../../../../shared/components/Button";
 import { MdDone } from "react-icons/md";
 interface AddCapitalFormProps {
   onSubmit: (data: FormData) => void;

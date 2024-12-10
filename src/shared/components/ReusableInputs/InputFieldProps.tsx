@@ -23,7 +23,7 @@ const InputField: React.FC<InputFieldProps> = ({
   const displayLabel = (
     <span className="text-black font-semibold">
       {label}
-      {required && <span className="text-red-500"> *</span>}
+      {required && <span className="text-red-500">*</span>}
     </span>
   );
 

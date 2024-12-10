@@ -1,11 +1,12 @@
 import styled, { css } from 'styled-components';
 
-export const StyledModalFooter = styled.div`
+export const StyledModalHeader = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 20px;
 `;
+
 
 export const StyledOverlay = styled.div`
   position: fixed; /* Keeps the overlay fixed */
@@ -83,3 +84,10 @@ export const StyledModal = styled.div<{ size: string }>`
     }
   }
 `;
+export const StyledModalFooter = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+`;
+

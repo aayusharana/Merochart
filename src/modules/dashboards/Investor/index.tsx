@@ -1,5 +1,5 @@
 import React from 'react'
-import InvestorPage from '../../../shared/components/InvestorPage/InvestorPage'
+import InvestorPage from './InvestorPage/InvestorPage'
 const Investor: React.FC = () => {
   return (
     <>

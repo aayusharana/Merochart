@@ -3,8 +3,8 @@ import { Input, Select, Modal, Form, Checkbox, DatePicker } from "antd";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 import dayjs from "dayjs";
 import { MdDone } from "react-icons/md";
-import Buttons from "../Button";
-import InputField from "../../../modules/dashboards/ReusableInputs/InputFieldProps";
+import Buttons from "../../../../shared/components/Button";
+import InputField from "../../../../shared/components/ReusableInputs/InputFieldProps";
 
 interface expensesFormProps {
   expensesTitle: string;
@@ -193,7 +193,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             onChange={(value) => handleInputChange("expensesTitle", value)}
          
           />
-
           <Form.Item
             style={{ height: "35px" }}
             name="expensesAccount"
@@ -267,6 +266,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             placeholder="Enter expenses Amount"
            
           />
+          
 
           {/* <Form.Item
             name="dateReceivedAD"

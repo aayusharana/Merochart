@@ -1,7 +1,7 @@
 import AppCard from "@crema/components/AppCard";
-import Buttons from "../Button";
+import Buttons from "../../../../shared/components/Button";
 import { FaPlus } from "react-icons/fa";
-import { FourthModel } from "../Modal/ModelSize";
+import { FourthModel } from "../../../../shared/components/Modal/ModelSize";
 import { useEffect, useState } from "react";
 import ReminderTable from "./ReminderTable";
 import ReminderForm from "./ReminderForm";
@@ -102,7 +102,7 @@ const ExpensesReminderPage: React.FC = () => {
           height: reminderData.length > 0 ? "auto" : "350px",
         }}
       >
-        <div className="flex flex-col items-center justify-center p-6 h-full">
+        <div className="flex flex-col items-center justify-center p-6 h-[350px]">
           {reminderData.length === 0 && (
             <div className="text-center mb-3 text-xl text-black-700">
               Please Add Expenses Reminder to get started

@@ -1,7 +1,7 @@
 import AppCard from '@crema/components/AppCard';
 import { useEffect, useState } from 'react';
-import { FourthModel } from '../Modal/ModelSize';
-import Buttons from '../Button';
+import { FourthModel } from '../../../../shared/components/Modal/ModelSize';
+import Buttons from '../../../../shared/components/Button';
 import { FaPlus } from 'react-icons/fa';
 import ExpensesForm from './ExpensesForm';
 import ExpensesTable from './Table';
@@ -40,14 +40,12 @@ const ExpensesPage = () => {
         
         }}
       >
-        <div className="flex flex-col items-center justify-center p-6 h-full">
-          <div
-            className={`${
-              expensesData.length > 0 ? 'self-end mb-4' : 'text-center mb-3'
-            } text-xl text-black-700`}
-          >
-         Please Add Expenses to get started
-          </div>
+        <div className="flex flex-col items-center justify-center p-6 h-[350px]">
+        {expensesData.length === 0 && (
+            <div className="text-center mb-3 text-xl text-black-700">
+              Please Add Expenses to get started
+            </div>
+          )}
           <div className={hasExpenses ? 'self-end mb-6' : ''}>
             <Buttons
               color="primary"

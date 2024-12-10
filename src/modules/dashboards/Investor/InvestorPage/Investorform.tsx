@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Input, Checkbox, Form, Select } from "antd";
-import Buttons from "../Button";
+import Buttons from "../../../../shared/components/Button";
 import { MdDone } from "react-icons/md";
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
@@ -122,8 +122,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         </Form.Item>
         <div className="flex justify-end items-center">
           <Buttons
-            className=""
-            color="success"
+            color="primary"
             label="Add"
             variant=""
             htmlType="submit"
