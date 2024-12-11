@@ -1,5 +1,7 @@
 import React from 'react'
-import ExpensesReminderPage from '../../../shared/components/ExpensesReminder/ExpensesReminderPage'
+import ExpensesReminderPage from './ExpensesReminder/ExpensesReminderPage'
+
+
 const ExpensesReminder:React.FC = () => {
   return (
     <>
