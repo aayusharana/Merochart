@@ -123,6 +123,15 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             icon={<MdDone size={15} />}
           />
         </div>
+        {/* <div className="flex justify-end items-center">
+          <Buttons
+            color="primary"
+            label="Add"
+            variant=""
+            htmlType="submit"
+            icon={<MdDone size={15} />}
+          />
+        </div> */}
       </Form>
     </div>
   );
