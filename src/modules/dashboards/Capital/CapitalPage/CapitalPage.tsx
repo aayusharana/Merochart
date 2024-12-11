@@ -50,6 +50,7 @@ const CapitalPage: React.FC = () => {
       dataIndex: "interestPercentage",
       key: "interestPercentage",
     },
+    
   ];
 
   const handleButtonClick = (modalType: "capital" | "investmentSector") => {
