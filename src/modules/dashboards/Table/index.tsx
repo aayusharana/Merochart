@@ -212,6 +212,12 @@ const TablePage = () => {
       <div className="">
         <ModalView open={false} cancelFn={() => { }} />
       </div>
+      <div className=" text-green-700 font-bold text-2xl">ayusha Rana...
+
+        <div className="">
+          
+        </div>
+      </div>
     </>
   )
 }

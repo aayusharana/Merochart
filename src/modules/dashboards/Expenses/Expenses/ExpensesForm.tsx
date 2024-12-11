@@ -71,6 +71,7 @@ const handleDateChange = (date:any) => {
     setexpensesData((prevData) => ({
       ...prevData,
       [name]: value,
+      
     }));
   };
 

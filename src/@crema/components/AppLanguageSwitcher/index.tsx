@@ -67,3 +67,4 @@ const AppLanguageSwitcher: React.FC<AppLanguageSwitcherProps> = () => {
 };
 
 export default AppLanguageSwitcher;
+

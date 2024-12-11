@@ -5,6 +5,7 @@ import { FaEye } from 'react-icons/fa';
 import DataTable from './DataTable';
 import { Rules } from './Rules';
 import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
+import Selects from '../../../../shared/components/SelectField';
 
 // Define the type for the data
 interface DataSource {
@@ -53,6 +54,16 @@ const FormBrokerSMSForm = () => {
             total_amount: 6000,
         },
     ]);
+    const [shareholder, setShareholder] = useState([
+        { value: '1', label: 'Shareholder A' },
+        { value: '2', label: 'Shareholder B' },
+    ])
+
+    const handleAddNewOption = (newOption: any) => {
+        setShareholder((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+
+    }
 
     const handleSelectChange = (value: string) => {
         setFormData((prev) => ({ ...prev, shareholder: value }));
@@ -103,29 +114,32 @@ const FormBrokerSMSForm = () => {
             >
                 <div className="flex flex-col w-full">
                     <Form.Item
-                       className='h-[70px]'
+                        name='shareholder'
+                        label='Shareholder'
+                        className='h-[70px]'
                         rules={Rules.shareholder}>
-                        <SelectWithCustomInput
+                        <Selects
+                            label='Shareholder'
+                            placeholder='select shareholder'
                             value={formData.shareholder}
-                            onChange={handleShareholderChange}
-                            options={["Sunita Shrestha", "John Doe"]}
-                            placeholder="Select or input a shareholder"
-                            name="shareholder"
-                            rules={Rules.shareholder}
+                            onChange={value => handleShareholderChange(value)}
+                            options={shareholder}
+                            onAddNewOption={handleAddNewOption}
+                            showSearch={true}
                         />
                     </Form.Item>
-                       
+
                     <Form.Item
-                    className='h-[120px]'
-                    name="message"
-                    label="Message"
+                        className='h-[120px]'
+                        name="message"
+                        label="Message"
                     >
-                    <Input.TextArea
-                    placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
-                    rows={4}
-                    onChange={handleInputChange}
-                    value={formData.message}
-                />
+                        <Input.TextArea
+                            placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
+                            rows={4}
+                            onChange={handleInputChange}
+                            value={formData.message}
+                        />
                     </Form.Item>
 
                 </div>
@@ -142,27 +156,27 @@ const FormBrokerSMSForm = () => {
             </div>
 
             {
-    isTableVisible && (
-        <div className="mt-2 w-full px-2 h-[100px] overflow-y-scroll scrollbar-none">
-            <DataTable
-               scroll={{ y: 400 }}
-                dataSource={dataSource}
-                onEdit={handleInputEdit}
-                onDelete={handleDeleteRow}
-                onSave={handleSaveData}
-            />
+                isTableVisible && (
+                    <div className="mt-2 w-full px-2 h-[100px] overflow-y-scroll scrollbar-none">
+                        <DataTable
+                            scroll={{ y: 400 }}
+                            dataSource={dataSource}
+                            onEdit={handleInputEdit}
+                            onDelete={handleDeleteRow}
+                            onSave={handleSaveData}
+                        />
+                    </div>
+                )
+            }
         </div>
-    )
-}
-        </div>
-
-            
-                
-            
-           
 
 
-       
+
+
+
+
+
+
     );
 };
 

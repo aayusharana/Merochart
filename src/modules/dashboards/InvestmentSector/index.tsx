@@ -28,23 +28,22 @@ const InvestmentSector = () => {
             <div className="flex flex-col w-full">
              
               <InvestmentSectorCard />
-              <div className="flex flex-row">
-
-                <Col xs={20} lg={12} >
+              
+                {/* <Col xs={20} lg={12} >
                 <AppCard  className="flex justify-center h-[500px]">
                 <Investor />
               </AppCard>
                 </Col>
-            
+             */}
              
-                <Col xs={20} lg={12} >
+              
               <AppCard className=" flex justify-center h-[500px]">
                 <Transaction />
               </AppCard>
-              </Col>
+            
 
             </div>
-            </div>
+           
           </AppRowContainer>
         </AppAnimate>
       )}

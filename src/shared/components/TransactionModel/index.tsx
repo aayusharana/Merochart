@@ -1,47 +1,4 @@
-// import React from 'react';
-// import Buttons from '../Button';
-// import { RxCross2 } from "react-icons/rx";
 
-// interface ModalProps {
-//   isOpen: boolean;
-//   onClose: () => void;
-//   children: React.ReactNode;
- 
-// }
-
-// const TransactionModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
-//   return isOpen ? (
-//     <div className="fixed top-0 left-0 w-screen h-screen bg-black bg-opacity-70 flex justify-center items-center z-[999] animate-fadeIn">
-//       <div className="relative rounded-lg p-6 ml-[180px] mt-[100px] shadow-lg w-3/4 h-[600px] bg-white flex flex-col ">
-//         <Buttons 
-//         type="link"
-//           icon={<RxCross2 />}
-//           onClick={onClose} 
-//           className="absolute top-2.5 right-2.5 bg-transparent border-none text-xl cursor-pointer"
-//         />
-        
-//         {children}
-
-//         {/* <div className="flex flex-row space-x-4 mt-4 justify-end">
-//           <Buttons
-//             color="success"
-//             label="Add"
-//             variant=""
-//             onClick={() => onSubmit("Add")} // Pass the desired tabName argument here
-//           />
-//           <Buttons
-//             color="danger"
-//             label="Cancel"
-//             variant=""
-//             onClick={onCancel}
-//           />
-//         </div> */}
-//       </div>
-//     </div>
-//   ) : null;
-// };
-
-// export default TransactionModel;
 
 
 import React from 'react';
@@ -49,27 +6,40 @@ import Buttons from '../Button';
 import { RxCross2 } from "react-icons/rx";
 
 interface ModalProps {
+  title: string;
+  subTitle?: string;
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
 }
 
-const TransactionModel: React.FC<ModalProps> = ({  isOpen, onClose, children }) => {
+const TransactionModel: React.FC<ModalProps> = ({ title, subTitle, isOpen, onClose, children }) => {
   return isOpen ? (
-    <div className="fixed right-0 bottom-0 w-screen h-screen bg-opacity-70 bg-black backdrop-blur-sm flex justify-center items-center">
-      <div className="relative rounded-lg shadow-lg bg-white flex flex-col justify-center items-center">
+    <div className="fixed right-0 bottom-0 top-0 w-screen h-screen bg-opacity-70 bg-black backdrop-blur-sm flex justify-center items-center z-1000">
+      <div className='w-[900px] bg-white rounded-lg p-6 shadow-lg flex flex-col h-auto'>
+        <div className='m-[10px]'>
+        <div className="flex flex-row justify-between align-center">
+        <div className='flex flex-col gap-2 w-full'>
+          <h3 className='text-xl font-bold'>{title}</h3>
+        <p>{subTitle}</p>
+        </div>
+        
         <Buttons 
           type="link"
           icon={<RxCross2 />}
           onClick={onClose} 
-          className="absolute top-2.5 right-2.5 bg-transparent border-none text-xl cursor-pointer"
         />
-      <div>
-      {children}
-      </div>
+        </div>
        
+        {children}
+        
+     
+        </div>
+      
       </div>
-    </div>
+      
+      </div>
+   
   ) : null;
 };
 

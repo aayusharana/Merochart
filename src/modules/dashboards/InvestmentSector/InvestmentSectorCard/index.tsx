@@ -1,60 +1,66 @@
 import Buttons from '../../../../shared/components/Button';
 import { useState } from 'react';
 import Heading from '../../../../shared/components/Heading';
+import Investor from '../Investor';
+import Selects from '../../../../shared/components/SelectField';
 
 const InvestmentSectorCard = () => {
     const [data, setData] = useState<{ currentInvestmentSectors: string }>({
         currentInvestmentSectors: '',
     });
 
+    const [currentInvestmentSectors, setCurrentInvestmentSectors] = useState([
+        { label: 'Hedge Funds', value: 'Hedge Funds' },
+        { label: 'Crowdfunding Investments', value: 'Crowdfunding Investments' },
+        { label: 'Private Equity', value: 'Private Equity' },
+        { label: 'Venture Capital', value: 'Venture Capital' },
+        { label: 'Real Estate Investments', value: 'Real Estate Investments' },
+    ]);
+
     const [submittedData, setSubmittedData] = useState<string[]>([]);
 
-    // Handle select change
-    const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        setData({
-            currentInvestmentSectors: e.target.value, // Store the selected value
-        });
+    // Handle select change for Ant Design Select
+    const handleSelectChange: (value: string) => void = (value) => {
+        setData({ currentInvestmentSectors: value });
     };
 
     // Handle form submission
-    // const handleSubmit = () => {
-    //     if (data.currentInvestmentSectors) {
-    //         setSubmittedData((prev) => [...prev, data.currentInvestmentSectors]);
-    //         setData({ currentInvestmentSectors: '' }); // Clear the select input
-    //     }
-    // };
+    const handleSubmit = () => {
+        if (data.currentInvestmentSectors) {
+            setSubmittedData((prev) => [...prev, data.currentInvestmentSectors]);
+            setData({ currentInvestmentSectors: '' }); // Clear the select input
+        }
+        console.log("data:",submittedData)
+    };
 
     return (
-        <>
-            <div>
-                <Heading title="Investment Sector">
-                    <div className="flex flex-col space-y-2">
-                        <h4 className=" font-bold text-[18px]">Current Investment Sector</h4>
-                        <select
-                            value={data.currentInvestmentSectors}
-                            onChange={handleSelectChange}
-                            className="p-1 border border-gray-300 rounded"
-                        >
-                            <option value="">Select Type</option>
-                            <option value="IPO">IPO (Initial Public Offering)</option>
-                            <option value="Mutual Funds and ETFs">Mutual Funds and ETFs</option>
-                            <option value="Private Equity and Venture Capital">Private Equity and Venture Capital</option>
-                            <option value="Bonds and Fixed Income">Bonds and Fixed Income</option>
-                            <option value="Real Estate Investment Trusts (REITs)">
-                                Real Estate Investment Trusts (REITs)
-                            </option>
-                            <option value="Cryptocurrency and Blockchain Investments">
-                                Cryptocurrency and Blockchain Investments
-                            </option>
-                            <option value="Hedge Funds">Hedge Funds</option>
-                            <option value="Crowdfunding Investments">Crowdfunding Investments</option>
-                        </select>
-                        {/* <div className="text-end">
-                            <Buttons color="success" label="Submit" onClick={handleSubmit} />
-                        </div> */}
-                    </div>
-                </Heading>
-            </div>
+        <div>
+            <Heading title="Investment Sector">
+                <div className="flex flex-col space-y-2">
+                    <h4 className=" font-bold text-[16px]">Current Investment Sector</h4>
+                    {/* Use Ant Design Select instead of native select */}
+                    <Selects
+                        label="Current Investment Sectors"
+                        placeholder="Select Current Investment Sectors"
+                        value={data.currentInvestmentSectors}
+                        onChange={handleSelectChange}
+                        options={currentInvestmentSectors}
+                        showSearch
+                       
+                    />
+                     <Investor />
+
+                    {/* <div className="text-end">
+                        <Buttons color="success" label="Submit" onClick={handleSubmit} />
+                    </div> */}
+                </div>
+            </Heading>
+        </div>
+    );
+};
+
+export default InvestmentSectorCard;
+
 
             {/* Submitted Data Table */}
             {/* <div className="flex flex-col mt-6">
@@ -76,8 +82,4 @@ const InvestmentSectorCard = () => {
                     </tbody>
                 </table>
             </div> */}
-        </>
-    );
-};
-
-export default InvestmentSectorCard;
+       

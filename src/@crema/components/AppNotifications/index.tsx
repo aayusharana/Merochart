@@ -53,6 +53,8 @@ const AppNotifications = () => {
         overlayClassName="header-notify-messages"
         getPopupContainer={(triggerNode) => triggerNode}
         trigger={["click"]}
+        overlayStyle={{ zIndex: 1052 }}
+        
       >
         <StyledNotifyLink onClick={(e) => e.preventDefault()}>
           <StyledNotifyIcon>
