@@ -40,7 +40,7 @@ const InvestorPage: React.FC = () => {
       className="flex justify-center my-2 transition-all duration-300 ease-in-out"
       style={{
         height: investorData.length > 0 ? "auto" : "350px",
-        overflowY: "auto",
+   
       }}
     >
       <div className="flex flex-col items-center justify-center p-6 h-[350px]">

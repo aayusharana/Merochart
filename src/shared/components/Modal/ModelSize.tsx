@@ -42,6 +42,8 @@ export const ThirdModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) 
         <button className="close-button" onClick={onClose}>{<RxCross2/>}</button>
         {children}
       </StyledModal>
+      <StyledModalHeader></StyledModalHeader>
+      <StyledModalFooter></StyledModalFooter>
     </StyledOverlay>
   ) : null;
 };
