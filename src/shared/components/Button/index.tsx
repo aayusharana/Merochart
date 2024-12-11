@@ -27,6 +27,7 @@ const Buttons = (props: buttonProps) => {
   const {
     label,
     onClick,
+    type = "",
     htmlType = "button",
     color = "default",
     className,
@@ -38,8 +39,9 @@ const Buttons = (props: buttonProps) => {
       onClick={onClick}
       htmlType={htmlType}
       className={className}
+      type={type}
       color={color}
-      {...restProps}
+       {...restProps}
     >
       {label}
     </StyledButton>

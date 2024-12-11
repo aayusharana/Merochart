@@ -23,7 +23,7 @@ const TableCompo = <T extends object>({
   pagination = false, 
   hoverColor = false, 
   expandableContent,
-  size = "small",
+size = "small",
   tableColor,
   customEmptyText = "No Data",
 }: ReusableTableProps<T>) => {

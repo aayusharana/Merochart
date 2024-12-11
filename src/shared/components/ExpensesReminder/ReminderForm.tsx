@@ -88,6 +88,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     setexpensesRemainderData((prevData) => ({
       ...prevData,
       [name]: value,
+      
     }));
   };
 
