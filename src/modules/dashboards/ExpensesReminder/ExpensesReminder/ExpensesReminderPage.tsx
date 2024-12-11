@@ -1,12 +1,10 @@
 import AppCard from "@crema/components/AppCard";
-
 import { FaPlus } from "react-icons/fa";
-
 import { useEffect, useState } from "react";
 import ReminderTable from "./ReminderTable";
 import ReminderForm from "./ReminderForm";
-import Buttons from "../../../../shared/components/Button";
-import { FourthModel } from "../../../../shared/components/Modal/ModelSize";
+import Buttons from "@components/Button";
+import { FourthModel } from "@components/Modal/ModelSize";
 
 interface expensesFormProps {
   expensesTitle: string;

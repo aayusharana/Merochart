@@ -1,7 +1,7 @@
 import AppCard from '@crema/components/AppCard';
 import { useEffect, useState } from 'react';
-import { FourthModel } from '../../../../shared/components/Modal/ModelSize';
-import Buttons from '../../../../shared/components/Button';
+import { FourthModel } from '@components/Modal/ModelSize';
+import Buttons from '@components/Button';
 import { FaPlus } from 'react-icons/fa';
 import ExpensesForm from './ExpensesForm';
 import ExpensesTable from './Table';

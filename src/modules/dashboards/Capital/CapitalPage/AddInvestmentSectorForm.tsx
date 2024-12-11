@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Form, Input, Select } from "antd";
-import Buttons from "../../../../shared/components/Button";
+import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
 
 const { Option } = Select;

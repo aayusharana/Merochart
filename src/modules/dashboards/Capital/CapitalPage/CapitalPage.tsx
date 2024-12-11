@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Buttons from "../../../../shared/components/Button";
-import { ThirdModel } from "../../../../shared/components/Modal/ModelSize";
+import Buttons from "@components/Button";
+import { ThirdModel } from "@components/Modal/ModelSize";
 import AddCapitalForm from "./AddCapitalForm";
 import AddInvestmentSectorForm from "./AddInvestmentSectorForm";
 import DataTables from "./Tables";

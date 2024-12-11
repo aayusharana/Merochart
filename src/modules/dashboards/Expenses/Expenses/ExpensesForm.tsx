@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Input, Select, Modal, Form, DatePicker} from 'antd';
-import Buttons from '../../../../shared/components/Button';
+import Buttons from '@components/Button';
 import { MdDone } from 'react-icons/md';
 import dayjs from 'dayjs';
 

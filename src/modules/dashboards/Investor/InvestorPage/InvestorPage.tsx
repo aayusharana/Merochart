@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Buttons from "../../../../shared/components/Button";
-import { ThirdModel } from "../../../../shared/components/Modal/ModelSize";
+import Buttons from "@components/Button";
+import { ThirdModel } from "@components/Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import Investortable from "./Investortable";
 import { FaPlus } from "react-icons/fa";
