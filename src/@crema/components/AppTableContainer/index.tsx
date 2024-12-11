@@ -8,7 +8,6 @@ type AppTableContainerProps = {
   pagination?: false;
   hoverColor?: boolean;
   className?: string;
-
   [x: string]: any;
 };
 const AppTableContainer: React.FC<AppTableContainerProps> = ({
@@ -30,5 +29,4 @@ const AppTableContainer: React.FC<AppTableContainerProps> = ({
     />
   );
 };
-
 export default AppTableContainer;

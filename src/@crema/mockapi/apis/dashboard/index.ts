@@ -7,8 +7,12 @@ import metrics from '../../fakedb/dashboard/metrics';
 import widgets from '../../fakedb/dashboard/widgets';
 import healthCare from '../../fakedb/dashboard/healthCare';
 import academy from '../../fakedb/dashboard/academy';
+import financial from '@crema/mockapi/fakedb/dashboard/financial';
 
 // Define all mocks of dashboard
+
+mock.onGet('/dashboard/financial').reply(200, financial);
+
 mock.onGet('/dashboard/analytics').reply(200, analytics);
 
 mock.onGet('/dashboard/ecommerce').reply(200, ecommerce);

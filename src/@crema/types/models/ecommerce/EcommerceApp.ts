@@ -122,7 +122,7 @@ export type FilterDataType = {
   brand: number[];
   ideaFor: number[];
   discount: number[];
-  color: any[];
+  // color: any[];
   rating: number[];
 };
 
@@ -143,6 +143,19 @@ export type CustomersDataType = {
   balance: string;
   address: string;
   joinDate: string;
+  phoneNumber?: string; 
+  notes?: string;
+  
+};
+
+export type InvestortableDataType = {
+  id: number;
+  firstName: string;
+  lastName: string;
+  InvestorType: string;
+  Remarks: string;
+  
+  
 };
 
 export enum VIEW_TYPE {

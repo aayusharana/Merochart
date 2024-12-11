@@ -81,6 +81,52 @@ const crmData: CRMType = {
       },
     ],
   },
+  InvestmentData:[
+    {
+      series : 44 ,
+      labels: "Bank" 
+    },
+    {
+      series : 44 ,
+      labels: "Hydropower" 
+    },
+    {
+      series : 44 ,
+      labels: "Finance" 
+    },
+    {
+      series : 44 ,
+      labels: "Agriculture"
+    },
+    {
+      series : 44 ,
+      labels: "Microfinance" 
+    }
+  ],
+
+  MarketValueData:[
+    {
+      series : 44 ,
+      labels: "Nepse" 
+    },
+    {
+      series : 58 ,
+      labels: "Gold" 
+    },
+    {
+      series : 23 ,
+      labels: "Cripto" 
+    },
+    {
+      series : 33 ,
+      labels: "Oil"
+    },
+    {
+      series : 10 ,
+      labels: "silver"
+    }
+  ],
+
   stateData: [
     {
       id: 1,
@@ -119,6 +165,73 @@ const crmData: CRMType = {
       color: "#FF5252",
     },
   ],
+
+ 
+
+  PortfolioData: [
+    {
+      id: 1,
+      name: "Investment",
+      duration: "in 30 days",
+      value: " 2,00,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/user.svg",
+      color: "#0A8FDC",
+    },
+    {
+      id: 2,
+      name: "Market Value",
+      duration: "in 30 days",
+      value: "2759.3",
+      percentageChange: -4,
+      iconImg: "dashboard/deals_hand.svg",
+      color: "#F04F47",
+    },
+    {
+      id: 3,
+      name: "Net-worth",
+      duration: "in 30 days",
+      value: "50 Lakhs",
+      percentageChange: 7,
+      iconImg: "dashboard/campaign.svg",
+      color: "#11C15B",
+    },
+    {
+      id: 4,
+      name: "Daily Gain/Loss",
+      duration: " Today",
+      value: "Nrs. 40,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/wallet_yellow.svg",
+      color: "#FF5252",
+    },
+    {
+      id: 5,
+      name: "Realixed Gain/Loss",
+      duration: " Today",
+      value: "Nrs. 40,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/wallet_yellow.svg",
+      color: "#FF5252",
+    },
+    {
+      id: 6,
+      name: " Unrealised Gain/Loss",
+      duration: " Today",
+      value: "Nrs. 40,000",
+      percentageChange: 5.9,
+      iconImg: "dashboard/wallet_yellow.svg",
+      color: "#FF5252",
+    },
+  ],
+
+
+
+
+
+
+
+
   visitorPageView: [
     {
       name: "Jan",
@@ -961,7 +1074,7 @@ const crmData: CRMType = {
   ticketSupportData: [
     {
       id: 1,
-      name: "Angelina Jow.",
+      name: "Anil yadav",
       ticketId: "344553",
       created: "23 Jan, 2019",
       contact: "+435-372-2718",

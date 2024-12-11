@@ -27,13 +27,13 @@ export const StyledFlexWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px;
+  padding: 25px;
 `;
 
 export const StyledIconWrapper = styled.span`
-  margin-right: 12px;
-  height: 46px;
-  width: 46px;
+  margin-right: 10px;
+  height: 20px;
+  width: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -41,7 +41,7 @@ export const StyledIconWrapper = styled.span`
 `;
 
 export const StyledDurationWrapper = styled.div`
-  margin-top: 8px;
+  margin-top: 2px;
   color: ${({theme}) => theme.palette.text.secondary};
 
   span {

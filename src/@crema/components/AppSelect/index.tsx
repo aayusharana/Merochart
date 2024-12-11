@@ -4,7 +4,7 @@ import {StyledAppSelect, StyledOption} from './index.styled';
 type AppSelectProps = {
   menus: any[];
   onChange: (e: any) => void;
-  defaultValue: any;
+  defaultValue?: any;
   selectionKey?: string;
 };
 

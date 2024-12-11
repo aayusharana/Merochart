@@ -11,14 +11,15 @@ import {
   StyledToggleContainer,
   StyledTitleWrapper,
 } from "../index.styled";
-import { StateDataType } from "@crema/types/models/dashboards/CRM";
+import { PortfolioDataType } from "@crema/types/models/dashboards/CRM";
 
 type Props = {
-  data: StateDataType;
+  data: PortfolioDataType;
 };
+
 const StatsDirCard = ({ data }: Props) => {
   return (
-    <AppCard className="card-hover no-card-space">
+    <AppCard className="card-hover no-card-space "  >
       <StyledFlexWrapper>
         <StyledFlexContainer>
           <StyledIconWrapper
@@ -35,8 +36,12 @@ const StatsDirCard = ({ data }: Props) => {
           </StyledIconWrapper>
 
           <div style={{ marginRight: 8, overflow: "hidden" }}>
-            <Typography.Title level={5}>{data.value}</Typography.Title>
-            <StyledTitleWrapper>{data.name}</StyledTitleWrapper>
+            <Typography.Title level={5}>
+              {data.value}
+            </Typography.Title>
+            <StyledTitleWrapper>
+              {data.name}
+            </StyledTitleWrapper>
           </div>
         </StyledFlexContainer>
         <StyledToggleContainer>
@@ -66,7 +71,9 @@ const StatsDirCard = ({ data }: Props) => {
             </span>
           </StyledFlexSuccessContainer>
           <StyledDurationWrapper>
-            <span>{data.duration}</span>
+            <span>
+              {data.duration}
+            </span>
           </StyledDurationWrapper>
         </StyledToggleContainer>
       </StyledFlexWrapper>
