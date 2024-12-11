@@ -32,7 +32,6 @@ const IncomeDashboard: React.FC = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [deleteid, setDeleteid] = useState<number | null>(null);
   const [incomeData, setIncomeData] = useState<any[]>([]);
-
   const [formValues, setFormValues] = useState<FormValues>({
     incomeTitle: "",
     account: "",

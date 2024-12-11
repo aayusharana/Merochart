@@ -15,23 +15,16 @@ import SystemGiven from "./SystemGiven";
 import InvestmentAllocationChart from "./PortfolioCharts/InvestmentAllocationChart";
 import WatchListAddPage from "./WatchListAdd";
 import StatusMiniCard from "../CommonComponents/StatusMiniCard";
-
-
 const PortfolioPage = () => {
     const [{ apiData: crmData, loading }] =
         useGetDataApi<CRMType>("/dashboard/crm");
-
-
-
     const handleSelectionType = (data: CRMType) => {
         console.log("data: ", data);
     };
-
     return (
         <>
             {loading ? (
                 <AppLoader />
-
             ) : (
                 <AppAnimate animation="transition.slideUpIn" delay={200}>
                     {/* <div className=" flex items-center justify-center text-xl font-bold mb-4">
@@ -41,7 +34,7 @@ const PortfolioPage = () => {
                         <div className="text-gray-500 font-bold text-xl">Nepse :
                             <span className=" w-full justify-center items-center"> 2757.27 ( 0.81%) </span>
                         </div>
-                        <div className=" flex gap-2 ">
+                        <div className=" flex gap-5 ">
                             <div className="text-gray-500 font-bold text-xl">
                                 Choose Investor:
                                 <AppSelect
@@ -88,6 +81,7 @@ const PortfolioPage = () => {
                 </AppAnimate>
             )}
             <WatchListAddPage />
+            
             < MyHolding />
             <ScriptHistory />
 

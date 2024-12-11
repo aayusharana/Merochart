@@ -2,9 +2,10 @@ import React from "react";
 import { Upload, Button } from "antd";
 import { FcUpload } from "react-icons/fc";
 import Input from "@components/Input";
-import NepaliCalendar from "@components/testing/Calender";
+// import NepaliCalendar from "@components/testing/Calender";
 import AppSelect from "@crema/components/AppSelect";
 import AddNewSelect from "@crema/components/AddNewSelect";
+import CalendarPicker from "@components/CalendarPicker/CalendarPicker";
 
 interface AddIncomeFormProps {
   onCancel: () => void;
@@ -37,6 +38,14 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({ formValues, setFormValues
 
   const handleAddNewSelectChange = (value: string) => {
     console.log("Selected Value from AddNewSelect: ", value);
+  };
+
+  const handleEnglishDateChange = (adDate: string) => {
+    console.log("Selected English Date (AD):", adDate);
+  };
+
+  const handleNepaliDateChange = (bsDate: string) => {
+    console.log("Selected Nepali Date (BS):", bsDate);
   };
 
   return (
@@ -73,7 +82,13 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({ formValues, setFormValues
         />
       </div>
       <div className="my-2">
-        <NepaliCalendar onDateChange={handleDateChange} />
+      <CalendarPicker
+          showEnglishPicker={true}
+          showNepaliPicker={true}
+          onEnglishDateChange={handleEnglishDateChange}
+          onNepaliDateChange={handleNepaliDateChange}
+          styles={{ gap: "1.2rem", padding: "0.5rem" }}
+        />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col space-y-1">

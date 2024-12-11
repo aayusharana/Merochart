@@ -1,4 +1,4 @@
-import { createGlobalStyle } from "styled-components";
+import styled, { createGlobalStyle } from "styled-components";
 import { rgba, darken } from "polished";
 
 export const GlobalStyles = createGlobalStyle`
@@ -125,10 +125,12 @@ export const GlobalStyles = createGlobalStyle`
   }
   .ant-layout .ant-layout-header {
     padding-inline: 30px;
-    z-index: 0;
+     z-index: 0;
+
     @media screen and (max-width: ${({ theme }: { theme: any }) =>
-      theme.breakpoints.md}px) {
+    theme.breakpoints.md}px) {
       padding-inline: 20px;
+
     }
   }
 
@@ -147,19 +149,6 @@ export const GlobalStyles = createGlobalStyle`
     darken(0.08, theme.palette.primary.main)} !important;
     }
   }
-    .ant-card {
-    border-radius: 16px;
-    line-height: 1.35;
-  }
-  .ant-layout .ant-layout-header {
-    padding-inline: 30px;
-    z-index: 0;
-    @media screen and (max-width: ${({ theme }: { theme: any }) =>
-      theme.breakpoints.md}px) {
-      padding-inline: 20px;
-    }
-  }
-
   .ant-spin {
     color: ${({ theme }: { theme: any }) => theme.palette.primary.main} !important;
   }
@@ -516,7 +505,6 @@ export const GlobalStyles = createGlobalStyle`
 
   .ant-layout .ant-layout-header {
     padding-inline: 0px;
-    z-index: 0;
 
    
 
@@ -552,6 +540,13 @@ export const GlobalStyles = createGlobalStyle`
     background: ${({ theme }) => theme.palette.background.paper} !important;
      color: ${({ theme }: { theme: any }) => theme.palette.text.primary} !important;
   }
+      .appHeader-icondropdown > ul {
+    width: 330px ;
+    display: flex ;
+    flex-wrap: wrap ;
+    justify-content: space-around ;
+  }
+
 
   .ant-input::placeholder {
     color: ${({ theme }: { theme: any }) =>
@@ -823,3 +818,4 @@ export const GlobalStyles = createGlobalStyle`
   }
 
 `;
+
