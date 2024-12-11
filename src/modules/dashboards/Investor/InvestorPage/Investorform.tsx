@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Input, Checkbox, Form, Select } from "antd";
 import Buttons from "../../../../shared/components/Button";
 import { MdDone } from "react-icons/md";
+import InputField from "../../../../shared/components/ReusableInputs/InputFieldProps";
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
 }
@@ -57,39 +58,31 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           Add Investor
         </h2>
       </div>
-      <Form layout="vertical" onFinish={handleSubmit} initialValues={formData}>
+      <Form
+       layout="vertical"
+       onFinish={handleSubmit} 
+       initialValues={formData}
+       requiredMark={false}       
+       >
         <div className="grid grid-cols-2 gap-6">
-          <Form.Item
-            style={{ height: "35px" }}
+          <InputField
+           
             label="First Name"
             name="firstName"
-            rules={[
-              { required: true, message: "Please enter your first name!" },
-            ]}
-          >
-            <Input
-              style={{ height: "35px" }}
-              onChange={(e) =>
-                setFormData({ ...formData, firstName: e.target.value })
-              }
-            />
-          </Form.Item>
+            required
+            onChange={(value) => handleInputChange("firstName", value)}
+            placeholder="Enter First Name" 
+          />
 
-          <Form.Item
-            style={{ height: "35px" }}
+          <InputField
+          
             label="Last Name"
             name="lastName"
-            rules={[
-              { required: true, message: "Please enter your last name!" },
-            ]}
-          >
-            <Input
-              style={{ height: "35px" }}
-              onChange={(e) =>
-                setFormData({ ...formData, lastName: e.target.value })
-              }
-            />
-          </Form.Item>
+            required
+            onChange={(value) => handleInputChange("firstName", value)}
+            placeholder="Enter Last Name" 
+            
+          />
 
           <Form.Item
             label="Investor Type"
@@ -109,17 +102,18 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             </Select>
           </Form.Item>
 
-          <Form.Item label="Remark" name="remark">
-            <Input
-              style={{ height: "35px" }}
-              placeholder="Enter Remarks"
-              onChange={(e) => handleInputChange("remark", e.target.value)}
-            />
-          </Form.Item>
+          
         </div>
         <Form.Item name="isPrimaryInvestor" valuePropName="checked">
           <Checkbox onChange={handleCheckboxChange}>Primary Investor?</Checkbox>
         </Form.Item>
+        <InputField
+          label="Remark"
+          name="remark"
+          type="textarea"
+          placeholder="Enter Remarks"
+          onChange={(value) => handleInputChange("remark", value)}
+        /> 
         <div className="flex justify-end items-center">
           <Buttons
             color="primary"
