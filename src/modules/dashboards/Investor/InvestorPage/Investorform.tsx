@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import { Checkbox, Form, Select } from "antd";
-import Buttons from "@components/Button";
+
 import { MdDone } from "react-icons/md";
-import InputField from "@ReusableInputs/InputFieldProps";
+
+import Buttons from "@components/Button";
+import InputField from "../../../../shared/components/ReusableInputs/InputFieldProps";
+
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
 }
@@ -64,7 +67,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
        initialValues={formData}
        requiredMark={false}       
        >
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-2">
           <InputField
            
             label="First Name"
@@ -75,7 +78,6 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           />
 
           <InputField
-          
             label="Last Name"
             name="lastName"
             required
@@ -103,10 +105,12 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           
-        </div>
+       
         <Form.Item name="isPrimaryInvestor" valuePropName="checked">
           <Checkbox onChange={handleCheckboxChange}>Primary Investor?</Checkbox>
-        </Form.Item>
+        </Form.Item> 
+        
+        
         <InputField
           label="Remark"
           name="remark"
@@ -114,6 +118,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
           placeholder="Enter Remarks"
           onChange={(value) => handleInputChange("remark", value)}
         /> 
+         </div>
         <div className="flex justify-end items-center">
           <Buttons
             color="primary"
@@ -123,15 +128,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             icon={<MdDone size={15} />}
           />
         </div>
-        {/* <div className="flex justify-end items-center">
-          <Buttons
-            color="primary"
-            label="Add"
-            variant=""
-            htmlType="submit"
-            icon={<MdDone size={15} />}
-          />
-        </div> */}
+        
       </Form>
     </div>
   );

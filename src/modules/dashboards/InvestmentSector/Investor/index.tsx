@@ -46,7 +46,7 @@ const Investor = () => {
                     onClick={() => setIsAddCurrentInvestorModelOpen(true)}
                 />
                 <Buttons
-                    color="success"
+                    color="primary"
                     label="Manage Current Investor"
                     onClick={() => setIsManageCurrentInvestorModelOpen(true)}
                     />
