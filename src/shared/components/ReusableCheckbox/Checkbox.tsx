@@ -1,16 +1,22 @@
-import React from 'react';
-import CustomCheckbox from './CustomCheckbox';
-import type { CheckboxChangeEvent } from 'antd/es/checkbox';
+import React, { useState } from "react";
+import { CheckboxChangeEvent } from "antd/lib/checkbox";
+import CustomCheckbox from "./CustomCheckbox";
 
 const Checkbox: React.FC = () => {
-  const handleChange = (e: CheckboxChangeEvent) => {
-    console.log(`checked = ${e.target.checked}`);
+  const [isChecked, setIsChecked] = useState(false);
+
+  const handleCheckboxChange = (e: CheckboxChangeEvent) => {
+    console.log(`Checked: ${e.target.checked}`);
+    setIsChecked(e.target.checked);
   };
 
   return (
     <div>
-      <CustomCheckbox label="Accept Terms and Conditions" onChange={handleChange} />
-      <CustomCheckbox label="Subscribe to Newsletter" onChange={handleChange} />
+      <CustomCheckbox
+        label="I agree to the terms and conditions"
+        checked={isChecked}
+        onChange={handleCheckboxChange}
+      />
     </div>
   );
 };

@@ -1,13 +1,25 @@
-import React from 'react';
-import { Checkbox } from 'antd';
-import type { CheckboxProps } from 'antd';
+import React from "react";
+import { Checkbox } from "antd";
+import { CheckboxProps } from "antd/lib/checkbox";
 
-interface CustomCheckboxProps extends CheckboxProps {
-  label: string; 
-}
+type CustomCheckboxProps = {
+  label: string;
+  checked?: boolean;
+  onChange?: CheckboxProps["onChange"];
+  disabled?: boolean;
+};
 
-const CustomCheckbox: React.FC<CustomCheckboxProps> = ({ label, ...rest }) => {
-  return <Checkbox {...rest}>{label}</Checkbox>;
+const CustomCheckbox: React.FC<CustomCheckboxProps> = ({
+  label,
+  checked = true,
+  onChange,
+  disabled = false,
+}) => {
+  return (
+    <Checkbox checked={checked} onChange={onChange} disabled={disabled}>
+      {label}
+    </Checkbox>
+  );
 };
 
 export default CustomCheckbox;
