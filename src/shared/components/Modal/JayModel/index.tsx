@@ -43,6 +43,7 @@ const JayModal: React.FC<ModalProps> = ({
   }, [cancelFn]);
 
   if (!open) return null;
+  
 
   return (
     <Overlay>

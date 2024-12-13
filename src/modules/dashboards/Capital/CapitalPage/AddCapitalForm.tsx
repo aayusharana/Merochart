@@ -1,13 +1,10 @@
 import React, { useState } from "react";
 import { Input, Select, Checkbox, Form } from "antd";
-import { FaBuilding, FaPiggyBank, FaMoneyBillWave, } from "react-icons/fa";
-import Buttons from "../Button";
+import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
-
 interface AddCapitalFormProps {
   onSubmit: (data: FormData) => void;
 }
-
 interface FormData {
   capitalType: string;
   source: string;
@@ -15,9 +12,7 @@ interface FormData {
   remarks: string;
   hasInterestRate: boolean;
 }
-
 const { Option } = Select;
-
 const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
     capitalType: "",
@@ -26,27 +21,22 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
     remarks: "",
     hasInterestRate: false,
   });
-
   const handleInputChange = (key: keyof FormData, value: any) => {
     setFormData((prevData) => ({
       ...prevData,
       [key]: value,
     }));
   };
-
   const handleSubmit = () => {
     onSubmit(formData);
   };
-
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
         <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
-         
           Add Capital
         </h2>
       </div>
-
       <Form
         layout="vertical"
         onFinish={handleSubmit}
@@ -58,7 +48,6 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
             label="Capital Type"
             name="capitalType"
             rules={[{ required: true, message: "Please select a capital type!" }]}
-          
           >
             <Select
               style={{ height: "35px", }}
@@ -70,13 +59,11 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               <Option value="institutional">Institutional</Option>
             </Select>
           </Form.Item>
-
           <Form.Item
             style={{ height: "35px", }}
             label="Source"
             name="source"
             rules={[{ required: true, message: "Please select a source!" }]}
-       
           >
             <Select
               style={{ height: "35px", }}
@@ -88,7 +75,6 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               <Option value="other">Other</Option>
             </Select>
           </Form.Item>
-
           <Form.Item
             style={{ height: "35px", }}
             label="Amount"
@@ -101,7 +87,6 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               onChange={(e) => handleInputChange("amount", Number(e.target.value))}
             />
           </Form.Item>
-
           <Form.Item
             style={{ height: "35px", }}
           label="Remarks" name="remarks">
@@ -123,11 +108,9 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
             Interest Rate
           </Checkbox>
         </Form.Item>
-
-       
         <div className="flex justify-end items-center">
         <Buttons
-          color="success"
+          color="primary"
           label="Add"
           variant=""
           htmlType="submit"
@@ -138,5 +121,4 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
     </div>
   );
 };
-
 export default AddCapitalForm;

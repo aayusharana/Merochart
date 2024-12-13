@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import styled from 'styled-components';
 import AppsPagination from '@crema/components/AppsPagination';
 import AppTableContainer from '@crema/components/AppTableContainer';
@@ -53,45 +52,23 @@ export const StyledCustomerFooterPagination = styled(AppsPagination)`
     display: none;
   }
 `;
-
-export const StyledEditCustomerForm = styled(Form)`
-  position: relative;
-
-  & .ant-form-item {
-    margin-bottom: 10px;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
-`;
-
-export const StyledCustomerTable = styled(AppTableContainer)`
+export const StyledTable = styled(AppTableContainer)`
   & .ant-table table {
     table-layout: auto !important;
   }
-
   & .ant-table-thead > tr > th {
     font-size: 13px;
     padding: 8px;
-    font-weight: ${({ theme }) => theme.font.weight.bold};
-    background-color: transparent;
   & .ant-table-thead > tr > th {
     font-size: 13px;
-    
     padding: 8px;
-    font-weight: ${({ theme }) => theme.font.weight.bold};
-    background-color: transparent;
-
     &:first-child {
       padding-left: 20px;
-
       [dir='rtl'] & {
         padding-left: 8px;
         padding-right: 20px;
       }
     }
-
     &:last-child {
       padding-right: 12px;
       padding-left: 12px;
@@ -99,8 +76,7 @@ export const StyledCustomerTable = styled(AppTableContainer)`
 
     &.customer-table-actions {
       text-align: center;
-      background-color: ${({ theme }) =>
-        theme.palette.background.paper} !important;
+     
     }
   }
 
@@ -124,22 +100,19 @@ export const StyledCustomerTable = styled(AppTableContainer)`
 
     &.customer-table-actions {
       text-align: center;
-      background-color: ${({ theme }) =>
-        theme.palette.background.paper} !important;
+     
     }
   }
 
   & .badge {
     padding: 3px 8px;
     color: white;
-    background-color: ${({ theme }) => theme.palette.green[6]};
     width: 45px;
     margin-right: 8px;
     display: flex;
     align-items: center;
     height: 18px;
     border-radius: 10px;
-    font-size: ${({ theme }) => theme.font.size.sm};
 
     [dir='rtl'] & {
       margin-right: 0;

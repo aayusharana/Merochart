@@ -1,5 +1,5 @@
 import React from 'react'
-import ExpensesPage from '../../../shared/components/Expenses/ExpensesPage'
+import ExpensesPage from './Expenses/ExpensesPage'
 
 const Expenses:React.FC= () => {
   return (

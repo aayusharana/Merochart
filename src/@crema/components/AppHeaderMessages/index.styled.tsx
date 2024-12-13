@@ -1,43 +1,8 @@
-import { Button } from "antd";
 import { darken, lighten } from "polished";
 import styled from "styled-components";
-import AppScrollbar from "../AppScrollbar";
 
-export const DropDownWrapper = styled.div`
-  & .header-messages {
-    width: 460px;
-    padding: 0;
 
-    .ant-dropdown-menu {
-      padding: 0;
-    }
-    @media screen and (min-width: ${({ theme }) => theme.breakpoints.sm}px) {
-      width: 400px;
-    }
 
-    @media screen and (min-width: ${({ theme }) => theme.breakpoints.xxl}px) {
-      width: 400px;
-    }
-
-    & .ant-dropdown-menu-item {
-      padding: 0;
-      white-space: normal;
-      &:hover {
-        background-color: transparent;
-      }
-      & .header {
-        padding: 12px 20px;
-        font-weight: ${({ theme }) => theme.font.weight.medium};
-        cursor: inherit;
-
-        &:hover,
-        &:focus {
-          background-color: transparent;
-        }
-      }
-    }
-  }
-`;
 
 export const StyledHeaderAppLink = styled.a`
   width: 100%;
@@ -64,6 +29,7 @@ export const StyledHeaderAppLink = styled.a`
     align-items: center;
     justify-content: center;
     font-size: 20px;
+
     background-color: ${({ theme }) =>
       theme.palette.background.default} !important;
     color: ${({ theme }) => theme.palette.text.secondary} !important;
@@ -79,7 +45,6 @@ export const StyledHeaderAppLink = styled.a`
       color: ${({ theme }) => theme.palette.text.primary};
       background-color: ${({ theme }) =>
         lighten(0.005, theme.palette.background.default)};
-
       border-color: ${({ theme }) =>
         darken(0.1, theme.palette.background.default)};
     }
