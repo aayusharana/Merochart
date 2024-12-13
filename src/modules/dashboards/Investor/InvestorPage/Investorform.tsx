@@ -125,6 +125,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             icon={<MdDone size={15} />}
           />
         </div>
+        
       </Form>
     </div>
   );
