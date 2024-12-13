@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
-import {
-  NavbarContainer,
-  NavItem,
-  NavLink,
-} from './index.styled';
 import Dropdown from './Dropdown';
-
 
 interface NavbarProps {
   items: {
@@ -15,6 +9,7 @@ interface NavbarProps {
     dropdownItems?: { label: string; href: string }[];
   }[];
 }
+
 const NavbarItem: React.FC<NavbarProps> = ({ items }) => {
   const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
 
@@ -23,22 +18,27 @@ const NavbarItem: React.FC<NavbarProps> = ({ items }) => {
   };
 
   return (
-    <NavbarContainer>
-      { items && items.map((item) => (
-        
-        <NavItem key={item.label}>
-          <NavLink
-            href={item.href}
-            onClick={() => item.dropdownItems && handleDropdownToggle(item.label)}
-          >
-            {item.label} {item.icon && item.dropdownItems ? <span>{item.icon}</span> : null}
-          </NavLink>
-          {item.dropdownItems && dropdownOpen === item.label && (
-            <Dropdown dropdownItems={item.dropdownItems} label={item.label}/>
-          )}
-        </NavItem>
-      ))}
-    </NavbarContainer>
+    <nav className="flex items-center  bg-white p-1 rounded-lg shadow-lg w-full max-w-full">
+      {items &&
+        items.map((item) => (
+          <div key={item.label} className="relative px-2">
+            <a
+              href={item.href}
+              onClick={() => item.dropdownItems && handleDropdownToggle(item.label)}
+              className="group flex items-center justify-between text-gray-900 hover:text-blue-600 px-2 py-2 rounded-md transition-all duration-200 ease-in-out"
+            >
+              <span className="relative">
+                {item.label}
+                <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-400 transition-all duration-200 group-hover:w-full"></span>
+              </span>
+              {item.icon && <span className="ml-2 text-blue-500">{item.icon}</span>}
+            </a>
+            {item.dropdownItems && dropdownOpen === item.label && (
+              <Dropdown dropdownItems={item.dropdownItems} label={''} />
+            )}
+          </div>
+        ))}
+    </nav>
   );
 };
 

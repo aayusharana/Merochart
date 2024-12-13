@@ -40,7 +40,7 @@ const Investor = () => {
         <div>
         <div className="flex flex-row space-x-4 justify-center">
                 <Buttons
-                    color="success"
+                    color="primary"
                     label="Add Current Investor"
                     icon={<FaPlus />}
                     onClick={() => setIsAddCurrentInvestorModelOpen(true)}

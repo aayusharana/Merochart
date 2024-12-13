@@ -1,29 +1,34 @@
-import styled , { css } from 'styled-components';
+import styled, { css } from 'styled-components';
 
-export const StyledModalFooter = styled.div`
+export const StyledModalHeader = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 20px;
 `;
+
+
 export const StyledOverlay = styled.div`
-  position: fixed;
+  position: fixed; /* Keeps the overlay fixed */
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.7);
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
-  align-items: center;
-  z-index: 999;
+  align-items: flex-start; /* Align modal from the top, but add padding */
+  padding-top: 50px; /* Add some spacing at the top */
+  z-index: 1000;
+  overflow: auto; /* Allow scrolling if the content overflows */
 `;
 
 export const StyledModal = styled.div<{ size: string }>`
-  background: #fff;
+  background: white;
   border-radius: 8px;
   padding: 20px;
-  position: relative;
+  position: relative;  /* Normal positioning for modal */
+  max-width: 90%;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.3s ease-in-out;
 
@@ -51,7 +56,7 @@ export const StyledModal = styled.div<{ size: string }>`
   ${(props) =>
     props.size === "extra-large" &&
     css`
-      width: 900px;
+      width: 800px;
       height: auto;
     `}
 
@@ -79,3 +84,10 @@ export const StyledModal = styled.div<{ size: string }>`
     }
   }
 `;
+export const StyledModalFooter = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+`;
+

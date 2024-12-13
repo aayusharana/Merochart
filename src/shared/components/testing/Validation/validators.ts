@@ -11,5 +11,12 @@ export const validateEmail = (value: string): string | null => {
   
   export const validateNumber = (value: string): string | null => {
     return /^\d+$/.test(value) ? null : "Only numeric values are allowed.";
+  
+  };
+
+  export const validateText = (value: string): string | null => {
+    return value.length <= 15 || value.length >= 3
+      ? null
+      : "Password must be at least 6 characters long.";
   };
   

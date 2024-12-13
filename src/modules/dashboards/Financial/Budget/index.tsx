@@ -3,6 +3,7 @@ const BudgetDashboard = () => {
   return (
     <div>
       BudgetDashboard
+      
     </div>
   )
 }

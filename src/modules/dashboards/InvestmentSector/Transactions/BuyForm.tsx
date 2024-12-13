@@ -299,6 +299,8 @@ const BuyForm = () => {
                 <div className="flex justify-between items-center ">
                     <div className='mr-3'>
                         <Buttons
+                            color="primary"
+                           
                             type=""
                             label='Add more'
                             variant=""
@@ -309,7 +311,7 @@ const BuyForm = () => {
                     </div>
                     <div>
                         <Buttons
-                            color="success"
+                            color="primary"
                             label="Save Buy Transaction"
                             variant=""
                             icon={<FaSave />}

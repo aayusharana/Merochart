@@ -1,5 +1,4 @@
-import React from "react";
-import { DropdownMenu, DropdownItem } from "./index.styled";
+import React from 'react';
 
 interface DropdownProps {
   label: string;
@@ -7,20 +6,18 @@ interface DropdownProps {
 }
 
 const Dropdown: React.FC<DropdownProps> = ({ dropdownItems }) => {
-  console.log("items", dropdownItems);
   return (
-    
-      <DropdownMenu>
-        {dropdownItems.map((dropdownItem, index) => (
-          <DropdownItem
-            key={dropdownItem.label + index}
-            href={dropdownItem.href}
-          >
-            {dropdownItem.label}
-          </DropdownItem>
-        ))}
-      </DropdownMenu>
-    
+    <div className="absolute top-9 left-0 mt-2 min-w-[150px] bg-white rounded-md shadow-lg g">
+      {dropdownItems.map((dropdownItem, index) => (
+        <a
+          key={dropdownItem.label + index}
+          href={dropdownItem.href}
+          className="block text-gray-700 hover:bg-gray-200 px-4 py-2 cursor-pointer"
+        >
+          {dropdownItem.label}
+        </a>
+      ))}
+    </div>
   );
 };
 

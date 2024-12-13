@@ -34,7 +34,7 @@ const columns: TableProps<ExpensesReminder>['columns'] = [
   },
   {
     title: 'Expenses Title',
-    dataIndex: 'ExpensesTitle',
+    dataIndex: 'expensesTitle',
     key: 'expensesTitle',
     
   },
@@ -50,8 +50,8 @@ const columns: TableProps<ExpensesReminder>['columns'] = [
     
   },
   {
-    title: 'Amount',
-    dataIndex: 'ExpensesAmount',
+    title: 'Expenses Amount',
+    dataIndex: 'expensesAmount',
     key: 'expensesAmount',
     
   },
@@ -137,10 +137,6 @@ const ReminderTable: React.FC<CustomTableProps> = ({ data, ...props }) => (
       dataSource={data}
         rowKey={(record, index) => `${record.expensesTitle}-${index}`} // Unique rowKey
       pagination={false}
-      // scroll={{
-      //   y: 'calc(80vh - 100px)', 
-      //   x: '1500px', 
-      // }}
       {...props}
     />
   </div>
