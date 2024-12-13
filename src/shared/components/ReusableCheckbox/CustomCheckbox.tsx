@@ -16,8 +16,12 @@ const CustomCheckbox: React.FC<CustomCheckboxProps> = ({
   disabled = false,
 }) => {
   return (
-    <Checkbox checked={checked} onChange={onChange} disabled={disabled}>
+    <Checkbox 
+    checked={checked} 
+    onChange={onChange}
+     disabled={disabled}>
       {label}
+      
     </Checkbox>
   );
 };

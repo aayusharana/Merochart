@@ -100,13 +100,13 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             </Select>
           </Form.Item>
 
-          <Form.Item>
-            <CustomCheckbox
+        <Form.Item>
+        <CustomCheckbox
               label="Primary Investor?"
               checked={formData.isPrimaryInvestor}
               onChange={(e) => handleCheckboxChange(e.target.checked)}
             />
-          </Form.Item>
+        </Form.Item> 
 
           <InputField
             label="Remark"
