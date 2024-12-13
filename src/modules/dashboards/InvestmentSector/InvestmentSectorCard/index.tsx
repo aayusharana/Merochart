@@ -1,8 +1,8 @@
-import Buttons from '../../../../shared/components/Button';
+import Buttons from '@components/Button';
 import { useState } from 'react';
-import Heading from '../../../../shared/components/Heading';
+import Heading from '@components/Heading';
 import Investor from '../Investor';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
 
 const InvestmentSectorCard = () => {
     const [data, setData] = useState<{ currentInvestmentSectors: string }>({

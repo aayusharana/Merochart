@@ -1,13 +1,13 @@
-import Buttons from '../../../../shared/components/Button'
+import Buttons from '@components/Button'
 import { FaPlus, FaSave, FaTrash } from 'react-icons/fa'
 import { Form, Input, Select } from 'antd'
-import DatePickers from '../../../../shared/components/DatePicker/DateRange'
+import DatePickers from '@components/DatePicker/DateRange'
 import { useState } from 'react';
 import dayjs from 'dayjs';
-import { convertToAD, convertToBS } from '../../../../shared/components/DateConversion';
+import { convertToAD, convertToBS } from '@components/DateConversion';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import SelectWithCustomInput from '@components/SelectWithCustomInput';
+import Selects from '@components/SelectField';
 
 
 const BuyForm = () => {

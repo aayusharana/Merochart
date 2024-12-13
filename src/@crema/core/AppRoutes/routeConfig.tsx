@@ -25,6 +25,8 @@ const routesConfig = [
         messageId: "sidebar.app.dashboard.Portfolio",
         icon: <RiDashboardFill />,
         url: "Portfolio/dashboards",
+        
+        
       },
       {
         id: "InvestmentSector",
@@ -185,7 +187,6 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/ReusableInputs",
       },
-      
     ],
   },
 ];

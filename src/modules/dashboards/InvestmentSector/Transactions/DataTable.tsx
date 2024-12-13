@@ -118,9 +118,9 @@
 import React from 'react';
 import { Table, Input, Button } from 'antd';
 import { FaSave, FaTrash } from 'react-icons/fa';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import DatePickers from '@components/DatePicker/DateRange';
 import dayjs from 'dayjs';
-import Buttons from '../../../../shared/components/Button';
+import Buttons from '@components/Button';
 
 interface TableRow {
     id: number;

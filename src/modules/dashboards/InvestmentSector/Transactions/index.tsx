@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import Buttons from '../../../../shared/components/Button';
-import TransactionModel from '../../../../shared/components/TransactionModel';
-import CustomTabs from '../../../../shared/components/Tabs';
+import Buttons from '@components/Button';
+import TransactionModel from '@components/TransactionModel';
+import CustomTabs from '@components/Tabs';
 import 'nepali-datepicker-reactjs/dist/index.css';
-import TitleWithButtons from '../../../../shared/components/TitleWithButtons';
-import { FourthModel } from '../../../../shared/components/Modal/ModelSize';
+import TitleWithButtons from '@components/TitleWithButtons';
+import { FourthModel } from '@components/Modal/ModelSize';
 import { MdFileDownloadDone } from 'react-icons/md';
 import { FaFileImport, FaPlus } from 'react-icons/fa';
 import { items } from './Items';
-import FileUploader from '../../../../shared/components/FileUploader';
+import FileUploader from '@components/FileUploader';
 
 const Transaction = () => {
     const [isAddTransactionModelOpen, setIsAddTransactionModelOpen] = useState(false);

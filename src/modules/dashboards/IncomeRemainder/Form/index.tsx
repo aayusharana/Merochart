@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Form, Checkbox, Input } from 'antd';
-import Buttons from '../../../../shared/components/Button';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import DatePickers from '@components/DatePicker/DateRange';
 import dayjs from 'dayjs';
 import { CheckboxChangeEvent } from 'antd/es/checkbox';
 import { FiSave } from 'react-icons/fi';
-import { convertToBS } from '../../../../shared/components/DateConversion';
-import Selects from '../../../../shared/components/SelectField';
-import FileUploader from '../../../../shared/components/FileUploader';
+import { convertToBS } from '@components/DateConversion';
+import Selects from '@components/SelectField';
+import FileUploader from '@components/FileUploader';
 
 
 
@@ -101,14 +101,14 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
       ...prev, { value: newOption, label: newOption }]);
   };
 
-  const handleEnglishDateChange = (date: any) => {
-    const bsDate = convertToBS(date);
-    setIncomeRemainderData((prevData) => ({
-      ...prevData,
-      dateReceivedAD: date ? date.format('MM-DD-YYYY') : 'N/A',
-      dateReceivedBS: bsDate,
-    }));
-  };
+  // const handleEnglishDateChange = (date: any) => {
+  //   const bsDate = convertToBS(date);
+  //   setIncomeRemainderData((prevData) => ({
+  //     ...prevData,
+  //     dateReceivedAD: date ? date.format('MM-DD-YYYY') : 'N/A',
+  //     dateReceivedBS: bsDate,
+  //   }));
+  // };
   const handleDateChange = (date: any) => {
     setIncomeRemainderData((prevData) => ({
       ...prevData,
@@ -277,7 +277,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
             <DatePickers
               pickerType="date"
               value={incomeRemainderData.dateReceivedAD ? dayjs(incomeRemainderData.dateReceivedAD) : null}
-              onChange={handleEnglishDateChange}
+              //onChange={handleEnglishDateChange}
               placeholder="Select Date"
             />
           </Form.Item>
@@ -412,20 +412,6 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
         </div>
         <div className='w-full'>
         <Form.Item
-            name="remarks"
-            label="Remarks"
-          >
-            <TextArea
-              name="remarks"
-              value={incomeRemainderData.remarks}
-              showCount
-              maxLength={100}
-              onChange={handleTextAreaChange}
-              placeholder="Remarks"
-              style={{ height: 80, resize: 'none' }}
-            />
-          </Form.Item>
-        <Form.Item
         className='mt-[-50px]'
             name="file"
             label="File"
@@ -451,10 +437,25 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
               }}
               supportedFormats="PNG, JPG" 
               height='150px'
-              width='860px'
+              width='750px'
               />
 
           </Form.Item>
+        <Form.Item
+            name="remarks"
+            label="Remarks"
+          >
+            <TextArea
+              name="remarks"
+              value={incomeRemainderData.remarks}
+              showCount
+              maxLength={100}
+              onChange={handleTextAreaChange}
+              placeholder="Remarks"
+              style={{ height: 80, resize: 'none' }}
+            />
+          </Form.Item>
+      
         </div>
        
         <div className="flex bottom-0 justify-end p-4 m-2">

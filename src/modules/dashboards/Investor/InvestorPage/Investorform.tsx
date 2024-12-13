@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Checkbox, Form, Select } from "antd";
 import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
-import InputField from "@ReusableInputs/InputFieldProps";
+import InputField from "@components/ReusableInputs/InputFieldProps";
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
 }
