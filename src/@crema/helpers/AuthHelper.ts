@@ -50,3 +50,15 @@ export const getUserFromJwtAuth = (user: any) => {
     };
   return user;
 };
+ export const getUserFromAPI = (user: any) => {
+  if (user)
+    return {
+      id: 1,
+      uid: user.id,
+      displayName: user.name,
+      email: user.email,
+      photoURL: user.avatar,
+      role: authRole.User,
+    };
+  return user;
+};

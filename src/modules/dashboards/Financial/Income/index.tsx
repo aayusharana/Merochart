@@ -4,7 +4,7 @@
 // import AddIncomeForm from "./IncomeForm/AddIncomeForm";
 // import EditIncomeForm from "./IncomeForm/EditIncomeForm";
 // import IncomeTable from "./IncomeTable";
-// import JayModal from "../../../../shared/components/Modal/JayModel/index";
+// import JayModal from "@components/Modal/JayModel/index";
 // import FormPage from "@components/testing/Pages/FormPage";
 // import CoolTextAnimation from "@components/testing/TextAnimation/TextAnimation";
 
@@ -142,7 +142,7 @@ import AppCard from "@crema/components/AppCard";
 import AddIncomeForm from "./IncomeForm/AddIncomeForm";
 import EditIncomeForm from "./IncomeForm/EditIncomeForm";
 import IncomeTable from "./IncomeTable";
-import JayModal from "../../../../shared/components/Modal/JayModel/index";
+import JayModal from "@components/Modal/JayModel/index";
 import FormPage from "@components/testing/Pages/FormPage";
 import CoolTextAnimation from "@components/testing/TextAnimation/TextAnimation";
 

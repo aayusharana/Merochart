@@ -1,12 +1,12 @@
-import Buttons from '../../../../shared/components/Button';
+import Buttons from '@components/Button';
 import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import SelectWithCustomInput from '@components/SelectWithCustomInput';
+import Selects from '@components/SelectField';
 
 
 interface rightsData {

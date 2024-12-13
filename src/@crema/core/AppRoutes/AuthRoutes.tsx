@@ -1,9 +1,10 @@
 import React from 'react';
 
 const Signin = React.lazy(
-  () => import('../../../modules/auth/Signin/SigninFirebase'),
+  () => import('../../../modules/auth/Signin/SignInApi'),
 );
 const Signup = React.lazy(() => import('../../../modules/auth/Signup'));
+
 const ForgotPassword = React.lazy(
   () => import('../../../modules/auth/ForgetPassword/ForgetPasswordJwtAuth'),
 );

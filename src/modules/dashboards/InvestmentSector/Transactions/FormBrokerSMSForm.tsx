@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Select, Input, Form } from 'antd';
-import Buttons from '../../../../shared/components/Button';
+import Buttons from '@components/Button';
 import { FaEye } from 'react-icons/fa';
 import DataTable from './DataTable';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import SelectWithCustomInput from '@components/SelectWithCustomInput';
+import Selects from '@components/SelectField';
 
 // Define the type for the data
 interface DataSource {

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Form, Checkbox, Input } from 'antd';
-import Buttons from '../../../../shared/components/Button';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import DatePickers from '@components/DatePicker/DateRange';
 import dayjs from 'dayjs';
 import { CheckboxChangeEvent } from 'antd/es/checkbox';
 import { FiSave } from 'react-icons/fi';
-import { convertToBS } from '../../../../shared/components/DateConversion';
-import Selects from '../../../../shared/components/SelectField';
-import FileUploader from '../../../../shared/components/FileUploader';
+import { convertToBS } from '@components/DateConversion';
+import Selects from '@components/SelectField';
+import FileUploader from '@components/FileUploader';
 
 
 
