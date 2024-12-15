@@ -57,7 +57,7 @@ const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = async ({ email, password }: SignInProps) => {
     setAuthData({ ...authData, isLoading: true });
     try {
-      const { data } = await axiosInstance.post(`/login`, { email, password });
+      const { data } = await axiosInstance.post(`/login/`, { email, password });
       setToken(data.token);
       setAuthData({ user: data.user, isAuthenticated: true, isLoading: false });
     } catch (error) {
@@ -65,27 +65,12 @@ const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setAuthData({ ...authData, isAuthenticated: false, isLoading: false });
     }
   };
-// const login = async ({ email, password }: SignInProps) => {
-//   const navigate = useNavigate();
-//   setAuthData({ ...authData, isLoading: true });
-  
-//   try {
-//     const { data } = await axiosInstance.post(`/login`, { email, password });
-//     setToken(data.token);
-//     setAuthData({ user: data.user, isAuthenticated: true, isLoading: false });
 
-//     // Navigate to the dashboard after successful login
-//     navigate("/dashboard");
-//   } catch (error) {
-//     message.error("Login failed");
-//     setAuthData({ ...authData, isAuthenticated: false, isLoading: false });
-//   }
-// };
   const register = async ({ name, email, password }: SignUpProps) => {
     setAuthData({ ...authData, isLoading: true });
     try {
-      const { data } = await axiosInstance.post("/register", { name, email, password });
-      setToken(data.token);
+      const { data } = await axiosInstance.post("/register/", { name, email, password });
+      //setToken(data.token);
       setAuthData({ user: data.user, isAuthenticated: true, isLoading: false });
     } catch (error) {
     message.error("Registration failed");

@@ -1,5 +1,6 @@
 import ApiAuthProvider from "@crema/services/auth/api/ApiAuthProvider";
-import SignInApi from "./SigninApi";
+import SignInFirebase from "./SigninFirebase";
+import SignInApi from "./SignInApi";
 
 
 const ParentComponent = () => {
@@ -7,6 +8,9 @@ const ParentComponent = () => {
     <ApiAuthProvider>
       <SignInApi />
     </ApiAuthProvider>
+    // <>
+    // <SignInFirebase />
+    // </>
   );
 };
 

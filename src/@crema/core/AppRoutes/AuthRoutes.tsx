@@ -1,10 +1,9 @@
 import React from 'react';
 
 const Signin = React.lazy(
-  () => import('../../../modules/auth/Signin/SignInApi'),
+  () => import('../../../modules/auth/Signin'),
 );
 const Signup = React.lazy(() => import('../../../modules/auth/Signup'));
-
 const ForgotPassword = React.lazy(
   () => import('../../../modules/auth/ForgetPassword/ForgetPasswordJwtAuth'),
 );
@@ -40,3 +39,4 @@ export const authRouteConfig = [
     element: <ResetPasswordAwsCognito />,
   },
 ];
+

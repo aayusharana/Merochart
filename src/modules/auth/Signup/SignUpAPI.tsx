@@ -195,7 +195,7 @@ const SignUpAPI = () => {
           <Form.Item
             name="name"
             className="form-field"
-            rules={[{ required: true, message: "Please input your Name!" }]}
+            //rules={[{ required: true, message: "Please input your Name!" }]}
           >
             <Input placeholder={messages["common.name"] as string} />
           </Form.Item>
