@@ -96,29 +96,44 @@
 
 
 import React, { useState } from 'react';
-import { Select, Modal, Input, Button } from 'antd';
+import { Select, Modal, Input, Button, Form } from 'antd';
+import { validationRules } from '@components/ReusableInputs/ValidationRules';
 
 interface SelectFieldProps {
   label: string;
+  name?: string;
   placeholder: string;
   value: string;
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
   showSearch?: boolean;
   onAddNewOption?: (newOption: string) => void; 
+  required?: boolean;
+  rules?: Array<any>;
 }
 
 const { Option } = Select;
 
 const Selects: React.FC<SelectFieldProps> = ({
   label,
+  name,
   placeholder,
   value,
   onChange,
   options,
   onAddNewOption,
   showSearch,
+  required = false,
+  rules = [],
+  
 }) => {
+  const displayLabel = (
+    <span className="text-black font-semibold">
+      {label}
+      {required && <span className="text-red-500">*</span>}
+    </span>
+  );
+  const baseRules = required ? [validationRules.required(label)] : [];
   const [localOptions, setLocalOptions] = useState(options); // Local state for options
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [newOption, setNewOption] = useState('');
@@ -137,12 +152,17 @@ const Selects: React.FC<SelectFieldProps> = ({
   };
 
   return (
-    <>
+    <Form.Item
+      label={displayLabel}
+      name={name}
+      rules={[...baseRules, ...rules]}
+    >
       <Select
         placeholder={placeholder}
         value={value}
         onChange={onChange}
         showSearch={showSearch}
+         className="h-[36px] rounded-lg"
         style={{ width: '100%' }}
         filterOption={(input, option) =>
           typeof option?.label === 'string' && option.label.toLowerCase().includes(input.toLowerCase())
@@ -187,7 +207,7 @@ const Selects: React.FC<SelectFieldProps> = ({
           placeholder="Enter new option"
         />
       </Modal>
-    </>
+      </Form.Item>
   );
 };
 

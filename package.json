@@ -38,6 +38,7 @@
     "aws-amplify": "^6.0.17",
     "axios": "^1.6.7",
     "axios-mock-adapter": "^1.22.0",
+    "bikram-sambat-js": "^1.0.2",
     "clsx": "^2.1.0",
     "dayjs": "^1.11.13",
     "eslint-plugin-prettier": "^5.1.3",

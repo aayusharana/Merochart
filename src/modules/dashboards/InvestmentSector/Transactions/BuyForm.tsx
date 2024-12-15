@@ -1,13 +1,16 @@
 import Buttons from '@components/Button'
 import { FaPlus, FaSave, FaTrash } from 'react-icons/fa'
-import { Form, Input, Select } from 'antd'
+import { Form } from 'antd'
 import DatePickers from '@components/DatePicker/DateRange'
 import { useState } from 'react';
 import dayjs from 'dayjs';
-import { convertToAD, convertToBS } from '@components/DateConversion';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '@components/SelectWithCustomInput';
+
 import Selects from '@components/SelectField';
+import { adToBs, bsToAd } from '../../../../../src/utils/dateConversion';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
+import NepaliDatePicker from '@components/NepaliDatePicker/NepaliDatePicker';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 
 const BuyForm = () => {
@@ -68,7 +71,7 @@ const BuyForm = () => {
             return newData;
         });
     };
-    // const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // const handleInputFieldChange = (e: React.ChangeEvent<HTMLInputFieldElement>) => {
     //     const { name, value } = e.target;
     //     if (!name) return;
     //     setBuyDataList((prevData) => ({
@@ -102,33 +105,30 @@ const BuyForm = () => {
     const handleBuyDataSubmit = () => {
         console.log(buyDataList);
     };
-    const handleEnglishDateChange = (index: number, date: any) => {
-        setBuyDataList(prevData => {
-            const newData = [...prevData];
-            newData[index] = {
-                ...newData[index],
-                purchaseDateAD: date,
-                purchaseDateBS: convertToBS(date),
-            };
-            // newData[index].purchaseDateAD = date;
-            // newData[index].purchaseDateBS = convertToBS(date);
-            return newData;
-        });
+    const handleEnglishDateChange = (adDate: string) => {
+        // console.log("Selected English Date (AD):", adDate);
+
+        // Convert AD to BS
+        const bsDate = adToBs(adDate);
+
+        setBuyDataList((prevData) => ({
+            ...prevData,
+            dateReceivedAD: adDate,
+            dateReceivedBS: bsDate, // Update BS date
+        }));
+        console.log("BS Date:", bsDate);
     };
 
-    const handleNepaliDateChange = (index: number, e: any) => {
-        const date = e.target.value;
-        setBuyDataList(prevData => {
-            const newData = [...prevData];
-            newData[index] = {
-                ...newData[index],
-                purchaseDateBS: date,
-                purchaseDateAD: convertToAD(date),
-            };
-            // newData[index].purchaseDateBS = date;
-            // newData[index].purchaseDateAD = convertToAD(date);
-            return newData;
-        });
+    const handleNepaliDateChange = (bsDate: string) => {
+        //console.log("Selected Nepali Date (BS):", bsDate);
+        // Convert BS to AD
+        const adDate = bsToAd(bsDate);
+        console.log("AD Date:", adDate);
+        setBuyDataList((prevData) => ({
+            ...prevData,
+            dateReceivedBS: bsDate,
+            dateReceivedAD: adDate, // Update AD date
+        }));
     };
 
     // const handleSelectChange = (name: string, value: string) => {
@@ -169,11 +169,10 @@ const BuyForm = () => {
                             label="Purchase Date (AD)"
                             rules={Rules.purchaseDateAD}
                         >
-                            <DatePickers
-                                pickerType="date"
-                                value={buyDataList[0].purchaseDateAD ? dayjs(buyDataList[0].purchaseDateAD) : null}
-                                onChange={(data) => handleEnglishDateChange(0, data)}
-                                placeholder="Select Date"
+                            <EnglishDatePicker
+                                label='Received Date (AD)'
+                                value={buyDataList[0].purchaseDateAD}
+                                onChange={handleEnglishDateChange}
 
                             />
                         </Form.Item>
@@ -182,13 +181,10 @@ const BuyForm = () => {
                             label="Purchase Date (BS)"
                         //rules={Rules.purchaseDateBS}
                         >
-                            <Input
-                                name='purchaseDateBS'
-                                type="text"
+                            < NepaliDatePicker
+                                label="Received Date (BS)"
                                 value={buyDataList[0].purchaseDateBS}
-                                onChange={(e) => handleNepaliDateChange(0, e)}
-                                placeholder="Enter BS Date"
-                                readOnly
+                                onChange={handleNepaliDateChange}
                             />
                         </Form.Item>
                     </div>
@@ -219,11 +215,12 @@ const BuyForm = () => {
                                         label="Quantity"
                                         rules={Rules.quantity}
                                     >
-                                        <Input
+                                        <InputField
+                                        label='quantity'
                                             type="number"
                                             name="quantity"
-                                            value={buyData.quantity}
-                                            onChange={e => handleBuyDataChange(index, e)}
+                                            //value={buyData.quantity}
+                                            onChange={() => handleBuyDataChange(index, buyData.quantity)}
                                             placeholder="Enter quality"
                                             required
                                         />
@@ -233,11 +230,11 @@ const BuyForm = () => {
                                         label="Rate"
                                         rules={Rules.rate}
                                     >
-                                        <Input
+                                        <InputField
+                                            label='Rate'
                                             type="number"
                                             name="rate"
-                                            value={buyData.rate}
-                                            onChange={e => handleBuyDataChange(index, e)}
+                                            onChange={() => handleBuyDataChange(index, buyData.rate)}
                                             placeholder="Enter rate"
                                             required
                                         />
@@ -247,11 +244,11 @@ const BuyForm = () => {
                                         label="DP Charge"
                                         rules={Rules.dpCharge}
                                     >
-                                        <Input
+                                        <InputField
+                                            label='dpCharge'
                                             type="number"
                                             name="dpCharge"
-                                            value={buyData.dpCharge}
-                                            onChange={e => handleBuyDataChange(index, e)}
+                                            onChange={() => handleBuyDataChange(index, buyData.dpCharge)}
                                             placeholder="Enter DP Charge"
                                             required
                                         />
@@ -261,11 +258,12 @@ const BuyForm = () => {
                                         label="Cost Per Share"
                                         rules={Rules.costPerShare}
                                     >
-                                        <Input
+                                        <InputField
+                                            label='costPerShare'
                                             type="number"
                                             name="costPerShare"
-                                            value={buyData.costPerShare}
-                                            onChange={e => handleBuyDataChange(index, e)}
+                                            //value={buyData.costPerShare}
+                                            onChange={() => handleBuyDataChange(index, buyData.costPerShare)}
                                             placeholder="Enter Cost Per Share"
                                         />
                                     </Form.Item>
@@ -274,11 +272,12 @@ const BuyForm = () => {
                                         label="Total Amount"
                                         rules={Rules.totalAmount}
                                     >
-                                        <Input
-                                            type="text"
+                                        <InputField
+                                            label='totalAmount'
+                                            type="number"
                                             name="totalAmount"
-                                            value={buyData.totalAmount}
-                                            onChange={e => handleBuyDataChange(index, e)}
+                                            //value={buyData.totalAmount}
+                                            onChange={() => handleBuyDataChange(index, buyData.totalAmount)}
                                             placeholder="Enter Total Amount"
                                         />
                                     </Form.Item>
@@ -300,7 +299,7 @@ const BuyForm = () => {
                     <div className='mr-3'>
                         <Buttons
                             color="primary"
-                           
+
                             type=""
                             label='Add more'
                             variant=""

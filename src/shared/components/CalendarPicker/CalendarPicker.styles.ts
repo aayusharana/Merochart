@@ -23,7 +23,7 @@ export const DateInput = styled.input`
   font-size: 14px;
   transition: all 0.3s ease;
   box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
-  width: 334px;
+  width: 370px;
   height: 32px;
 
   &:focus {

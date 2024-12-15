@@ -1,12 +1,12 @@
 import Buttons from '@components/Button';
-import { Form, Input, Select } from 'antd';
+import { Form} from 'antd';
 import DatePickers from '@components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '@components/SelectWithCustomInput';
 import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 
 interface IPOData {
@@ -28,13 +28,13 @@ const IPOForm = () => {
         totalAmount: '',
     });
 
-    const handleIpoDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
+    const handleIpoDataChange = (field: string, value: string | number) => {
         setIPOData((prevData) => ({
             ...prevData,
-            [name]: value,
+            [field]: value,
         }));
-    };
+    }
+        
     const handleCompanyChange = (value: string) => {
         setIPOData((prevData) => ({
             ...prevData,
@@ -166,11 +166,12 @@ const IPOForm = () => {
                             label="Quantity"
                             rules={Rules.quantity}
                         >
-                            <Input
+                            <InputField
+                            label='Quantity'
                                 name="quantity"
                                 type="number"
-                                value={ipoData.quantity}
-                                onChange={handleIpoDataChange}
+                                //value={ipoData.quantity}
+                                onChange={() => handleIpoDataChange('quantity', ipoData.quantity)}
                                 placeholder="Enter Quantity"
 
                             />
@@ -181,11 +182,12 @@ const IPOForm = () => {
                             label="Rate"
                             rules={Rules.rate}
                         >
-                            <Input
+                            <InputField
+                            label='Rate'
                                 name="rate"
                                 type="number"
-                                value={ipoData.rate}
-                                onChange={handleIpoDataChange}
+                                //value={ipoData.rate}
+                                onChange={() => handleIpoDataChange('rate', ipoData.rate)}
                                 placeholder="Enter Rate"
 
                             />
@@ -196,11 +198,12 @@ const IPOForm = () => {
                             label="Total Amount"
                             rules={Rules.totalAmount}
                         >
-                            <Input
+                            <InputField
+                            label='Total Amount'
                                 name="totalAmount"
-                                type="text"
-                                value={ipoData.totalAmount}
-                                readOnly
+                                type="number"
+                                //value={ipoData.totalAmount}
+                                onChange={() => handleIpoDataChange('totalAmount', ipoData.totalAmount)}
                                 placeholder="Total Amount"
 
                             />
