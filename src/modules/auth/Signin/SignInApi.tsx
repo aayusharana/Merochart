@@ -36,7 +36,6 @@ const SignInApi = () => {
   const onGoToForgetPassword = () => {
     navigate("/forget-password");
   };
-
   function onRememberMe() {
     console.log(`checked`);
   }
