@@ -5,6 +5,8 @@ import dayjs from "dayjs";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
+import FileUploader from "@components/FileUploader";
+
 
 
 interface expensesFormProps {
@@ -137,13 +139,16 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     setIsModalVisible(false);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
-    setexpensesRemainderData((prevData) => ({
-      ...prevData,
-      file: file,
-    }));
+  const handleFileChange = async (file: File | null) => {
+    if (file) {
+      setexpensesRemainderData((prevData:any) => ({
+        ...prevData,
+        file, 
+      }));
+      console.log("File uploaded successfully:", file);
+    }
   };
+
 
   const handleSubmit = () => {
     console.log(expensesRemainderData);
@@ -184,7 +189,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
         initialValues={{ dateRemainderAD: null }}
         onFinish={handleSubmit}
       >
-        <div className="grid grid-cols-2 gap-x-6 ">
+        <div className="grid grid-cols-2 gap-x-4 ">
           <InputField
             label="Expenses Title"
             name="expensesTitle"
@@ -296,13 +301,11 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
           </Form.Item> */}
 
           <Form.Item
-            style={{ height: "35px" }}
             name="paymentmethod"
             label="Payment Method"
             rules={rules.paymentMethod}
           >
             <Select
-              style={{ height: "35px" }}
               value={expensesRemainderData.paymentMethod}
               onChange={(value) => handleSelectChange("paymentMethod", value)}
               placeholder="Select Payment Method"
@@ -327,13 +330,11 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
-            style={{ height: "35px" }}
             name="payeeName"
             label="Payee Name"
             rules={rules.payeeName}
           >
             <Select
-              style={{ height: "35px" }}
               value={expensesRemainderData.payeeName}
               onChange={(value) => handleSelectChange("payeeName", value)}
               placeholder="Select Payee Name"
@@ -357,18 +358,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             </Select>
           </Form.Item>
 
-          <Form.Item name="file" label="File">
-            <Input
-              style={{ height: "35px" }}
-              name="file"
-              type="file"
-              onChange={handleFileChange}
-              placeholder="Select File"
-            />
-          </Form.Item>
-
           <Form.Item
-            style={{ height: "35px" }}
             name="dateRemainderAD"
             label="Remainder Date(AD)"
             rules={rules.dateRemainderAD}
@@ -384,7 +374,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
           </Form.Item>
 
           <Form.Item
-            style={{ height: "35px" }}
             name="isRecurring"
             label="Regular Recurring expenses"
           >
@@ -422,7 +411,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
           )}
 
           <Form.Item
-            style={{ height: "35px" }}
             name="withInterest"
             label="With Interest"
           >
@@ -446,6 +434,20 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             />
           )}
         </div>
+        <Form.Item name="file">
+          <FileUploader
+          label="File"
+            onFileSubmit={handleFileChange}
+            onFileValidate={(file) => {
+              if (!file) return false;
+              const allowedTypes = ["image/png", "image/jpeg"];
+              return allowedTypes.includes(file.type);
+            }}
+            supportedFormats="PNG, JPG"
+            height="150px"
+            width="760px"
+          />
+        </Form.Item>
         
         <InputField
             label="Remark"
