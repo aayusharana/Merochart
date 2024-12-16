@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { Input, Select, Modal, Form, Checkbox, DatePicker } from "antd";
-import { CheckboxChangeEvent } from "antd/es/checkbox";
+import { Input, Select, Modal, Form,  DatePicker } from "antd";
 import dayjs from "dayjs";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import FileUploader from "@components/FileUploader";
-
-
+import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 
 interface expensesFormProps {
   expensesTitle: string;
@@ -97,13 +95,14 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
       [name]: value,
     }));
   };
-  const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
+  const handleChange = (checked: boolean, field: "isRecurring" | "withInterest") => {
     setexpensesRemainderData((prevData) => ({
       ...prevData,
-      [key]: e.target.checked,
+      [field]: checked, 
     }));
-  };
 
+  };
+  
   const handleSelectChange = (key: string, value: any) => {
     setexpensesRemainderData((prevData) => ({
       ...prevData,
@@ -141,14 +140,13 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
-      setexpensesRemainderData((prevData:any) => ({
+      setexpensesRemainderData((prevData: any) => ({
         ...prevData,
-        file, 
+        file,
       }));
       console.log("File uploaded successfully:", file);
     }
   };
-
 
   const handleSubmit = () => {
     console.log(expensesRemainderData);
@@ -156,7 +154,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     onSubmit(expensesRemainderData);
   };
   const rules = {
-    
     expensesAccount: [
       { required: true, message: "Please enter expenses account!" },
     ],
@@ -189,7 +186,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
         initialValues={{ dateRemainderAD: null }}
         onFinish={handleSubmit}
       >
-        <div className="grid grid-cols-2 gap-x-4 ">
+        <div className="grid grid-cols-3 gap-x-4 ">
           <InputField
             label="Expenses Title"
             name="expensesTitle"
@@ -197,7 +194,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             required
             placeholder="Enter Expenses Title"
             onChange={(value) => handleInputChange("expensesTitle", value)}
-         
           />
           <Form.Item
             style={{ height: "35px" }}
@@ -270,9 +266,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             required
             onChange={(value) => handleInputChange("expensesAmount", value)}
             placeholder="Enter expenses Amount"
-           
           />
-          
 
           {/* <Form.Item
             name="dateReceivedAD"
@@ -373,28 +367,26 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             />
           </Form.Item>
 
-          <Form.Item
-            name="isRecurring"
-            label="Regular Recurring expenses"
-          >
-            <Checkbox
-              style={{ height: "35px" }}
-              name="isRecurring"
+          
+        </div>
+        <div className="grid grid-cols-2 gap-x-4">
+        <Form.Item>
+            <CustomCheckbox
+              label="isRecurring"
               checked={expensesRemainderData.isRecurring}
-              onChange={(e) => handleCheckboxChange(e, "isRecurring")}
-            >
-              Regular Recurring expenses
-            </Checkbox>
+              onChange={(e) => handleChange(e, "isRecurring")}
+              className={"font-semibold"}
+            />
           </Form.Item>
           {expensesRemainderData.isRecurring && (
             <Form.Item
-              style={{ height: "35px" }}
+            
               name="expensesFrequency"
               label="expenses Frequency"
               rules={rules.expensesFrequency}
             >
               <Select
-                style={{ height: "35px" }}
+           
                 value={expensesRemainderData.expensesFrequency}
                 onChange={(value) =>
                   handleSelectChange("expensesFrequency", value)
@@ -410,17 +402,13 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             </Form.Item>
           )}
 
-          <Form.Item
-            name="withInterest"
-            label="With Interest"
-          >
-            <Checkbox
-              name="withInterest"
+          <Form.Item>
+            <CustomCheckbox
+              label="withinterest"
               checked={expensesRemainderData.withInterest}
-              onChange={(e) => handleCheckboxChange(e, "withInterest")}
-            >
-              With Interest
-            </Checkbox>
+              onChange={(e) => handleChange(e, "withInterest")}
+              className={"font-semibold"}
+            />
           </Form.Item>
 
           {expensesRemainderData.withInterest && (
@@ -430,13 +418,15 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               type="number"
               placeholder="Select Interest Rate"
               onChange={(value) => handleInputChange("interestRate", value)}
-              
+              required
             />
           )}
+
         </div>
+
         <Form.Item name="file">
           <FileUploader
-          label="File"
+            label="File"
             onFileSubmit={handleFileChange}
             onFileValidate={(file) => {
               if (!file) return false;
@@ -448,14 +438,14 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             width="760px"
           />
         </Form.Item>
-        
+
         <InputField
-            label="Remark"
-            name="remark"
-            type="textarea"
-            placeholder="Enter Remarks"
-            onChange={(value) => handleInputChange("remark", value)}
-          />
+          label="Remark"
+          name="remark"
+          type="textarea"
+          placeholder="Enter Remarks"
+          onChange={(value) => handleInputChange("remark", value)}
+        />
 
         <div className="flex justify-end bottom-0">
           <Buttons

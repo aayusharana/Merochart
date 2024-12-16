@@ -194,7 +194,7 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
         onFinish={handleSubmit}
         requiredMark={false}
       >
-        <div className="grid grid-cols-2 gap-x-4 mb-[2px]">
+        <div className="grid grid-cols-3 gap-x-4 mb-[2px]">
         <InputField
             label="Expenses Title"
             name="expensesTitle"
@@ -267,36 +267,16 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             </Select>
           </Form.Item>
 
-          <Form.Item
-            name="ExpensesAmount"
+          
+          <InputField
             label="Expenses Amount"
-            rules={rules.expensesAmount}
-          >
-            <Input
-              style={{ height: "35px" }}
-              name="ExpensesAmount"
-              type="number"
-              value={expensesData.expensesAmount}
-              onChange={handleInputChange}
-              placeholder="Enter expenses amount"
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="dateRemainderAD"
-            label="Remainder Date(AD)"
-            rules={rules.dateRemainderAD}
-          >
-            <DatePicker
-              onChange={handleDateChange}
-              value={
-                expensesData.dateRemainderAD
-                  ? dayjs(expensesData.dateRemainderAD)
-                  : null
-              }
-            />
-          </Form.Item>
-
+            name="expensesAmount"
+            type="number"
+            required
+            onChange={(value) => handleInputChange("expensesAmount", value)}
+            placeholder="Enter expenses Amount"
+          />
+         
           <Form.Item
             name="paymentMethod"
             label="Payment Method"
@@ -358,6 +338,24 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
 
           
         </div>
+
+        <Form.Item
+            name="dateRemainderAD"
+            label="Remainder Date(AD)"
+            rules={rules.dateRemainderAD}
+          >
+            <DatePicker
+              onChange={handleDateChange}
+              value={
+                expensesData.dateRemainderAD
+                  ? dayjs(expensesData.dateRemainderAD)
+                  : null
+              }
+            />
+          </Form.Item>
+
+
+
         <Form.Item name="file">
           <FileUploader
           label="File"
@@ -375,7 +373,7 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
         <InputField
           label="Remark"
           name="remark"
-          onChange={(value) => handleInputChange("remark", value)}
+          onChange={() => handleInputChange("remark", value)}
           type="textarea"   
           placeholder="Enter Remarks"
          

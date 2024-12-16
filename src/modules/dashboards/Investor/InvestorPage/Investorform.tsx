@@ -46,10 +46,10 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
     }
   };
 
-  const handleInputChange = (key: keyof FormData, value: any) => {
+  const handleInputChange = (field:string, value:string|number) => {
     setFormData((prevData) => ({
       ...prevData,
-      [key]: value,
+      [field]: value,
     }));
   };
 
@@ -99,7 +99,6 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             ]}
           >
             <Select
-              style={{ height: "35px" }}
               placeholder="Select Investor Type"
               onChange={(value) => handleSelectChange(value, "investorType")}
             >
@@ -109,8 +108,10 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             </Select>
           </Form.Item>
 
+          
+          </div>
           <Form.Item
-          className=" flex h-[36px]">
+          className=" ">
             <CustomCheckbox
               label="Primary Investor?"
               checked={formData.isPrimaryInvestor}
@@ -118,7 +119,6 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
               className={'font-semibold'}
             />
           </Form.Item>
-          </div>
 
           <InputField
             label="Remark"
