@@ -174,8 +174,8 @@ import {
   StyledSignupLink,
   StyledSignUpTestGrey,
 } from "./index.styled";
-import { SignUpProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
 import { useAuthMethod } from "@crema/hooks/APIAuthHooks";
+import { SignUpProps } from "@crema/services/auth/api/ApiAuthProvider";
 
 const SignUpAPI = () => {
   const { messages } = useIntl();
@@ -193,11 +193,27 @@ const SignUpAPI = () => {
           }
         >
           <Form.Item
-            name="name"
+            name="FirstName"
             className="form-field"
-            //rules={[{ required: true, message: "Please input your Name!" }]}
+            rules={[{ required: true, message: "Please input your First Name!" }]}
           >
-            <Input placeholder={messages["common.name"] as string} />
+            <Input placeholder={messages["common.first_name"] as string} />
+          </Form.Item>
+
+          <Form.Item
+            name="LastName"
+            className="form-field"
+            rules={[{ required: true, message: "Please input your LastName!" }]}
+          >
+            <Input placeholder={messages["common.last_name"] as string} />
+          </Form.Item>
+
+          <Form.Item
+            name="Gender"
+            className="form-field"
+            rules={[{ required: true, message: "Please input your Gender!" }]}
+          >
+            <Input placeholder={messages["common.gender"] as string} />
           </Form.Item>
 
           <Form.Item

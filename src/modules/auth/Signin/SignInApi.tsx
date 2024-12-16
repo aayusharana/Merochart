@@ -47,8 +47,8 @@ const SignInApi = () => {
           name="basic"
           initialValues={{
             remember: true,
-            email: "crema.demo@gmail.com",
-            password: "Pass@1!@all",
+            email: "abbhan052@gmail.com",
+            password: "arun@123",
           }}
           onFinish={(values) =>
             login(values as SignInProps)

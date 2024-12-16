@@ -3,15 +3,18 @@ import axios from "axios";
 import { removeToken, setToken } from "@crema/localStorage/tokenUtils";
 import { message } from "antd";
 import { axiosInstance } from "./ApiAuthConfig";
+import { useNavigate } from "react-router-dom";
 
 type AuthContextProps = {
-  user: { id: string; name: string; email: string } | null;
+  user: { id: string; first_name: string; last_name: string; gender: string; email: string } | null;
   isAuthenticated: boolean;
   isLoading: boolean;
 };
 
 export type SignUpProps = {
-  name: string;
+  first_name: string; 
+  last_name: string;
+  gender: string;
   email: string;
   password: string;
 };
@@ -47,6 +50,7 @@ interface AuthProviderProps {
 }
 
 const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+   const navigate = useNavigate();
   const [authData, setAuthData] = useState<AuthContextProps>({
     user: null,
     isAuthenticated: false,
@@ -57,21 +61,24 @@ const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = async ({ email, password }: SignInProps) => {
     setAuthData({ ...authData, isLoading: true });
     try {
-      const { data } = await axiosInstance.post(`/auth/login/`, { email, password });
+      const { data } = await axiosInstance.post(`/login/`, { email, password });
       setToken(data.token);
       setAuthData({ user: data.user, isAuthenticated: true, isLoading: false });
+      message.success("Login successful");
+      navigate("/dashboards/investmentSector");
     } catch (error) {
       message.error("Login failed");
       setAuthData({ ...authData, isAuthenticated: false, isLoading: false });
     }
   };
 
-  const register = async ({ name, email, password }: SignUpProps) => {
+  const register = async ({ first_name, last_name, gender, email, password }: SignUpProps) => {
     setAuthData({ ...authData, isLoading: true });
     try {
-      const { data } = await axiosInstance.post("/register/", { name, email, password });
+      const { data } = await axiosInstance.post("/register/", { first_name, last_name, gender, email, password });
       //setToken(data.token);
       setAuthData({ user: data.user, isAuthenticated: true, isLoading: false });
+      message.success("Registration successful");
     } catch (error) {
     message.error("Registration failed");
       setAuthData({ ...authData, isAuthenticated: false, isLoading: false });
