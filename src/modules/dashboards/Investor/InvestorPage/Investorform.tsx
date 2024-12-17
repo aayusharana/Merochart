@@ -74,7 +74,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         initialValues={formData}
         requiredMark={false}
       >
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-x-4">
           <InputField
             label="First Name"
             name="firstName"

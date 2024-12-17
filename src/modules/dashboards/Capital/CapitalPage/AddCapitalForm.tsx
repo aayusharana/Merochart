@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { Input, Select, Checkbox, Form } from "antd";
+import {Form} from "antd";
 import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
+import Selects from "@components/SelectField";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 
 interface AddCapitalFormProps {
@@ -15,7 +16,7 @@ interface FormData {
   remarks: string;
   hasInterestRate: boolean;
 }
-const { Option } = Select;
+
 const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
     capitalType: "",
@@ -24,12 +25,43 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
     remarks: "",
     hasInterestRate: false,
   });
-  const handleInputChange = (key: keyof FormData, value: any) => {
+
+  const [selectCapitalType, setSelectCapitalType] = useState([
+    { value: "Individual", label: "Individual" },
+    { value: "Corporate", label: "Corporate" },
+    { value: "institutional", label: "institutional" },
+  ]);
+
+  const [selectSource, setSelectSource] = useState([
+    { value: "Savings", label: "Savings" },
+    { value: "investments", label: "investments" },
+    { value: "other", label: "other" },
+  ]);
+
+  const handleAddNewOption = (
+    field: "capitalType" | "source",
+    newOption: string
+  ) => {
+    if (field === "capitalType") {
+      setSelectCapitalType((prev) => [
+        ...prev,
+        { value: newOption, label: newOption },
+      ]);
+    } else if (field === "source") {
+      setSelectSource((prev) => [
+        ...prev,
+        { value: newOption, label: newOption },
+      ]);
+    }
+  };
+
+  const handleSelectChange = (field: string, value: string) => {
     setFormData((prevData) => ({
       ...prevData,
-      [key]: value,
+      [field]: value,
     }));
   };
+
   const handleChange = (checked: boolean) => {
     setFormData((prevData) => ({
       ...prevData,
@@ -51,62 +83,60 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
           Add Capital
         </h2>
       </div>
-      <Form layout="vertical" onFinish={handleSubmit} initialValues={formData}>
-        <div className="grid grid-cols-3 gap-4">
+      <Form
+        requiredMark={false}
+        layout="vertical"
+        onFinish={handleSubmit}
+        initialValues={formData}
+      >
+        <div className="grid grid-cols-2 gap-x-4">
           <Form.Item
-            style={{ height: "35px" }}
             label="Capital Type"
             name="capitalType"
             rules={[
               { required: true, message: "Please select a capital type!" },
             ]}
           >
-            <Select
-              style={{ height: "35px" }}
+            <Selects
+              label="Select Capital Type"
               placeholder="Select Capital Type"
-              onChange={(value) => handleInputChange("capitalType", value)}
-            >
-              <Option value="individual">Individual</Option>
-              <Option value="corporate">Corporate</Option>
-              <Option value="institutional">Institutional</Option>
-            </Select>
+              value={formData.capitalType}
+              onChange={(value) => handleSelectChange("capitalType", value)}
+              options={selectCapitalType}
+              onAddNewOption={(newOption) => handleAddNewOption("capitalType", newOption)}
+              showSearch={true}
+            />
           </Form.Item>
           <Form.Item
-            style={{ height: "35px" }}
             label="Source"
             name="source"
             rules={[{ required: true, message: "Please select a source!" }]}
           >
-            <Select
-              style={{ height: "35px" }}
+            <Selects
+              label="Select Source"
               placeholder="Select Source"
-              onChange={(value) => handleInputChange("source", value)}
-            >
-              <Option value="savings">Savings</Option>
-              <Option value="investments">Investments</Option>
-              <Option value="other">Other</Option>
-            </Select>
-          </Form.Item>
-          <Form.Item
-            style={{ height: "35px" }}
-            label="Amount"
-            name="amount"
-            rules={[{ required: true, message: "Please enter an amount!" }]}
-          >
-            <Input
-              type="number"
-              placeholder="Enter Amount"
-              onChange={(e) =>
-                handleInputChange("amount", Number(e.target.value))
-              }
+              value={formData.source}
+              onChange={(value) => handleSelectChange("source", value)}
+              options={selectSource}
+              onAddNewOption={(newOption) => handleAddNewOption("source", newOption)}
+
+              showSearch={true}
             />
           </Form.Item>
+          <InputField
+            label="Amount"
+            name="Amount"
+            type="number"
+            required
+            onChange={(value) => handleInputChanges("expensesAmount", value)}
+            placeholder="Enter expenses Amount"
+          />
           <Form.Item name="hasInterestRate" valuePropName="checked">
             <CustomCheckbox
               label="Interest Rate"
               checked={formData.hasInterestRate}
               onChange={handleChange}
-              className={"font-semibold mt-5"}
+              className={"font-semibold mt-7"}
             />
           </Form.Item>
         </div>
