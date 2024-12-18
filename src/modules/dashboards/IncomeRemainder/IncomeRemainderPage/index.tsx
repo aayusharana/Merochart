@@ -95,7 +95,7 @@ const IncomeRemainderPage = () => {
               buttons={[
                 <Buttons
                   key="add-income-remainder"
-                  color="success"
+                  color="primary"
                   label="Add Income Remainder"
                   icon={<FaPlus />}
                   variant=""
@@ -108,7 +108,7 @@ const IncomeRemainderPage = () => {
           <div className="flex items-end justify-end mb-4">
             <Buttons
               key="add-income-remainder"
-              color="success"
+              color="primary"
               label="Add Income Remainder"
               icon={<FaPlus />}
               variant=""

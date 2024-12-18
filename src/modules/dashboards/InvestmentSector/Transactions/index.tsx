@@ -40,14 +40,14 @@ const Transaction = () => {
                 subTitle="Currently, we do not have any transactions in your portfolio"
                 buttons={[
                     <Buttons
-                        color="success"
+                        color="primary"
                         label="Add Transaction"
                         icon={<FaPlus />}
                         variant=""
                         onClick={() => setIsAddTransactionModelOpen(true)}
                     />,
                     <Buttons
-                        color="success"
+                        color="primary"
                         label="Import Portfolio"
                         variant=""
                         icon={<FaFileImport />}
@@ -85,6 +85,8 @@ const Transaction = () => {
                             }}
                             onFileValidate={(file) => file?.type === "text/csv"} // Validate CSV files
                             supportedFormats="CSV"
+                            width='740px'
+                           
                         />
 
                         <div className="mt-4 w-full flex justify-end items-end">

@@ -9,6 +9,8 @@ declare module "nepali-datepicker-reactjs" {
         calenderLocale?: string;
         valueLocale?: string;
       };
+      icon?: React.ReactNode;
+     
     }
   
     export const NepaliDatePicker: React.FC<NepaliDatePickerProps>;
@@ -22,7 +24,7 @@ declare module "nepali-datepicker-reactjs" {
         day?: number
       );
       getBS(): { year: number; month: number; date: number };
-      getAD(): Date;
+      getAD():Date| { year: number; month: number; date: number };
     }
   }
   

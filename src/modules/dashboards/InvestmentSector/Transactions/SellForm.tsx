@@ -6,10 +6,11 @@ import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { Rules } from './Rules';
 import Selects from '@components/SelectField';
-import { adToBs, bsToAd } from '../../../../../src/utils/dateConversion';
+import {convertNepaliToEnglishDigits } from '../../../../../src/utils/dateConversion';
 import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
 import NepaliDatePicker from '@components/NepaliDatePicker/NepaliDatePicker';
 import InputField from '@components/ReusableInputs/InputFieldProps';
+import { ADToBS, BSToAD } from 'ad-bs-date-conversion';
 
 
 const SellForm = () => {
@@ -96,10 +97,10 @@ const SellForm = () => {
     };
 
     const handleEnglishDateChange = (adDate: string) => {
-        // console.log("Selected English Date (AD):", adDate);
-
-        // Convert AD to BS
-        const bsDate = adToBs(adDate);
+        const dayjsDate = dayjs(adDate); 
+            const formattedDate = dayjsDate.format("YYYY-MM-DD");
+        
+            const bsDate = ADToBS(formattedDate);
 
         setSellDataList((prevData) => ({
             ...prevData,
@@ -110,9 +111,9 @@ const SellForm = () => {
     };
 
     const handleNepaliDateChange = (bsDate: string) => {
-        //console.log("Selected Nepali Date (BS):", bsDate);
-        // Convert BS to AD
-        const adDate = bsToAd(bsDate);
+      const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+      
+        const adDate = BSToAD(convertedBSDate);
         console.log("AD Date:", adDate);
         setSellDataList((prevData) => ({
             ...prevData,

@@ -1,22 +1,16 @@
 import { useState } from 'react';
-import { Form, Checkbox} from 'antd';
+import { Form, Checkbox } from 'antd';
 import Buttons from '@components/Button';
-import DatePickers from '@components/DatePicker/DateRange';
 import dayjs from 'dayjs';
 import { CheckboxChangeEvent } from 'antd/es/checkbox';
 import { FiSave } from 'react-icons/fi';
-//import { convertToBS } from '@components/DateConversion';
 import Selects from '@components/SelectField';
 import FileUploader from '@components/FileUploader';
 import InputField from '@components/ReusableInputs/InputFieldProps';
 import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
-import CalendarPicker from '@components/CalendarPicker/CalendarPicker';
 import NepaliDatePicker from '@components/NepaliDatePicker/NepaliDatePicker';
-import { adToBs, bsToAd } from '../../../../../src/utils/dateConversion';
-
-
-
-
+import {convertNepaliToEnglishDigits} from '../../../../../src/utils/dateConversion';
+import { ADToBS, BSToAD } from 'ad-bs-date-conversion';
 
 interface IncomeFormProps {
   incomeTitle: string;
@@ -71,7 +65,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
     { value: 'Bank', label: 'Bank' },
     { value: 'Investment', label: 'Investment' },
   ]);
-  //const [paymentMethods, setPaymentMethods] = useState(['Cheque', 'Bank Transfer', 'PhonePay', 'ESewa']);
+
   const [paymentMethods, setPaymentMethods] = useState([
     { value: 'credit_card', label: 'Credit Card' },
     { value: 'paypal', label: 'PayPal' },
@@ -107,14 +101,6 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
       ...prev, { value: newOption, label: newOption }]);
   };
 
-  // const handleEnglishDateChange = (date: any) => {
-  //   const bsDate = convertToBS(date);
-  //   setIncomeRemainderData((prevData) => ({
-  //     ...prevData,
-  //     dateReceivedAD: date ? date.format('MM-DD-YYYY') : 'N/A',
-  //     dateReceivedBS: bsDate,
-  //   }));
-  // };
   const handleDateChange = (date: any) => {
     setIncomeRemainderData((prevData) => ({
       ...prevData,
@@ -129,13 +115,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
     }));
   };
 
-  const handleTextAreaChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setIncomeRemainderData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
+
 
   const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
     setIncomeRemainderData((prevData) => ({
@@ -151,19 +131,12 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
     }));
   };
 
-  // const handleFileChange = (e: React.ChangeEvent<HTMLInputFieldElement>) => {
-  //   const file = e.target.files?.[0] || null; // Get the file or fallback to null
-  //   setIncomeRemainderData((prevData) => ({
-  //     ...prevData,
-  //     file: file,
-  //   }));
-  // };
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
       setIncomeRemainderData((prevData) => ({
         ...prevData,
-        file, // Set the selected file in the state
+        file, 
       }));
       console.log("File uploaded successfully:", file);
     }
@@ -175,354 +148,237 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
 
   };
 
-  const handleEnglishDateChange = (adDate: string) => {
-    // console.log("Selected English Date (AD):", adDate);
-  
-    // Convert AD to BS
-    const bsDate = adToBs(adDate); 
-   
+  const handleEnglishDateChange = (adDate: any) => {
+    const dayjsDate = dayjs(adDate); 
+    const formattedDate = dayjsDate.format("YYYY-MM-DD");
+
+    const bsDate = ADToBS(formattedDate);
     setIncomeRemainderData((prevData) => ({
       ...prevData,
-      dateReceivedAD: adDate,
-      dateReceivedBS: bsDate, // Update BS date
-    }));
-    console.log("BS Date:", bsDate);
-  };
-  
-  const handleNepaliDateChange = (bsDate: string) => {
-    //console.log("Selected Nepali Date (BS):", bsDate);
-    // Convert BS to AD
-    const adDate = bsToAd(bsDate);
-    console.log("AD Date:", adDate);
-    setIncomeRemainderData((prevData) => ({
-      ...prevData,
+      dateReceivedAD: formattedDate,
       dateReceivedBS: bsDate,
-      dateReceivedAD: adDate, // Update AD date
     }));
   };
-  // const rules = {
-  //   incomeTitle: [{ required: true, message: 'Please enter income title!' }],
-  //   incomeAccount: [{ required: true, message: 'Please enter income account!' }],
-  //   incomeCategory: [{ required: true, message: 'Please enter income category!' }],
-  //   incomeAmount: [
-  //     { required: true, message: 'Please enter income amount!' },
-  //     {
-  //       pattern: /^[0-9]+(\.[0-9]{1,2})?$/,
-  //       message: 'Please enter a valid amount!',
-  //     },
-  //   ],
-  //   dateReceivedAD: [{ required: true, message: 'Please enter income received date (AD)!' }],
-  //   paymentMethod: [{ required: true, message: 'Please enter payment method!' }],
-  //   payeeName: [{ required: true, message: 'Please enter payment name!' }],
-  //   dateRemainderAD: [{ required: true, message: 'Please enter income remainder date (AD)!' }],
-  //   incomeFrequency: [{ required: true, message: 'Please enter income frequency!' }],
-  //   interestRate: [{ required: true, message: 'Please enter interest rate!' }],
-  // };
 
+const handleNepaliDateChange = (bsDate: string) => {
+  const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+  const adDate = BSToAD(convertedBSDate);
+    setIncomeRemainderData((prevData) => ({
+      ...prevData,
+      dateReceivedBS: convertedBSDate,
+      dateReceivedAD: adDate,
+    }));
+};
 
-
-
-
+  
+  
+  
+   const rules = {
+    incomeTitle: [{ required: true, message: 'Please enter income title!' }],
+    incomeAccount: [{ required: true, message: 'Please enter income account!' }],
+     incomeCategory: [{ required: true, message: 'Please enter income category!' }],
+    incomeAmount: [
+      { required: true, message: 'Please enter income amount!' },
+      {
+        pattern: /^[0-9]+(\.[0-9]{1,2})?$/,
+        message: 'Please enter a valid amount!',
+      },
+    ],
+    dateReceivedAD: [{ required: true, message: 'Please enter income received date (AD)!' }],
+    paymentMethod: [{ required: true, message: 'Please enter payment method!' }],
+    payeeName: [{ required: true, message: 'Please enter payment name!' }],
+    dateRemainderAD: [{ required: true, message: 'Please enter income remainder date (AD)!' }],
+    incomeFrequency: [{ required: true, message: 'Please enter income frequency!' }],
+    interestRate: [{ required: true, message: 'Please enter interest rate!' }],
+   };
   return (
-    <div className="w-full flex my-2">
-      <Form
-        form={form}
-        name='income_remainder_form'
-        layout='vertical'
-        onFinish={handleSubmit}
-        requiredMark={false}
-      >
-        <div className="grid grid-cols-2 gap-x-6 ">
-          {/* <Form.Item
-            className='h-[30px]'
-            name="incomeTitle"
-          > */}
-            <InputField
-              label="Income Title"
-              name="incomeTitle"
-              type="text"
-             // value={incomeRemainderData.incomeTitle}
-              onChange={() => handleInputFieldChange('incomeTitle', incomeRemainderData.incomeTitle)}
-              placeholder="Enter Income Title"
-              required
+    <>
+     <Form
+  form={form}
+  name="income_remainder_form"
+  layout="vertical"
+  onFinish={handleSubmit}
+  requiredMark={false}
+>
+<div className="grid grid-cols-4 gap-x-6 ">
+  {/* Input Fields */}
+  <InputField
+    label="Income Title"
+    name="incomeTitle"
+    type="text"
+    onChange={(value) => handleInputFieldChange('incomeTitle', value)}
+    placeholder="Enter Income Title"
+    required
+  />
 
-            />
-          {/* </Form.Item> */}
+  <Form.Item name="incomeAccount" rules={rules.incomeAccount}>
+    <Selects
+      label="Income Account"
+      placeholder="Select Income Account"
+      value={incomeRemainderData.incomeAccount}
+      onChange={(value) => handleSelectChange('incomeAccount', value)}
+      options={incomeAccounts}
+      onAddNewOption={handleAddNewOption}
+      showSearch={true}
+      required
+    />
+  </Form.Item>
 
-          {/* <Form.Item
-            className='h-[30px]'
-            name="incomeAccount"
-          > */}
-            <Selects
-              label="Income Account"
-              name='incomeAccount'
-              placeholder="Select Income Account"
-              value={incomeRemainderData.incomeAccount}
-              onChange={(value) => handleSelectChange('incomeAccount', value)}
-              options={incomeAccounts}
-              onAddNewOption={handleAddNewOption}
-              showSearch={true}
-              //required
-            />
-          {/* </Form.Item> */}
+  <Form.Item name="incomeCategory" rules={rules.incomeCategory}>
+    <Selects
+      label="Income Category"
+      placeholder="Select Income Category"
+      value={incomeRemainderData.incomeCategory}
+      onChange={(value) => handleSelectChange('incomeCategory', value)}
+      options={incomeCategories}
+      onAddNewOption={handleAddNewOption}
+      required
+    />
+  </Form.Item>
 
+  <InputField
+    label="Income Amount"
+    name="incomeAmount"
+    type="number"
+    onChange={(value) => handleInputFieldChange('incomeAmount', value)}
+    placeholder="Enter Income Amount"
+    required
+  />
 
-          {/* <Form.Item
-            className='h-[30px]'
-          > */}
-            <Selects
-              label="Income Category"
-              name='incomeCategory'
-              placeholder="Select Income Category"
-              value={incomeRemainderData.incomeCategory}
-              onChange={(value) => handleSelectChange('incomeCategory', value)}
-              options={incomeCategories}
-              onAddNewOption={handleAddNewOption}
-            />
-          {/* </Form.Item> */}
+  <Form.Item name="dateReceivedAD" rules={rules.dateReceivedAD}>
+    <EnglishDatePicker
+      label="Received Date (AD)"
+      value={incomeRemainderData.dateReceivedAD}
+      onChange={handleEnglishDateChange}
+    />
+  </Form.Item>
 
-          {/* <Form.Item
-            className='h-[30px]'
-            name="incomeAmount"
-          // rules={rules.incomeAmount}
-          > */}
-            <InputField
-              label="Income Amount"
-              name="incomeAmount"
-              type="number"
-              //value={incomeRemainderData.incomeAmount}
-              onChange={() => handleInputFieldChange('incomeAmount', incomeRemainderData.incomeAmount)}
-              placeholder="Enter Income Amount"
-              required
+  <Form.Item>
+    <NepaliDatePicker
+      label="Received Date (BS)"
+      value={incomeRemainderData.dateReceivedBS}
+      onChange={handleNepaliDateChange}
+    />
+  </Form.Item>
 
-            />
-          {/* </Form.Item> */}
-          {/* </div> */}
+  <Form.Item name="paymentMethod" rules={rules.paymentMethod}>
+    <Selects
+      label="Payment Method"
+      placeholder="Select Payment Method"
+      value={incomeRemainderData.paymentMethod}
+      onChange={(value) => handleSelectChange('paymentMethod', value)}
+      options={paymentMethods}
+      onAddNewOption={handleAddNewOption}
+      required
+    />
+  </Form.Item>
 
+  <Form.Item name="payeeName" rules={rules.payeeName}>
+    <Selects
+      label="Payee Name"
+      placeholder="Select Payee Name"
+      value={incomeRemainderData.payeeName}
+      onChange={(value) => handleSelectChange('payeeName', value)}
+      options={payeeNames}
+      onAddNewOption={handleAddNewOption}
+      required
+    />
+  </Form.Item>
 
-          {/* <Form.Item
-            className='h-[30px]'
-            name="dateReceivedAD"
-           // label="Received Date (AD)"
-          //rules={rules.dateReceivedAD}
-          > */}
-            <EnglishDatePicker
-              label='Received Date (AD)'
-              value={incomeRemainderData.dateReceivedAD}
-              onChange={handleEnglishDateChange}
-              
-            />
-          {/* </Form.Item> */}
+  <EnglishDatePicker
+    label="Remainder Date (AD)"
+    value={incomeRemainderData.dateRemainderAD}
+    onChange={handleDateChange}
+  />
+</div>
 
-          {/* <Form.Item
-            // className='h-[30px]'
-            // name="dateReceivedBS"
-            //label="Received Date (BS)"
-          > */}
-            < NepaliDatePicker
-              label="Received Date (BS)"
-              value={incomeRemainderData.dateReceivedBS}
-              onChange={handleNepaliDateChange}
-            
-            />
-          {/* </Form.Item>
-          */}
+{/* Checkbox Section */}
+<div className="grid grid-cols-4 gap-x-6  items-center mt-4">
+  {/* Regular Recurring Income */}
+  <div className="flex items-center">
+    <Checkbox
+      name="isRecurring"
+      checked={incomeRemainderData.isRecurring}
+      onChange={(e) => handleCheckboxChange(e, 'isRecurring')}
+    >
+      Regular Recurring Income
+    </Checkbox>
+  </div>
 
-{/* <Form.Item
-            //className='h-[30px]'
-            //name="dateReceivedBS"
-            //label="Received Date (BS)"
-            > */}
-      {/* <CalendarPicker
-          showEnglishPicker={true}
-          showNepaliPicker={true}
-          onEnglishDateChange={handleEnglishDateChange}
-          onNepaliDateChange={handleNepaliDateChange}
-          styles={{ gap: "1.5rem", }}
-        /> */}
-    {/* </Form.Item> */}
+  {incomeRemainderData.isRecurring && (
+    <Form.Item name="incomeFrequency" rules={rules.incomeFrequency}>
+      <Selects
+        label="Income Frequency"
+        placeholder="Select Income Frequency"
+        onChange={(value) => handleSelectChange('incomeFrequency', value)}
+        options={incomeCategories}
+        required
+      />
+    </Form.Item>
+  )}
 
-{/* <div className='grid grid-cols-2 gap-x-6'> */}
-          {/* <Form.Item
-            className='h-[50px]'
-            //label="Payment Method"
-          // rules={rules.paymentMethod}
-          > */}
-            <Selects
-              label="Payment Method"
-              name="paymentMethod"
-              placeholder="Select Payment Method"
-              value={incomeRemainderData.paymentMethod}
-              onChange={(value) => handleSelectChange('paymentMethod', value)}
-              options={paymentMethods}
-              onAddNewOption={handleAddNewOption}
-              showSearch={true}
-            />
-          {/* </Form.Item> */}
+  {/* With Interest */}
+  <div className="flex items-center">
+    <Checkbox
+      name="withInterest"
+      checked={incomeRemainderData.withInterest}
+      onChange={(e) => handleCheckboxChange(e, 'withInterest')}
+    >
+      With Interest
+    </Checkbox>
+  </div>
 
-
-          {/* <Form.Item
-            className='h-[50px]'
-            name="payeeName"
-          // label="Payee Name"
-          // rules={rules.payeeName}
-          > */}
-            <Selects
-              label="Payee Name"
-              name='payeeName'
-              placeholder="Select Payee Name"
-              value={incomeRemainderData.payeeName}
-              onChange={(value) => handleSelectChange('payeeName', value)}
-              options={payeeNames}
-              onAddNewOption={handleAddNewOption}
-              showSearch={true}
-            />
-          {/* </Form.Item> */}
-
-          {/* <Form.Item
-            className='h-[50px]'
-          name="dateRemainderAD"
-          label="Remainder Date(AD)"
-          // rules={rules.dateRemainderAD}
-          > */}
-            <EnglishDatePicker
-            label='Remainder Date (AD)'
-              value={incomeRemainderData.dateRemainderAD}
-              onChange={handleDateChange}
-            />
-          {/* </Form.Item> */}
-        </div>
-        <div className='grid grid-cols-2 gap-x-6'>
-          {/* <Form.Item
-            name="isRecurring"
-          //label="Regular Recurring Income"
-
-          > */}
-            <Checkbox
-              name="isRecurring"
-              checked={incomeRemainderData.isRecurring}
-              onChange={(e) => handleCheckboxChange(e, 'isRecurring')}
-            >
-              Regular Recurring Income
-            </Checkbox>
-          {/* </Form.Item> */}
-
-          {incomeRemainderData.isRecurring && (
-            // <Form.Item
-            //   className='h-[50px]'
-            // // name="incomeFrequency"
-            // // label="Income Frequency"
-            // // rules={rules.incomeFrequency}
-            // >
-              <Selects
-                label="Income Frequency"
-                name='incomeFrequency'
-                placeholder="Select Income Frequency"
-                value={incomeRemainderData.incomeFrequency}
-                onChange={(value) => handleSelectChange('incomeFrequency', value)}
-                options={incomeCategories}
-                onAddNewOption={handleAddNewOption}
-                //required
-              />
-            // </Form.Item>
-          )}
-          {/* <Form.Item
-            name="withInterest"
-          //label="With Interest"
-
-          > */}
-            <Checkbox
-              name="withInterest"
-              checked={incomeRemainderData.withInterest}
-              onChange={(e) => handleCheckboxChange(e, 'withInterest')}
-            >
-              With Interest
-            </Checkbox>
-          {/* </Form.Item> */}
-
-          {incomeRemainderData.withInterest && (
-            // <Form.Item
-            //   className='h-[30px]'
-            // // name="interestRate"
-            // // label="Interest Rate (%)"
-            // // rules={rules.interestRate}
-            // >
-              <InputField
-                name="interestRate"
-                label="Interest Rate (%)"
-                type="number"
-                //value={incomeRemainderData.interestRate}
-                onChange={() => handleInputFieldChange('interestRate', incomeRemainderData.interestRate)}
-                placeholder="Select Interest Rate"
-                required
-              />
-
-            // </Form.Item>
-          )}
-
-        </div>
-        <div className='w-full'>
-        {/* <Form.Item
-            className='mt-[-50px]'
-            // name="file"
-            // label="File"
-          > */}
-            {/* <InputField
-              name="file"
-              type="file"
-              onChange={handleFileChange}
-              placeholder="Select File"
-            /> */}
-            {/* <FileUpload
-              onFileSubmit={handleFileChange}
-              onFileValidate={(file) => file?.type === "text/csv"} // Validate PDFs
-              supportedFormats="CSV"
-
-            /> */}
-            <FileUploader
-              onFileSubmit={handleFileChange}
-              onFileValidate={(file) => {
-                if (!file) return false;
-                const allowedTypes = ["image/png", "image/jpeg"];
-                return allowedTypes.includes(file.type);
-              }}
-              supportedFormats="PNG, JPG"
-              height='150px'
-              width='750px'
-            />
-
-          {/* </Form.Item> */}
-
-          {/* <Form.Item
-            name="remarks"
-
-          > */}
-            <InputField
-              name="remarks"
-              label="Remarks"
-              type="textarea"
-              //value={incomeRemainderData.remarks}
-              onChange={() => handleInputFieldChange('remarks', incomeRemainderData.remarks)}
-              placeholder="Remarks"
-            />
-          {/* </Form.Item> */}
-         
-        </div>
-
-        <div className="flex bottom-0 justify-end p-4 m-2">
-          <Buttons
-            color="primary"
-            label="Submit Income Remainder"
-            variant=""
-            htmlType='submit'
-            icon={<FiSave />}
-          />
-        </div>
-
-      </Form>
+  {incomeRemainderData.withInterest && (
+    <InputField
+      name="interestRate"
+      label="Interest Rate (%)"
+      type="number"
+      onChange={(value) => handleInputFieldChange('interestRate', value)}
+      placeholder="Enter Interest Rate"
+      required
+    />
+  )}
+</div>
 
 
-    </div>
+  {/* File Upload and Remarks */}
+  <div className="w-full mt-6 space-y-6">
+    <FileUploader
+    label='Attach File'
+      onFileSubmit={handleFileChange}
+      onFileValidate={(file) => {
+        if (!file) return false;
+        const allowedTypes = ['image/png', 'image/jpeg'];
+        return allowedTypes.includes(file.type);
+      }}
+      supportedFormats="PNG, JPG"
+      height="150px"
+      width="750px"
+    />
+
+    <InputField
+      name="remarks"
+      label="Remarks"
+      type="textarea"
+      onChange={(value) => handleInputFieldChange('remarks', value)}
+      placeholder="Remarks"
+    />
+  </div>
+
+  {/* Submit Button */}
+  <div className="flex justify-end mt-6">
+    <Buttons
+      color="primary"
+      label="Submit Income Remainder"
+      variant=""
+      htmlType="submit"
+      icon={<FiSave />}
+    />
+  </div>
+</Form>
+
+
+    </>
   );
 };
 
