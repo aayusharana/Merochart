@@ -4,22 +4,26 @@ import AppCard from "@crema/components/AppCard";
 import AddIncomeForm from "./IncomeForm/AddIncomeForm";
 import EditIncomeForm from "./IncomeForm/EditIncomeForm";
 import IncomeTable from "./IncomeTable";
-import JayModal from "@components/Modal/JayModel/index";
-import FormPage from "@components/testing/Pages/FormPage";
-import CoolTextAnimation from "@components/testing/TextAnimation/TextAnimation";
+
 import IncomeViewPage from "./IncomeForm/ViewDetail";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
+import { FourthModel } from "@components/Modal/ModelSize";
+import TitleWithButtons from "@components/TitleWithButtons";
+import { buttons } from "polished";
+import Buttons from "@components/Button";
+import { FaPlus } from "react-icons/fa";
+import Heading from "@components/Heading";
 
 interface FormValues {
   incomeTitle: string;
-  account: string;
-  category: string;
-  amount: string;
+  incomeAccount: string;
+  incomeCategory: string;
+  incomeAmount: string;
   recivedAD: string;
   recivedBS: string;
   paymentMethod: string;
-  payerName: string;
-  attachments: string;
+  payeeName: string;
+  file: File | null;
   remarks: string;
 }
 
@@ -34,23 +38,25 @@ const IncomeDashboard: React.FC = () => {
   const [incomeData, setIncomeData] = useState<any[]>([]);
   const [formValues, setFormValues] = useState<FormValues>({
     incomeTitle: "",
-    account: "",
-    category: "",
-    amount: "",
+    incomeAccount: "",
+    incomeCategory: "",
+    incomeAmount: "",
     recivedAD: "",
     recivedBS: "",
     paymentMethod: "",
-    payerName: "",
-    attachments: "",
+    payeeName: "",
+    file: null,
     remarks: "",
   });
 
   const handleAddIncome = () => {
+    console.log("Form Values:", formValues);
     const newIncome = {
       id: incomeData.length + 1,
       ...formValues,
     };
     setIncomeData([...incomeData, newIncome]);
+    console.log("Income Data:", incomeData);
     message.success("Income added successfully.");
     setModalOpen(false);
   };
@@ -73,6 +79,7 @@ const IncomeDashboard: React.FC = () => {
   };
 
   const handleViewClick = (record: any) => {
+    console.log("view button clicked for record:", record);
     setViewData(record);
     setIsViewMode(true);
     setIsEditMode(false);
@@ -80,8 +87,6 @@ const IncomeDashboard: React.FC = () => {
   };
 
   const handleDeleteClick = (id: number) => {
-    // const filteredData = incomeData.filter((income) => income.id !== id);
-    // setIncomeData(filteredData);
     setDeleteid(id);
     setIsDeleteModalOpen(true);
   };
@@ -95,132 +100,121 @@ const IncomeDashboard: React.FC = () => {
 
   return (
     <>
-      <AppCard className="my-4">
-        <div className="text-gray-600 text-2xl font-semibold">
-          Add Income Dashboard:
-        </div>
-        {!incomeData.length ? (
-          <div className="flex justify-center items-center my-4 h-[80px]">
-            <button
-              onClick={() => setModalOpen(true)}
-              style={{
-                backgroundColor: "green",
-                padding: "10px 20px",
-                color: "white",
-                borderRadius: "5px",
-                cursor: "pointer",
-              }}
-            >
-              Add Income
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-4 p-4 w-full">
-            <div className="flex justify-between">
-              <h2 className="text-3xl">Income Information</h2>
-              <div>
-                <button
-                  onClick={() => setModalOpen(true)}
-                  className="btn-primary"
-                  style={{
-                    backgroundColor: "blue",
-                    padding: "10px 20px",
-                    color: "white",
-                    borderRadius: "5px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Add Income
-                </button>
+      <div className="flex flex-col w-full">
+        <Heading title="Income" />
+
+        <div className="flex flex-col w-full justify-center">
+          <AppCard className="my-4">
+            {!incomeData.length ? (
+              <div className="flex flex-col items-center justify-center h-[300px]">
+                <TitleWithButtons
+                  title="Please Add your income to get started"
+                  buttons={[
+                    <Buttons
+                      key="add-income"
+                      color="primary"
+                      label="Add Income"
+                      icon={<FaPlus />}
+                      variant=""
+                      onClick={() => setModalOpen(true)}
+                    />,
+                  ]}
+                />
               </div>
-            </div>
-            <IncomeTable
-              data={incomeData}
-              onEdit={handleEditClick}
-              onDelete={handleDeleteClick}
-              onView={handleViewClick}
-            />
-          </div>
+            ) : (
+              <div className="flex items-end justify-end mb-4">
+                <Buttons
+                  key="add-income"
+                  color="primary"
+                  label="Add Income"
+                  icon={<FaPlus />}
+                  variant=""
+                  onClick={() => setModalOpen(true)}
+                />
+              </div>
+            )}
+            {incomeData.length > 0 && (
+              <IncomeTable
+                data={incomeData}
+                onEdit={handleEditClick}
+                onDelete={handleDeleteClick}
+                onView={handleViewClick}
+              />
+            )}
+          </AppCard>
+        </div>
+
+        {modalOpen && (
+          <FourthModel
+            isOpen={modalOpen}
+            onClose={() => {
+              console.log("Modal closed");
+              setModalOpen(false);
+              setIsEditMode(false);
+              setIsViewMode(false);
+            }}
+            children={
+              <>
+                {isEditMode ? (
+                  <EditIncomeForm
+                    initialValues={editData}
+                    onCancel={() => setModalOpen(false)}
+                    onSubmit={handleEditIncome}
+                  />
+                ) : isViewMode ? (
+                  <IncomeViewPage
+                    incomeData={viewData}
+                    onClose={() => setModalOpen(false)}
+                  />
+                ) : (
+                  <AddIncomeForm
+                    onCancel={() => setModalOpen(false)}
+                    onSubmit={handleAddIncome}
+                    formValues={formValues}
+                    setFormValues={setFormValues}
+                  />
+                )}
+              </>
+            }
+            buttons={
+              isViewMode
+                ? [
+                    {
+                      label: "Close",
+                      onClick: () => setModalOpen(false),
+                      type: "secondary",
+                    },
+                  ]
+                : [
+                    {
+                      label: "Cancel",
+                      onClick: () => setModalOpen(false),
+                      type: "secondary",
+                    },
+                    {
+                      label: isEditMode ? "Save" : "Add",
+                      onClick: isEditMode ? handleEditIncome : handleAddIncome,
+                      type: "primary",
+                    },
+                  ]
+            }
+            width="50%"
+            height="auto"
+          />
         )}
-      </AppCard>
-
-      {modalOpen && (
-        <JayModal
-          open={modalOpen}
-          cancelFn={() => {
-            setModalOpen(false);
-            setIsEditMode(false);
-            setIsViewMode(false);
+        <AppConfirmationModal
+          modalTitle="Confirm Deletion"
+          open={isDeleteModalOpen}
+          onDeny={() => {
+            setIsDeleteModalOpen(false);
+            setDeleteid(null);
           }}
-          titleContent={
-            isEditMode
-              ? "Edit Income"
-              : isViewMode
-                ? "View Details"
-                : "Add Income"
-          }
-          content={
-            <>
-              {isEditMode ? (
-                <EditIncomeForm
-                  initialValues={editData}
-                  onCancel={() => setModalOpen(false)}
-                  onSubmit={handleEditIncome}
-                />
-              ) : isViewMode ? (
-                <IncomeViewPage
-                  incomeData={viewData}
-                  onClose={() => setModalOpen(false)}
-                />
-              ) : (
-                <AddIncomeForm
-                  onCancel={() => setModalOpen(false)}
-                  onSubmit={handleAddIncome}
-                  formValues={formValues}
-                  setFormValues={setFormValues}
-                />
-              )}
-            </>
-          }
-          buttons={
-            isViewMode
-              ? [
-                  {
-                    label: "Close",
-                    onClick: () => setModalOpen(false),
-                    type: "secondary",
-                  },
-                ]
-              : [
-                  {
-                    label: "Cancel",
-                    onClick: () => setModalOpen(false),
-                    type: "secondary",
-                  },
-                  {
-                    label: isEditMode ? "Save" : "Add",
-                    onClick: isEditMode ? handleEditIncome : handleAddIncome,
-                    type: "primary",
-                  },
-                ]
-          }
-          width="50%"
-          height="auto"
+          onConfirm={handleDeleteConfirm}
+          paragraph="Are you sure you want to delete this item?"
         />
-      )}
-      <AppConfirmationModal
-        modalTitle="Confirm Deletion"
-        open={isDeleteModalOpen}
-        onDeny={() => {
-          setIsDeleteModalOpen(false);
-          setDeleteid(null);
-        }}
-        onConfirm={handleDeleteConfirm}
-        paragraph="Are you sure you want to delete this item?"
-      />
 
-      <CoolTextAnimation />
-      <FormPage />
+      
+      </div>
     </>
   );
 };

@@ -1,44 +1,70 @@
-import {Link} from 'react-router-dom';
-import React from 'react';
-import {MessageFormatElement} from 'react-intl';
-import {RouterConfigData} from '@crema/types/models/Apps';
+import { NavLink, useLocation } from "react-router-dom";
+import React, { useState } from "react";
+import { MessageFormatElement } from "react-intl";
+import { RouterConfigData } from "@crema/types/models/Apps";
 
 const renderMenuItemChildren = (
   item: RouterConfigData,
-  messages: Record<string, string> | Record<string, MessageFormatElement[]>,
+  messages: Record<string, string> | Record<string, MessageFormatElement[]>
 ) => {
-  const {icon, messageId, url} = item;
+  const [isActive, setIsActive] = useState(false);
+  const { icon, messageId, url } = item;
+  const location = useLocation();
 
-  if (url && url.includes('/'))
+  const clickUrl = (url: any) => {
+    const urls = url.includes("/");
+    const active = location.pathname === urls;
+    setIsActive(active);
+  };
+
+  if (url && url.includes("/")) {
+    // child (vitra ko items portfolo haru)
     return {
       key: item.id,
-      icon:
-        icon &&
-        (React.isValidElement(icon) ? (
-          <span className='ant-menu-item-icon'>{icon}</span>
-        ) : (
-          <span className='ant-menu-item-icon' />
-        )),
       label: (
-        <Link to={url}>
-          <span data-testid={messageId.toLowerCase + '-nav'}>
-            {messages[messageId] as string}
+        <NavLink
+          to={url}
+          className={({ isActive }) =>
+            isActive
+              ? "text-blue px-4 py-2 w-full rounded"
+              : "bg-black text-black w-full px-4 py-2 rounded"
+          }
+          style={({ isActive }) => ({
+            color: isActive ? "#0A8FDC" : "black",
+            font: isActive ? "bold": "normal",
+            backgroundColor: isActive ? "rgba(10, 143, 220, 0.1)": "",
+            // border: isActive ? "1px solid #0A8FDC" : "none"
+          })}
+          onClick={() => clickUrl(url)}
+        >
+          {/* Icon */}
+          {icon &&
+            (React.isValidElement(icon) ? (
+              <span className="ant-menu-item-icon">{icon}</span>
+            ) : (
+              <span className="ant-menu-item-icon" />
+            ))}
+
+          {/* Label */}
+          <span
+            data-testid={`${messageId.toLowerCase()}-nav`}
+            className="text-sm w-full"
+          >
+            {item?.title}
           </span>
-        </Link>
+        </NavLink>
       ),
     };
-  else {
+  } else {
+
+    // parent (like application)
     return {
       key: item.id,
-      icon:
-        icon &&
-        (React.isValidElement(icon) ? (
-          <span className='ant-menu-item-icon'>{icon}</span>
-        ) : (
-          <span className='ant-menu-item-icon' />
-        )),
       label: (
-        <span data-testid={messageId.toLowerCase + '-nav'}>
+        <span
+          data-testid={`${messageId.toLowerCase()}-nav`}
+          className="text-sm"
+        >
           {messages[messageId] as string}
         </span>
       ),
@@ -48,13 +74,13 @@ const renderMenuItemChildren = (
 
 const renderMenuItem: any = (
   item: RouterConfigData,
-  messages: Record<string, string> | Record<string, MessageFormatElement[]>,
+  messages: Record<string, string> | Record<string, MessageFormatElement[]>
 ) => {
-  return item.type === 'collapse'
+  return item.type === "collapse"
     ? {
         ...renderMenuItemChildren(item, messages),
         children: item.children?.map((item) => renderMenuItem(item, messages)),
-        type: 'collapse',
+        type: "collapse",
       }
     : {
         ...renderMenuItemChildren(item, messages),
@@ -63,13 +89,13 @@ const renderMenuItem: any = (
 
 const renderMenu = (
   item: RouterConfigData,
-  messages: Record<string, string> | Record<string, MessageFormatElement[]>,
+  messages: Record<string, string> | Record<string, MessageFormatElement[]>
 ) => {
-  return item.type === 'group'
+  return item.type === "group"
     ? {
         ...renderMenuItemChildren(item, messages),
         children: item.children?.map((item) => renderMenuItem(item, messages)),
-        type: 'group',
+        type: "group",
       }
     : {
         exact: item.exact,
@@ -79,7 +105,7 @@ const renderMenu = (
 
 export const getRouteMenus = (
   routesConfig: RouterConfigData[],
-  messages: Record<string, string> | Record<string, MessageFormatElement[]>,
+  messages: Record<string, string> | Record<string, MessageFormatElement[]>
 ) => {
   return routesConfig.map((route) => renderMenu(route, messages));
 };

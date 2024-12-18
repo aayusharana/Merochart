@@ -25,12 +25,10 @@ const routesConfig = [
         messageId: "sidebar.app.dashboard.Portfolio",
         icon: <RiDashboardFill />,
         url: "Portfolio/dashboards",
-        
-        
       },
       {
         id: "InvestmentSector",
-        title: "InvestmentSector",
+        title: "Investment Sector",
         messageId: "sidebar.app.dashboard.investmentSector",
         icon: <RiBankCardFill />,
         url: "/dashboards/investmentSector",
@@ -52,7 +50,7 @@ const routesConfig = [
       },
       {
         id: "IncomeRemainder",
-        title: "IncomeRemainder",
+        title: "Income Remainder",
         messageId: "sidebar.app.dashboard.incomeRemainder",
         icon: <AiFillMoneyCollect />,
         url: "/dashboards/incomeRemainder",
@@ -68,7 +66,7 @@ const routesConfig = [
 
       {
         id: "ExpensesReminder",
-        title: "ExpensesReminder",
+        title: "Expenses Reminder",
         messageId: "sidebar.app.dashboard.ExpensesReminder",
         icon: <MdOutlineMoney />,
         url: "/dashboards/ExpensesReminder",
@@ -138,7 +136,7 @@ const routesConfig = [
       },
       {
         id: "normalInput",
-        title: "NormalInput",
+        title: "Normal Input",
         messageId: "sidebar.app.dashboard.normalinput",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/normalinput",
@@ -146,7 +144,7 @@ const routesConfig = [
 
       {
         id: "radiobutton",
-        title: "RadioButton",
+        title: "Radio Button",
         messageId: "sidebar.app.dashboard.radiobutton",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/radiobutton",
@@ -161,7 +159,7 @@ const routesConfig = [
 
       {
         id: "FormWizard",
-        title: "FormWizard",
+        title: "Form Wizard",
         messageId: "sidebar.app.dashboard.FormWizard",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/FormWizard",
@@ -182,7 +180,7 @@ const routesConfig = [
       },
       {
         id: "ReusableInputs",
-        title: "ReusableInputs",
+        title: "Reusable Inputs",
         messageId: "sidebar.app.dashboard.ReusableInputs",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/ReusableInputs",
