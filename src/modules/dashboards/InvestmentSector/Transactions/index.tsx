@@ -74,11 +74,12 @@ const Transaction = () => {
                 <div className="flex flex-col m-2">
                     <div className='mb-4'>
                     <h3>Import Portfolio</h3>
-                    <p>Upload your recommended CSV file</p>
+                    {/* <p>Upload your recommended CSV file</p> */}
                     </div>
                     
                     <div className="flex flex-col justify-center items-center">
                         <FileUploader
+                         label='Upload your recommended CSV file'
                             onFileSubmit={(file) => {
                                 setFile(file); // Save file for later use
                                 return Promise.resolve();
