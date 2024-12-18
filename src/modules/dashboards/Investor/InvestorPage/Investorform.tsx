@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Form, Select } from "antd";
+import { Form} from "antd";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
+import Selects from "@components/SelectField";
 
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
@@ -17,7 +18,7 @@ interface FormData {
   isPrimaryInvestor: boolean;
 }
 
-const { Option } = Select;
+
 
 const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
@@ -28,10 +29,21 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
     isPrimaryInvestor: false,
   });
 
-  const handleSelectChange = (value: string, field: keyof FormData) => {
+const [investorType, setInvestorType] = useState([
+    { value: "individual", label: "individual" },
+    { value: "corporate", label: "corporate" },
+    { value: "institutional", label: "institutional" },
+  ]);
+
+  const handleAddNewOption = (newOption: string) => {
+    setInvestorType((prev) => [
+      ...prev, { value: newOption, label: newOption }]);
+  }
+
+  const handleSelectChange = (value: string) => {
     setFormData((prevData) => ({
       ...prevData,
-      [field]: value,
+      investorType: value,
     }));
   };
 
@@ -98,14 +110,16 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
               { required: true, message: "Please select an investor type!" },
             ]}
           >
-            <Select
-              placeholder="Select Investor Type"
-              onChange={(value) => handleSelectChange(value, "investorType")}
-            >
-              <Option value="individual">Individual</Option>
-              <Option value="corporate">Corporate</Option>
-              <Option value="institutional">Institutional</Option>
-            </Select>
+            <Selects
+            label="Investor Type"
+            placeholder="select Investor Type"
+            value={formData.investorType}
+            onChange={(value)=>handleSelectChange("InvestorType",value)}
+            options={investorType}
+            onAddNewOption={handleAddNewOption}
+            showSearch={true}
+            
+            />
           </Form.Item>
 
           
