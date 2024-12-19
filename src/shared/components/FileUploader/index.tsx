@@ -73,7 +73,7 @@ const FileUploader: React.FC<FileUploadProps> = ({
   return (
     <div>
       <Form className="flex flex-col">
-        <div className="font-semibold pb-2">{label}</div>
+      <div className="font-semibold pb-3">{label}</div>
         <div
           className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg bg-white hover:bg-gray-50 cursor-pointer"
           onDragOver={handleDragOver}

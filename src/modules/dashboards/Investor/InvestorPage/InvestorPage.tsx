@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Buttons from "@components/Button";
-import { ThirdModel } from "@components/Modal/ModelSize";
+import { FourthModel, ThirdModel } from "@components/Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import Investortable from "./Investortable";
 import { FaPlus } from "react-icons/fa";
@@ -60,12 +60,12 @@ const InvestorPage: React.FC = () => {
           />
         </div>
 
-        <ThirdModel
+        <FourthModel
           isOpen={isThirdModelOpen}
           onClose={() => setIsThirdModelOpen(false)}
         >
           <InvestorForm onSubmit={addInvestor} />
-        </ThirdModel>
+        </FourthModel>
         {investorData.length > 0 && <Investortable data={investorData} />}
       </div>
     </AppCard>

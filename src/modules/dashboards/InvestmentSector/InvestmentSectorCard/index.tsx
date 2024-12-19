@@ -1,8 +1,8 @@
-import Buttons from '../../../../shared/components/Button';
+import Buttons from '@components/Button';
 import { useState } from 'react';
-import Heading from '../../../../shared/components/Heading';
+import Heading from '@components/Heading';
 import Investor from '../Investor';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
 
 const InvestmentSectorCard = () => {
     const [data, setData] = useState<{ currentInvestmentSectors: string }>({
@@ -37,8 +37,6 @@ const InvestmentSectorCard = () => {
         <div>
             <Heading title="Investment Sector">
                 <div className="flex flex-col space-y-2">
-                    <h4 className=" font-bold text-[16px]">Current Investment Sector</h4>
-                    {/* Use Ant Design Select instead of native select */}
                     <Selects
                         label="Current Investment Sectors"
                         placeholder="Select Current Investment Sectors"

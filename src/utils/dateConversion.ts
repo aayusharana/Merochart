@@ -1,28 +1,24 @@
-export const convertToEnglishNumerals = (value: string): string => {
-  const nepaliToEnglishMap: Record<string, string> = {
-    "०": "0",
-    "१": "1",
-    "२": "2",
-    "३": "3",
-    "४": "4",
-    "५": "5",
-    "६": "6",
-    "७": "7",
-    "८": "8",
-    "९": "9",
-  };
 
-  return value
+
+export const nepaliMonths = [
+ "बैशाख"," जेठ","असार","श्रावण"," भदौ",
+ "आश्विन","कात्तिक","मङ्सिर","पुस","माघ"," फागुन"," चैत्र"
+];
+
+export const englishMonths = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+export const convertNepaliToEnglishDigits = (nepaliDate: string): string => {
+  const nepaliDigits = "०१२३४५६७८९";
+  const englishDigits = "0123456789";
+
+  return nepaliDate
     .split("")
-    .map((char) => nepaliToEnglishMap[char] || char)
+    .map((char) => {
+      const index = nepaliDigits.indexOf(char);
+      return index !== -1 ? englishDigits[index] : char;
+    })
     .join("");
-};
-
-export const zeroPad = (num: number, places: number): string =>
-  String(num).padStart(places, "0");
-
-export const formatDate = (day: number, month: number, year: number): string => {
-  const formattedDay = day < 10 ? `0${day}` : day;
-  const formattedMonth = month < 10 ? `0${month}` : month;
-  return `${year}-${formattedMonth}-${formattedDay}`;
 };

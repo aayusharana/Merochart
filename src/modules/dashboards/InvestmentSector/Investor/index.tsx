@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import Buttons from '../../../../shared/components/Button';
-import { ThirdModel } from '../../../../shared/components/Modal/ModelSize';
+import Buttons from '@components/Button';
+import { ThirdModel } from '@components/Modal/ModelSize';
 import { FaPlus} from 'react-icons/fa';
-import InvestorForm from '../../../../shared/components/InvestorPage/Investorform';
-import Investortable from '../../../../shared/components/InvestorPage/Investortable';
+import InvestorForm from '../../Investor/InvestorPage/Investorform';
+import Investortable from '../../Investor/InvestorPage/Investortable';
+
 
 
 interface NewInvestor {

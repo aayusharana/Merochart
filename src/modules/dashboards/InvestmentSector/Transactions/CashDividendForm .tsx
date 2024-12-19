@@ -1,12 +1,12 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePicker from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import { Form} from 'antd';
+import DatePicker from '@components/DatePicker/DateRange';
 import { useState } from 'react';
 import dayjs from 'dayjs';
 import { FaSave } from 'react-icons/fa';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 interface CashDividendData {
     shareholder: string;
@@ -48,12 +48,10 @@ const CashDividendForm = () => {
             ...prev, { value: newOption, label: newOption }])
     }
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        if (!name) return;
+    const handleInputChange = (field: string, value: string | number) => {
         setCashDividendData((prevData) => ({
             ...prevData,
-            [name]: value,
+            [field]: value,
         }));
     };
 
@@ -144,11 +142,12 @@ const CashDividendForm = () => {
                             label="Cash Dividend (Rs.)"
                             rules={Rules.cashDividend}
                         >
-                            <Input
+                            <InputField
+                            label='Cash Dividend (Rs.)'
                                 name="cashDividend"
                                 type="number"
-                                value={cashDividendData.cashDividend}
-                                onChange={handleInputChange}
+                                //value={cashDividendData.cashDividend}
+                                onChange={() => handleInputChange('cashDividend', cashDividendData.cashDividend)}
                                 placeholder="Enter Cash Dividend Amount"
                                 required
                             />
