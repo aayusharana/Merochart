@@ -17,14 +17,15 @@ interface SelectFieldProps {
 
 const { Option } = Select;
 
+
 const Selects: React.FC<SelectFieldProps> = ({
   label,
   placeholder,
+  required = false,
   value,
   onChange,
   options,
   onAddNewOption,
-  required = false,
   //rules = [],
   
 }) => {
@@ -37,17 +38,18 @@ const Selects: React.FC<SelectFieldProps> = ({
   //const baseRules = required ? [validationRules.required(label)] : [];
   const [localOptions, setLocalOptions] = useState(options); // Local state for options
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [newOption, setNewOption] = useState('');
+  const [newOption, setNewOption] = useState("");
+  
 
   const handleAddNewOption = () => {
     if (newOption.trim()) {
       const newOptionObj = {
-        value: newOption.toLowerCase().replace(/\s+/g, '_'),
+        value: newOption.toLowerCase().replace(/\s+/g, "_"),
         label: newOption,
       };
       setLocalOptions((prevOptions) => [...prevOptions, newOptionObj]); // Update local state
       onAddNewOption?.(newOption); // Update parent state if callback is provided
-      setNewOption('');
+      setNewOption("");
       setIsModalVisible(false);
     }
   };
@@ -62,7 +64,8 @@ const Selects: React.FC<SelectFieldProps> = ({
         className="w-full h-9 ant-select-selector border-gray-400 rounded-md"
  
         filterOption={(input, option) =>
-          typeof option?.label === 'string' && option.label.toLowerCase().includes(input.toLowerCase())
+          typeof option?.label === "string" &&
+          option.label.toLowerCase().includes(input.toLowerCase())
         }
         dropdownRender={(menu) => (
           <>
