@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Select, Input, Form } from 'antd';
-import Buttons from '../../../../shared/components/Button';
+import { Form } from 'antd';
+import Buttons from '@components/Button';
 import { FaEye } from 'react-icons/fa';
 import DataTable from './DataTable';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 // Define the type for the data
 interface DataSource {
@@ -69,11 +69,14 @@ const FormBrokerSMSForm = () => {
         setFormData((prev) => ({ ...prev, shareholder: value }));
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-        const { value } = e.target;
-        setFormData((prev) => ({ ...prev, message: value }));
-    };
+    const handleInputChange = (field: string, value: string | number) => {
+        setFormData((prev) => ({ 
+            ...prev, 
+            [field]: value }));
 
+        console.log("Form Data:", formData);
+        };
+         
     const handleToggleTable = () => {
         setIsTableVisible((prev) => !prev);
     };
@@ -82,7 +85,7 @@ const FormBrokerSMSForm = () => {
         console.log('Saving data:', data); // For debugging
     };
 
-    const handleInputEdit = (id: number, field: string, value: string | number) => {
+    const handleInputFieldEdit = (id: number, field: string, value: string | number) => {
         setDataSource((prev) =>
             prev.map((item) =>
                 item.id === id
@@ -134,11 +137,13 @@ const FormBrokerSMSForm = () => {
                         name="message"
                         label="Message"
                     >
-                        <Input.TextArea
+                        <InputField
+                            label='Message'
+                            name='message'
+                            type="textarea"
                             placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
-                            rows={4}
-                            onChange={handleInputChange}
-                            value={formData.message}
+                            onChange={() => handleInputChange('message', formData.message)}
+                            //value={formData.message}
                         />
                     </Form.Item>
 
@@ -161,7 +166,7 @@ const FormBrokerSMSForm = () => {
                         <DataTable
                             scroll={{ y: 400 }}
                             dataSource={dataSource}
-                            onEdit={handleInputEdit}
+                            onEdit={handleInputFieldEdit}
                             onDelete={handleDeleteRow}
                             onSave={handleSaveData}
                         />

@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import AppCard from '@crema/components/AppCard';
 import { FaPlus } from 'react-icons/fa';
-import Buttons from '../../../../shared/components/Button';
-import TitleWithButtons from '../../../../shared/components/TitleWithButtons';
-import TransactionModel from '../../../../shared/components/TransactionModel';
+import Buttons from '@components/Button';
+import TitleWithButtons from '@components/TitleWithButtons';
+import TransactionModel from '@components/TransactionModel';
 import IncomeRemainderForm from '../Form';
-import Heading from '../../../../shared/components/Heading';
+import Heading from '@components/Heading';
 import IncomeRemainderTable from '../Table';
-import { FourthModel } from '../../../../shared/components/Modal/ModelSize';
+import { FourthModel } from '@components/Modal/ModelSize';
 import AppConfirmationModal from '@crema/components/AppConfirmationModal';
 import { Modal } from 'antd';
 import EditIncomeForm from '../../../../modules/dashboards/Financial/Income/IncomeForm/EditIncomeForm';
@@ -95,7 +95,7 @@ const IncomeRemainderPage = () => {
               buttons={[
                 <Buttons
                   key="add-income-remainder"
-                  color="success"
+                  color="primary"
                   label="Add Income Remainder"
                   icon={<FaPlus />}
                   variant=""
@@ -108,7 +108,7 @@ const IncomeRemainderPage = () => {
           <div className="flex items-end justify-end mb-4">
             <Buttons
               key="add-income-remainder"
-              color="success"
+              color="primary"
               label="Add Income Remainder"
               icon={<FaPlus />}
               variant=""

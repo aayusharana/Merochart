@@ -1,12 +1,12 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import { Form, Select } from 'antd';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
 import { FaSave } from 'react-icons/fa';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 interface BonusDividendData {
   shareholder: string;
@@ -61,14 +61,12 @@ const BonusDividendForm = () => {
       shareholder: value,
     }));
   };
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    if (!name) return;
+  const handleInputChange = (field: string, value: string | number) => {
     setBonusDividendData((prevData) => ({
-      ...prevData,
-      [name]: value,
+        ...prevData,
+        [field]: value,
     }));
-  };
+};
 
 
 
@@ -109,6 +107,7 @@ const BonusDividendForm = () => {
               rules={Rules.shareholder}>
 
               <Selects
+              name='shareholder'
                 label='Shareholder'
                 placeholder='select shareholder'
                 value={bonusDividendData.shareholder}
@@ -129,6 +128,7 @@ const BonusDividendForm = () => {
 
 
               <Selects
+              name='company'
                 label="Company"
                 placeholder="Select Company"
                 value={bonusDividendData.company}
@@ -159,11 +159,11 @@ const BonusDividendForm = () => {
               label="Bonus Share Quantity (Units)"
               rules={Rules.bonusShareQuantity}
             >
-              <Input
+              <InputField
+                label='Bonus Share Quantity (Units)'
                 name="bonusShareQuantity"
                 type="number"
-                value={bonusDividendData.bonusShareQuantity}
-                onChange={handleInputChange}
+                onChange={()=> handleInputChange('bonusShareQuantity', bonusDividendData.bonusShareQuantity)}
                 placeholder="Enter Quantity"
 
                 required

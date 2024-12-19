@@ -1,97 +1,15 @@
-// import React, { useState } from "react";
-// import EnglishDatePicker from "../EnglishDatePicker";
-// import NepaliDatePicker from "../NepaliDatePicker";
-// import NepaliDate from "nepali-date-converter";
-// import { convertToEnglishNumerals, zeroPad, formatDate } from "../../../../src/utils/dateConversion";
-// import styled from "styled-components";
-
-// const CalendarContainer = styled.div<{ gap?: string; padding?: string }>`
-//   display: flex;
-//   gap: ${(props) => props.gap || "1rem"};
-//   padding: ${(props) => props.padding || "0"};
-//   align-items: center;
-// `;
-
-// interface CalendarPickerProps {
-//   labelAD?: string;
-//   labelBS?: string;
-//   onDateChange?: (adDate: string, bsDate: string) => void;
-//   initialAdDate?: string;
-//   initialBsDate?: string;
-//   showEnglishPicker?: boolean;
-//   showNepaliPicker?: boolean;
-//   styles?: {
-//     gap?: string;
-//     padding?: string;
-//   };
-// }
-
-// const CalendarPicker: React.FC<CalendarPickerProps> = ({
-//   labelAD = "Select Date (AD)",
-//   labelBS = "Select Date (BS)",
-//   onDateChange,
-//   initialAdDate = "",
-//   initialBsDate = "",
-//   showEnglishPicker = true,
-//   showNepaliPicker = true,
-//   styles,
-// }) => {
-//   const [adDate, setAdDate] = useState<string>(initialAdDate);
-//   const [bsDate, setBsDate] = useState<string>(initialBsDate);
-
-//   const handleAdChange = (value: string) => {
-//     setAdDate(value);
-
-//     const nepaliDate = new NepaliDate(new Date(value)).getBS();
-//     const formattedBS = formatDate(nepaliDate.date, nepaliDate.month + 1, nepaliDate.year);
-//     setBsDate(formattedBS);
-
-//     if (onDateChange) {
-//       onDateChange(value, formattedBS);
-//     }
-//   };
-
-//   const handleBsChange = (value: string) => {
-//     const englishValue = convertToEnglishNumerals(value);
-//     const [day, month, year] = englishValue.split("-");
-//     if (year && month && day) {
-//       const nepaliDate = new NepaliDate(`${year}/${month}/${day}`);
-//       const englishDate: any = nepaliDate.getAD();
-//       const convertedAD = `${englishDate?.year}-${zeroPad(englishDate.month + 1, 2)}-${zeroPad(englishDate.date, 2)}`;
-//       setAdDate(convertedAD);
-
-//       if (onDateChange) {
-//         onDateChange(convertedAD, value);
-//       }
-//     }
-//   };
-
-//   return (
-//     <CalendarContainer gap={styles?.gap} padding={styles?.padding} className="" >
-//       {showEnglishPicker && <EnglishDatePicker label={labelAD} value={adDate} onChange={handleAdChange} />}
-//       {showNepaliPicker && <NepaliDatePicker label={labelBS} value={bsDate} onChange={handleBsChange} />}
-//     </CalendarContainer>
-//   );
-// };
-
-// export default CalendarPicker;
-
-
-
 import React, { useState } from "react";
 import EnglishDatePicker from "../EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "../NepaliDatePicker/NepaliDatePicker";
 import NepaliDate from "nepali-date-converter";
 import { convertToEnglishNumerals, zeroPad, formatDate } from "../../../../src/utils/dateConversion";
 import styled from "styled-components";
-
 const CalendarContainer = styled.div<{ gap?: string; padding?: string;  }>`
   display: flex;
   gap: ${(props) => props.gap || "1rem"};
   padding: ${(props) => props.padding || "0"};
   align-items: center;
 `;
-
 interface CalendarPickerProps {
   showEnglishPicker?: boolean;
   showNepaliPicker?: boolean;
@@ -104,7 +22,6 @@ interface CalendarPickerProps {
     padding?: string;
   };
 }
-
 const CalendarPicker: React.FC<CalendarPickerProps> = ({
   showEnglishPicker = true,
   showNepaliPicker = true,
@@ -116,34 +33,51 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
 }) => {
   const [adDate, setAdDate] = useState<string>(englishInitialDate);
   const [bsDate, setBsDate] = useState<string>(nepaliInitialDate);
-
   const handleAdChange = (value: string) => {
     setAdDate(value);
-
     const nepaliDate = new NepaliDate(new Date(value)).getBS();
     const formattedBS = formatDate(nepaliDate.date, nepaliDate.month + 1, nepaliDate.year);
     setBsDate(formattedBS);
-
     if (onEnglishDateChange) {
       onEnglishDateChange(value);
     }
   };
-
   const handleBsChange = (value: string) => {
     const englishValue = convertToEnglishNumerals(value);
-    const [year, month , day] = englishValue.split("-");
+    const [year, month, day] = englishValue.split("-");
+  
     if (year && month && day) {
-      const nepaliDate = new NepaliDate(`${year}/${month}/${day}`);
-      const englishDate: any = nepaliDate.getAD();
-      const convertedAD = `${englishDate?.year}-${zeroPad(englishDate.month + 1, 2)}-${zeroPad(englishDate.date, 2)}`;
-      setAdDate(convertedAD);
-
-      if (onNepaliDateChange) {
-        onNepaliDateChange(value);
+      const nepaliMonth = parseInt(month, 10); // Month as 1-indexed
+      const nepaliDay = parseInt(day, 10);
+  
+      console.log(`Parsed BS Date: year=${year}, month=${nepaliMonth}, day=${nepaliDay}`);
+      
+      try {
+        const nepaliDate = new NepaliDate([parseInt(year, 10), nepaliMonth, nepaliDay]);
+        console.log('NepaliDate instance created:', nepaliDate);
+  
+        const englishDate = nepaliDate.getAD();
+        if (englishDate) {
+          const convertedAD = `${englishDate?.year}-${zeroPad(englishDate.month + 1, 2)}-${zeroPad(englishDate.date, 2)}`;
+          setAdDate(convertedAD);
+          if (onNepaliDateChange) {
+            onNepaliDateChange(value);
+          }
+        } else {
+          console.error("Failed to convert Nepali date to AD.");
+        }
+      } catch (error) {
+        console.error("Error converting Nepali date to AD:", error);
       }
+    } else {
+      console.error("Invalid Nepali date format.");
     }
   };
-
+  
+  
+  
+  
+  
   return (
     <CalendarContainer gap={styles?.gap} padding={styles?.padding}>
       {showEnglishPicker && <EnglishDatePicker label="Choose Date (AD)" value={adDate} onChange={handleAdChange} />}
@@ -151,5 +85,4 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
     </CalendarContainer>
   );
 };
-
 export default CalendarPicker;

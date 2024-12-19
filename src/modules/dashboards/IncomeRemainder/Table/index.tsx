@@ -2,8 +2,9 @@
 import { Table } from "antd";
 import { FaEdit, FaPen, FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
-import Buttons from "../../../../shared/components/Button";
-import TableCompo from "../../../../shared/components/TableCompo";
+import Buttons from "@components/Button";
+import TableCompo from "@components/TableCompo";
+import dayjs from "dayjs";
 
 interface IncomeFormProps {
   key?: number;
@@ -51,7 +52,7 @@ const IncomeRemainderTable: React.FC<CustomTableProps> = ({ dataSource, onEdit, 
     { title: 'Income Amount', dataIndex: 'incomeAmount', key: 'incomeAmount' },
     {
       title: 'Date Received (AD)', dataIndex: 'dateReceivedAD', key: 'dateReceivedAD',
-      // render: (date: string) => date ? dayjs(date).format('YYYY-MM-DD') : 'N/A',
+      render: (date: string) => date ? dayjs(date).format('YYYY-MM-DD') : 'N/A',
     },
     { title: 'Date Received (BS)', dataIndex: 'dateReceivedBS', key: 'dateReceivedBS' },
     { title: 'Payment Method', dataIndex: 'paymentMethod', key: 'paymentMethod' },
@@ -66,7 +67,7 @@ const IncomeRemainderTable: React.FC<CustomTableProps> = ({ dataSource, onEdit, 
       title: 'Remainder Date (AD)',
       dataIndex: 'dateRemainderAD',
       key: 'dateRemainderAD',
-      //render: (date: string) => date ? dayjs(date).format('YYYY-MM-DD') : 'N/A',
+      render: (date: string) => date ? dayjs(date).format('YYYY-MM-DD') : 'N/A',
     },
     // {title: 'Is Recurring', dataIndex: 'isRecurring', key: 'isRecurring',render: (isRecurring: boolean) => (isRecurring ? 'Yes' : 'No'), },
     { title: 'Income Frequency', dataIndex: 'incomeFrequency', key: 'incomeFrequency' },

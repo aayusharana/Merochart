@@ -1,12 +1,12 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import { Form} from 'antd';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 
 interface rightsData {
@@ -28,12 +28,12 @@ const RightsForm = () => {
         totalAmount: '',
     });
 
-    const handlerightsDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
+    const handlerightsDataChange = (field: string, value: string | number) => {
         setrightsData((prevData) => ({
             ...prevData,
-            [name]: value,
+            [field]: value,
         }));
+       
     };
 
     useEffect(() => {
@@ -168,11 +168,12 @@ const RightsForm = () => {
                             label="Quantity"
                             rules={Rules.quantity}
                         >
-                            <Input
+                            <InputField
+                            label='Quantity'
                                 name="quantity"
                                 type="number"
-                                value={rightsData.quantity}
-                                onChange={handlerightsDataChange}
+                               // value={rightsData.quantity}
+                                onChange={() => handlerightsDataChange('quantity', rightsData.quantity)}
                                 placeholder="Enter Quantity"
 
                             />
@@ -183,11 +184,12 @@ const RightsForm = () => {
                             label="Rate"
                             rules={Rules.rate}
                         >
-                            <Input
+                            <InputField
+                            label='Rate'
                                 name="rate"
                                 type="number"
-                                value={rightsData.rate}
-                                onChange={handlerightsDataChange}
+                               // value={rightsData.rate}
+                                onChange={() => handlerightsDataChange('rate', rightsData.rate)}
                                 placeholder="Enter Rate"
 
                             />
@@ -198,11 +200,12 @@ const RightsForm = () => {
                             label="Total Amount"
                             rules={Rules.totalAmount}
                         >
-                            <Input
+                            <InputField
+                            label='Total Amount'
                                 name="totalAmount"
-                                type="text"
-                                value={rightsData.totalAmount}
-                                readOnly
+                                type="number"
+                               // value={rightsData.totalAmount}
+                                onChange={() => handlerightsDataChange('totalAmount', rightsData.totalAmount)}
                                 placeholder="Total Amount"
 
                             />

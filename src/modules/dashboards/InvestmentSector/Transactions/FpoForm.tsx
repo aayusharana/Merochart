@@ -1,12 +1,13 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import { Form } from 'antd';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 
 interface fpoData {
@@ -54,161 +55,162 @@ const FPOForm = () => {
 
 
 
-    const handleFPODataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
+    const handleFPODataChange = (field: string, value: string | number) => {
         setFpoData((prevData) => ({
             ...prevData,
-            [name]: value,
+            [field]: value,
         }));
-    };
+    }
 
 
-    useEffect(() => {
-        const total = parseFloat(fpoData.quantity) * parseFloat(fpoData.rate);
-        setFpoData((prevData) => ({
-            ...prevData,
-            totalAmount: isNaN(total) ? '' : total.toFixed(2),
-        }));
-    }, [fpoData.quantity, fpoData.rate]);
+        useEffect(() => {
+            const total = parseFloat(fpoData.quantity) * parseFloat(fpoData.rate);
+            setFpoData((prevData) => ({
+                ...prevData,
+                totalAmount: isNaN(total) ? '' : total.toFixed(2),
+            }));
+        }, [fpoData.quantity, fpoData.rate]);
 
 
-    const handleSelectChange = (name: string, value: string) => {
-        setFpoData((prevData) => ({
-            ...prevData,
-            name: value,
-        }));
-    };
+        const handleSelectChange = (name: string, value: string) => {
+            setFpoData((prevData) => ({
+                ...prevData,
+                name: value,
+            }));
+        };
 
 
 
 
-    const handleDateChange = (date: dayjs.Dayjs | null) => {
-        setFpoData((prevData) => ({
-            ...prevData,
-            date: date ? date.format('YYYY-MM-DD') : '',
-        }));
-    };
+        const handleDateChange = (date: any) => {
+            setFpoData((prevData) => ({
+                ...prevData,
+                date: date
+            }));
+        };
 
 
-    const handleSubmit = () => {
-        console.log(fpoData);
-    };
+        const handleSubmit = () => {
+            console.log(fpoData);
+        };
 
-    return (
-        <div>
-            <Form
-                form={form}
-                name='fpo_form'
-                layout='vertical'
-                onFinish={handleSubmit}
-            >
-                <div className='h-[400px]'>
-                    <div className="grid grid-cols-3 gap-6">
-                        <Form.Item
-                            name='shareholder'
-                            label='Shareholder'
-                            className='h-[40px]'
-                            rules={Rules.shareholder}>
-
-                            <Selects
+        return (
+            <div>
+                <Form
+                    form={form}
+                    name='fpo_form'
+                    layout='vertical'
+                    onFinish={handleSubmit}
+                >
+                    <div className='h-[400px]'>
+                        <div className="grid grid-cols-3 gap-6">
+                            <Form.Item
+                                name='shareholder'
                                 label='Shareholder'
-                                placeholder='select shareholder'
-                                value={fpoData.shareholder}
-                                onChange={value => handleSelectChange('shareholder', value)}
-                                options={shareholder}
-                                onAddNewOption={handleAddNewOption}
-                                showSearch={true}
-                            />
-                        </Form.Item>
-                        <Form.Item
-                            className='h-[40px]'
-                            name="company"
-                            label="Company"
-                            rules={Rules.company}
-                        >
-                            <Selects
+                                className='h-[40px]'
+                                rules={Rules.shareholder}>
+
+                                <Selects
+                                    label='Shareholder'
+                                    placeholder='select shareholder'
+                                    value={fpoData.shareholder}
+                                    onChange={value => handleSelectChange('shareholder', value)}
+                                    options={shareholder}
+                                    onAddNewOption={handleAddNewOption}
+                                    showSearch={true}
+                                />
+                            </Form.Item>
+                            <Form.Item
+                                className='h-[40px]'
+                                name="company"
                                 label="Company"
-                                placeholder="Select Company"
-                                value={fpoData.company}
-                                onChange={(value) => handleSelectChange('company', value)}
-                                options={company}
-                                onAddNewOption={handleAddNewOption}
-                                showSearch={true}
-                            />
-                        </Form.Item>
+                                rules={Rules.company}
+                            >
+                                <Selects
+                                    label="Company"
+                                    placeholder="Select Company"
+                                    value={fpoData.company}
+                                    onChange={(value) => handleSelectChange('company', value)}
+                                    options={company}
+                                    onAddNewOption={handleAddNewOption}
+                                    showSearch={true}
+                                />
+                            </Form.Item>
 
-                        <Form.Item
-                            className='h-[40px]'
-                            name="date"
-                            label="Date"
-                            rules={Rules.date}
-                        >
-                            <DatePickers
-                                pickerType="date"
-                                value={fpoData.date ? dayjs(fpoData.date) : null}
-                                onChange={handleDateChange}
-                                placeholder="Select Date"
-                            />
-                        </Form.Item>
+                            <Form.Item
+                                className='h-[40px]'
+                                name="date"
+                                label="Date"
+                                rules={Rules.date}
+                            >
+                                <EnglishDatePicker
+                                    label='Remainder Date (AD)'
+                                    value={fpoData.date}
+                                    onChange={handleDateChange}
+                                />
+                            </Form.Item>
 
-                        <Form.Item
-                            name="quantity"
-                            label="Quantity"
-                            rules={Rules.quantity}
-                        >
-                            <Input
+                            <Form.Item
                                 name="quantity"
-                                type="number"
-                                value={fpoData.quantity}
-                                onChange={handleFPODataChange}
-                                placeholder="Enter Quantity"
+                                label="Quantity"
+                                rules={Rules.quantity}
+                            >
+                                <InputField
+                                    label='Quantity'
+                                    name="quantity"
+                                    type="number"
+                                    //value={fpoData.quantity}
+                                    onChange={() => handleFPODataChange('quantity', fpoData.quantity)}
+                                    placeholder="Enter Quantity"
 
-                            />
-                        </Form.Item>
+                                />
+                            </Form.Item>
 
-                        <Form.Item
-                            name="rate"
-                            label="Rate"
-                            rules={Rules.rate}
-                        >
-                            <Input
+                            <Form.Item
                                 name="rate"
-                                type="number"
-                                value={fpoData.rate}
-                                onChange={handleFPODataChange}
-                                placeholder="Enter Rate"
+                                label="Rate"
+                                rules={Rules.rate}
+                            >
+                                <InputField
+                                label='Rate'
+                                    name="rate"
+                                    type="number"
+                                    //value={fpoData.rate}
+                                    onChange={() => handleFPODataChange('rate', fpoData.rate)}
+                                    placeholder="Enter Rate"
 
-                            />
-                        </Form.Item>
+                                />
+                            </Form.Item>
 
-                        <Form.Item
-                            //name="totalAmount"
-                            label="Total Amount"
-                            rules={Rules.totalAmount}
-                        >
-                            <Input
-                                name="totalAmount"
-                                type="text"
-                                value={fpoData.totalAmount}
-                                readOnly
-                                placeholder="Total Amount"
+                            <Form.Item
+                                //name="totalAmount"
+                                label="Total Amount"
+                                rules={Rules.totalAmount}
+                            >
+                                <InputField
+                                label='Total Amount'
+                                    name="totalAmount"
+                                    type="number"
+                                    //value={fpoData.totalAmount}
+                                   onChange={() => handleFPODataChange('totalAmount', fpoData.totalAmount)}
+                                    placeholder="Total Amount"
 
-                            />
-                        </Form.Item>
+                                />
+                            </Form.Item>
+                        </div>
                     </div>
-                </div>
-                <div className="flex justify-end ">
-                    <Buttons
-                        color="success"
-                        label="Save FPO Transaction"
-                        variant=""
-                        htmlType='submit'
-                        icon={<FiSave />}
+                    <div className="flex justify-end ">
+                        <Buttons
+                            color="success"
+                            label="Save FPO Transaction"
+                            variant=""
+                            htmlType='submit'
+                            icon={<FiSave />}
 
-                    />
-                </div>
-            </Form>
-        </div>
-    )
-}
-export default FPOForm
+                        />
+                    </div>
+                </Form>
+            </div>
+        )
+    }
+    export default FPOForm

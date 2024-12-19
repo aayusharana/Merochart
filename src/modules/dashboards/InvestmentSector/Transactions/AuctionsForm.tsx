@@ -1,12 +1,12 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import { Form } from 'antd';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 
 interface auctionData {
@@ -54,11 +54,10 @@ const AuctionsForm = () => {
 
 
 
-    const handleAuctionDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
+    const handleAuctionDataChange = (field: string, value: string | number) => {
         setAuctionData((prevData) => ({
             ...prevData,
-            [name]: value,
+            [field]: value,
         }));
     };
 
@@ -119,7 +118,9 @@ const AuctionsForm = () => {
                             label='Shareholder'
                             className='h-[40px]'
                             rules={Rules.shareholder}>
+
                             <Selects
+                                name='shareholder'
                                 label='Shareholder'
                                 placeholder='select shareholder'
                                 value={auctionData.shareholder}
@@ -136,6 +137,7 @@ const AuctionsForm = () => {
                             rules={Rules.company}
                         >
                             <Selects
+                                name='company'
                                 label="Company"
                                 placeholder="Select Company"
                                 value={auctionData.company}
@@ -165,11 +167,11 @@ const AuctionsForm = () => {
                             label="Quantity"
                             rules={Rules.quantity}
                         >
-                            <Input
+                            <InputField
+                                label='Quantity'
                                 name="quantity"
                                 type="number"
-                                value={auctionData.quantity}
-                                onChange={handleAuctionDataChange}
+                                onChange={() => handleAuctionDataChange('quantity', auctionData.quantity)}
                                 placeholder="Enter Quantity"
 
                             />
@@ -180,11 +182,11 @@ const AuctionsForm = () => {
                             label="Rate"
                             rules={Rules.rate}
                         >
-                            <Input
+                            <InputField
+                                label='Rate'
                                 name="rate"
                                 type="number"
-                                value={auctionData.rate}
-                                onChange={handleAuctionDataChange}
+                                onChange={() => handleAuctionDataChange('rate', auctionData.rate)}
                                 placeholder="Enter Rate"
 
                             />
@@ -195,11 +197,11 @@ const AuctionsForm = () => {
                             label="Total Amount"
                             rules={Rules.totalAmount}
                         >
-                            <Input
+                            <InputField
+                                label='Total Amount'
                                 name="totalAmount"
                                 type="text"
-                                value={auctionData.totalAmount}
-                                readOnly
+                                onChange={() => handleAuctionDataChange('totalAmount', auctionData.totalAmount)}
                                 placeholder="Total Amount"
 
                             />
