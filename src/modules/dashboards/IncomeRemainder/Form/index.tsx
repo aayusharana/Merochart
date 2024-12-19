@@ -101,14 +101,14 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
       ...prev, { value: newOption, label: newOption }]);
   };
 
-  const handleEnglishDateChange = (date: any) => {
-    const bsDate = convertToBS(date);
-    setIncomeRemainderData((prevData) => ({
-      ...prevData,
-      dateReceivedAD: date ? date.format('MM-DD-YYYY') : 'N/A',
-      dateReceivedBS: bsDate,
-    }));
-  };
+  // const handleEnglishDateChange = (date: any) => {
+  //   const bsDate = convertToBS(date);
+  //   setIncomeRemainderData((prevData) => ({
+  //     ...prevData,
+  //     dateReceivedAD: date ? date.format('MM-DD-YYYY') : 'N/A',
+  //     dateReceivedBS: bsDate,
+  //   }));
+  // };
   const handleDateChange = (date: any) => {
     setIncomeRemainderData((prevData) => ({
       ...prevData,
@@ -277,7 +277,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
             <DatePickers
               pickerType="date"
               value={incomeRemainderData.dateReceivedAD ? dayjs(incomeRemainderData.dateReceivedAD) : null}
-              onChange={handleEnglishDateChange}
+              // onChange={handleEnglishDateChange}
               placeholder="Select Date"
             />
           </Form.Item>
@@ -451,7 +451,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
               }}
               supportedFormats="PNG, JPG" 
               height='150px'
-              width='860px'
+              width='750px'
               />
 
           </Form.Item>

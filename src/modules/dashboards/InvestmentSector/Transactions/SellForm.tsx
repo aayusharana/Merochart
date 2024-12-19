@@ -93,24 +93,24 @@ const SellForm = () => {
         console.log(sellDataList);
     };
 
-    const handleEnglishDateChange = (index: number, date: any) => {
-        setSellDataList(prevData => {
-            const newData = [...prevData];
-            newData[index].sellDateAD = date;
-            newData[index].sellDateBS = convertToBS(date);
-            return newData;
-        });
-    };
+    // const handleEnglishDateChange = (index: number, date: any) => {
+    //     setSellDataList(prevData => {
+    //         const newData = [...prevData];
+    //         newData[index].sellDateAD = date;
+    //         newData[index].sellDateBS = convertToBS(date);
+    //         return newData;
+    //     });
+    // };
 
-    const handleNepaliDateChange = (index: number, e: any) => {
-        const date = e.target.value;
-        setSellDataList(prevData => {
-            const newData = [...prevData];
-            newData[index].sellDateBS = date;
-            newData[index].sellDateAD = convertToAD(date);
-            return newData;
-        });
-    };
+    // const handleNepaliDateChange = (index: number, e: any) => {
+    //     const date = e.target.value;
+    //     setSellDataList(prevData => {
+    //         const newData = [...prevData];
+    //         newData[index].sellDateBS = date;
+    //         newData[index].sellDateAD = convertToAD(date);
+    //         return newData;
+    //     });
+    // };
     return (
         <div>
             <Form
@@ -144,7 +144,7 @@ const SellForm = () => {
                             <DatePickers
                                 pickerType="date"
                                 value={sellDataList[0].sellDateAD ? dayjs(sellDataList[0].sellDateAD) : null}
-                                onChange={(date) => handleEnglishDateChange(0, date)}
+                                //onChange={(date) => handleEnglishDateChange(0, date)}
                                 placeholder="Select Date"
 
                             />
@@ -159,7 +159,7 @@ const SellForm = () => {
                                 name='sellDateBS'
                                 type="text"
                                 value={sellDataList[0].sellDateBS}
-                                onChange={(e) => handleNepaliDateChange(0, e.target.value)}
+                                //onChange={(e) => handleNepaliDateChange(0, e.target.value)}
                                 placeholder="Enter BS Date"
                                 readOnly
                             />

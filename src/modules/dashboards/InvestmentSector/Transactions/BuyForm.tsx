@@ -1,6 +1,6 @@
 import Buttons from '../../../../shared/components/Button'
 import { FaPlus, FaSave, FaTrash } from 'react-icons/fa'
-import { Form, Input, Select } from 'antd'
+import { Form, Input} from 'antd'
 import DatePickers from '../../../../shared/components/DatePicker/DateRange'
 import { useState } from 'react';
 import dayjs from 'dayjs';
@@ -102,34 +102,34 @@ const BuyForm = () => {
     const handleBuyDataSubmit = () => {
         console.log(buyDataList);
     };
-    const handleEnglishDateChange = (index: number, date: any) => {
-        setBuyDataList(prevData => {
-            const newData = [...prevData];
-            newData[index] = {
-                ...newData[index],
-                purchaseDateAD: date,
-                purchaseDateBS: convertToBS(date),
-            };
-            // newData[index].purchaseDateAD = date;
-            // newData[index].purchaseDateBS = convertToBS(date);
-            return newData;
-        });
-    };
+    // const handleEnglishDateChange = (index: number, date: any) => {
+    //     setBuyDataList(prevData => {
+    //         const newData = [...prevData];
+    //         newData[index] = {
+    //             ...newData[index],
+    //             purchaseDateAD: date,
+    //             purchaseDateBS: convertToBS(date),
+    //         };
+    //         // newData[index].purchaseDateAD = date;
+    //         // newData[index].purchaseDateBS = convertToBS(date);
+    //         return newData;
+    //     });
+    // };
 
-    const handleNepaliDateChange = (index: number, e: any) => {
-        const date = e.target.value;
-        setBuyDataList(prevData => {
-            const newData = [...prevData];
-            newData[index] = {
-                ...newData[index],
-                purchaseDateBS: date,
-                purchaseDateAD: convertToAD(date),
-            };
-            // newData[index].purchaseDateBS = date;
-            // newData[index].purchaseDateAD = convertToAD(date);
-            return newData;
-        });
-    };
+    // const handleNepaliDateChange = (index: number, e: any) => {
+    //     const date = e.target.value;
+    //     setBuyDataList(prevData => {
+    //         const newData = [...prevData];
+    //         newData[index] = {
+    //             ...newData[index],
+    //             purchaseDateBS: date,
+    //             purchaseDateAD: convertToAD(date),
+    //         };
+    //         // newData[index].purchaseDateBS = date;
+    //         // newData[index].purchaseDateAD = convertToAD(date);
+    //         return newData;
+    //     });
+    // };
 
     // const handleSelectChange = (name: string, value: string) => {
     //     setBuyDataList((prevData) => ({
@@ -172,7 +172,7 @@ const BuyForm = () => {
                             <DatePickers
                                 pickerType="date"
                                 value={buyDataList[0].purchaseDateAD ? dayjs(buyDataList[0].purchaseDateAD) : null}
-                                onChange={(data) => handleEnglishDateChange(0, data)}
+                                //onChange={(data) => handleEnglishDateChange(0, data)}
                                 placeholder="Select Date"
 
                             />
@@ -186,7 +186,7 @@ const BuyForm = () => {
                                 name='purchaseDateBS'
                                 type="text"
                                 value={buyDataList[0].purchaseDateBS}
-                                onChange={(e) => handleNepaliDateChange(0, e)}
+                                //onChange={(e) => handleNepaliDateChange(0, e)}
                                 placeholder="Enter BS Date"
                                 readOnly
                             />
