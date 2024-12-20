@@ -37,8 +37,6 @@ const InvestmentSectorCard = () => {
         <div>
             <Heading title="Investment Sector">
                 <div className="flex flex-col space-y-2">
-                    <h4 className=" font-bold text-[16px]">Current Investment Sector</h4>
-                    {/* Use Ant Design Select instead of native select */}
                     <Selects
                         label="Current Investment Sectors"
                         placeholder="Select Current Investment Sectors"

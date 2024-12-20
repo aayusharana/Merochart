@@ -69,7 +69,7 @@ const CapitalPage: React.FC = () => {
         >
           <div className="text-xl mb-4 ">Enter your capital to get started</div>
           <Buttons
-            color="success"
+            color="primary"
             label="Add Capital"
             icon={<FaPlus className="mr-2" />}
             variant=""
@@ -100,7 +100,7 @@ const CapitalPage: React.FC = () => {
             variant=""
             htmlType="submit"
             onClick={() => handleButtonClick("investmentSector")}
-            className="w-40 h-11 bg-green-500 text-white rounded hover:bg-green-600 transition"
+        
           />
           {investmentSectorData.length > 0 && (
             <div className="mt-4">

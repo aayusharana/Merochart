@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import Buttons from '@components/Button';
 import { ThirdModel } from '@components/Modal/ModelSize';
 import { FaPlus} from 'react-icons/fa';
-import InvestorForm from '@components/InvestorPage/Investorform';
-import Investortable from '@components/InvestorPage/Investortable';
+import InvestorForm from '../../Investor/InvestorPage/Investorform';
+import Investortable from '../../Investor/InvestorPage/Investortable';
+
 
 
 interface NewInvestor {
@@ -46,7 +47,7 @@ const Investor = () => {
                     onClick={() => setIsAddCurrentInvestorModelOpen(true)}
                 />
                 <Buttons
-                    color="success"
+                    color="primary"
                     label="Manage Current Investor"
                     onClick={() => setIsManageCurrentInvestorModelOpen(true)}
                     />

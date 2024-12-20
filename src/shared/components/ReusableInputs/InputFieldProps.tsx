@@ -25,7 +25,7 @@ const InputField: React.FC<InputFieldProps> = ({
   const displayLabel = (
     <span className="text-black font-semibold">
       {label}
-      {required && <span className="text-red-500">*</span>}
+      {required && <span className="text-red-500 ml-1 text-lg">*</span>}
     </span>
   );
 
@@ -36,13 +36,13 @@ const InputField: React.FC<InputFieldProps> = ({
       label={displayLabel}
       name={name}
       rules={[...baseRules, ...rules]}
-      className="mb-4"
+    
     >
       {type === "textarea" ? (
         <Input.TextArea
           placeholder={placeholder}
           rows={4}
-          className="bg-gray-500 text-gray-200 border border-gray-400 transition duration-300 focus:border-blue-500 hover:border-blue-500"
+          className="bg-gray-500 text-gray-200 border transition duration-300 focus:border-blue-500 hover:border-blue-500"
           onChange={(e) => onChange(e.target.value)}
         />
       ) : (

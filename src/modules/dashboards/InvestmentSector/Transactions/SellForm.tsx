@@ -1,13 +1,16 @@
 import Buttons from '@components/Button'
 import { FaPlus, FaSave, FaTrash } from 'react-icons/fa'
-import { Form, Input, Select } from 'antd'
+import { Form} from 'antd'
 import DatePickers from '@components/DatePicker/DateRange'
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
-import { convertToAD, convertToBS } from '@components/DateConversion';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '@components/SelectWithCustomInput';
 import Selects from '@components/SelectField';
+import {convertNepaliToEnglishDigits } from '../../../../../src/utils/dateConversion';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
+import NepaliDatePicker from '@components/NepaliDatePicker/NepaliDatePicker';
+import InputField from '@components/ReusableInputs/InputFieldProps';
+import { ADToBS, BSToAD } from 'ad-bs-date-conversion';
 
 
 const SellForm = () => {
@@ -93,23 +96,30 @@ const SellForm = () => {
         console.log(sellDataList);
     };
 
-    const handleEnglishDateChange = (index: number, date: any) => {
-        setSellDataList(prevData => {
-            const newData = [...prevData];
-            newData[index].sellDateAD = date;
-            newData[index].sellDateBS = convertToBS(date);
-            return newData;
-        });
+    const handleEnglishDateChange = (adDate: string) => {
+        const dayjsDate = dayjs(adDate); 
+            const formattedDate = dayjsDate.format("YYYY-MM-DD");
+        
+            const bsDate = ADToBS(formattedDate);
+
+        setSellDataList((prevData) => ({
+            ...prevData,
+            dateReceivedAD: adDate,
+            dateReceivedBS: bsDate, // Update BS date
+        }));
+        console.log("BS Date:", bsDate);
     };
 
-    const handleNepaliDateChange = (index: number, e: any) => {
-        const date = e.target.value;
-        setSellDataList(prevData => {
-            const newData = [...prevData];
-            newData[index].sellDateBS = date;
-            newData[index].sellDateAD = convertToAD(date);
-            return newData;
-        });
+    const handleNepaliDateChange = (bsDate: string) => {
+      const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+      
+        const adDate = BSToAD(convertedBSDate);
+        console.log("AD Date:", adDate);
+        setSellDataList((prevData) => ({
+            ...prevData,
+            dateReceivedBS: bsDate,
+            dateReceivedAD: adDate, // Update AD date
+        }));
     };
     return (
         <div>
@@ -141,11 +151,10 @@ const SellForm = () => {
                             label="Sell Date (AD)"
                             rules={Rules.sellDateAD}
                         >
-                            <DatePickers
-                                pickerType="date"
-                                value={sellDataList[0].sellDateAD ? dayjs(sellDataList[0].sellDateAD) : null}
-                                onChange={(date) => handleEnglishDateChange(0, date)}
-                                placeholder="Select Date"
+                            <EnglishDatePicker
+                                label='Received Date (AD)'
+                                value={sellDataList[0].sellDateAD}
+                                onChange={handleEnglishDateChange}
 
                             />
                         </Form.Item>
@@ -155,13 +164,10 @@ const SellForm = () => {
                             label="Sell Date (BS)"
                         //rules={Rules.sellDateBS}
                         >
-                            <Input
-                                name='sellDateBS'
-                                type="text"
+                            < NepaliDatePicker
+                                label="Received Date (BS)"
                                 value={sellDataList[0].sellDateBS}
-                                onChange={(e) => handleNepaliDateChange(0, e.target.value)}
-                                placeholder="Enter BS Date"
-                                readOnly
+                                onChange={handleNepaliDateChange}
                             />
                         </Form.Item>
                     </div>
@@ -171,7 +177,7 @@ const SellForm = () => {
                                 <div className="grid grid-cols-4 gap-6 h-[70px]">
                                     <Form.Item
                                         className='h-[50px]'
-                                        name={`company_${index}`}
+                                        name={company_${index}}
                                         label="Company"
                                         rules={Rules.company}
                                     >
@@ -187,43 +193,46 @@ const SellForm = () => {
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`quantity_${index}`}
+                                        name={quantity_${index}}
                                         label="Quantity"
                                         rules={Rules.quantity}
                                     >
-                                        <Input
+                                        <InputField
+                                        label='quantity'
                                             type="number"
                                             name="quantity"
-                                            value={sellData.quantity}
-                                            onChange={e => handleSellDataChange(index, e)}
+                                           // value={sellData.quantity}
+                                            onChange={() => handleSellDataChange(index, sellData.quantity)}
                                             placeholder="Enter quantity"
                                             required
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`rate_${index}`}
+                                        name={rate_${index}}
                                         label="Rate"
                                         rules={Rules.rate}
                                     >
-                                        <Input
+                                        <InputField
+                                        label='Rate'
                                             type="number"
                                             name="rate"
-                                            value={sellData.rate}
-                                            onChange={e => handleSellDataChange(index, e)}
+                                            //value={sellData.rate}
+                                            onChange={() => handleSellDataChange(index, sellData.rate)}
                                             placeholder="Enter rate"
                                             required
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`totalAmount_${index}`}
+                                        name={totalAmount_${index}}
                                         label="Total Amount"
                                         rules={Rules.totalAmount}
                                     >
-                                        <Input
-                                            type="text"
+                                        <InputField
+                                        label='totalAmount'
+                                            type="number"
                                             name="totalAmount"
-                                            value={sellData.totalAmount}
-                                            onChange={e => handleSellDataChange(index, e)}
+                                            //value={sellData.totalAmount}
+                                            onChange={() => handleSellDataChange(index, sellData.totalAmount)}
                                             placeholder="Enter Total Amount"
                                         />
                                     </Form.Item>
