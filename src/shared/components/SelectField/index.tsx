@@ -3,7 +3,7 @@ import { Select, Modal, Input, Button, Form } from 'antd';
 import { validationRules } from '@components/ReusableInputs/ValidationRules';
 
 interface SelectFieldProps {
-  label: string;
+  label?: string;
   name?: string;
   placeholder: string;
   value?: string;

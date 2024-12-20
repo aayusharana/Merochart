@@ -114,8 +114,8 @@ const BuyForm = () => {
 
         setBuyDataList((prevData) => ({
             ...prevData,
-            dateReceivedAD: adDate,
-            dateReceivedBS: bsDate, // Update BS date
+            purchaseDateAD: adDate,
+            purchaseDateBS: bsDate, // Update BS date
         }));
         console.log("BS Date:", bsDate);
     };
@@ -127,8 +127,8 @@ const BuyForm = () => {
         console.log("AD Date:", adDate);
         setBuyDataList((prevData) => ({
             ...prevData,
-            dateReceivedBS: bsDate,
-            dateReceivedAD: adDate, // Update AD date
+            purchaseDateBS: bsDate,
+            purchaseDateAD: adDate, // Update AD date
         }));
     };
 
@@ -146,12 +146,13 @@ const BuyForm = () => {
                 name='buy_form'
                 layout='vertical'
                 onFinish={handleBuyDataSubmit}
+                requiredMark={false}
             >
                 <div className='h-[400px] overflow-y-scroll scrollbar-none '>
                     <div className='grid grid-cols-3 gap-6 h-[70px] '>
                         <Form.Item
                             name='shareholder'
-                            label='Shareholder'
+                           // label='Shareholder'
                             rules={Rules.shareholder}
                         >
                             <Selects
@@ -162,30 +163,35 @@ const BuyForm = () => {
                                 options={shareholder}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
+                                required
                             />
                         </Form.Item>
 
                         <Form.Item
                             name="purchaseDateAD"
-                            label="Purchase Date (AD)"
+                            //label="Purchase Date (AD)"
                             rules={Rules.purchaseDateAD}
                         >
                             <EnglishDatePicker
                                 label='Received Date (AD)'
-                                value={buyDataList[0].purchaseDateAD}
+                                value={buyDataList[0]?.purchaseDateAD}
                                 onChange={handleEnglishDateChange}
+                                required
 
                             />
                         </Form.Item>
 
                         <Form.Item
-                            label="Purchase Date (BS)"
+                           // label="Purchase Date (BS)"
                         //rules={Rules.purchaseDateBS}
                         >
                             < NepaliDatePicker
                                 label="Received Date (BS)"
-                                value={buyDataList[0].purchaseDateBS}
+                                value={buyDataList[0]?.purchaseDateBS}
+                                //onChange={(e) => handleNepaliDateChange(0, e)
                                 onChange={handleNepaliDateChange}
+
+                                
                             />
                         </Form.Item>
                     </div>
@@ -198,7 +204,7 @@ const BuyForm = () => {
                                     <Form.Item
 
                                         name={`company_${index}`}
-                                        label="Company"
+                                        //label="Company"
                                         rules={Rules.company}
                                     >
                                         <Selects
@@ -209,42 +215,43 @@ const BuyForm = () => {
                                             options={company}
                                             onAddNewOption={handleAddNewOption}
                                             showSearch={true}
+                                            required
                                         />
                                     </Form.Item>
-                                    <Form.Item
+                                    {/* <Form.Item
                                         name={`quantity_${index}`}
                                         label="Quantity"
                                         rules={Rules.quantity}
-                                    >
+                                    > */}
                                         <InputField
                                         label='quantity'
                                             type="number"
                                             name="quantity"
                                             //value={buyData.quantity}
-                                            onChange={() => handleBuyDataChange(index, buyData.quantity)}
+                                            onChange={(value) => handleBuyDataChange(index, value)}
                                             placeholder="Enter quality"
                                             required
                                         />
-                                    </Form.Item>
-                                    <Form.Item
+                                    {/* </Form.Item> */}
+                                    {/* <Form.Item
                                         name={`rate_${index}`}
                                         label="Rate"
                                         rules={Rules.rate}
-                                    >
+                                    > */}
                                         <InputField
                                             label='Rate'
                                             type="number"
                                             name="rate"
-                                            onChange={() => handleBuyDataChange(index, buyData.rate)}
+                                            onChange={(value) => handleBuyDataChange(index,value)}
                                             placeholder="Enter rate"
                                             required
                                         />
-                                    </Form.Item>
-                                    <Form.Item
+                                    {/* </Form.Item> */}
+                                    {/* <Form.Item
                                         name={`dpCharge_${index}`}
                                         label="DP Charge"
                                         rules={Rules.dpCharge}
-                                    >
+                                    > */}
                                         <InputField
                                             label='dpCharge'
                                             type="number"
@@ -253,35 +260,35 @@ const BuyForm = () => {
                                             placeholder="Enter DP Charge"
                                             required
                                         />
-                                    </Form.Item>
-                                    <Form.Item
+                                    {/* </Form.Item> */}
+                                    {/* <Form.Item
                                         name={`costPerShare_${index}`}
                                         label="Cost Per Share"
                                         rules={Rules.costPerShare}
-                                    >
+                                    > */}
                                         <InputField
                                             label='costPerShare'
                                             type="number"
                                             name="costPerShare"
                                             //value={buyData.costPerShare}
-                                            onChange={() => handleBuyDataChange(index, buyData.costPerShare)}
+                                            onChange={(value) => handleBuyDataChange(index, value)}
                                             placeholder="Enter Cost Per Share"
                                         />
-                                    </Form.Item>
-                                    <Form.Item
+                                    {/* </Form.Item> */}
+                                    {/* <Form.Item
                                         name={`totalAmount_${index}`}
                                         label="Total Amount"
                                         rules={Rules.totalAmount}
-                                    >
+                                    > */}
                                         <InputField
                                             label='totalAmount'
                                             type="number"
                                             name="totalAmount"
                                             //value={buyData.totalAmount}
-                                            onChange={() => handleBuyDataChange(index, buyData.totalAmount)}
+                                            onChange={(value) => handleBuyDataChange(index, value)}
                                             placeholder="Enter Total Amount"
                                         />
-                                    </Form.Item>
+                                    {/* </Form.Item> */}
                                 </div>
                                 {index > 0 && (
                                     <Buttons
