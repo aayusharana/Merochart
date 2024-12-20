@@ -40,14 +40,14 @@ const Transaction = () => {
                 subTitle="Currently, we do not have any transactions in your portfolio"
                 buttons={[
                     <Buttons
-                        color="success"
+                        color="primary"
                         label="Add Transaction"
                         icon={<FaPlus />}
                         variant=""
                         onClick={() => setIsAddTransactionModelOpen(true)}
                     />,
                     <Buttons
-                        color="success"
+                        color="primary"
                         label="Import Portfolio"
                         variant=""
                         icon={<FaFileImport />}
@@ -74,17 +74,20 @@ const Transaction = () => {
                 <div className="flex flex-col m-2">
                     <div className='mb-4'>
                     <h3>Import Portfolio</h3>
-                    <p>Upload your recommended CSV file</p>
+                    {/* <p>Upload your recommended CSV file</p> */}
                     </div>
                     
                     <div className="flex flex-col justify-center items-center">
                         <FileUploader
+                         label='Upload your recommended CSV file'
                             onFileSubmit={(file) => {
                                 setFile(file); // Save file for later use
                                 return Promise.resolve();
                             }}
                             onFileValidate={(file) => file?.type === "text/csv"} // Validate CSV files
                             supportedFormats="CSV"
+                            width='740px'
+                           
                         />
 
                         <div className="mt-4 w-full flex justify-end items-end">
