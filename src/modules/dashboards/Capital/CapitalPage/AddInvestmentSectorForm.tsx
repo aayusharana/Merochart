@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import { Form, Input, Select } from "antd";
 import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
+import InputField from "@components/ReusableInputs/InputFieldProps";
+import Selects from "@components/SelectField";
 
-const { Option } = Select;
 
 interface AddInvestmentSectorFormProps {
   onSubmit: (data: any) => void;
@@ -17,6 +18,17 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
     amount: 0,
     interestPercentage: 0,
   });
+  const[investmentSectorType, setInvestmentSectorType]= useState([
+    {value:"Technology" ,label:"Technology"},
+    {value:"Healthcare" ,label:"Healthcare"},
+    {value:"RealState" ,label:"RealState"},
+
+  ]);
+
+  const handleAddNewOption = (newOption: string) => {
+    setInvestmentSectorType((prev) => [
+      ...prev, { value: newOption, label: newOption }]);
+  }
 
   const handleSelectChange = (value: string) => {
     setFormData((prevData) => ({
@@ -25,7 +37,7 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
     }));
   };
 
-  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const amount = parseFloat(e.target.value) || 0;
     const interestPercentage = parseFloat((amount * 0.01).toFixed(2));
 
@@ -48,64 +60,50 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
         </h2>
       </div>
 
-      <Form
-        layout="vertical"
-        onFinish={handleFinish}
-        initialValues={formData}
-      >
-        <div className="grid grid-cols-2 gap-6">
+      <Form 
+      requiredMark={false}
+      layout="vertical" onFinish={handleFinish} initialValues={formData}>
+        <div className="grid grid-cols-2 gap-x-4">
           <Form.Item
-           style={{ height: "35px", }}
+          
             label="Investment Sector Type"
             name="investmentSectorType"
             rules={[
               { required: true, message: "Please select a sector type!" },
             ]}
           >
-            <Select
-             style={{ height: "35px", }}
-              placeholder="Select Sector Type"
-              onChange={handleSelectChange}
-            >
-              <Option value="technology">Technology</Option>
-              <Option value="healthcare">Healthcare</Option>
-              <Option value="real-estate">Real Estate</Option>
-            </Select>
+         <Selects
+         label="Investment Sector Type"
+         placeholder="Select InvestmentSector Account"
+         value={formData.investmentSectorType}
+         onChange={handleSelectChange}
+         options={investmentSectorType}
+         onAddNewOption={handleAddNewOption}
+         showSearch={true}
+      
+/>
           </Form.Item>
 
-          <Form.Item
-           style={{ height: "35px", }}
+          <InputField
             label="Amount"
-            name="amount"
-            rules={[{ required: true, message: "Please enter an amount!" }]}
-          >
-            <Input
-             style={{ height: "35px", }}
-              type="number"
-              placeholder="Enter Amount"
-              onChange={handleAmountChange}
-              value={formData.amount}
-            />
-          </Form.Item>
-
+            name="Amount"
+            type="number"
+            required
+            onChange={(value) => handleInputChange("expensesAmount", value)}
+            placeholder="EnterAmount"
+          />
           <Form.Item label="Interest %" name="interestPercentage">
-            <Input
-             style={{ height: "35px", }}
-              type="number"
-              value={formData.interestPercentage}
-              readOnly
-            />
+            <Input type="number" value={formData.interestPercentage} readOnly />
           </Form.Item>
         </div>
 
         <div className="flex justify-end items-center">
           <Buttons
-          color="primary"
-          label="Add"
-          variant=""
-          htmlType="submit"
-          icon = {<MdDone size={15}/>}
-
+            color="primary"
+            label="Add"
+            variant=""
+            htmlType="submit"
+            icon={<MdDone size={15} />}
           />
         </div>
       </Form>

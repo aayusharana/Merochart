@@ -1,8 +1,11 @@
 import React, { useState } from "react";
-import { Checkbox, Form, Select } from "antd";
-import Buttons from "@components/Button";
+import { Form} from "antd";
 import { MdDone } from "react-icons/md";
+import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
+import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
+import Selects from "@components/SelectField";
+
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
 }
@@ -15,7 +18,7 @@ interface FormData {
   isPrimaryInvestor: boolean;
 }
 
-const { Option } = Select;
+
 
 const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
@@ -26,29 +29,48 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
     isPrimaryInvestor: false,
   });
 
-  const handleSelectChange = (value: string, field: keyof FormData) => {
+const [investorType, setInvestorType] = useState([
+    { value: "individual", label: "individual" },
+    { value: "corporate", label: "corporate" },
+    { value: "institutional", label: "institutional" },
+  ]);
+
+  const handleAddNewOption = (newOption: string) => {
+    setInvestorType((prev) => [
+      ...prev, { value: newOption, label: newOption }]);
+  }
+
+  const handleSelectChange = (value: string) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      investorType: value,
+    }));
+  };
+
+  const handleChange = (checked: boolean) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      isPrimaryInvestor: checked,
+    }));
+  
+    if (!checked) {
+      alert("Please confirm that you are the primary investor.");
+    }
+  };
+
+  const handleInputChange = (field:string, value:string|number) => {
     setFormData((prevData) => ({
       ...prevData,
       [field]: value,
     }));
   };
 
-  const handleCheckboxChange = (e: any) => {
-    const { checked } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      isPrimaryInvestor: checked,
-    }));
-  };
-  const handleInputChange = (key: keyof FormData, value: any) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      [key]: value,
-    }));
-  };
-
   const handleSubmit = () => {
-    onSubmit(formData);
+    if (!formData.isPrimaryInvestor) {
+      alert("Please confirm that you are the primary investor.");
+      return;
+    }
+    onSubmit(formData);  
   };
 
   return (
@@ -59,29 +81,26 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         </h2>
       </div>
       <Form
-       layout="vertical"
-       onFinish={handleSubmit} 
-       initialValues={formData}
-       requiredMark={false}       
-       >
-        <div className="grid grid-cols-2 gap-6">
+        layout="vertical"
+        onFinish={handleSubmit}
+        initialValues={formData}
+        requiredMark={false}
+      >
+        <div className="grid grid-cols-3 gap-x-4">
           <InputField
-           
             label="First Name"
             name="firstName"
             required
             onChange={(value) => handleInputChange("firstName", value)}
-            placeholder="Enter First Name" 
+            placeholder="Enter First Name"
           />
 
           <InputField
-          
             label="Last Name"
             name="lastName"
             required
-            onChange={(value) => handleInputChange("firstName", value)}
-            placeholder="Enter Last Name" 
-            
+            onChange={(value) => handleInputChange("lastName", value)}
+            placeholder="Enter Last Name"
           />
 
           <Form.Item
@@ -91,29 +110,38 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
               { required: true, message: "Please select an investor type!" },
             ]}
           >
-            <Select
-              style={{ height: "35px" }}
-              placeholder="Select Investor Type"
-              onChange={(value) => handleSelectChange(value, "investorType")}
-            >
-              <Option value="individual">Individual</Option>
-              <Option value="corporate">Corporate</Option>
-              <Option value="institutional">Institutional</Option>
-            </Select>
+            <Selects
+            label="Investor Type"
+            placeholder="select Investor Type"
+            value={formData.investorType}
+            onChange={(value)=>handleSelectChange("InvestorType",value)}
+            options={investorType}
+            onAddNewOption={handleAddNewOption}
+            showSearch={true}
+            
+            />
           </Form.Item>
 
           
-        </div>
-        <Form.Item name="isPrimaryInvestor" valuePropName="checked">
-          <Checkbox onChange={handleCheckboxChange}>Primary Investor?</Checkbox>
-        </Form.Item>
-        <InputField
-          label="Remark"
-          name="remark"
-          type="textarea"
-          placeholder="Enter Remarks"
-          onChange={(value) => handleInputChange("remark", value)}
-        /> 
+          </div>
+          <Form.Item
+          className=" ">
+            <CustomCheckbox
+              label="Primary Investor?"
+              checked={formData.isPrimaryInvestor}
+              onChange={handleChange}
+              className={'font-semibold'}
+            />
+          </Form.Item>
+
+          <InputField
+            label="Remark"
+            name="remark"
+            type="textarea"
+            placeholder="Enter Remarks"
+            onChange={(value) => handleInputChange("remark", value)}
+          />
+        
         <div className="flex justify-end items-center">
           <Buttons
             color="primary"
@@ -121,17 +149,10 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
             variant=""
             htmlType="submit"
             icon={<MdDone size={15} />}
+            
           />
         </div>
-        {/* <div className="flex justify-end items-center">
-          <Buttons
-            color="primary"
-            label="Add"
-            variant=""
-            htmlType="submit"
-            icon={<MdDone size={15} />}
-          />
-        </div> */}
+        
       </Form>
     </div>
   );

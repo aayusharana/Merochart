@@ -6,7 +6,7 @@ export const StyledButton = styled(Button)`
     props.color === "primary" &&
     css`
       background-color: #0e76ab !important;
-      border-color: #1890ff !important;
+      border-color: #0e76ab !important;
       color: white !important;
     `}
 
