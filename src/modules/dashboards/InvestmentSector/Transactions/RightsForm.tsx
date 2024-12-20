@@ -7,6 +7,7 @@ import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
 import Selects from '@components/SelectField';
 import InputField from '@components/ReusableInputs/InputFieldProps';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
 
 
 interface rightsData {
@@ -78,25 +79,21 @@ const RightsForm = () => {
     }
 
 
-    const handleCompanyChange = (value: string) => {
+    const handleSelectChange = (field: string, value: string) => {
+        const selectedField = field === 'shareholder' ? shareholder : company;
+        const selectedOption = selectedField.find((option) => option.value === value);
         setrightsData((prevData) => ({
             ...prevData,
-            company: value,
-        }));
-    };
-    const handleShareholderChange = (value: string) => {
-        setrightsData((prevData) => ({
-            ...prevData,
-            shareholder: value,
+            [field]: selectedOption ? selectedOption.label : value,
         }));
     };
 
 
 
-    const handleDateChange = (date: dayjs.Dayjs | null) => {
+    const handleDateChange = (date: any) => {
         setrightsData((prevData) => ({
             ...prevData,
-            date: date ? date.format('YYYY-MM-DD') : '',
+            date: date
         }));
     };
 
@@ -112,12 +109,13 @@ const RightsForm = () => {
                 name='rights_form'
                 layout='vertical'
                 onFinish={handleSubmit}
+                requiredMark={false}
             >
                 <div className='h-[400px]'>
                     <div className="grid grid-cols-3 gap-6">
                         <Form.Item
                             name='shareholder'
-                            label='Shareholder'
+                            //label='Shareholder'
                             className='h-[40px]'
                             rules={Rules.shareholder}>
 
@@ -125,91 +123,93 @@ const RightsForm = () => {
                                 label='Shareholder'
                                 placeholder='select shareholder'
                                 value={rightsData.shareholder}
-                                onChange={value => handleShareholderChange(value)}
+                                onChange={value => handleSelectChange('shareholder', value)}
                                 options={shareholder}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
+                                required
                             />
 
                         </Form.Item>
                         <Form.Item
                             className='h-[40px]'
                             name="company"
-                            label="Company"
+                            //label="Company"
                             rules={Rules.company}
                         >
                             <Selects
                                 label="Company"
                                 placeholder="Select Company"
                                 value={rightsData.company}
-                                onChange={(value) => handleCompanyChange(value)}
+                                onChange={(value) => handleSelectChange('company', value)}
                                 options={company}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
+                                required
                             />
                         </Form.Item>
 
                         <Form.Item
                             className='h-[40px]'
                             name="date"
-                            label="Date"
+                           // label="Date"
                             rules={Rules.date}
                         >
-                            <DatePickers
-                                pickerType="date"
-                                value={rightsData.date ? dayjs(rightsData.date) : null}
-                                onChange={handleDateChange}
-                                placeholder="Select Date"
-                            />
+                           <EnglishDatePicker
+                                    label='Remainder Date (AD)'
+                                    value={rightsData.date}
+                                    onChange={handleDateChange}
+                                    required
+                                />
                         </Form.Item>
 
-                        <Form.Item
+                        {/* <Form.Item
                             name="quantity"
                             label="Quantity"
                             rules={Rules.quantity}
-                        >
+                        > */}
                             <InputField
                             label='Quantity'
                                 name="quantity"
                                 type="number"
                                // value={rightsData.quantity}
-                                onChange={() => handlerightsDataChange('quantity', rightsData.quantity)}
+                                onChange={(value) => handlerightsDataChange('quantity', value)}
                                 placeholder="Enter Quantity"
 
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
 
-                        <Form.Item
+                        {/* <Form.Item
                             name="rate"
                             label="Rate"
                             rules={Rules.rate}
-                        >
+                        > */}
                             <InputField
                             label='Rate'
                                 name="rate"
                                 type="number"
                                // value={rightsData.rate}
-                                onChange={() => handlerightsDataChange('rate', rightsData.rate)}
+                                onChange={(value) => handlerightsDataChange('rate', value)}
                                 placeholder="Enter Rate"
 
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
 
-                        <Form.Item
+                        {/* <Form.Item
                             //name="totalAmount"
                             label="Total Amount"
                             rules={Rules.totalAmount}
-                        >
+                        > */}
                             <InputField
                             label='Total Amount'
                                 name="totalAmount"
                                 type="number"
                                // value={rightsData.totalAmount}
-                                onChange={() => handlerightsDataChange('totalAmount', rightsData.totalAmount)}
+                                onChange={(value) => handlerightsDataChange('totalAmount', value)}
                                 placeholder="Total Amount"
 
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
                     </div>
                 </div>
                 <div className="flex justify-end ">
