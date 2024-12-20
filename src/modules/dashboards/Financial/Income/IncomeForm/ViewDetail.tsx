@@ -8,7 +8,12 @@ const ViewincomeDataPage: React.FC<ViewincomeDataPageProps> = ({
   incomeData,
   onClose,
 }) => {
-  console.log("Income Data", incomeData);
+  // console.log("Income Data", incomeData);
+  if (!incomeData) {
+    return <p>No data to display.</p>; // Fallback message
+  }
+
+  console.log("Income Data in View Page:", incomeData); // Debug log
 
   return (
     <div>
@@ -30,3 +35,5 @@ const ViewincomeDataPage: React.FC<ViewincomeDataPageProps> = ({
 };
 
 export default ViewincomeDataPage;
+
+

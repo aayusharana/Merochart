@@ -155,6 +155,10 @@ const IncomeDashboard: React.FC = () => {
             }}
             children={
               <>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">Add Income</h3>
+                </div>
+
                 {isEditMode ? (
                   <EditIncomeForm
                     initialValues={editData}
@@ -212,11 +216,10 @@ const IncomeDashboard: React.FC = () => {
           onConfirm={handleDeleteConfirm}
           paragraph="Are you sure you want to delete this item?"
         />
-
-      
       </div>
     </>
   );
 };
 
 export default IncomeDashboard;
+

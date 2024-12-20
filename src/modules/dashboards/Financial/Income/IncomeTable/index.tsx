@@ -61,14 +61,11 @@ const IncomeTable: React.FC<IncomeTableProps> = ({
       render: (record: any) => (
         <div className="flex gap-2">
           <button
-            onClick={() => {
-              console.log("view button clicked for record:", record);
-              onView(record);
-            }}
-            className="bg-green-400 hover:bg-green-500 text-white rounded-md p-2"
-          >
-            View
-          </button>
+        onClick={() => onView(record)}
+        className="bg-green-400 hover:bg-green-500 text-white rounded-md p-2"
+      >
+        View
+      </button>
           <button
             onClick={() => onEdit(record)}
             className="bg-blue-400 hover:bg-blue-500 text-white rounded-md p-2"
