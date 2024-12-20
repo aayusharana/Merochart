@@ -64,14 +64,13 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
       requiredMark={false}
       layout="vertical" onFinish={handleFinish} initialValues={formData}>
         <div className="grid grid-cols-2 gap-x-4">
-          <Form.Item
+          {/* <Form.Item
           
-            label="Investment Sector Type"
             name="investmentSectorType"
             rules={[
               { required: true, message: "Please select a sector type!" },
             ]}
-          >
+          > */}
          <Selects
          label="Investment Sector Type"
          placeholder="Select InvestmentSector Account"
@@ -82,7 +81,7 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
          showSearch={true}
       
 />
-          </Form.Item>
+          {/* </Form.Item> */}
 
           <InputField
             label="Amount"
@@ -93,7 +92,8 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
             placeholder="EnterAmount"
           />
           <Form.Item label="Interest %" name="interestPercentage">
-            <Input type="number" value={formData.interestPercentage} readOnly />
+            <Input type="number" value={formData.interestPercentage} readOnly
+             />
           </Form.Item>
         </div>
 

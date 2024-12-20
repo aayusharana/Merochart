@@ -103,13 +103,13 @@ const [investorType, setInvestorType] = useState([
             placeholder="Enter Last Name"
           />
 
-          <Form.Item
+          {/* <Form.Item
             label="Investor Type"
             name="investorType"
             rules={[
               { required: true, message: "Please select an investor type!" },
             ]}
-          >
+          > */}
             <Selects
             label="Investor Type"
             placeholder="select Investor Type"
@@ -118,9 +118,10 @@ const [investorType, setInvestorType] = useState([
             options={investorType}
             onAddNewOption={handleAddNewOption}
             showSearch={true}
+            required
             
             />
-          </Form.Item>
+          {/* </Form.Item> */}
 
           
           </div>

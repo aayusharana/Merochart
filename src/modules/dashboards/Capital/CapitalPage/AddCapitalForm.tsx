@@ -90,13 +90,13 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
         initialValues={formData}
       >
         <div className="grid grid-cols-2 gap-x-4">
-          <Form.Item
+          {/* <Form.Item
             label="Capital Type"
             name="capitalType"
             rules={[
               { required: true, message: "Please select a capital type!" },
             ]}
-          >
+          > */}
             <Selects
               label="Select Capital Type"
               placeholder="Select Capital Type"
@@ -106,12 +106,12 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               onAddNewOption={(newOption) => handleAddNewOption("capitalType", newOption)}
               showSearch={true}
             />
-          </Form.Item>
-          <Form.Item
+          {/* </Form.Item> */}
+          {/* <Form.Item
             label="Source"
             name="source"
             rules={[{ required: true, message: "Please select a source!" }]}
-          >
+          > */}
             <Selects
               label="Select Source"
               placeholder="Select Source"
@@ -122,7 +122,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
 
               showSearch={true}
             />
-          </Form.Item>
+          {/* </Form.Item> */}
           <InputField
             label="Amount"
             name="Amount"

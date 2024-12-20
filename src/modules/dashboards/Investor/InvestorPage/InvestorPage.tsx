@@ -94,7 +94,7 @@
 // export default InvestorPage;
 import React, { useState } from "react";
 import Buttons from "@components/Button";
-import { FourthModel, ThirdModel } from "@components/Modal/ModelSize";
+import {  ThirdModel } from "@components/Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
@@ -169,7 +169,7 @@ const InvestorPage: React.FC = () => {
           />
         </div>
 
-        <FourthModel
+        <ThirdModel
           isOpen={isThirdModelOpen}
           onClose={() => setIsThirdModelOpen(false)}
         >
@@ -178,7 +178,7 @@ const InvestorPage: React.FC = () => {
 
         {investorData.length > 0 && (
           <IncomeTable
-            data={investorData} // Pass investorData directly here
+            data={investorData}
             onView={handleView}
             onEdit={handleEdit}
             onDelete={handleDelete}
