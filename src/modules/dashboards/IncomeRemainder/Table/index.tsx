@@ -4,7 +4,10 @@ import { FaEdit, FaPen, FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
 import Buttons from "@components/Button";
 import TableCompo from "@components/TableCompo";
+<<<<<<< HEAD
+=======
 import dayjs from "dayjs";
+>>>>>>> 7a0634f324e271207117de0203a637766191afa1
 
 interface IncomeFormProps {
   key?: number;

@@ -3,6 +3,7 @@ import styled from "styled-components";
 
 export const StyledVerticalNav = styled(Menu)`
   padding-top: 8px;
+  background-color: 'black';
   padding-bottom: 8px;
   & .ant-menu-submenu-title:active,
   & .ant-menu-item.ant-menu-item-selected,
@@ -36,14 +37,8 @@ export const StyledVerticalNav = styled(Menu)`
   & .ant-menu-item-group-list .ant-menu-submenu-title {
     margin-top: 1px;
     margin-bottom: 1px;
-    padding-left: 30px !important;
-    padding-right: 12px;
     transition: all 0.3s ease;
 
-    [dir="rtl"] & {
-      padding-left: 12px !important;
-      padding-right: 30px !important;
-    }
   }
 
   & .ant-menu-item .ant-menu-item-icon + span,
@@ -81,11 +76,6 @@ export const StyledVerticalNav = styled(Menu)`
     > .ant-menu-submenu
     > .ant-menu-submenu-title {
     padding-left: 68px !important;
-
-    [dir="rtl"] & {
-      padding-left: 16px !important;
-      padding-right: 68px !important;
-    }
   }
 
   & .ant-menu-item .ant-menu-item-icon,

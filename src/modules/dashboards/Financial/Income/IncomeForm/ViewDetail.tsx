@@ -8,6 +8,8 @@ const ViewincomeDataPage: React.FC<ViewincomeDataPageProps> = ({
   incomeData,
   onClose,
 }) => {
+  console.log("Income Data", incomeData);
+
   return (
     <div>
       <div className="grid grid-cols-2 gap-y-4 p-10 py-6">
@@ -28,6 +30,3 @@ const ViewincomeDataPage: React.FC<ViewincomeDataPageProps> = ({
 };
 
 export default ViewincomeDataPage;
-
-
-

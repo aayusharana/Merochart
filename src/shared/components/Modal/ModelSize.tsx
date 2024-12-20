@@ -6,6 +6,11 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  buttons?: {
+    label: string;
+    onClick: () => void;
+    type: string;
+  }[];
 }
 
  export const FirstModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
@@ -48,7 +53,7 @@ export const ThirdModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) 
   ) : null;
 };
 
-export const FourthModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+export const FourthModel: React.FC<ModalProps> = ({ isOpen, onClose, children,buttons }) => {
 
   return isOpen ? (
 
@@ -56,6 +61,17 @@ export const FourthModel: React.FC<ModalProps> = ({ isOpen, onClose, children })
       <StyledModal size="extra-large">
         <button className="close-button" onClick={onClose} ><RxCross2 /></button>
         {children}
+        {buttons&& (
+          <StyledModalFooter>
+          {buttons.map((button, index) => (
+            <button key={index} onClick={button.onClick} className={button.type}>
+              {button.label}
+            </button>
+          ))}
+        </StyledModalFooter>
+
+        )
+        }
       </StyledModal>
       <StyledModalHeader></StyledModalHeader>
       <StyledModalFooter></StyledModalFooter>

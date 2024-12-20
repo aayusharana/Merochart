@@ -177,7 +177,7 @@ const SellForm = () => {
                                 <div className="grid grid-cols-4 gap-6 h-[70px]">
                                     <Form.Item
                                         className='h-[50px]'
-                                        name={`company_${index}`}
+                                        name={company_${index}}
                                         label="Company"
                                         rules={Rules.company}
                                     >
@@ -193,7 +193,7 @@ const SellForm = () => {
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`quantity_${index}`}
+                                        name={quantity_${index}}
                                         label="Quantity"
                                         rules={Rules.quantity}
                                     >
@@ -208,7 +208,7 @@ const SellForm = () => {
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`rate_${index}`}
+                                        name={rate_${index}}
                                         label="Rate"
                                         rules={Rules.rate}
                                     >
@@ -223,7 +223,7 @@ const SellForm = () => {
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`totalAmount_${index}`}
+                                        name={totalAmount_${index}}
                                         label="Total Amount"
                                         rules={Rules.totalAmount}
                                     >
