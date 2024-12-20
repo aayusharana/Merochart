@@ -72,13 +72,15 @@ const FPOForm = () => {
         }, [fpoData.quantity, fpoData.rate]);
 
 
-        const handleSelectChange = (name: string, value: string) => {
+        const handleSelectChange = (field: string, value: string) => {
+            const selectedField = field === 'shareholder' ? shareholder : company;
+            const selectedOption = selectedField.find((option) => option.value === value);
             setFpoData((prevData) => ({
                 ...prevData,
-                name: value,
+                [field]: selectedOption ? selectedOption.label : value,
             }));
         };
-
+    
 
 
 
@@ -101,12 +103,13 @@ const FPOForm = () => {
                     name='fpo_form'
                     layout='vertical'
                     onFinish={handleSubmit}
+                    requiredMark={false}
                 >
                     <div className='h-[400px]'>
                         <div className="grid grid-cols-3 gap-6">
                             <Form.Item
                                 name='shareholder'
-                                label='Shareholder'
+                                //label='Shareholder'
                                 className='h-[40px]'
                                 rules={Rules.shareholder}>
 
@@ -118,12 +121,13 @@ const FPOForm = () => {
                                     options={shareholder}
                                     onAddNewOption={handleAddNewOption}
                                     showSearch={true}
+                                    required
                                 />
                             </Form.Item>
                             <Form.Item
                                 className='h-[40px]'
                                 name="company"
-                                label="Company"
+                              //  label="Company"
                                 rules={Rules.company}
                             >
                                 <Selects
@@ -134,69 +138,71 @@ const FPOForm = () => {
                                     options={company}
                                     onAddNewOption={handleAddNewOption}
                                     showSearch={true}
+                                    required
                                 />
                             </Form.Item>
 
                             <Form.Item
                                 className='h-[40px]'
                                 name="date"
-                                label="Date"
+                               // label="Date"
                                 rules={Rules.date}
                             >
                                 <EnglishDatePicker
                                     label='Remainder Date (AD)'
                                     value={fpoData.date}
                                     onChange={handleDateChange}
+                                    required
                                 />
                             </Form.Item>
 
-                            <Form.Item
+                            {/* <Form.Item
                                 name="quantity"
                                 label="Quantity"
                                 rules={Rules.quantity}
-                            >
+                            > */}
                                 <InputField
                                     label='Quantity'
                                     name="quantity"
                                     type="number"
                                     //value={fpoData.quantity}
-                                    onChange={() => handleFPODataChange('quantity', fpoData.quantity)}
+                                    onChange={(value) => handleFPODataChange('quantity', value)}
                                     placeholder="Enter Quantity"
 
                                 />
-                            </Form.Item>
+                            {/* </Form.Item> */}
 
-                            <Form.Item
+                            {/* <Form.Item
                                 name="rate"
                                 label="Rate"
                                 rules={Rules.rate}
-                            >
+                            > */}
                                 <InputField
                                 label='Rate'
                                     name="rate"
                                     type="number"
                                     //value={fpoData.rate}
-                                    onChange={() => handleFPODataChange('rate', fpoData.rate)}
+                                    onChange={(value) => handleFPODataChange('rate', value)}
                                     placeholder="Enter Rate"
 
                                 />
-                            </Form.Item>
+                            {/* </Form.Item> */}
 
-                            <Form.Item
+                            {/* <Form.Item
                                 //name="totalAmount"
                                 label="Total Amount"
                                 rules={Rules.totalAmount}
-                            >
+                            > */}
                                 <InputField
                                 label='Total Amount'
                                     name="totalAmount"
                                     type="number"
                                     //value={fpoData.totalAmount}
-                                   onChange={() => handleFPODataChange('totalAmount', fpoData.totalAmount)}
+                                   onChange={(value) => handleFPODataChange('totalAmount', value)}
                                     placeholder="Total Amount"
 
                                 />
-                            </Form.Item>
+                            {/* </Form.Item> */}
                         </div>
                     </div>
                     <div className="flex justify-end ">
