@@ -9,12 +9,12 @@ import SignupFirebase from "./SignupFirebase";
 
 const ParentComponent = () => {
   return (
-    <ApiAuthProvider>
-      <SignUpAPI />
-    </ApiAuthProvider>
-    // <>
-    // <SignupFirebase />
-    // </>
+    // <ApiAuthProvider>
+    //   <SignUpAPI />
+    // </ApiAuthProvider>
+    <>
+    <SignupFirebase />
+    </>
 
 
   );
