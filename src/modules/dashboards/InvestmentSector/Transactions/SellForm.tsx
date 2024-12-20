@@ -14,92 +14,78 @@ import { ADToBS, BSToAD } from 'ad-bs-date-conversion';
 
 
 const SellForm = () => {
-  const [form] = Form.useForm();
-  const [sellDataList, setSellDataList] = useState([
-    {
-      shareholder: "",
-      sellDateAD: "",
-      sellDateBS: "",
-      company: "",
-      quantity: "",
-      rate: "",
-      totalAmount: "",
-    },
-  ]);
-
-  const handleSellDataChange = (index: number, e: any) => {
-    const { name, value } = e.target;
-    setSellDataList((prevData) => {
-      const newData = [...prevData];
-      newData[index] = { ...newData[index], [name]: value };
-      return newData;
-    });
-  };
-  useEffect(() => {
-    setSellDataList((prevData) =>
-      prevData.map((item) => {
-        const total = parseFloat(item.quantity) * parseFloat(item.rate);
-        return {
-          ...item,
-          totalAmount: isNaN(total) ? "" : total.toFixed(2),
-        };
-      })
-    );
-  }, [sellDataList]);
-
-  const handleAddMoreSell = () => {
-    setSellDataList([
-      ...sellDataList,
-      {
-        shareholder: "",
-        sellDateAD: "",
-        sellDateBS: "",
-        company: "",
-        quantity: "",
-        rate: "",
-        totalAmount: "",
-      },
+    const [form] = Form.useForm();
+    const [sellDataList, setSellDataList] = useState([
+        {
+            shareholder: '',
+            sellDateAD: '',
+            sellDateBS: '',
+            company: '',
+            quantity: '',
+            rate: '',
+            totalAmount: '',
+        }
     ]);
-  };
-  const [shareholder, setShareholder] = useState([
-    { value: "1", label: "Shareholder A" },
-    { value: "2", label: "Shareholder B" },
-  ]);
 
-  const [company, setCompany] = useState([
-    { value: "1", label: "JBBL" },
-    { value: "2", label: "NEFRA" },
-    { value: "3", label: "HRL" },
-    { value: "4", label: "UBSL" },
-    { value: "5", label: "NFS" },
-    { value: "6", label: "NIBLSF" },
-    { value: "7", label: "NICADF" },
-    { value: "8", label: "NMBSBFE" },
-    { value: "9", label: "NIBLSF" },
-    { value: "10", label: "NICADF" },
-  ]);
+    const handleSellDataChange = (index: number, e: any) => {
+        const { name, value } = e.target;
+        setSellDataList(prevData => {
+            const newData = [...prevData];
+            newData[index] = { ...newData[index], [name]: value };
+            return newData;
+        });
+    };
+    useEffect(() => {
+        setSellDataList((prevData) =>
+            prevData.map((item) => {
+                const total = parseFloat(item.quantity) * parseFloat(item.rate);
+                return {
+                    ...item,
+                    totalAmount: isNaN(total) ? '' : total.toFixed(2),
+                };
+            })
+        );
+    }, [sellDataList]);
 
-  const handleAddNewOption = (newOption: any) => {
-    setShareholder((prev) => [...prev, { value: newOption, label: newOption }]);
-    setCompany((prev) => [...prev, { value: newOption, label: newOption }]);
-  };
 
-  const handleDeleteSell = (index: number) => {
-    setSellDataList(sellDataList.filter((_, i) => i !== index));
-  };
+    const handleAddMoreSell = () => {
+        setSellDataList([
+            ...sellDataList,
+            {
+                shareholder: '',
+                sellDateAD: '',
+                sellDateBS: '',
+                company: '',
+                quantity: '',
+                rate: '',
+                totalAmount: '',
+            }
+        ]);
+    };
+    const [shareholder, setShareholder] = useState([
+        { value: '1', label: 'Shareholder A' },
+        { value: '2', label: 'Shareholder B' },
+    ])
 
-  const handleSellDataSubmit = () => {
-    console.log(sellDataList);
-  };
+    const [company, setCompany] = useState([
+        { value: '1', label: 'JBBL' },
+        { value: '2', label: 'NEFRA' },
+        { value: '3', label: 'HRL' },
+        { value: '4', label: 'UBSL' },
+        { value: '5', label: 'NFS' },
+        { value: '6', label: 'NIBLSF' },
+        { value: '7', label: 'NICADF' },
+        { value: '8', label: 'NMBSBFE' },
+        { value: '9', label: 'NIBLSF' },
+        { value: '10', label: 'NICADF' },
+    ])
 
-  const handleEnglishDateChange = (index: number, date: any) => {
-    setSellDataList((prevData) => {
-      const newData = [...prevData];
-      newData[index].sellDateAD = date;
-      newData[index].sellDateBS = convertToBS(date);
-      return newData;
-    });
-  };
+    const handleAddNewOption = (newOption: any) => {
+        setShareholder((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+        setCompany((prev) => [
+            ...prev, { value: newOption, label: newOption }])
+    }
 
 
     const handleDeleteSell = (index: number) => {
@@ -143,20 +129,22 @@ const SellForm = () => {
                 layout='vertical'
                 onFinish={handleSellDataSubmit}
             >
-              <Selects
-                label="Shareholder"
-                placeholder="select shareholder"
-                value={sellDataList[0].shareholder}
-                onChange={(value) =>
-                  handleSellDataChange(0, {
-                    target: { name: "shareholder", value },
-                  })
-                }
-                options={shareholder}
-                onAddNewOption={handleAddNewOption}
-                showSearch={true}
-              />
-            </Form.Item>
+                <div className='h-[400px] overflow-y-scroll scrollbar-none'>
+                    <div className='grid grid-cols-3 gap-6 h-[70px]'>
+                        <Form.Item
+                            name='shareholder'
+                            label='Shareholder'
+                            rules={Rules.shareholder}>
+                            <Selects
+                                label='Shareholder'
+                                placeholder='select shareholder'
+                                value={sellDataList[0].shareholder}
+                                onChange={(value) => handleSellDataChange(0, { target: { name: 'shareholder', value } })}
+                                options={shareholder}
+                                onAddNewOption={handleAddNewOption}
+                                showSearch={true}
+                            />
+                        </Form.Item>
 
                         <Form.Item
                             name="sellDateAD"
@@ -189,7 +177,7 @@ const SellForm = () => {
                                 <div className="grid grid-cols-4 gap-6 h-[70px]">
                                     <Form.Item
                                         className='h-[50px]'
-                                        name={`company_${index}`}
+                                        name={company_${index}}
                                         label="Company"
                                         rules={Rules.company}
                                     >
@@ -205,7 +193,7 @@ const SellForm = () => {
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`quantity_${index}`}
+                                        name={quantity_${index}}
                                         label="Quantity"
                                         rules={Rules.quantity}
                                     >
@@ -220,7 +208,7 @@ const SellForm = () => {
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`rate_${index}`}
+                                        name={rate_${index}}
                                         label="Rate"
                                         rules={Rules.rate}
                                     >
@@ -235,7 +223,7 @@ const SellForm = () => {
                                         />
                                     </Form.Item>
                                     <Form.Item
-                                        name={`totalAmount_${index}`}
+                                        name={totalAmount_${index}}
                                         label="Total Amount"
                                         rules={Rules.totalAmount}
                                     >
@@ -262,40 +250,33 @@ const SellForm = () => {
                         </div>
                     ))}
                 </div>
-                {index > 0 && (
-                  <Buttons
-                    icon={<FaTrash />}
-                    onClick={() => handleDeleteSell(index)}
-                    className="absolute top-4 right-0 bg-transparent border-none cursor-pointer"
-                  ></Buttons>
-                )}
-              </div>
-            </div>
-          ))}
+                <div className="flex justify-between items-center ">
+                    <div className='mr-3'>
+                        <Buttons
+                            type=""
+                            label='Add more'
+                            variant=""
+                            icon={<FaPlus />}
+                            onClick={handleAddMoreSell}
+                            className='bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600'
+                        />
+                    </div>
+                    <div>
+                        <Buttons
+                            color="success"
+                            label="Save Sell Transaction"
+                            variant=""
+                            icon={<FaSave />}
+                            htmlType='submit'
+
+                        />
+
+                    </div>
+
+                </div>
+            </Form>
+
         </div>
-        <div className="flex justify-between items-center ">
-          <div className="mr-3">
-            <Buttons
-              type=""
-              label="Add more"
-              variant=""
-              icon={<FaPlus />}
-              onClick={handleAddMoreSell}
-              className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
-            />
-          </div>
-          <div>
-            <Buttons
-              color="success"
-              label="Save Sell Transaction"
-              variant=""
-              icon={<FaSave />}
-              htmlType="submit"
-            />
-          </div>
-        </div>
-      </Form>
-    </div>
-  );
-};
-export default SellForm;
+    )
+}
+export default SellForm
