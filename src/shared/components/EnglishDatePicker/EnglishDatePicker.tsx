@@ -79,6 +79,7 @@ interface EnglishDatePickerProps {
   value: string; // Expecting a formatted date string (YYYY-MM-DD)
   onChange: (value: string) => void; // Callback expects a string
   className?: string;
+  required?: boolean;
 }
 
 const EnglishDatePicker: React.FC<EnglishDatePickerProps> = ({
@@ -86,6 +87,7 @@ const EnglishDatePicker: React.FC<EnglishDatePickerProps> = ({
   value,
   onChange,
   className,
+  required = false,
 }) => {
   const handleDateChange = (date: Dayjs | null) => {
     if (date) {
@@ -94,10 +96,16 @@ const EnglishDatePicker: React.FC<EnglishDatePickerProps> = ({
       onChange(""); // Clear the value
     }
   };
+  const displayLabel = (
+    <span className="text-black font-semibold">
+      {label}
+      {required && <span className="text-red-500 ml-1 text-lg">*</span>}
+    </span>
+  );
 
   return (
     <div className="w-full">
-      <div className="font-semibold pb-3">{label}</div>
+      <div className="font-semibold pb-3">{displayLabel}</div>
       <Picker
         value={value ? dayjs(value) : null} 
         onChange={handleDateChange}

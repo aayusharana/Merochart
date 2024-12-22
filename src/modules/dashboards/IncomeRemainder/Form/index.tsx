@@ -34,7 +34,9 @@ interface IncomeRemainderFormProps {
   onSubmit: (data: IncomeFormProps) => void;
 }
 
-const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) => {
+const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
+  onSubmit,
+}) => {
   const [form] = Form.useForm();
   const [incomeRemainderData, setIncomeRemainderData] = useState<IncomeFormProps>({
     incomeTitle: '',
@@ -56,28 +58,27 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
   });
 
   const [incomeAccounts, setIncomeAccounts] = useState([
-    { value: '0125437873498', label: '0125437873498' },
-    { value: '0012356578901', label: '0012356578901' },
-    { value: '0012356578901', label: '0012356578901' },
+    { value: "0125437873498", label: "0125437873498" },
+    { value: "0012356578901", label: "0012356578901" },
+    { value: "0012356578901", label: "0012356578901" },
   ]);
   const [incomeCategories, setIncomeCategories] = useState([
-    { value: 'Cash', label: 'Cash' },
-    { value: 'Bank', label: 'Bank' },
-    { value: 'Investment', label: 'Investment' },
+    { value: "Cash", label: "Cash" },
+    { value: "Bank", label: "Bank" },
+    { value: "Investment", label: "Investment" },
   ]);
 
   const [paymentMethods, setPaymentMethods] = useState([
-    { value: 'credit_card', label: 'Credit Card' },
-    { value: 'paypal', label: 'PayPal' },
-    { value: 'cheque', label: 'Cheque' },
-    { value: 'bank_transfer', label: 'Bank Transfer' },
-    { value: 'phone_pay', label: 'Phone Pay' },
-
+    { value: "credit_card", label: "Credit Card" },
+    { value: "paypal", label: "PayPal" },
+    { value: "cheque", label: "Cheque" },
+    { value: "bank_transfer", label: "Bank Transfer" },
+    { value: "phone_pay", label: "Phone Pay" },
   ]);
   const [payeeNames, setpayeeNames] = useState([
-    { value: 'ABC', label: 'ABC' },
-    { value: 'XYZ', label: 'XYZ' },
-    { value: 'DEF', label: 'DEF' },
+    { value: "ABC", label: "ABC" },
+    { value: "XYZ", label: "XYZ" },
+    { value: "DEF", label: "DEF" },
   ]);
   const [incomeFrequency, setincomeFrequency] = useState([
     { value: 'Daily', label: 'Daily' },
@@ -87,14 +88,16 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
     { value: 'Yearly', label: 'Yearly' },
   ]);
 
-
   const handleAddNewOption = (newOption: string) => {
     setPaymentMethods((prev) => [
-      ...prev, { value: newOption, label: newOption }]);
-    setpayeeNames((prev) => [
-      ...prev, { value: newOption, label: newOption }]);
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+    setpayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
     setIncomeAccounts((prev) => [
-      ...prev, { value: newOption, label: newOption }]);
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
     setIncomeCategories((prev) => [
       ...prev, { value: newOption, label: newOption }]);
     setincomeFrequency((prev) => [
@@ -145,7 +148,6 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({ onSubmit }) =
   const handleSubmit = () => {
     console.log(incomeRemainderData);
     onSubmit(incomeRemainderData);
-
   };
 
   const handleEnglishDateChange = (adDate: any) => {
@@ -178,10 +180,10 @@ const handleNepaliDateChange = (bsDate: string) => {
     incomeAccount: [{ required: true, message: 'Please enter income account!' }],
      incomeCategory: [{ required: true, message: 'Please enter income category!' }],
     incomeAmount: [
-      { required: true, message: 'Please enter income amount!' },
+      { required: true, message: "Please enter income amount!" },
       {
         pattern: /^[0-9]+(\.[0-9]{1,2})?$/,
-        message: 'Please enter a valid amount!',
+        message: "Please enter a valid amount!",
       },
     ],
     dateReceivedAD: [{ required: true, message: 'Please enter income received date (AD)!' }],
@@ -383,9 +385,3 @@ const handleNepaliDateChange = (bsDate: string) => {
 };
 
 export default IncomeRemainderForm;
-
-
-
-
-
-

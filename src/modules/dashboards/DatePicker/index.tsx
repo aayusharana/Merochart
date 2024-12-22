@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { DatePickerProps, Space } from "antd";
 import { DatePicker } from "antd";
 import DatePickers from "../../../shared/components/DatePicker/DateRange";
@@ -15,15 +15,37 @@ import PersetRange from "../../../shared/components/DatePicker/PersetRange";
 import CustomizePanel from "../../../shared/components/DatePicker/CustomizePanel";
 import Status from "../../../shared/components/DatePicker/Status";
 import CustomDatePickers from "../../../shared/components/DatePicker/Variants";
+import SearchInput from "@components/InputSearch";
+import ToggleSwitch from "@components/toogleSwitch";
 
 const { RangePicker } = DatePicker;
 
 const App: React.FC = () => {
   const handleDateChange = () => {};
+  const [isToggled, setIsToggled] = useState(false);
 
   const onChange: DatePickerProps["onChange"] = (date, dateString) => {
     console.log("Selected date:", date);
     console.log("Formatted date string:", dateString);
+  };
+
+  // const handleSearch = (value: string) => {
+  //   console.log("Searched value:", value);
+  //   // Add logic here to handle search results
+  // };
+
+  const data = [
+    "Apple",
+    "Banana",
+    "Cherry",
+    "Date",
+    "Elderberry",
+    "Fig",
+    "Grape",
+  ];
+
+  const handleToggleChange = (checked: boolean) => {
+    setIsToggled(checked);
   };
 
   return (
@@ -120,6 +142,38 @@ const App: React.FC = () => {
         <div>
           <h2>Variants </h2>
           <CustomDatePickers placeholder="Outlined" variant="outlined" />
+        </div>
+
+        {/* <div>
+          <SearchInput
+            placeholder="Type to search..."
+            onSearch={handleSearch}
+            enterButton="Go"
+            allowClear
+            style={{ width: 300 }}
+          />
+        </div> */}
+
+<div style={{ padding: "50px" }}>
+      <h1>Search with Inline Dropdown</h1>
+      <SearchInput
+        placeholder="Search fruits..."
+        data={data}
+        renderItem={(item) => <div>{item}</div>} // Render dropdown items
+        onSearchComplete={(results) =>
+          console.log("Filtered Results:", results)
+        }
+      />
+    </div>
+
+        <div>
+          <ToggleSwitch
+            checked={isToggled}
+            onChange={handleToggleChange}
+            checkedChildren=""
+            unCheckedChildren=""
+            style={{ marginBottom: "10px" }}
+          />
         </div>
       </Space>
     </>

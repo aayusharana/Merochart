@@ -24,14 +24,7 @@ const FormBrokerSMSForm = () => {
         shareholder: '',
         message: '',
     });
-    const handleShareholderChange = (value: string) => {
-        setFormData((prevData) => ({
-            ...prevData,
-            shareholder: value,
-        }));
-    };
-
-
+    
     const [isTableVisible, setIsTableVisible] = useState(false);
 
     const [dataSource, setDataSource] = useState<DataSource[]>([
@@ -65,8 +58,12 @@ const FormBrokerSMSForm = () => {
 
     }
 
-    const handleSelectChange = (value: string) => {
-        setFormData((prev) => ({ ...prev, shareholder: value }));
+    const handleShareholderChange = (value: string) => {
+        const selectedShareholder = shareholder.find(option => option.value === value);
+        setFormData((prevData) => ({
+            ...prevData,
+            shareholder: selectedShareholder ? selectedShareholder.label : value, // Store the label
+        }));
     };
 
     const handleInputChange = (field: string, value: string | number) => {
@@ -114,11 +111,12 @@ const FormBrokerSMSForm = () => {
                 name='form_broker_sms_form'
                 layout='vertical'
             // onFinish={handleSubmit}
+                requiredMark={false}
             >
                 <div className="flex flex-col w-full">
                     <Form.Item
                         name='shareholder'
-                        label='Shareholder'
+                       // label='Shareholder'
                         className='h-[70px]'
                         rules={Rules.shareholder}>
                         <Selects
@@ -129,23 +127,24 @@ const FormBrokerSMSForm = () => {
                             options={shareholder}
                             onAddNewOption={handleAddNewOption}
                             showSearch={true}
+                            required
                         />
                     </Form.Item>
 
-                    <Form.Item
+                    {/* <Form.Item
                         className='h-[120px]'
                         name="message"
                         label="Message"
-                    >
+                    > */}
                         <InputField
                             label='Message'
                             name='message'
                             type="textarea"
                             placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
-                            onChange={() => handleInputChange('message', formData.message)}
+                            onChange={(value) => handleInputChange('message', value)}
                             //value={formData.message}
                         />
-                    </Form.Item>
+                    {/* </Form.Item> */}
 
                 </div>
             </Form>
