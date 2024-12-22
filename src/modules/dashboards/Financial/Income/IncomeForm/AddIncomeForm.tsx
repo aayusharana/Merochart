@@ -82,13 +82,6 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({ formValues, setFormValues
         />
       </div>
       <div className="my-2">
-      <CalendarPicker
-          showEnglishPicker={true}
-          showNepaliPicker={true}
-          onEnglishDateChange={handleEnglishDateChange}
-          onNepaliDateChange={handleNepaliDateChange}
-          styles={{ gap: "1.2rem", padding: "0.5rem" }}
-        />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col space-y-1">
