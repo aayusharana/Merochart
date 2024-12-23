@@ -27,6 +27,7 @@ const Inputs: React.FC = () => {
           label="First Name"
           name="firstName"
           required
+          className=""
           placeholder="Enter First Name"
           onChange={(value) => handleInputChange("firstName", value)}
         />
@@ -35,6 +36,7 @@ const Inputs: React.FC = () => {
           label="Last Name"
           name="lastName"
           required
+          className=""
           placeholder="Enter Last Name"
           onChange={(value) => handleInputChange("lastName", value)}
         />
@@ -44,6 +46,7 @@ const Inputs: React.FC = () => {
           name="Number"
           type="number"
           required
+          className=""
           placeholder="Enter Number"
           onChange={(value) => handleInputChange("age", value)}
         />
@@ -52,6 +55,7 @@ const Inputs: React.FC = () => {
           name="phoneNumber"
           type="number"
           required
+          className=""
           placeholder="Enter Phone Number"
           rules={[validationRules.phoneNumber]}
           onChange={(value) => handleInputChange("phoneNumber", value)}
@@ -61,6 +65,7 @@ const Inputs: React.FC = () => {
           name="password"
           type="password"
           required
+          className=""
           placeholder="Enter Password"
           rules={[validationRules.password]}
           onChange={(value) => handleInputChange("password", value)}
@@ -69,6 +74,7 @@ const Inputs: React.FC = () => {
           label="Remark"
           name="remark"
           type="textarea"
+          className=""
           placeholder="Enter Remarks"
           onChange={(value) => handleInputChange("remark", value)}
         />
