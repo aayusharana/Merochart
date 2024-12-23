@@ -2,16 +2,18 @@
 import styled from 'styled-components';
 
 export const Overlay = styled.div`
-  position: fixed;
+ position: fixed; /* Keeps the overlay fixed */
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start; /* Align modal from the top, but add padding */
+  padding-top: 50px; /* Add some spacing at the top */
   z-index: 1000;
+  overflow: auto; /* Allow scrolling if the content overflows */
 `;
 
 export const ModalContainer = styled.div<{ width?: string; height?: string }>`
@@ -28,7 +30,7 @@ export const ModalHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom:20px;
   font-size: 1.25rem;
   font-weight: bold;
 `;

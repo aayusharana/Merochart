@@ -6,6 +6,11 @@ import FileUploader from "@components/FileUploader";
 import Selects from "@components/SelectField";
 import Buttons from "@components/Button";
 import { FiSave } from "react-icons/fi";
+import { ADToBS, BSToAD } from "ad-bs-date-conversion";
+import dayjs from "dayjs";
+import { convertNepaliToEnglishDigits } from "../../../../../../src/utils/dateConversion";
+import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
 
 interface AddIncomeFormProps {
   onCancel: () => void;
@@ -54,6 +59,9 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
     { value: "0012356578901", label: "0012356578901" },
   ]);
 
+  const [adDate, setAdDate] = useState<Record<string, any>>({});
+  const [bsDate, setBsDate] = useState<Record<string, any>>({});
+
   const handleInputChange = (field: string, value: string | number) => {
     console.log(`Field: ${field}, Value: ${value}`);
     setFormValues({
@@ -96,18 +104,39 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
     if (file) {
       setFormValues((prevData: any) => ({
         ...prevData,
-        file, // Set the selected file in the state
+        file,
       }));
       console.log("File uploaded successfully:", file);
     }
   };
 
-  const handleEnglishDateChange = (adDate: string) => {
-    console.log("Selected English Date (AD):", adDate);
+  const handleEnglishDateChange = (adDate: any) => {
+    const dayjsDate = dayjs(adDate);
+    const formattedDate = dayjsDate.format("YYYY-MM-DD");
+    const bsDate = ADToBS(formattedDate);
+
+    setAdDate({ adDate: formattedDate, bsDate });
+    setFormValues((prevData: any) => ({
+      ...prevData,
+      adDate: formattedDate,
+      bsDate,
+    }));
+
+    console.log("Updated Form Values:", { adDate: formattedDate, bsDate });
   };
 
   const handleNepaliDateChange = (bsDate: string) => {
-    console.log("Selected Nepali Date (BS):", bsDate);
+    const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+    const adDate = BSToAD(convertedBSDate);
+
+    setBsDate({ adDate, bsDate: convertedBSDate });
+    setFormValues((prevData: any) => ({
+      ...prevData,
+      adDate,
+      bsDate: convertedBSDate,
+    }));
+
+    console.log("Updated Form Values:", { adDate, bsDate: convertedBSDate });
   };
 
   const rules = {
@@ -146,22 +175,18 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
         requiredMark={false}
         onFinish={() => onSubmit(formValues)}
       >
-        <div className="p-4">
-          <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
+        <div className="px-2">
+          <div className="grid grid-cols-2 md:grid-cols-2 gap-x-4">
             <InputField
               label="Income Title"
               name="incomeTitle"
+              className=""
               required
               placeholder="Enter First Name"
               onChange={(value) => handleInputChange("incomeTitle", value)}
             />
 
-            <Form.Item
-              className="h-[30px]"
-              name="incomeAccount"
-              label="Income Account"
-              rules={rules.incomeAccount}
-            >
+            <Form.Item name="incomeAccount" rules={rules.incomeAccount}>
               <Selects
                 label="Income Account"
                 placeholder="Select Income Account"
@@ -170,15 +195,11 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
                 options={incomeAccounts}
                 onAddNewOption={handleAddNewOption}
                 showSearch={true}
+                required
               />
             </Form.Item>
 
-            <Form.Item
-              className="h-[30px]"
-              name="incomeCategory"
-              label="Income Category"
-              rules={rules.incomeCategory}
-            >
+            <Form.Item name="incomeCategory" rules={rules.incomeCategory}>
               <Selects
                 label="Income Category"
                 placeholder="Select Income Category"
@@ -189,6 +210,7 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
                 options={incomeCategories}
                 onAddNewOption={handleAddNewOption}
                 showSearch={true}
+                required
               />
             </Form.Item>
 
@@ -196,27 +218,29 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
               label="Income Amount"
               name="incomeAmount"
               type="number"
+              className=""
               required
               placeholder="Enter amount"
               onChange={(value) => handleInputChange("incomeAmount", value)}
             />
-          </div>
-          <div className="my-2">
-            <CalendarPicker
-              showEnglishPicker={true}
-              showNepaliPicker={true}
-              onEnglishDateChange={handleEnglishDateChange}
-              onNepaliDateChange={handleNepaliDateChange}
-              styles={{ gap: "1.2rem", padding: "0.5rem" }}
-            />
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
-            <Form.Item
-              className="h-[50px]"
-              name="chooseInvestors"
-              label="Choose Investors"
-              rules={rules.chooseInvestors}
-            >
+
+            <Form.Item>
+              <EnglishDatePicker
+                label="Received Date (AD)"
+                value={formValues.adDate}
+                onChange={handleEnglishDateChange}
+              />
+            </Form.Item>
+
+            <Form.Item>
+              <NepaliDatePicker
+                label="Received Date (BS)"
+                value={formValues.bsDate}
+                onChange={handleNepaliDateChange}
+              />
+            </Form.Item>
+
+            <Form.Item name="chooseInvestors" rules={rules.chooseInvestors}>
               <Selects
                 label="Choose Investors"
                 placeholder="Choose Investors Types"
@@ -227,14 +251,10 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
                 options={chooseInvestors}
                 onAddNewOption={handleAddNewOption}
                 showSearch={true}
+                required
               />
             </Form.Item>
-            <Form.Item
-              className="h-[50px]"
-              name="paymentMethod"
-              label="Payment Method"
-              rules={rules.paymentMethod}
-            >
+            <Form.Item name="paymentMethod" rules={rules.paymentMethod}>
               <Selects
                 label="Payment Method"
                 placeholder="Select Payment Method"
@@ -243,14 +263,10 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
                 options={paymentMethods}
                 onAddNewOption={handleAddNewOption}
                 showSearch={true}
+                required
               />
             </Form.Item>
-            <Form.Item
-              className="h-[50px]"
-              name="payeeName"
-              label="Payee Name"
-              rules={rules.payeeName}
-            >
+            <Form.Item name="payeeName" rules={rules.payeeName}>
               <Selects
                 label="Payee Name"
                 placeholder="Select Payee Name"
@@ -259,11 +275,13 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
                 options={payeeNames}
                 onAddNewOption={handleAddNewOption}
                 showSearch={true}
+                required
               />
             </Form.Item>
           </div>
-          <Form.Item name="file" label="File">
+          <Form.Item name="file">
             <FileUploader
+              label="file"
               onFileSubmit={handleFileChange}
               onFileValidate={(file) => {
                 if (!file) return false;
@@ -280,12 +298,12 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
             label="Remarks"
             name="remarks"
             type="textarea"
-            //value={formValues.remarks}
+            className=""
             onChange={(value) => handleInputChange("remarks", value)}
           />
         </div>
 
-        <div className="flex bottom-0 justify-end p-4 m-2">
+        <div className="flex bottom-0 justify-end mb-[-15px]">
           <Buttons
             color="success"
             label="Submit Income"
