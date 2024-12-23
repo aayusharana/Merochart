@@ -6,6 +6,7 @@ import {
   ModalHeader,
   ModalFooter,
 } from './index.styled';
+import { RxCross2 } from 'react-icons/rx';
 
 interface ButtonProps {
   label: string;
@@ -51,7 +52,7 @@ const JayModal: React.FC<ModalProps> = ({
         <ModalHeader>
           {titleContent}
           <button onClick={cancelFn} aria-label="Close Modal">
-            ✖
+          {<RxCross2/>}
           </button>
         </ModalHeader>
         <div>{content}</div>
