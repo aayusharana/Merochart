@@ -21,6 +21,7 @@ const Selects: React.FC<SelectFieldProps> = ({
   label,
   placeholder,
   required = false,
+  showSearch=true,
   value,
   onChange,
   options,
@@ -55,6 +56,7 @@ const Selects: React.FC<SelectFieldProps> = ({
     <div className="flex flex-col">
       <div className="mb-2">{displayLabel}</div>
       <Select
+      showSearch={showSearch}
         placeholder={placeholder}
         value={value}
         onChange={onChange}
@@ -110,3 +112,5 @@ const Selects: React.FC<SelectFieldProps> = ({
 };
 
 export default Selects;
+
+

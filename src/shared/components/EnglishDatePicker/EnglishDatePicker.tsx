@@ -88,6 +88,7 @@ const EnglishDatePicker: React.FC<EnglishDatePickerProps> = ({
   onChange,
   className,
   required = false,
+  ...props
 }) => {
   const handleDateChange = (date: Dayjs | null) => {
     if (date) {
@@ -110,6 +111,7 @@ const EnglishDatePicker: React.FC<EnglishDatePickerProps> = ({
         value={value ? dayjs(value) : null} 
         onChange={handleDateChange}
         format="YYYY-MM-DD"
+        {...props}
         className={`bg-gray-500 text-gray-200 border border-gray-400 h-9 px-3 rounded-md transition duration-300 focus:border-blue-500 hover:border-blue-500 w-full ${className}`}
       />
     </div>

@@ -10,7 +10,7 @@ type InputFieldProps = {
   placeholder?: string;
   onChange: (value: string | number) => void;
   rules?: Array<any>;
-  className: any
+  className?: any
 };
 
 const InputField: React.FC<InputFieldProps> = ({

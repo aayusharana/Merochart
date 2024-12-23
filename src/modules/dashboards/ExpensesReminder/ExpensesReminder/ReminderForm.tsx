@@ -3,7 +3,6 @@ import { Input, Select, Modal, Form, DatePicker } from "antd";
 import dayjs from "dayjs";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
-import InputField from "@components/ReusableInputs/InputFieldProps";
 import FileUploader from "@components/FileUploader";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
@@ -11,6 +10,7 @@ import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConve
 import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
 import Selects from "@components/SelectField";
+import InputField from "@components/ReusableInputs/InputFieldProps";
 
 interface expensesFormProps {
   expensesTitle: string;
@@ -56,12 +56,12 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
       interestRate: "",
     });
 
-  const [expensesAccounts, setexpensesAccounts] = useState([
+  const [expensesAccounts, setExpensesAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
     { value: "0012356578901", label: "0012356578901" },
     { value: "0012323242432", label: "0012323242432" },
   ]);
-  const [expensesCategories, setexpensesCategories] = useState([
+  const [expensesCategories, setExpensesCategories] = useState([
     { value: "cash", label: "cash" },
     { value: "bank", label: "bank" },
     { value: "investment", label: "investment" },
@@ -73,12 +73,12 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     { value: "bank_transfer", label: "Bank Transfer" },
     { value: "phone_pay", label: "Phone Pay" },
   ]);
-  const [payeeNames, setpayeeNames] = useState([
+  const [payeeNames, setPayeeNames] = useState([
     { value: "ABC", label: "ABC" },
     { value: "XYZ", label: "XYZ" },
     { value: "DEF", label: "DEF" },
   ]);
-  const [expensesFrequency, setexpensesFrequency] = useState([
+  const [expensesFrequency, setExpensesFrequency] = useState([
     { value: "Daily", label: "Daily" },
     { value: "Weekly", label: "Weekly" },
     { value: "Monthly", label: "Monthly" },
@@ -91,12 +91,17 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
       ...prev,
       { value: newOption, label: newOption },
     ]);
-    setpayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
+    setPayeeNames((prev) => [
+      ...prev, 
+      { value: newOption, label: newOption 
+
+      }]);
+
     setExpensesAccounts((prev) => [
       ...prev,
       { value: newOption, label: newOption },
     ]);
-    setExpnsesCategories((prev) => [
+    setExpensesCategories((prev) => [
       ...prev,
       { value: newOption, label: newOption },
     ]);
@@ -133,13 +138,13 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     }));
     console.log("english", adDate);
   };
-
   const handleDateChange = (date: any) => {
-    setexpensesRemainderData((prev) => ({
-      ...prev,
-      dateRemainderAD: date ? date.format("YYYY-MM-DD") : null,
+    setexpensesRemainderData((prevData) => ({
+      ...prevData,
+      dateRemainderAD: date
     }));
   };
+
 
   const handleInputChange = (name: string, value: string | number) => {
     setexpensesRemainderData((prevData) => ({
@@ -224,10 +229,10 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             name="expensesTitle"
             type="text"
             required
-            placeholder="Enter Expenses Title"
             onChange={(value) => handleInputChange("expensesTitle", value)}
+            placeholder="Enter Expenses Title"
           />
-          <Form.Item name="expensesAccounts" rules={rules.expensesAccounts}>
+          <Form.Item name="expensesAccounts" rules={rules.expensesAccount}>
             <Selects
               label="Expenses Accounts"
               placeholder="Select Expenses Account"
@@ -267,7 +272,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               label="Received Date (AD)"
               value={expensesRemainderData.dateReceivedAD}
               onChange={handleEnglishDateChange}
-              required
+              
             />
           </Form.Item>
 
@@ -276,7 +281,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               label="Received Date (BS)"
               value={expensesRemainderData.dateReceivedBS}
               onChange={handleNepaliDateChange}
-              required
+              
             />
           </Form.Item>
 
@@ -303,6 +308,12 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
+
+          <EnglishDatePicker
+            label="Remainder Date (AD)"
+            value={expensesRemainderData.dateRemainderAD}
+            onChange={handleDateChange}
+          />
         </div>
         <div className="grid grid-cols-2 gap-x-4">
           <Form.Item>
