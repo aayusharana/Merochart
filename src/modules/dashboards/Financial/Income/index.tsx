@@ -6,12 +6,11 @@ import EditIncomeForm from "./IncomeForm/EditIncomeForm";
 import IncomeTable from "./IncomeTable";
 import IncomeViewPage from "./IncomeForm/ViewDetail";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
-import { FourthModel } from "@components/Modal/ModelSize";
 import TitleWithButtons from "@components/TitleWithButtons";
-import { buttons } from "polished";
 import Buttons from "@components/Button";
 import { FaPlus } from "react-icons/fa";
 import Heading from "@components/Heading";
+import JayModal from "@components/Modal/JayModel";
 
 interface FormValues {
   incomeTitle: string;
@@ -144,20 +143,17 @@ const IncomeDashboard: React.FC = () => {
         </div>
 
         {modalOpen && (
-          <FourthModel
-            isOpen={modalOpen}
-            onClose={() => {
+          <JayModal
+            open={modalOpen}
+            cancelFn={() => {
               console.log("Modal closed");
               setModalOpen(false);
               setIsEditMode(false);
               setIsViewMode(false);
             }}
-            children={
+            titleContent="Add Income"
+            content={
               <>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Add Income</h3>
-                </div>
-
                 {isEditMode ? (
                   <EditIncomeForm
                     initialValues={editData}
@@ -179,6 +175,9 @@ const IncomeDashboard: React.FC = () => {
                 )}
               </>
             }
+           
+           
+
             buttons={
               isViewMode
                 ? [
@@ -188,18 +187,22 @@ const IncomeDashboard: React.FC = () => {
                       type: "secondary",
                     },
                   ]
-                : [
+                  : isEditMode
+                  ? [
                     {
                       label: "Cancel",
-                      onClick: () => setModalOpen(false),
+                      onClick: () => setModalOpen(false), 
                       type: "secondary",
                     },
                     {
-                      label: isEditMode ? "Save" : "Add",
-                      onClick: isEditMode ? handleEditIncome : handleAddIncome,
+                      label: "save",
+                      onClick: () => {
+                          handleEditIncome(formValues); 
+                      }, 
                       type: "primary",
                     },
                   ]
+                  :[]
             }
             width="50%"
             height="auto"

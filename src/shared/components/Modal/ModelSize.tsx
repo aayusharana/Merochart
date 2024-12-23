@@ -6,11 +6,7 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
-  // buttons?: {
-  //   label: string;
-  //   onClick: () => void;
-    // type: string;
-  // }[];
+ 
 }
 
  export const FirstModel: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {

@@ -1,5 +1,6 @@
 import React from "react";
 import TableCompo from "@components/TableCompo";
+import dayjs from "dayjs";
 
 interface IncomeTableProps {
   data: any[];
@@ -28,9 +29,9 @@ const IncomeTable: React.FC<IncomeTableProps> = ({
       key: "incomeCategory",
     },
 
-    { title: "Income Amount", dataIndex: "incomeAmount", key: "incomeAmount" },
-    { title: "Received (A.D)", dataIndex: "recivedAD", key: "recivedAD" },
-    { title: "Received (B.S)", dataIndex: "recivedBS", key: "recivedBS" },
+    { title: "Income Amount", dataIndex: "incomeAmount", key: "incomeAmount",  render: (date: string) => date ? dayjs(date).format('YYYY-MM-DD') : 'N/A', },
+    { title: "Received (A.D)", dataIndex: "adDate", key: "recivedAD" },
+    { title: "Received (B.S)", dataIndex: "bsDate", key: "recivedBS" },
     {
       title: "Payment Method",
       dataIndex: "paymentMethod",

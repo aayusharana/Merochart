@@ -35,20 +35,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       ))}
      
     </div>
-    {/* <div className="flex gap-4 justify-end mt-2">
-        <button
-          onClick={onCancel}
-          className="bg-gray-400 text-white rounded-md p-2"
-        >
-          Cancel
-        </button>
-        <button
-          onClick={handleFormSubmit}
-          className="bg-green-400 text-white rounded-md p-2"
-        >
-          Update
-        </button>
-      </div> */}
+   
     </>
   );
 };

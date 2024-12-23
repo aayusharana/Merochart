@@ -10,10 +10,10 @@ const ViewincomeDataPage: React.FC<ViewincomeDataPageProps> = ({
 }) => {
   // console.log("Income Data", incomeData);
   if (!incomeData) {
-    return <p>No data to display.</p>; // Fallback message
+    return <p>No data to display.</p>; 
   }
 
-  console.log("Income Data in View Page:", incomeData); // Debug log
+  console.log("Income Data in View Page:", incomeData); 
 
   return (
     <div>
