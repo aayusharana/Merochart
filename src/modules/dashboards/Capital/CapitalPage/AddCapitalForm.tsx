@@ -89,9 +89,9 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
         onFinish={handleSubmit}
         initialValues={formData}
       >
-        <div className="grid grid-cols-2 gap-x-4">
+        <div className="grid grid-cols-3 gap-x-4">
           <Form.Item
-          
+          name="selectCapital"
             rules={[
               { required: true, message: "Please select a capital type!" },
             ]}
@@ -108,7 +108,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
             />
           </Form.Item>
           <Form.Item
-           
+           name="selectsource"
             rules={[{ required: true, message: "Please select a source!" }]}
           > 
             <Selects
@@ -136,7 +136,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               label="Interest Rate"
               checked={formData.hasInterestRate}
               onChange={handleChange}
-              className={"font-semibold mt-7"}
+              className={"font-semibold"}
             />
           </Form.Item>
         </div>

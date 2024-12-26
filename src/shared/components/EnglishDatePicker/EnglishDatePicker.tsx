@@ -92,9 +92,9 @@ const EnglishDatePicker: React.FC<EnglishDatePickerProps> = ({
 }) => {
   const handleDateChange = (date: Dayjs | null) => {
     if (date) {
-      onChange(date.format("YYYY-MM-DD")); // Format Dayjs to string
+      onChange(date.format("YYYY-MM-DD")); 
     } else {
-      onChange(""); // Clear the value
+      onChange(""); 
     }
   };
   const displayLabel = (

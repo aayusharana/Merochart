@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Form} from "antd";
+import { Form } from "antd";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
@@ -18,8 +18,6 @@ interface FormData {
   isPrimaryInvestor: boolean;
 }
 
-
-
 const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
@@ -29,7 +27,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
     isPrimaryInvestor: false,
   });
 
-const [investorType, setInvestorType] = useState([
+  const [investorType, setInvestorType] = useState([
     { value: "individual", label: "individual" },
     { value: "corporate", label: "corporate" },
     { value: "institutional", label: "institutional" },
@@ -37,8 +35,10 @@ const [investorType, setInvestorType] = useState([
 
   const handleAddNewOption = (newOption: string) => {
     setInvestorType((prev) => [
-      ...prev, { value: newOption, label: newOption }]);
-  }
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+  };
 
   const handleSelectChange = (value: string) => {
     setFormData((prevData) => ({
@@ -52,13 +52,13 @@ const [investorType, setInvestorType] = useState([
       ...prevData,
       isPrimaryInvestor: checked,
     }));
-  
+
     if (!checked) {
       alert("Please confirm that you are the primary investor.");
     }
   };
 
-  const handleInputChange = (field:string, value:string|number) => {
+  const handleInputChange = (field: string, value: string | number) => {
     setFormData((prevData) => ({
       ...prevData,
       [field]: value,
@@ -70,7 +70,7 @@ const [investorType, setInvestorType] = useState([
       alert("Please confirm that you are the primary investor.");
       return;
     }
-    onSubmit(formData);  
+    onSubmit(formData);
   };
 
   return (
@@ -103,46 +103,40 @@ const [investorType, setInvestorType] = useState([
             placeholder="Enter Last Name"
           />
 
-          {/* <Form.Item
-            label="Investor Type"
-            name="investorType"
+          <Form.Item
             rules={[
               { required: true, message: "Please select an investor type!" },
             ]}
-          > */}
+          >
             <Selects
-            label="Investor Type"
-            placeholder="select Investor Type"
-            value={formData.investorType}
-            onChange={(value)=>handleSelectChange("InvestorType",value)}
-            options={investorType}
-            onAddNewOption={handleAddNewOption}
-            showSearch={true}
-            required
-            
-            />
-          {/* </Form.Item> */}
-
-          
-          </div>
-          <Form.Item
-          className=" ">
-            <CustomCheckbox
-              label="Primary Investor?"
-              checked={formData.isPrimaryInvestor}
-              onChange={handleChange}
-              className={'font-semibold'}
+              label="Investor Type"
+              placeholder="select Investor Type"
+              value={formData.investorType}
+              onChange={(value) => handleSelectChange("InvestorType", value)}
+              options={investorType}
+              onAddNewOption={handleAddNewOption}
+              showSearch={true}
+              required
             />
           </Form.Item>
-
-          <InputField
-            label="Remark"
-            name="remark"
-            type="textarea"
-            placeholder="Enter Remarks"
-            onChange={(value) => handleInputChange("remark", value)}
+        </div>
+        <Form.Item className=" ">
+          <CustomCheckbox
+            label="Primary Investor?"
+            checked={formData.isPrimaryInvestor}
+            onChange={handleChange}
+            className={"font-semibold"}
           />
-        
+        </Form.Item>
+
+        <InputField
+          label="Remark"
+          name="remark"
+          type="textarea"
+          placeholder="Enter Remarks"
+          onChange={(value) => handleInputChange("remark", value)}
+        />
+
         <div className="flex justify-end items-center">
           <Buttons
             color="primary"
@@ -150,10 +144,8 @@ const [investorType, setInvestorType] = useState([
             variant=""
             htmlType="submit"
             icon={<MdDone size={15} />}
-            
           />
         </div>
-        
       </Form>
     </div>
   );

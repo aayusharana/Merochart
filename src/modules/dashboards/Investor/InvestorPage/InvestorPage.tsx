@@ -117,7 +117,7 @@ const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
 
-  // Handle adding a new investor
+
   const addInvestor = (newInvestor: NewInvestor) => {
     setInvestorData([
       ...investorData,
@@ -130,17 +130,17 @@ const InvestorPage: React.FC = () => {
     setIsThirdModelOpen(false);
   };
 
-  // Handle viewing an investor record
+
   const handleView = (record: any) => {
     console.log("View record:", record);
   };
 
-  // Handle editing an investor record
+
   const handleEdit = (record: any) => {
     console.log("Edit record:", record);
   };
 
-  // Handle deleting an investor record
+
   const handleDelete = (id: number) => {
     setInvestorData(investorData.filter((investor) => investor.key !== id.toString()));
   };

@@ -8,21 +8,31 @@ interface NepaliDatePickerProps {
   value: string; // Expecting a BS date string
   onChange: (value: string) => void;
   icon?: React.ReactNode;
+  required? : boolean;
 }
 
 const NepaliDatePicker: React.FC<NepaliDatePickerProps> = ({
   label = "Select Date (BS)",
   value,
   onChange,
+  required = false,
   icon = <FaCalendarAlt />,
+  
 }) => {
   const handleDateChange = (value: string) => {
-    onChange(value); // Directly pass BS date string
+    onChange(value); 
+    
   };
+  const displayLabel = (
+    <span className="text-black font-semibold">
+      {label}
+      {required && <span className="text-red-500 ml-1 text-lg">*</span>}
+    </span>
+  );
 
   return (
     <div className="w-full">
-      <div className="font-semibold pb-3">{label}</div>
+      <div className="font-semibold pb-3">{displayLabel}</div>
       <div className="relative w-full">
         <Picker
           inputClassName="px-3 py-2 border border-gray-400 rounded-md transition duration-300 focus:border-blue-500 hover:border-blue-500 w-full pr-10 h-9"

@@ -68,9 +68,11 @@ const CapitalPage: React.FC = () => {
                 : "items-center h-[300px] justify-center"
             }`}
           >
-            <div className="text-xl mb-4 ">
-              Enter your capital to get started
-            </div>
+            {capitalData.length === 0 && (
+              <div className="text-xl mb-4">
+                Enter your capital to get started
+              </div>
+            )}
             <Buttons
               color="primary"
               label="Add Capital"
@@ -87,7 +89,9 @@ const CapitalPage: React.FC = () => {
           </div>
         </AppCard>
 
-        <AppCard className="flex justify-center ">
+      <div>
+        <h2 className="mb-2">Investment Sector Setup</h2>
+      <AppCard className="flex justify-center ">
           <div
             className={`flex flex-col mt-5 ${
               investmentSectorData.length > 0
@@ -95,7 +99,11 @@ const CapitalPage: React.FC = () => {
                 : "items-center justify-center h-[300px]"
             }`}
           >
-            <div className="text-xl mb-4">Plan your investments by sector</div>
+            {investmentSectorData.length === 0 && (
+              <div className="text-xl mb-4">
+                Plan your investments by sector
+              </div>
+            )}
             <Buttons
               color="primary"
               label="Add Investment"
@@ -114,6 +122,7 @@ const CapitalPage: React.FC = () => {
             )}
           </div>
         </AppCard>
+      </div>
       </div>
 
       <ThirdModel

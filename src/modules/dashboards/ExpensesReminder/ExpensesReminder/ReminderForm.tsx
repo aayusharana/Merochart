@@ -111,9 +111,9 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     ]);
   };
 
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [newOption, setNewOption] = useState("");
-  const [targetSelect, setTargetSelect] = useState("");
+  // const [ setIsModalVisible] = useState(false);
+  // const [setNewOption] = useState("");
+  // const [setTargetSelect] = useState("");
 
   const handleEnglishDateChange = (adDate: any) => {
     const dayjsDate = dayjs(adDate);
@@ -169,11 +169,11 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     }));
   };
 
-  const showAddNewModal = (selectKey: string) => {
-    setTargetSelect(selectKey);
-    setNewOption("");
-    setIsModalVisible(true);
-  };
+  // const showAddNewModal = (selectKey: string) => {
+  //   setTargetSelect(selectKey);
+  //   setNewOption("");
+  //   setIsModalVisible(true);
+  // };
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
@@ -246,18 +246,19 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
-          <Form.Item name="expensesCategories" rules={rules.expensesCategories}>
+           <Form.Item name="expensesCategories" rules={rules.expensesCategory}>
             <Selects
               label="Expenses Category"
               placeholder="Select Income Category"
-              value={expensesCategories.expensesCategories}
-              onChange={(value) => handleSelectChange("incomeCategory", value)}
+              value={expensesRemainderData.expensesCategory}
+              onChange={(value) =>
+                handleSelectChange("expensesCategory", value)
+              }
               options={expensesCategories}
               onAddNewOption={handleAddNewOption}
               required
             />
           </Form.Item>
-
           <InputField
             label="Expenses Amount"
             name="expensesAmount"
@@ -272,7 +273,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               label="Received Date (AD)"
               value={expensesRemainderData.dateReceivedAD}
               onChange={handleEnglishDateChange}
-              
+              required
             />
           </Form.Item>
 
@@ -281,7 +282,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               label="Received Date (BS)"
               value={expensesRemainderData.dateReceivedBS}
               onChange={handleNepaliDateChange}
-              
+              required
             />
           </Form.Item>
 
@@ -332,7 +333,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
                 onChange={(value) =>
                   handleSelectChange("expensesFrequency", value)
                 }
-                options={expensesCategories}
+                options={expensesFrequency}
                 required
               />
             </Form.Item>
