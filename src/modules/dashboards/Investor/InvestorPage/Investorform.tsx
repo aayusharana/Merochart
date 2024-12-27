@@ -5,7 +5,7 @@ import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
-import axios from "@crema/services/axios";
+// import axios from "@crema/services/axios";
 
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
