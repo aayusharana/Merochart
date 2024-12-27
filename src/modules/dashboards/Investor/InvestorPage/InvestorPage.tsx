@@ -37,7 +37,7 @@
 //     const handleView = (record: any) => {
 //       console.log("View record:", record);
 //     };
-    
+
 //     const handleEdit = (record: any) => {
 //       console.log("Edit record:", record);
 //     };
@@ -52,7 +52,7 @@
 //       className="flex justify-center my-2 transition-all duration-300 ease-in-out"
 //       style={{
 //         height: investorData.length > 0 ? "auto" : "350px",
-   
+
 //       }}
 //     >
 //       <div className="flex flex-col items-center justify-center p-6 h-[350px]">
@@ -94,11 +94,12 @@
 // export default InvestorPage;
 import React, { useState } from "react";
 import Buttons from "@components/Button";
-import {  ThirdModel } from "@components/Modal/ModelSize";
+import { ThirdModel } from "@components/Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import IncomeTable from "../../Financial/Income/IncomeTable";
+import Investortable from "./Investortable";
 
 interface NewInvestor {
   firstName: string;
@@ -117,7 +118,6 @@ const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
 
-
   const addInvestor = (newInvestor: NewInvestor) => {
     setInvestorData([
       ...investorData,
@@ -130,19 +130,18 @@ const InvestorPage: React.FC = () => {
     setIsThirdModelOpen(false);
   };
 
-
   const handleView = (record: any) => {
     console.log("View record:", record);
   };
-
 
   const handleEdit = (record: any) => {
     console.log("Edit record:", record);
   };
 
-
   const handleDelete = (id: number) => {
-    setInvestorData(investorData.filter((investor) => investor.key !== id.toString()));
+    setInvestorData(
+      investorData.filter((investor) => investor.key !== id.toString())
+    );
   };
 
   return (
@@ -175,15 +174,16 @@ const InvestorPage: React.FC = () => {
         >
           <InvestorForm onSubmit={addInvestor} />
         </ThirdModel>
-
-        {investorData.length > 0 && (
-          <IncomeTable
-            data={investorData}
-            onView={handleView}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
-          />
-        )}
+        <div className="w-full">
+          {investorData.length > 0 && (
+            <Investortable
+              data={investorData}
+              onView={handleView}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+            />
+          )}
+        </div>
       </div>
     </AppCard>
   );
