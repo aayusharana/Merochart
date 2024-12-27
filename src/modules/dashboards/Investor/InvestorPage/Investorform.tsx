@@ -5,6 +5,7 @@ import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
+import axios from "@crema/services/axios";
 
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
@@ -64,15 +65,17 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
       [field]: value,
     }));
   };
-
+ 
   const handleSubmit = () => {
     if (!formData.isPrimaryInvestor) {
       alert("Please confirm that you are the primary investor.");
       return;
     }
+
     onSubmit(formData);
   };
 
+ 
   return (
     <div>
       <div className="flex items-center justify-between mb-2">

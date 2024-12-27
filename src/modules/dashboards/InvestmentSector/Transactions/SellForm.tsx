@@ -255,297 +255,280 @@
 
 // export default SellForm;
 
-
-
-import Buttons from '@components/Button'
-import { FaPlus, FaSave, FaTrash } from 'react-icons/fa'
-import { Form } from 'antd'
-import DatePickers from '@components/DatePicker/DateRange'
-import { useState } from 'react';
-import dayjs from 'dayjs';
-import { Rules } from './Rules';
-
-import Selects from '@components/SelectField';
-import {convertNepaliToEnglishDigits } from '../../../../../src/utils/dateConversion';
-import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
-import NepaliDatePicker from '@components/NepaliDatePicker/NepaliDatePicker';
-import InputField from '@components/ReusableInputs/InputFieldProps';
-import { ADToBS, BSToAD } from 'ad-bs-date-conversion';
-
+import Buttons from "@components/Button";
+import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
+import { Form } from "antd";
+import { useState } from "react";
+import dayjs from "dayjs";
+import Selects from "@components/SelectField";
+import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
+import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
+import InputField from "@components/ReusableInputs/InputFieldProps";
+import { ADToBS, BSToAD } from "ad-bs-date-conversion";
+import { Rules } from "./Rules";
 
 const SellForm = () => {
-    const [form] = Form.useForm();
-    const [sellDataList, setSellDataList] = useState([
-        {
-            shareholder: '',
-            sellDataAD: '',
-            sellDataBS: '',
-            company: '',
-            quantity: '',
-            rate: '',
-            totalAmount: '',
-        }
+  const [form] = Form.useForm();
+  const [sellDataList, setSellDataList] = useState([
+    {
+      shareholder: "",
+      sellDataAD: "",
+      sellDataBS: "",
+      company: "",
+      quantity: "",
+      rate: "",
+      totalAmount: "",
+    },
+  ]);
+  const [shareholder, setShareholder] = useState([
+    { value: "1", label: "Shareholder A" },
+    { value: "2", label: "Shareholder B" },
+  ]);
+
+  const [company, setCompany] = useState([
+    { value: "1", label: "JBBL" },
+    { value: "2", label: "NEFRA" },
+    { value: "3", label: "HRL" },
+    { value: "4", label: "UBSL" },
+    { value: "5", label: "NFS" },
+    { value: "6", label: "NIBLSF" },
+    { value: "7", label: "NICADF" },
+    { value: "8", label: "NMBSBFE" },
+    { value: "9", label: "NIBLSF" },
+    { value: "10", label: "NICADF" },
+  ]);
+
+  const handleAddNewOption = (newOption: any) => {
+    setShareholder((prev) => [...prev, { value: newOption, label: newOption }]);
+    setCompany((prev) => [...prev, { value: newOption, label: newOption }]);
+  };
+
+  const handleSellDataChange = (index: number, e: any) => {
+    const { name, value } = e.target;
+    setSellDataList((prevData) => {
+      const newData = [...prevData];
+      newData[index] = { ...newData[index], [name]: value };
+      return newData;
+    });
+  };
+
+  const handleSelectChange = (index: number, e: any) => {
+    const { name, value } = e.target;
+    setSellDataList((prevData) => {
+      const newData = [...prevData];
+      newData[index] = { ...newData[index], [name]: value };
+      return newData;
+    });
+  };
+
+  const handleAddMore = () => {
+    setSellDataList([
+      ...sellDataList,
+      {
+        shareholder: "",
+        sellDataAD: "",
+        sellDataBS: "",
+        company: "",
+        quantity: "",
+        rate: "",
+        totalAmount: "",
+      },
     ]);
-    const [shareholder, setShareholder] = useState([
-        { value: '1', label: 'Shareholder A' },
-        { value: '2', label: 'Shareholder B' },
-    ])
+  };
 
-    const [company, setCompany] = useState([
-        { value: '1', label: 'JBBL' },
-        { value: '2', label: 'NEFRA' },
-        { value: '3', label: 'HRL' },
-        { value: '4', label: 'UBSL' },
-        { value: '5', label: 'NFS' },
-        { value: '6', label: 'NIBLSF' },
-        { value: '7', label: 'NICADF' },
-        { value: '8', label: 'NMBSBFE' },
-        { value: '9', label: 'NIBLSF' },
-        { value: '10', label: 'NICADF' },
-    ])
+  const handleDelete = (index: number) => {
+    setSellDataList(sellDataList.filter((_, i) => i !== index));
+  };
 
-    const handleAddNewOption = (newOption: any) => {
-        setShareholder((prev) => [
-            ...prev, { value: newOption, label: newOption }])
-        setCompany((prev) => [
-            ...prev, { value: newOption, label: newOption }])
-    }
+  const handleSellDataSubmit = () => {
+    console.log(sellDataList);
+  };
+  const handleEnglishDateChange = (index: number, adDate: string) => {
+    const dayjsDate = dayjs(adDate);
+    const formattedDate = dayjsDate.format("YYYY-MM-DD");
 
+    const bsDate = ADToBS(formattedDate);
+    setSellDataList((prevData) => {
+      const newData = [...prevData];
+      newData[index] = {
+        ...newData[index],
+        sellDataAD: formattedDate,
+        sellDataBS: bsDate,
+      };
+      return newData;
+    });
+    console.log("Nepali Date:", bsDate);
+  };
 
-    const handleSellDataChange = (index: number, e: any) => {
-        const { name, value } = e.target;
-        setSellDataList(prevData => {
-            const newData = [...prevData];
-            newData[index] = { ...newData[index], [name]: value };
-            return newData;
-        });
-    };
+  const handleNepaliDateChange = (index: number, bsDate: string) => {
+    const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+    const adDate = BSToAD(convertedBSDate);
 
-    const handleSelectChange = (index: number, e: any) => {
-        const { name, value } = e.target;
-        setSellDataList((prevData) => {
-            const newData = [...prevData];
-            newData[index] = { ...newData[index], [name]: value };
-            return newData;
-        });
-    };
- 
+    setSellDataList((prevData) => {
+      const newData = [...prevData];
+      newData[index] = {
+        ...newData[index],
+        sellDataAD: adDate,
+        sellDataBS: convertedBSDate,
+      };
+      console.log("Updated State:", newData);
+      return newData;
+    });
+  };
 
-    const handleAddMore = () => {
-        setSellDataList([
-            ...sellDataList,
-            {
-            shareholder: '',
-            sellDataAD: '',
-            sellDataBS: '',
-            company: '',
-            quantity: '',
-            rate: '',
-            totalAmount: '',
-            }
-        ]);
-    };
+  return (
+    <div>
+      <Form
+        form={form}
+        name="buy_form"
+        layout="vertical"
+        onFinish={handleSellDataSubmit}
+        requiredMark={false}
+      >
+        <div className="h-[400px] overflow-y-scroll scrollbar-none ">
+          <div className="grid grid-cols-3 gap-6 h-[70px] ">
+            <Form.Item name="shareholder" rules={Rules.shareholder}>
+              <Selects
+                label="Shareholder"
+                placeholder="select shareholder"
+                value={sellDataList[0].shareholder}
+                onChange={(value) =>
+                  handleSelectChange(0, {
+                    target: { name: "shareholder", value },
+                  })
+                }
+                options={shareholder}
+                onAddNewOption={handleAddNewOption}
+                showSearch={true}
+                required
+              />
+            </Form.Item>
 
-    const handleDelete = (index: number) => {
-        setSellDataList(sellDataList.filter((_, i) => i !== index));
-    };
+            <Form.Item rules={Rules.sellDateAD}>
+              <EnglishDatePicker
+                label="Received Date (AD)"
+                value={sellDataList[0]?.sellDataAD}
+                onChange={(adDate) => handleEnglishDateChange(0, adDate)}
+                required
+              />
+            </Form.Item>
 
-    const handleSellDataSubmit = () => {
-        console.log(sellDataList);
-    };
-    const handleEnglishDateChange = (adDate: string) => {
-        const dayjsDate = dayjs(adDate); 
-           const formattedDate = dayjsDate.format("YYYY-MM-DD");
-       
-           const bsDate = ADToBS(formattedDate);
+            <Form.Item 
+            rules={Rules.sellDataBS}>
+              <NepaliDatePicker
+                label="Received Date (BS)"
+                value={sellDataList[0]?.sellDataBS}
+                onChange={(bsDate) => handleNepaliDateChange(0, bsDate)}
+                required
+              />
+            </Form.Item>
+          </div>
 
-        setSellDataList((prevData) => ({
-            ...prevData,
-            sellDateAD: adDate,
-            sellDateBS: bsDate, // Update BS date
-        }));
-        console.log("BS Date:", bsDate);
-    };
-
-    const handleNepaliDateChange = (bsDate: string) => {
-       const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
-       
-         const adDate = BSToAD(convertedBSDate);
-        console.log("AD Date:", adDate);
-        setSellDataList((prevData) => ({
-            ...prevData,
-            sellDateBS: bsDate,
-            sellDateAD: adDate, // Update AD date
-        }));
-    };
-
- 
-
-    return (
-        <div>
-            <Form
-                form={form}
-                name='buy_form'
-                layout='vertical'
-                onFinish={handleSellDataSubmit}
-                requiredMark={false}
-            >
-                <div className='h-[400px] overflow-y-scroll scrollbar-none '>
-                    <div className='grid grid-cols-3 gap-6 h-[70px] '>
-                        <Form.Item
-                            name='shareholder'
-                            //label='Shareholder'
-                            rules={Rules.shareholder}
-                        >
-                            <Selects
-                                label='Shareholder'
-                                placeholder='select shareholder'
-                                value={sellDataList[0].shareholder}
-                                onChange={(value) => handleSelectChange(0, { target: { name: 'shareholder', value } })}
-                                options={shareholder}
-                                onAddNewOption={handleAddNewOption}
-                                showSearch={true}
-                                required
-                            />
-                        </Form.Item>
-
-                        <Form.Item
-                            name="sellDataAD"
-                            //label="Purchase Date (AD)"
-                            rules={Rules.sellDateAD}
-                        >
-                            <EnglishDatePicker
-                                label='Received Date (AD)'
-                                value={sellDataList[0].sellDataAD}
-                                onChange={handleEnglishDateChange}
-                                required
-
-                            />
-                        </Form.Item>
-
-                        <Form.Item
-                            //label="Purchase Date (BS)"
-                        //rules={Rules.sellDataBS}
-                        >
-                            < NepaliDatePicker
-                                label="Received Date (BS)"
-                                value={sellDataList[0].sellDataBS}
-                                onChange={handleNepaliDateChange}
-                            />
-                        </Form.Item>
-                    </div>
-
-
-                    {sellDataList.map((buyData, index) => (
-                        <div key={index} className="flex flex-row py-4 relative w-full">
-                            <div className="flex flex-col">
-                                <div className="grid grid-cols-4 gap-6 h-[70px]">
-                                    <Form.Item
-
-                                        name={`company_${index}`}
-                                       // label="Company"
-                                        rules={Rules.company}
-                                    >
-                                        <Selects
-                                            label="Company"
-                                            placeholder="Select Company"
-                                            value={buyData.company}
-                                            onChange={(value) => handleSelectChange(index, { target: { name: 'company', value } })}
-                                            options={company}
-                                            onAddNewOption={handleAddNewOption}
-                                            showSearch={true}
-                                            required
-                                        />
-                                    </Form.Item>
-                                    {/* <Form.Item
+          {sellDataList.map((buyData, index) => (
+            <div key={index} className="flex flex-row py-4 relative w-full">
+              <div className="flex flex-col">
+                <div className="grid grid-cols-4 gap-6 h-[70px]">
+                  <Form.Item
+                    name={`company_${index}`}
+                    // label="Company"
+                    rules={Rules.company}
+                  >
+                    <Selects
+                      label="Company"
+                      placeholder="Select Company"
+                      value={buyData.company}
+                      onChange={(value) =>
+                        handleSelectChange(index, {
+                          target: { name: "company", value },
+                        })
+                      }
+                      options={company}
+                      onAddNewOption={handleAddNewOption}
+                      showSearch={true}
+                      required
+                    />
+                  </Form.Item>
+                  {/* <Form.Item
                                         name={`quantity_${index}`}
                                         label="Quantity"
                                         rules={Rules.quantity}
                                     > */}
-                                        <InputField
-                                        label='quantity'
-                                            type="number"
-                                            name="quantity"
-                                            //value={buyData.quantity}
-                                            onChange={(value) => handleSellDataChange(index, value)}
-                                            placeholder="Enter quality"
-                                            required
-                                        />
-                                    {/* </Form.Item> */}
-                                    {/* <Form.Item
+                  <InputField
+                    label="quantity"
+                    type="number"
+                    name="quantity"
+                    //value={buyData.quantity}
+                    onChange={(value) => handleSellDataChange(index, value)}
+                    placeholder="Enter quality"
+                    required
+                  />
+                  {/* </Form.Item> */}
+                  {/* <Form.Item
                                         name={`rate_${index}`}
                                         label="Rate"
                                         rules={Rules.rate}
                                     > */}
-                                        <InputField
-                                            label='Rate'
-                                            type="number"
-                                            name="rate"
-                                            onChange={(value) => handleSellDataChange(index,value)}
-                                            placeholder="Enter rate"
-                                            required
-                                        />
-                                    {/* </Form.Item> */}
-                                    {/* <Form.Item
+                  <InputField
+                    label="Rate"
+                    type="number"
+                    name="rate"
+                    onChange={(value) => handleSellDataChange(index, value)}
+                    placeholder="Enter rate"
+                    required
+                  />
+                  {/* </Form.Item> */}
+                  {/* <Form.Item
                                         name={`totalAmount_${index}`}
                                         label="Total Amount"
                                         rules={Rules.totalAmount}
                                     > */}
-                                        <InputField
-                                            label='totalAmount'
-                                            type="number"
-                                            name="totalAmount"
-                                            //value={buyData.totalAmount}
-                                            onChange={(value) => handleSellDataChange(index,value)}
-                                            placeholder="Enter Total Amount"
-                                        />
-                                    {/* </Form.Item> */}
-                                </div>
-                                {index > 0 && (
-                                    <Buttons
-                                        icon={<FaTrash />}
-                                        onClick={() => handleDelete(index)}
-                                        className="absolute top-4 right-0 bg-transparent border-none cursor-pointer"
-                                    >
-
-                                    </Buttons>
-                                )}
-                            </div>
-                        </div>
-                    ))}
+                  <InputField
+                    label="totalAmount"
+                    type="number"
+                    name="totalAmount"
+                    //value={buyData.totalAmount}
+                    onChange={(value) => handleSellDataChange(index, value)}
+                    placeholder="Enter Total Amount"
+                  />
+                  {/* </Form.Item> */}
                 </div>
-                <div className="flex justify-between items-center ">
-                    <div className='mr-3'>
-                        <Buttons
-                            color="primary"
+                {index > 0 && (
+                  <Buttons
+                    icon={<FaTrash />}
+                    onClick={() => handleDelete(index)}
+                    className="absolute top-4 right-0 bg-transparent border-none cursor-pointer"
+                  ></Buttons>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex justify-between items-center ">
+          <div className="mr-3">
+            <Buttons
+              color="primary"
+              type=""
+              label="Add more"
+              variant=""
+              icon={<FaPlus />}
+              onClick={handleAddMore}
+              className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+            />
+          </div>
+          <div>
+            <Buttons
+              color="primary"
+              label="Save Buy Transaction"
+              variant=""
+              icon={<FaSave />}
+              htmlType="submit"
+            />
+          </div>
+        </div>
+      </Form>
 
-                            type=""
-                            label='Add more'
-                            variant=""
-                            icon={<FaPlus />}
-                            onClick={handleAddMore}
-                            className='bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600'
-                        />
-                    </div>
-                    <div>
-                        <Buttons
-                            color="primary"
-                            label="Save Buy Transaction"
-                            variant=""
-                            icon={<FaSave />}
-                            htmlType='submit'
-
-                        />
-
-                    </div>
-                </div>
-
-            </Form>
-
-
-
-
-{/* <Form
+      {/* <Form
                 form={form}
                 name="sell_form"
                 layout="vertical"
@@ -678,11 +661,7 @@ const SellForm = () => {
                     />
                 </div>
             </Form> */}
-        </div>
-
-    )
-}
-export default SellForm
-
-
-
+    </div>
+  );
+};
+export default SellForm;

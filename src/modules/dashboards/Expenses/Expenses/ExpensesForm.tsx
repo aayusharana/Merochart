@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Input, Select, Modal, Form, DatePicker } from "antd";
+import {Form} from "antd";
 import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
 import dayjs from "dayjs";
@@ -233,12 +233,14 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             placeholder="Enter expenses Amount"
           />
 
-          <EnglishDatePicker
-            label="Remainder Date (AD)"
-            value={expensesData.dateRemainderAD}
-            onChange={handleDateChange}
-            required
-          />
+<Form.Item rules={rules.dateReceivedAD}>
+            <EnglishDatePicker
+              label="Received Date (AD)"
+              value={expensesData.dateReceivedAD}
+              onChange={handleEnglishDateChange}
+              required
+            />
+          </Form.Item>
           <Form.Item>
             <NepaliDatePicker
               label="Received Date (BS)"
@@ -247,6 +249,13 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             required
             />
           </Form.Item>
+          <EnglishDatePicker
+            label="Remainder Date (AD)"
+            value={expensesData.dateRemainderAD}
+            onChange={handleDateChange}
+            required
+        
+          />
 
           <Form.Item name="expensesCategories" rules={rules.expensesCategory}>
             <Selects
@@ -285,14 +294,8 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
-
-          <Form.Item rules={rules.dateReceivedAD}>
-            <EnglishDatePicker
-              label="Received Date (AD)"
-              value={expensesData.dateReceivedAD}
-              onChange={handleEnglishDateChange}
-            />
-          </Form.Item>
+          
+          
         </div>
 
         <Form.Item name="file">
@@ -307,6 +310,7 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             supportedFormats="PNG, JPG"
             height="150px"
             width="760px"
+            
           />
         </Form.Item>
         <InputField

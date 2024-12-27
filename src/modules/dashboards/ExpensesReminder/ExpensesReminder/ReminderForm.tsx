@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Input, Select, Modal, Form, DatePicker } from "antd";
+import { Form } from "antd";
 import dayjs from "dayjs";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
@@ -91,11 +91,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
       ...prev,
       { value: newOption, label: newOption },
     ]);
-    setPayeeNames((prev) => [
-      ...prev, 
-      { value: newOption, label: newOption 
-
-      }]);
+    setPayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
 
     setExpensesAccounts((prev) => [
       ...prev,
@@ -141,10 +137,9 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
   const handleDateChange = (date: any) => {
     setexpensesRemainderData((prevData) => ({
       ...prevData,
-      dateRemainderAD: date
+      dateRemainderAD: date,
     }));
   };
-
 
   const handleInputChange = (name: string, value: string | number) => {
     setexpensesRemainderData((prevData) => ({
@@ -246,7 +241,7 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
-           <Form.Item name="expensesCategories" rules={rules.expensesCategory}>
+          <Form.Item name="expensesCategories" rules={rules.expensesCategory}>
             <Selects
               label="Expenses Category"
               placeholder="Select Income Category"
@@ -259,15 +254,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
-          <InputField
-            label="Expenses Amount"
-            name="expensesAmount"
-            type="number"
-            required
-            onChange={(value) => handleInputChange("expensesAmount", value)}
-            placeholder="Enter expenses Amount"
-          />
-
           <Form.Item rules={rules.dateReceivedAD}>
             <EnglishDatePicker
               label="Received Date (AD)"
@@ -276,7 +262,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
-
           <Form.Item>
             <NepaliDatePicker
               label="Received Date (BS)"
@@ -285,6 +270,20 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
+          <EnglishDatePicker
+            label="Remainder Date (AD)"
+            value={expensesRemainderData.dateRemainderAD}
+            onChange={handleDateChange}
+            required
+          />
+          <InputField
+            label="Expenses Amount"
+            name="expensesAmount"
+            type="number"
+            required
+            onChange={(value) => handleInputChange("expensesAmount", value)}
+            placeholder="Enter expenses Amount"
+          />
 
           <Form.Item name="paymentMethod" rules={rules.paymentMethod}>
             <Selects
@@ -309,12 +308,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
-
-          <EnglishDatePicker
-            label="Remainder Date (AD)"
-            value={expensesRemainderData.dateRemainderAD}
-            onChange={handleDateChange}
-          />
         </div>
         <div className="grid grid-cols-2 gap-x-4">
           <Form.Item>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Form, Input, Select } from "antd";
+import { Form, Input} from "antd";
 import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
 import InputField from "@components/ReusableInputs/InputFieldProps";
@@ -94,7 +94,9 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
             placeholder="EnterAmount"
           />
           <Form.Item label="Interest %" name="interestPercentage">
-            <Input type="number" value={formData.interestPercentage} readOnly />
+            <Input type="number" value={formData.interestPercentage} readOnly
+              style={{ height: '35px' }}
+            />
           </Form.Item>
         </div>
 
