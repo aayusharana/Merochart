@@ -50,6 +50,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
     { value: "ABC", label: "ABC" },
     { value: "XYZ", label: "XYZ" },
     { value: "DEF", label: "DEF" },
+    { value: "DEF", label: "DEF" },
   ]);
 
   let options = [
