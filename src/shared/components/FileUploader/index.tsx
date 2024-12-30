@@ -1,41 +1,40 @@
 import { useRef, useState } from "react";
-import { Form} from "antd";
+import { Form } from "antd";
 import { IoMdCloudUpload } from "react-icons/io";
 
 interface FileUploadProps {
   label: string;
   onFileSubmit: (file: File | null) => Promise<void>;
   onFileValidate?: (file: File | null) => boolean;
-  supportedFormats?: string; 
-  width?: string; 
-  height?: string; 
- 
+  supportedFormats?: string;
+  width?: string;
+  height?: string;
+  name?: any;
 }
 const truncateFileName = (name: string, maxLength: number = 10) => {
   if (name.length <= maxLength) return name;
-  const extension = name.split('.').pop(); // Get the file extension
-  const baseName = name.substring(0, maxLength - 3); // Adjust for ellipsis
+  const extension = name.split(".").pop();
+  const baseName = name.substring(0, maxLength - 3);
   return `${baseName}...${extension}`;
 };
 
 const FileUploader: React.FC<FileUploadProps> = ({
   label,
+  name,
   onFileSubmit,
-  onFileValidate = (file) => !!file, 
-  supportedFormats = "any format", 
-  width = "800px", 
-  height = "300px", 
-  
+  onFileValidate = (file) => !!file,
+  supportedFormats = "any format",
+  width = "800px",
+  height = "300px",
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [file, setFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
- 
 
   const uploadFile = async (file: File | null) => {
     if (file && onFileValidate(file)) {
-      setErrorMessage(""); // Clear previous error message
+      setErrorMessage("");
       setLoading(true);
       try {
         await onFileSubmit(file);
@@ -61,7 +60,8 @@ const FileUploader: React.FC<FileUploadProps> = ({
       fileInputRef.current.click();
     }
   };
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => e.preventDefault();
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) =>
+    e.preventDefault();
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -70,10 +70,12 @@ const FileUploader: React.FC<FileUploadProps> = ({
     uploadFile(droppedFile);
   };
 
+  console.log("value isss", name);
+
   return (
     <div>
       <Form className="flex flex-col">
-      <div className="font-semibold pb-3">{label}</div>
+        <div className="font-semibold pb-3">{label}</div>
         <div
           className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg bg-white hover:bg-gray-50 cursor-pointer"
           onDragOver={handleDragOver}
@@ -86,35 +88,37 @@ const FileUploader: React.FC<FileUploadProps> = ({
           <label htmlFor="uploadFile" className="flex flex-col items-center">
             <IoMdCloudUpload size={40} className="text-blue-500" />
             <p className="text-sm text-gray-600 flex flex-row justify-center">
-              <span className="font-medium text-blue-500 px-2">Click to upload</span> 
-              or drag and drop 
-              </p>
-              <p>Supported format: 
-                <span className="px-2 font-bold">{supportedFormats}</span> 
-              </p>
-           
+              <span className="font-medium text-blue-500 px-2">
+                Click to upload
+              </span>
+              or drag and drop
+            </p>
+            <p>
+              Supported format:
+              <span className="px-2 font-bold">{supportedFormats}</span>
+            </p>
+            {name && <p>{name}</p>}
             <div className="flex flex-col items-center justify-center">
-            <input
-              type="file"
-              ref={fileInputRef}
-              style={{
-                position: "absolute",
-                width: "1px",
-                height: "1px",
-                opacity: 0,
-                pointerEvents: "none",
-              }}
-              onChange={handleFileChange}
-            />
-            {file && (
-            <p className="w-full">File Name: {truncateFileName(file.name)}</p>
-        )}
+              <input
+                type="file"
+                ref={fileInputRef}
+                style={{
+                  position: "absolute",
+                  width: "1px",
+                  height: "1px",
+                  opacity: 0,
+                  pointerEvents: "none",
+                }}
+                onChange={handleFileChange}
+              />
             </div>
-           
-             
           </label>
+          {file && (
+            <p className="mt-2 text-sm text-gray-600 text-center">
+              {truncateFileName(file.name)}
+            </p>
+          )}
         </div>
-       
       </Form>
       {errorMessage && (
         <p className="mt-2 text-sm text-red-500 text-center">{errorMessage}</p>

@@ -11,8 +11,8 @@ const Inputs: React.FC = () => {
     age: 0,
   });
 
-  const handleInputChange = (field: string, value: string | number) => {
-    setFormData({ ...formData, [field]: value });
+  const handleInputChange = (e: any) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   return (
@@ -26,10 +26,11 @@ const Inputs: React.FC = () => {
         <InputField
           label="First Name"
           name="firstName"
+          value={formData.firstName}
           required
           className=""
           placeholder="Enter First Name"
-          onChange={(value) => handleInputChange("firstName", value)}
+          onChange={handleInputChange}
         />
 
         <InputField
@@ -38,7 +39,7 @@ const Inputs: React.FC = () => {
           required
           className=""
           placeholder="Enter Last Name"
-          onChange={(value) => handleInputChange("lastName", value)}
+          onChange={handleInputChange}
         />
 
         <InputField
@@ -48,7 +49,7 @@ const Inputs: React.FC = () => {
           required
           className=""
           placeholder="Enter Number"
-          onChange={(value) => handleInputChange("age", value)}
+          onChange={handleInputChange}
         />
         <InputField
           label="Phone Number"
@@ -58,7 +59,7 @@ const Inputs: React.FC = () => {
           className=""
           placeholder="Enter Phone Number"
           rules={[validationRules.phoneNumber]}
-          onChange={(value) => handleInputChange("phoneNumber", value)}
+          onChange={(handleInputChange)}
         />
         <InputField
           label="Password"
@@ -68,7 +69,7 @@ const Inputs: React.FC = () => {
           className=""
           placeholder="Enter Password"
           rules={[validationRules.password]}
-          onChange={(value) => handleInputChange("password", value)}
+          onChange={handleInputChange}
         />
         <InputField
           label="Remark"
@@ -76,7 +77,7 @@ const Inputs: React.FC = () => {
           type="textarea"
           className=""
           placeholder="Enter Remarks"
-          onChange={(value) => handleInputChange("remark", value)}
+          onChange={handleInputChange}
         />
       </div>
 

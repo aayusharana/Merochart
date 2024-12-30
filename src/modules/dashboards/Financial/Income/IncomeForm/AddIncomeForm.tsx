@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { Form } from "antd";
-import CalendarPicker from "@components/CalendarPicker/CalendarPicker";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import FileUploader from "@components/FileUploader";
-import Selects from "@components/SelectField";
+import SelectField from "@components/SelectField";
 import Buttons from "@components/Button";
 import { FiSave } from "react-icons/fi";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
@@ -62,11 +61,10 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
   const [adDate, setAdDate] = useState<Record<string, any>>({});
   const [bsDate, setBsDate] = useState<Record<string, any>>({});
 
-  const handleInputChange = (field: string, value: string | number) => {
-    console.log(`Field: ${field}, Value: ${value}`);
+  const handleInputChange = (name: any, value: any) => {
     setFormValues({
       ...formValues,
-      [field]: value,
+      [name]: value,
     });
   };
 
@@ -121,8 +119,6 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
       adDate: formattedDate,
       bsDate,
     }));
-
-    console.log("Updated Form Values:", { adDate: formattedDate, bsDate });
   };
 
   const handleNepaliDateChange = (bsDate: string) => {
@@ -167,6 +163,13 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
     ],
   };
 
+  const handlechangeInput = (e: any) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   return (
     <div className="w-full flex flex-col my-2">
       <Form
@@ -181,14 +184,16 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
               label="Income Title"
               name="incomeTitle"
               className=""
+              value={formValues.incomeTitle}
               required
               placeholder="Enter First Name"
-              onChange={(value) => handleInputChange("incomeTitle", value)}
+              onChange={(value: any) => handleInputChange("incomeTitle", value)}
             />
 
             <Form.Item name="incomeAccount" rules={rules.incomeAccount}>
-              <Selects
+              <SelectField
                 label="Income Account"
+                name="incomeAccount"
                 placeholder="Select Income Account"
                 value={formValues.incomeAccount}
                 onChange={(value) => handleSelectChange("incomeAccount", value)}
@@ -200,7 +205,7 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
             </Form.Item>
 
             <Form.Item name="incomeCategory" rules={rules.incomeCategory}>
-              <Selects
+              <SelectField
                 label="Income Category"
                 placeholder="Select Income Category"
                 value={formValues.incomeCategory}
@@ -220,8 +225,11 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
               type="number"
               className=""
               required
+              value={formValues.incomeAmount}
               placeholder="Enter amount"
-              onChange={(value) => handleInputChange("incomeAmount", value)}
+              onChange={(value: any) =>
+                handleInputChange("incomeAmount", value)
+              }
             />
 
             <Form.Item>
@@ -241,7 +249,7 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
             </Form.Item>
 
             <Form.Item name="chooseInvestors" rules={rules.chooseInvestors}>
-              <Selects
+              <SelectField
                 label="Choose Investors"
                 placeholder="Choose Investors Types"
                 value={formValues.chooseInvestors}
@@ -255,7 +263,7 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
               />
             </Form.Item>
             <Form.Item name="paymentMethod" rules={rules.paymentMethod}>
-              <Selects
+              <SelectField
                 label="Payment Method"
                 placeholder="Select Payment Method"
                 value={formValues.paymentMethod}
@@ -267,7 +275,7 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
               />
             </Form.Item>
             <Form.Item name="payeeName" rules={rules.payeeName}>
-              <Selects
+              <SelectField
                 label="Payee Name"
                 placeholder="Select Payee Name"
                 value={formValues.payeeName}
@@ -298,13 +306,15 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
             label="Remarks"
             name="remarks"
             type="textarea"
+            value={formValues.remarks}
             className=""
-            onChange={(value) => handleInputChange("remarks", value)}
+            onChange={(value: any) => handleInputChange("remarks", value)}
           />
         </div>
 
         <div className="flex bottom-0 justify-end mb-[-15px]">
           <Buttons
+            type="submit"
             color="success"
             label="Submit Income"
             variant=""
