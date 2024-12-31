@@ -9,8 +9,9 @@ interface FileUploadProps {
   supportedFormats?: string;
   width?: string;
   height?: string;
-  name?: any;
+  name?: string; // Updated type to be a string for clarity
 }
+
 const truncateFileName = (name: string, maxLength: number = 10) => {
   if (name.length <= maxLength) return name;
   const extension = name.split(".").pop();
@@ -60,8 +61,8 @@ const FileUploader: React.FC<FileUploadProps> = ({
       fileInputRef.current.click();
     }
   };
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) =>
-    e.preventDefault();
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => e.preventDefault();
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -69,8 +70,6 @@ const FileUploader: React.FC<FileUploadProps> = ({
     setFile(droppedFile);
     uploadFile(droppedFile);
   };
-
-  console.log("value isss", name);
 
   return (
     <div>
@@ -97,7 +96,6 @@ const FileUploader: React.FC<FileUploadProps> = ({
               Supported format:
               <span className="px-2 font-bold">{supportedFormats}</span>
             </p>
-            {name && <p>{name}</p>}
             <div className="flex flex-col items-center justify-center">
               <input
                 type="file"
@@ -113,10 +111,16 @@ const FileUploader: React.FC<FileUploadProps> = ({
               />
             </div>
           </label>
-          {file && (
+          {file ? (
             <p className="mt-2 text-sm text-gray-600 text-center">
               {truncateFileName(file.name)}
             </p>
+          ) : (
+            name && (
+              <p className="mt-2 text-sm text-gray-600 text-center">
+                {truncateFileName(name)}
+              </p>
+            )
           )}
         </div>
       </Form>

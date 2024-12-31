@@ -135,7 +135,7 @@ const ReminderTable: React.FC<CustomTableProps> = ({ data, ...props }) => (
     <Table<ExpensesReminder>
       columns={columns}
       dataSource={data}
-        rowKey={(record, index) => `${record.expensesTitle}-${index}`} // Unique rowKey
+      rowKey={(record, index) => `${record.expensesTitle}-${index}`} // Unique rowKey
       pagination={false}
       {...props}
     />
