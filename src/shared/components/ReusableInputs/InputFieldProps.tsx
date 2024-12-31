@@ -6,7 +6,7 @@ type InputFieldProps = {
   label: string;
   name: string;
   required?: boolean;
-  type?: "text" | "textarea" | "number" | "password";
+  type?: "text" | "textarea" | "number" | "password"|"email"|"phonenumber";
   placeholder?: string;
   onChange: (value: string | number) => void;
   rules?: Array<any>;

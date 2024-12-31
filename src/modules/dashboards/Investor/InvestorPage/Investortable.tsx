@@ -1,15 +1,16 @@
 import React from 'react';
-import { Table, Tag } from 'antd';
-import type { TableProps } from 'antd';
+import { Tag } from 'antd';
+
 import TableCompo from '@components/TableCompo';
 
 interface DataType {
   key: string;
-  firstName: string;
-  lastName: string;
+  fullName: string;
+  phone: string;
+  email:string;
   investorType: string;
   remark: string;
-  tags: string[];
+  is_primary: boolean;
 }
 
 interface CustomTableProps{
@@ -30,14 +31,19 @@ const Investortable: React.FC<CustomTableProps> = ({
   }) => {
   const Columns = [
     {
-      title: 'First Name',
-      dataIndex: 'firstName',
-      key: 'firstName',
+      title: 'Full Name',
+      dataIndex: 'name',
+      key: 'name',
     },
     {
-      title: 'Last Name',
-      dataIndex: 'lastName',
-      key: 'lastName',
+      title: 'Phone',
+      dataIndex: 'phone',
+      key: 'phone',
+    },
+    {
+      title: 'Email',
+      dataIndex: 'email',
+      key: 'email',
     },
     {
       title: 'Investor Type',
@@ -50,25 +56,27 @@ const Investortable: React.FC<CustomTableProps> = ({
       key: 'remark',
     },
     {
-      title: 'Tags',
-      key: 'tags',
-      dataIndex: 'tags',
-      render: (_, { tags }) => (
-        <>
-          {tags.map((tag) => {
-            let color = tag.length > 5 ? 'geekblue' : 'green';
-            if (tag === 'primary') {
-              color = 'volcano';
-            }
-            return (
-              <Tag color={color} key={tag}>
-                {tag.toUpperCase()}
-              </Tag>
-            );
-          })}
-        </>
-      ),
+      title: 'is_primary',
+      key: 'is_primary',
+      dataIndex: 'is_primary',
+      render: (is_primary: boolean) => (is_primary ? 'Yes' : 'No'), 
     },
+      // render: (_, { tags }) => (
+      //   <>
+      //     {tags.map((tag) => {
+      //       let color = tag.length > 5 ? 'geekblue' : 'green';
+      //       if (tag === 'primary') {
+      //         color = 'volcano';
+      //       }
+      //       return (
+      //         <Tag color={color} key={tag}>
+      //           {tag.toUpperCase()}
+      //         </Tag>
+      //       );
+      //     })}
+      //   </>
+      // ),
+    
     {
       title: "Actions",
       key: "actions",
