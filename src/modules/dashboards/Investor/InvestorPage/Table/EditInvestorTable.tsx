@@ -27,6 +27,7 @@ const EditInvestorTable: React.FC<EditInvestorTableProps> = ({ record, onSubmit 
       { value: "individual", label: "individual" },
       { value: "corporate", label: "corporate" },
       { value: "institutional", label: "institutional" },
+      { value: "institutional", label: "institutional" },
     ]);
   
   const handleAddNewOption = (newOption: string) => {
