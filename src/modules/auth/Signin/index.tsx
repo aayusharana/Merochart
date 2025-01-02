@@ -5,14 +5,15 @@ import SignInApi from "./SignInApi";
 
 const ParentComponent = () => {
   return (
-    // <ApiAuthProvider>
-    //   <SignInApi />
-    // </ApiAuthProvider>
+    <ApiAuthProvider>
+      <SignInApi />
+    </ApiAuthProvider>
     
     
-    <>
-    <SignInFirebase />
-    </>
+    // <>
+    // {/* <SignInFirebase /> */}
+    // <SignInApi />
+    // </>
   );
 };
 

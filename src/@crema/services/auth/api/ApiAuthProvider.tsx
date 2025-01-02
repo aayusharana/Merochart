@@ -59,6 +59,8 @@ const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const login = async ({ email, password }: SignInProps) => {
     setAuthData({ ...authData, isLoading: true });
+    console.log("start login ... ");
+    
     try {
       const { data } = await axiosInstance.post(`/login/`, { email, password });
       setToken(data.token);
