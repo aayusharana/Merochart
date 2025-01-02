@@ -4,7 +4,7 @@ import { ThirdModel } from "@components/Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
-import Investortable from "./Investortable";
+import Investortable from "./Table/Investortable";
 
 interface NewInvestor {
   firstName: string;
@@ -23,13 +23,15 @@ const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
 
+  console.log({investorData})
+
   const addInvestor = (newInvestor: NewInvestor) => {
     setInvestorData([
       ...investorData,
       {
         ...newInvestor,
-        key: (investorData.length + 1).toString(), // ensure key is a string
-        tags: newInvestor.isPrimaryInvestor ? ["primary"] : [],
+        key: (investorData.length + 1).toString(),
+        tags: newInvestor.isPrimaryInvestor? ["primary"] : [],
       },
     ]);
     setIsThirdModelOpen(false);
@@ -39,8 +41,12 @@ const InvestorPage: React.FC = () => {
     console.log("View record:", record);
   };
 
-  const handleEdit = (record: any) => {
-    console.log("Edit record:", record);
+  const handleEdit = (updatedRecord: Investor) => {
+    setInvestorData((preData)=>
+    preData.map((investor)=>
+      investor.key=== updatedRecord.key? {...updatedRecord} :investor
+    )
+    );
   };
 
   const handleDelete = (id: number) => {
@@ -77,7 +83,7 @@ const InvestorPage: React.FC = () => {
           isOpen={isThirdModelOpen}
           onClose={() => setIsThirdModelOpen(false)}
         >
-          <InvestorForm onSubmit={addInvestor} />
+          <InvestorForm onSubmit={addInvestor}/>
         </ThirdModel>
         <div className="w-full">
           {investorData.length > 0 && (

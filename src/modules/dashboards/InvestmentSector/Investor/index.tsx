@@ -3,7 +3,7 @@ import Buttons from '@components/Button';
 import { ThirdModel } from '@components/Modal/ModelSize';
 import { FaPlus} from 'react-icons/fa';
 import InvestorForm from '../../Investor/InvestorPage/Investorform';
-import Investortable from '../../Investor/InvestorPage/Investortable';
+import Investortable from '../../Investor/InvestorPage/Table/Investortable';
 
 
 

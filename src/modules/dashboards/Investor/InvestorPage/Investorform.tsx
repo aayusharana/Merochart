@@ -6,28 +6,29 @@ import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
 import axios from "@crema/services/axios";
-import { rest } from "lodash";
 
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
 }
 
 interface FormData {
-  name: string;
-  phone: string;
+  firstName: string;
+  lastName: string;
   investorType: string;
-  email: string;
-  is_primary: boolean;
+  isPrimaryInvestor: boolean;
+  remark: string;
 }
 
 const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
-    name : "",
-    phone: "",
+    firstName: "",
+    lastName: "",
     investorType: "",
-    email: "",
-    is_primary: false,
+    isPrimaryInvestor: false,
+    remark: "",
   });
+
+  const token = "23a079619bf409c1bbeaca5f9ca2285b0e56fc02";
 
   const [investorType, setInvestorType] = useState([
     { value: "individual", label: "individual" },
@@ -52,7 +53,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const handleChange = (checked: boolean) => {
     setFormData((prevData) => ({
       ...prevData,
-      is_primary: checked,
+      isPrimaryInvestor: checked,
     }));
   };
 
@@ -64,18 +65,27 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   };
 
   const handleSubmit = async () => {
-    const {isPrimaryInvestor,remark,...rest}  = formData
-    const data = {...rest}
-    console.log(data)
+    // const {remark,...rest}  = formData
+    // const data = {...rest}
+    console.log({ formData });
     try {
-      
-     const res = await axios.post('http://192.168.1.75:8000/api/investor',data, { 
-      withCredentials: true, // :white_check_mark: Add this to handle cookies/sessions 
-    })
-     
-     console.log("response",res)
+      //  const res = await axios.post('http://192.168.1.75:8000/api/investor',formData, {
+      //   withCredentials: true, // :white_check_mark: Add this to handle cookies/sessions
+      // })
+
+      const res = await axios.post(
+        "http://192.168.1.75:8000/api/investor",
+        formData,
+        {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        }
+      );
+
+      console.log("response", res);
     } catch (error) {
-      console.log("error ssssss",error)
+      console.log("error ssssss", error);
     }
     onSubmit(formData);
   };
@@ -93,30 +103,21 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         initialValues={formData}
         requiredMark={false}
       >
-        <div className="grid grid-cols-2 gap-x-4">
+        <div className="grid grid-cols-3 gap-x-4">
           <InputField
-            label=" full Name"
-            name="name"
+            label="First Name"
+            name="firstName"
             required
-            onChange={(value) => handleInputChange("name", value)}
+            onChange={(value) => handleInputChange("firstName", value)}
             placeholder="Enter First Name"
           />
 
           <InputField
-            label="Phone"
-            name="phone"
-            type="phonenumber"
+            label="Last Name"
+            name="lastName"
             required
-            onChange={(value) => handleInputChange("phone", value)}
-            placeholder="Enter phone number"
-          />
-          <InputField
-            label="Email"
-            name="email"
-            type="email"
-            required
-            onChange={(value) => handleInputChange("email", value)}
-            placeholder="example@gmail.com"
+            onChange={(value) => handleInputChange("lastName", value)}
+            placeholder="Enter the last name"
           />
 
           <Form.Item
@@ -140,8 +141,8 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         <Form.Item className=" ">
           <CustomCheckbox
             label="Primary Investor?"
-            checked={formData.is_primary}
-            onChange={handleChange}
+            checked={formData.isPrimaryInvestor}
+            onChange={(checked) => handleChange(checked)}
             className={"font-semibold"}
           />
         </Form.Item>
