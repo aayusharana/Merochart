@@ -2,7 +2,7 @@ import axios from '@crema/services/axios';
 import type {AxiosResponse} from 'axios';
 
 const jwtAxios = axios.create({
-  baseURL: 'https://crema-gomango.herokuapp.com/api/', // YOUR_API_URL HERE
+  baseURL: 'https://nepse-trends.arjun.name.np/api/auth/login', // YOUR_API_URL HERE
   headers: {
     'Content-Type': 'application/json',
   },
@@ -19,7 +19,7 @@ jwtAxios.interceptors.response.use(
 );
 export const setAuthToken = (token?: string) => {
   if (token) {
-    jwtAxios.defaults.headers.common.Authorization = `Bearer ${token}`;
+    jwtAxios.defaults.headers.common.Authorization = `${token}`;
     localStorage.setItem('token', token);
   } else {
     delete jwtAxios.defaults.headers.common.Authorization;
