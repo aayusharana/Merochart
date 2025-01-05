@@ -3,7 +3,7 @@ import Buttons from "@components/Button";
 import { ThirdModel } from "@components/Modal/ModelSize";
 import AddCapitalForm from "./AddCapitalForm";
 import AddInvestmentSectorForm from "./AddInvestmentSectorForm";
-import DataTables from "./Tables";
+import DataTables from "./Table/Tables";
 import { FaPlus } from "react-icons/fa";
 import AppCard from "@crema/components/AppCard";
 

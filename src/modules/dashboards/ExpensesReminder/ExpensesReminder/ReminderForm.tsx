@@ -229,11 +229,11 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
           />
           <Form.Item name="expensesAccounts" rules={rules.expensesAccount}>
             <Selects
-              label="Expenses Accounts"
+              label="Expenses Account"
               placeholder="Select Expenses Account"
               value={expensesRemainderData.expensesAccount}
               onChange={(value) =>
-                handleSelectChange("expensesAccounts", value)
+                handleSelectChange("expensesAccount", value)
               }
               options={expensesAccounts}
               onAddNewOption={handleAddNewOption}
