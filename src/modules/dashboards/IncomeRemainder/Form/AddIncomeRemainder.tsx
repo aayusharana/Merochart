@@ -9,7 +9,7 @@ import FileUploader from "@components/FileUploader";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
-import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
+import { convertNepaliToEnglishDigits } from "../../../../utils/dateConversion";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 
 interface IncomeFormProps {
@@ -32,30 +32,16 @@ interface IncomeFormProps {
 
 interface IncomeRemainderFormProps {
   onSubmit: (data: IncomeFormProps) => void;
+  incomeRemainderData: any;
+  setIncomeRemainderData: any;
 }
 
 const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
   onSubmit,
+  incomeRemainderData,
+  setIncomeRemainderData
 }) => {
   const [form] = Form.useForm();
-  const [incomeRemainderData, setIncomeRemainderData] =
-    useState<IncomeFormProps>({
-      incomeTitle: "",
-      incomeAccount: "",
-      incomeCategory: "",
-      incomeAmount: "",
-      dateReceivedAD: "",
-      dateReceivedBS: "",
-      paymentMethod: "",
-      payeeName: "",
-      file: null,
-      remarks: "",
-      dateRemainderAD: "",
-      isRecurring: false,
-      incomeFrequency: "",
-      withInterest: false,
-      interestRate: "",
-    });
 
   const [incomeAccounts, setIncomeAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
@@ -109,28 +95,28 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
   };
 
   const handleDateChange = (date: any) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       dateRemainderAD: date,
     }));
   };
 
   const handleInputFieldChange = (field: string, value: string | number) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       [field]: value,
     }));
   };
 
   const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       [key]: e.target.checked,
     }));
   };
 
   const handleSelectChange = (key: string, value: any) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       [key]: value,
     }));
@@ -138,7 +124,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
-      setIncomeRemainderData((prevData) => ({
+      setIncomeRemainderData((prevData:any) => ({
         ...prevData,
         file,
       }));
@@ -155,7 +141,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
     const formattedDate = dayjs(adDate).format("YYYY-MM-DD");
     const bsDate = ADToBS(formattedDate);
 
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       dateReceivedAD: formattedDate,
       dateReceivedBS: bsDate,
@@ -169,16 +155,15 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
     const adDate = BSToAD(convertedBSDate); // Converts BS to AD
 
     // Update both BS and AD dates in the state
-    setIncomeRemainderData((prevData) => ({
-        ...prevData,
-        dateReceivedBS: convertedBSDate,
-        dateReceivedAD: adDate, // Update AD date here
+    setIncomeRemainderData((prevData:any) => ({
+      ...prevData,
+      dateReceivedBS: convertedBSDate,
+      dateReceivedAD: adDate, // Update AD date here
     }));
 
     console.log("Converted BS Date:", convertedBSDate);
     console.log("Corresponding AD Date:", adDate);
-};
-
+  };
 
   const rules = {
     incomeTitle: [{ required: true, message: "Please enter income title!" }],
@@ -369,7 +354,8 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
         {/* File Upload and Remarks */}
         <div className="w-full mt-6 space-y-6">
           <FileUploader
-            label="Attach File"
+          
+            label="file"
             onFileSubmit={handleFileChange}
             onFileValidate={(file) => {
               if (!file) return false;
@@ -407,3 +393,4 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
 };
 
 export default IncomeRemainderForm;
+
