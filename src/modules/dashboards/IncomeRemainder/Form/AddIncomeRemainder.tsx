@@ -139,7 +139,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
   const handleEnglishDateChange = (adDate: any) => {
     const dayjsDate = dayjs(adDate); 
     const formattedDate = dayjsDate.format("YYYY-MM-DD");
-
+    const bsDate = ADToBS(formattedDate);
     setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       dateReceivedAD: formattedDate,
