@@ -89,10 +89,9 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
         onFinish={handleSubmit}
         initialValues={formData}
       >
-        <div className="grid grid-cols-2 gap-x-4">
+        <div className="grid grid-cols-3 gap-x-4">
           <Form.Item
-            label="Capital Type"
-            name="capitalType"
+          name="selectCapital"
             rules={[
               { required: true, message: "Please select a capital type!" },
             ]}
@@ -105,13 +104,13 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               options={selectCapitalType}
               onAddNewOption={(newOption) => handleAddNewOption("capitalType", newOption)}
               showSearch={true}
+              required
             />
           </Form.Item>
           <Form.Item
-            label="Source"
-            name="source"
+           name="selectsource"
             rules={[{ required: true, message: "Please select a source!" }]}
-          >
+          > 
             <Selects
               label="Select Source"
               placeholder="Select Source"
@@ -119,8 +118,9 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               onChange={(value) => handleSelectChange("source", value)}
               options={selectSource}
               onAddNewOption={(newOption) => handleAddNewOption("source", newOption)}
-
+              required
               showSearch={true}
+              
             />
           </Form.Item>
           <InputField
@@ -136,7 +136,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               label="Interest Rate"
               checked={formData.hasInterestRate}
               onChange={handleChange}
-              className={"font-semibold mt-7"}
+              className={"font-semibold"}
             />
           </Form.Item>
         </div>

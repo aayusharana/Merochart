@@ -11,7 +11,7 @@ const ExpensesPage = () => {
   const [expensesData, setExpensesData] = useState([]);
 
  
-  const handleSaveExpenses = (formData) => {
+  const handleSaveExpenses = (formData:any) => {
     console.log('Saved Expenses:', formData);
 
     setExpensesData((prevData) => [...prevData, formData]);

@@ -50,7 +50,6 @@ const CapitalPage: React.FC = () => {
       dataIndex: "interestPercentage",
       key: "interestPercentage",
     },
-    
   ];
 
   const handleButtonClick = (modalType: "capital" | "investmentSector") => {
@@ -62,59 +61,68 @@ const CapitalPage: React.FC = () => {
     <div>
       <div className="flex flex-col w-full space-y-6 pb-8">
         <AppCard className="flex justify-center">
-        <div
-          className={`flex flex-col mt-5 ${
-            capitalData.length > 0 ? "lg:items-end h-[500px]" : "items-center h-[300px] justify-center"
-          }`}
-        >
-          <div className="text-xl mb-4 ">Enter your capital to get started</div>
-          <Buttons
-            color="primary"
-            label="Add Capital"
-            icon={<FaPlus className="mr-2" />}
-            variant=""
-            htmlType="submit"
-            onClick={() => handleButtonClick("capital")}
-          />
-          {capitalData.length > 0 && (
-            <div className="mt-4">
-              <DataTables columns={columnsForCapital} data={capitalData} />
-            </div>
-          )}
-        </div>
-        </AppCard>
-      
-    <AppCard className="flex justify-center ">
-    <div
-          className={`flex flex-col mt-5 ${
-            investmentSectorData.length > 0 ? "lg:items-end h-[500px]" : "items-center justify-center h-[300px]"
-          }`}
-        >
-          <div className="text-xl mb-4">
-            Plan your investments by sector
+          <div
+            className={`flex flex-col mt-5 ${
+              capitalData.length > 0
+                ? "lg:items-end h-[500px]"
+                : "items-center h-[300px] justify-center"
+            }`}
+          >
+            {capitalData.length === 0 && (
+              <div className="text-xl mb-4">
+                Enter your capital to get started
+              </div>
+            )}
+            <Buttons
+              color="primary"
+              label="Add Capital"
+              icon={<FaPlus className="mr-2" />}
+              variant=""
+              htmlType="submit"
+              onClick={() => handleButtonClick("capital")}
+            />
+            {capitalData.length > 0 && (
+              <div className="mt-4">
+                <DataTables columns={columnsForCapital} data={capitalData} />
+              </div>
+            )}
           </div>
-          <Buttons
-            color="primary"
-            label="Add Investment"
-            icon={<FaPlus className="mr-2" />}
-            variant=""
-            htmlType="submit"
-            onClick={() => handleButtonClick("investmentSector")}
-        
-          />
-          {investmentSectorData.length > 0 && (
-            <div className="mt-4">
-              <DataTables
-                columns={columnsForInvestmentSector}
-                data={investmentSectorData}
-              />
-            </div>
-          )}
-        </div>
-    </AppCard>
+        </AppCard>
 
-      
-
+      <div>
+        <h2 className="mb-2">Investment Sector Setup</h2>
+      <AppCard className="flex justify-center ">
+          <div
+            className={`flex flex-col mt-5 ${
+              investmentSectorData.length > 0
+                ? "lg:items-end h-[500px]"
+                : "items-center justify-center h-[300px]"
+            }`}
+          >
+            {investmentSectorData.length === 0 && (
+              <div className="text-xl mb-4">
+                Plan your investments by sector
+              </div>
+            )}
+            <Buttons
+              color="primary"
+              label="Add Investment"
+              icon={<FaPlus className="mr-2" />}
+              variant=""
+              htmlType="submit"
+              onClick={() => handleButtonClick("investmentSector")}
+            />
+            {investmentSectorData.length > 0 && (
+              <div className="mt-4">
+                <DataTables
+                  columns={columnsForInvestmentSector}
+                  data={investmentSectorData}
+                />
+              </div>
+            )}
+          </div>
+        </AppCard>
+      </div>
       </div>
 
       <ThirdModel

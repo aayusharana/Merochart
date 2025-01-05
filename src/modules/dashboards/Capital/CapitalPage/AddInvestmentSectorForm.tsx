@@ -1,10 +1,9 @@
 import React, { useState } from "react";
-import { Form, Input, Select } from "antd";
+import { Form, Input} from "antd";
 import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import Selects from "@components/SelectField";
-
 
 interface AddInvestmentSectorFormProps {
   onSubmit: (data: any) => void;
@@ -18,17 +17,18 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
     amount: 0,
     interestPercentage: 0,
   });
-  const[investmentSectorType, setInvestmentSectorType]= useState([
-    {value:"Technology" ,label:"Technology"},
-    {value:"Healthcare" ,label:"Healthcare"},
-    {value:"RealState" ,label:"RealState"},
-
+  const [investmentSectorType, setInvestmentSectorType] = useState([
+    { value: "Technology", label: "Technology" },
+    { value: "Healthcare", label: "Healthcare" },
+    { value: "RealState", label: "RealState" },
   ]);
 
   const handleAddNewOption = (newOption: string) => {
     setInvestmentSectorType((prev) => [
-      ...prev, { value: newOption, label: newOption }]);
-  }
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+  };
 
   const handleSelectChange = (value: string) => {
     setFormData((prevData) => ({
@@ -60,28 +60,29 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
         </h2>
       </div>
 
-      <Form 
-      requiredMark={false}
-      layout="vertical" onFinish={handleFinish} initialValues={formData}>
+      <Form
+        requiredMark={false}
+        layout="vertical"
+        onFinish={handleFinish}
+        initialValues={formData}
+      >
         <div className="grid grid-cols-2 gap-x-4">
           <Form.Item
-          
-            label="Investment Sector Type"
-            name="investmentSectorType"
+          name="Investmentsector"
             rules={[
               { required: true, message: "Please select a sector type!" },
             ]}
           >
-         <Selects
-         label="Investment Sector Type"
-         placeholder="Select InvestmentSector Account"
-         value={formData.investmentSectorType}
-         onChange={handleSelectChange}
-         options={investmentSectorType}
-         onAddNewOption={handleAddNewOption}
-         showSearch={true}
-      
-/>
+            <Selects
+              label="Investment Sector Type"
+              placeholder="Select InvestmentSector Account"
+              value={formData.investmentSectorType}
+              onChange={handleSelectChange}
+              options={investmentSectorType}
+              onAddNewOption={handleAddNewOption}
+              showSearch={true}
+              required
+            />
           </Form.Item>
 
           <InputField
@@ -93,7 +94,9 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
             placeholder="EnterAmount"
           />
           <Form.Item label="Interest %" name="interestPercentage">
-            <Input type="number" value={formData.interestPercentage} readOnly />
+            <Input type="number" value={formData.interestPercentage} readOnly
+              style={{ height: '35px' }}
+            />
           </Form.Item>
         </div>
 

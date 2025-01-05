@@ -1,11 +1,16 @@
 import { useState } from "react";
-import { Input, Select, Modal, Form,  DatePicker } from "antd";
+import { Form } from "antd";
 import dayjs from "dayjs";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
-import InputField from "@components/ReusableInputs/InputFieldProps";
 import FileUploader from "@components/FileUploader";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
+import { ADToBS, BSToAD } from "ad-bs-date-conversion";
+import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
+import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
+import Selects from "@components/SelectField";
+import InputField from "@components/ReusableInputs/InputFieldProps";
 
 interface expensesFormProps {
   expensesTitle: string;
@@ -51,41 +56,88 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
       interestRate: "",
     });
 
-  const [expensesAccounts, setexpensesAccounts] = useState([
-    "0125437873498",
-    "0012356578901",
-    "0012356578901",
+  const [expensesAccounts, setExpensesAccounts] = useState([
+    { value: "0125437873498", label: "0125437873498" },
+    { value: "0012356578901", label: "0012356578901" },
+    { value: "0012323242432", label: "0012323242432" },
   ]);
-  const [expensesCategories, setexpensesCategories] = useState([
-    "Cash",
-    "Bank",
-    "Investment",
+  const [expensesCategories, setExpensesCategories] = useState([
+    { value: "cash", label: "cash" },
+    { value: "bank", label: "bank" },
+    { value: "investment", label: "investment" },
   ]);
   const [paymentMethods, setPaymentMethods] = useState([
-    "Cheque",
-    "Bank Transfer",
-    "PhonePay",
-    "ESewa",
+    { value: "credit_card", label: "Credit Card" },
+    { value: "paypal", label: "PayPal" },
+    { value: "cheque", label: "Cheque" },
+    { value: "bank_transfer", label: "Bank Transfer" },
+    { value: "phone_pay", label: "Phone Pay" },
   ]);
-  const [payeeNames, setpayeeNames] = useState(["Cheque", "Bank Transfer"]);
+  const [payeeNames, setPayeeNames] = useState([
+    { value: "ABC", label: "ABC" },
+    { value: "XYZ", label: "XYZ" },
+    { value: "DEF", label: "DEF" },
+  ]);
+  const [expensesFrequency, setExpensesFrequency] = useState([
+    { value: "Daily", label: "Daily" },
+    { value: "Weekly", label: "Weekly" },
+    { value: "Monthly", label: "Monthly" },
+    { value: "Quarterly", label: "Quarterly" },
+    { value: "Yearly", label: "Yearly" },
+  ]);
 
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [newOption, setNewOption] = useState("");
-  const [targetSelect, setTargetSelect] = useState("");
-
-  // const handleEnglishDateChange = (date: any) => {
-  //   const bsDate = convertToBS(date);
-  //   setexpensesRemainderData((prevData) => ({
-  //     ...prevData,
-  //     dateReceivedAD: date,
-  //     dateReceivedBS: bsDate,
-  //   }));
-  // };
-
-  const handleDateChange = (date: any) => {
-    setexpensesRemainderData((prev) => ({
+  const handleAddNewOption = (newOption: string) => {
+    setPaymentMethods((prev) => [
       ...prev,
-      dateRemainderAD: date ? date.format("YYYY-MM-DD") : null,
+      { value: newOption, label: newOption },
+    ]);
+    setPayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
+
+    setExpensesAccounts((prev) => [
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+    setExpensesCategories((prev) => [
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+    setExpensesFrequency((prev) => [
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+  };
+
+  // const [ setIsModalVisible] = useState(false);
+  // const [setNewOption] = useState("");
+  // const [setTargetSelect] = useState("");
+
+  const handleEnglishDateChange = (adDate: any) => {
+    const dayjsDate = dayjs(adDate);
+    const formattedDate = dayjsDate.format("YYYY-MM-DD");
+
+    const bsDate = ADToBS(formattedDate);
+    setexpensesRemainderData((prevData) => ({
+      ...prevData,
+      dateReceivedAD: formattedDate,
+      dateReceivedBS: bsDate,
+    }));
+    console.log("nepali", bsDate);
+  };
+
+  const handleNepaliDateChange = (bsDate: string) => {
+    const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+    const adDate = BSToAD(convertedBSDate);
+    setexpensesRemainderData((prevData) => ({
+      ...prevData,
+      dateReceivedBS: convertedBSDate,
+      dateReceivedAD: adDate,
+    }));
+    console.log("english", adDate);
+  };
+  const handleDateChange = (date: any) => {
+    setexpensesRemainderData((prevData) => ({
+      ...prevData,
+      dateRemainderAD: date,
     }));
   };
 
@@ -95,48 +147,28 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
       [name]: value,
     }));
   };
-  const handleChange = (checked: boolean, field: "isRecurring" | "withInterest") => {
+  const handleChange = (
+    checked: boolean,
+    field: "isRecurring" | "withInterest"
+  ) => {
     setexpensesRemainderData((prevData) => ({
       ...prevData,
-      [field]: checked, 
-    }));
-
-  };
-  
-  const handleSelectChange = (key: string, value: any) => {
-    setexpensesRemainderData((prevData) => ({
-      ...prevData,
-      [key]: value,
+      [field]: checked,
     }));
   };
 
-  const showAddNewModal = (selectKey: string) => {
-    setTargetSelect(selectKey);
-    setNewOption("");
-    setIsModalVisible(true);
+  const handleSelectChange = (field: string, value: string) => {
+    setexpensesRemainderData((prevData) => ({
+      ...prevData,
+      [field]: value,
+    }));
   };
 
-  const handleAddNewOption = () => {
-    if (newOption.trim()) {
-      switch (targetSelect) {
-        case "expensesAccount":
-          setexpensesAccounts([...expensesAccounts, newOption]);
-          break;
-        case "expensesCategory":
-          setexpensesCategories([...expensesCategories, newOption]);
-          break;
-        case "paymentMethod":
-          setPaymentMethods([...paymentMethods, newOption]);
-          break;
-        case "payeeName":
-          setpayeeNames([...payeeNames, newOption]);
-          break;
-        default:
-          break;
-      }
-    }
-    setIsModalVisible(false);
-  };
+  // const showAddNewModal = (selectKey: string) => {
+  //   setTargetSelect(selectKey);
+  //   setNewOption("");
+  //   setIsModalVisible(true);
+  // };
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
@@ -192,73 +224,58 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             name="expensesTitle"
             type="text"
             required
-            placeholder="Enter Expenses Title"
             onChange={(value) => handleInputChange("expensesTitle", value)}
+            placeholder="Enter Expenses Title"
           />
-          <Form.Item
-            style={{ height: "35px" }}
-            name="expensesAccount"
-            label="Expenses Account"
-            rules={rules.expensesAccount}
-          >
-            <Select
-              style={{ height: "35px" }}
+          <Form.Item name="expensesAccounts" rules={rules.expensesAccount}>
+            <Selects
+              label="Expenses Accounts"
+              placeholder="Select Expenses Account"
               value={expensesRemainderData.expensesAccount}
-              onChange={(value) => handleSelectChange("expensesAccount", value)}
-              placeholder="Select expenses Account"
-              dropdownRender={(menu) => (
-                <>
-                  {menu}
-                  <div
-                    className="px-2 py-1 text-blue-500 cursor-pointer"
-                    onClick={() => showAddNewModal("expensesAccount")}
-                  >
-                    + Add New
-                  </div>
-                </>
-              )}
-            >
-              {expensesAccounts.map((account) => (
-                <Select.Option key={account} value={account}>
-                  {account}
-                </Select.Option>
-              ))}
-            </Select>
+              onChange={(value) =>
+                handleSelectChange("expensesAccounts", value)
+              }
+              options={expensesAccounts}
+              onAddNewOption={handleAddNewOption}
+              showSearch={true}
+              required
+            />
           </Form.Item>
-
-          <Form.Item
-            style={{ height: "35px" }}
-            name="expensesCategory"
-            label="Expenses Category"
-            rules={rules.expensesCategory}
-          >
-            <Select
-              style={{ height: "35px" }}
+          <Form.Item name="expensesCategories" rules={rules.expensesCategory}>
+            <Selects
+              label="Expenses Category"
+              placeholder="Select Income Category"
               value={expensesRemainderData.expensesCategory}
               onChange={(value) =>
                 handleSelectChange("expensesCategory", value)
               }
-              placeholder="Select Expenses Category"
-              dropdownRender={(menu) => (
-                <>
-                  {menu}
-                  <div
-                    className="px-2 py-1 text-blue-500 cursor-pointer"
-                    onClick={() => showAddNewModal("expensesCategory")}
-                  >
-                    + Add New
-                  </div>
-                </>
-              )}
-            >
-              {expensesCategories.map((category) => (
-                <Select.Option key={category} value={category}>
-                  {category}
-                </Select.Option>
-              ))}
-            </Select>
+              options={expensesCategories}
+              onAddNewOption={handleAddNewOption}
+              required
+            />
           </Form.Item>
-
+          <Form.Item rules={rules.dateReceivedAD}>
+            <EnglishDatePicker
+              label="Received Date (AD)"
+              value={expensesRemainderData.dateReceivedAD}
+              onChange={handleEnglishDateChange}
+              required
+            />
+          </Form.Item>
+          <Form.Item>
+            <NepaliDatePicker
+              label="Received Date (BS)"
+              value={expensesRemainderData.dateReceivedBS}
+              onChange={handleNepaliDateChange}
+              required
+            />
+          </Form.Item>
+          <EnglishDatePicker
+            label="Remainder Date (AD)"
+            value={expensesRemainderData.dateRemainderAD}
+            onChange={handleDateChange}
+            required
+          />
           <InputField
             label="Expenses Amount"
             name="expensesAmount"
@@ -268,109 +285,32 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             placeholder="Enter expenses Amount"
           />
 
-          {/* <Form.Item
-            name="dateReceivedAD"
-            label="Received Date (AD)"
-            rules={rules.dateReceivedAD}
-          >
-            <DatePickers
-              pickerType="date"
-             value={expensesRemainderData.dateReceivedAD ? dayjs(expensesRemainderData.dateReceivedAD) : null}
-              onChange={handleDateChange}
-              placeholder="Select Date"
-            />
-          </Form.Item> */}
-
-          {/* <Form.Item
-            name="dateReceivedBS"
-            label="Received Date (BS)"
-          >
-            <Input
-             style={{ height: "35px", }}
-              name="dateReceivedBS"
-              value={expensesRemainderData.dateReceivedBS}
-              placeholder="BS Date"
-              disabled
-            />
-          </Form.Item> */}
-
-          <Form.Item
-            name="paymentmethod"
-            label="Payment Method"
-            rules={rules.paymentMethod}
-          >
-            <Select
+          <Form.Item name="paymentMethod" rules={rules.paymentMethod}>
+            <Selects
+              label="Payment Method"
+              placeholder="Select Payment Method"
               value={expensesRemainderData.paymentMethod}
               onChange={(value) => handleSelectChange("paymentMethod", value)}
-              placeholder="Select Payment Method"
-              dropdownRender={(menu) => (
-                <>
-                  {menu}
-                  <div
-                    className="px-2 py-1 text-blue-500 cursor-pointer"
-                    onClick={() => showAddNewModal("paymentMethod")}
-                  >
-                    + Add New
-                  </div>
-                </>
-              )}
-            >
-              {paymentMethods.map((method) => (
-                <Select.Option key={method} value={method}>
-                  {method}
-                </Select.Option>
-              ))}
-            </Select>
-          </Form.Item>
-
-          <Form.Item
-            name="payeeName"
-            label="Payee Name"
-            rules={rules.payeeName}
-          >
-            <Select
-              value={expensesRemainderData.payeeName}
-              onChange={(value) => handleSelectChange("payeeName", value)}
-              placeholder="Select Payee Name"
-              dropdownRender={(menu) => (
-                <>
-                  {menu}
-                  <div
-                    className="px-2 py-1 text-blue-500 cursor-pointer"
-                    onClick={() => showAddNewModal("payeeName")}
-                  >
-                    + Add New
-                  </div>
-                </>
-              )}
-            >
-              {payeeNames.map((name) => (
-                <Select.Option key={name} value={name}>
-                  {name}
-                </Select.Option>
-              ))}
-            </Select>
-          </Form.Item>
-
-          <Form.Item
-            name="dateRemainderAD"
-            label="Remainder Date(AD)"
-            rules={rules.dateRemainderAD}
-          >
-            <DatePicker
-              onChange={handleDateChange}
-              value={
-                expensesRemainderData.dateRemainderAD
-                  ? dayjs(expensesRemainderData.dateRemainderAD)
-                  : null
-              }
+              options={paymentMethods}
+              onAddNewOption={handleAddNewOption}
+              required
             />
           </Form.Item>
 
-          
+          <Form.Item name="payeeName" rules={rules.payeeName}>
+            <Selects
+              label="Payee Name"
+              placeholder="Select Payee Name"
+              value={expensesRemainderData.payeeName}
+              onChange={(value) => handleSelectChange("payeeName", value)}
+              options={payeeNames}
+              onAddNewOption={handleAddNewOption}
+              required
+            />
+          </Form.Item>
         </div>
         <div className="grid grid-cols-2 gap-x-4">
-        <Form.Item>
+          <Form.Item>
             <CustomCheckbox
               label="isRecurring"
               checked={expensesRemainderData.isRecurring}
@@ -379,26 +319,16 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             />
           </Form.Item>
           {expensesRemainderData.isRecurring && (
-            <Form.Item
-            
-              name="expensesFrequency"
-              label="expenses Frequency"
-              rules={rules.expensesFrequency}
-            >
-              <Select
-           
-                value={expensesRemainderData.expensesFrequency}
+            <Form.Item name="expensesFrequency" rules={rules.expensesFrequency}>
+              <Selects
+                label="Expenses Frequency"
+                placeholder="Select Expenses Frequency"
                 onChange={(value) =>
                   handleSelectChange("expensesFrequency", value)
                 }
-                placeholder="Select Frequency"
-              >
-                <Select.Option value="Daily">Daily</Select.Option>
-                <Select.Option value="Weekly">Weekly</Select.Option>
-                <Select.Option value="Monthly">Monthly</Select.Option>
-                <Select.Option value="Quarterly">Quarterly</Select.Option>
-                <Select.Option value="Yearly">Yearly</Select.Option>
-              </Select>
+                options={expensesFrequency}
+                required
+              />
             </Form.Item>
           )}
 
@@ -421,7 +351,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           )}
-
         </div>
 
         <Form.Item name="file">
@@ -457,19 +386,6 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
           />
         </div>
       </Form>
-
-      <Modal
-        title={`Add New ${targetSelect}`}
-        visible={isModalVisible}
-        onOk={handleAddNewOption}
-        onCancel={() => setIsModalVisible(false)}
-      >
-        <Input
-          value={newOption}
-          onChange={(e) => setNewOption(e.target.value)}
-          placeholder="Enter new value"
-        />
-      </Modal>
     </div>
   );
 };
