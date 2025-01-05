@@ -16,10 +16,10 @@ interface ButtonProps {
 
 interface ModalProps {
   open: boolean; 
-  cancelFn: () => void; 
-  titleContent: string; 
-  content: React.ReactNode;
-  buttons: ButtonProps[];
+  cancelFn?: () => void; 
+  titleContent?: string; 
+  content?: React.ReactNode;
+  buttons?: ButtonProps[];
   width?: string; 
   height?: string; 
   position?: 'center' | 'top' | 'bottom';

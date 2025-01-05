@@ -8,7 +8,6 @@ import dayjs from "dayjs";
 import { convertNepaliToEnglishDigits } from "../../../../../../src/utils/dateConversion";
 import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
-
 interface EditIncomeFormProps {
   onCancel: () => void;
   onSubmit: (values: any) => void;
@@ -16,7 +15,6 @@ interface EditIncomeFormProps {
   editValue: any;
   setEditValue: any;
 }
-
 const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
   onSubmit,
   initialValues,
@@ -24,13 +22,11 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
   setEditValue,
 }) => {
   const [form] = Form.useForm();
-
   const [incomeCategories, setIncomeCategories] = useState([
     { value: "Cash", label: "Cash" },
     { value: "Bank", label: "Bank" },
     { value: "Investment", label: "Investment" },
   ]);
-
   const [paymentMethods, setPaymentMethods] = useState([
     { value: "credit_card", label: "Credit Card" },
     { value: "paypal", label: "PayPal" },
@@ -38,57 +34,46 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
     { value: "bank_transfer", label: "Bank Transfer" },
     { value: "phone_pay", label: "Phone Pay" },
   ]);
-
   const [chooseInvestors, setChooseInvestors] = useState([
     { value: "all_investors", label: "All Investors" },
     { value: "top_investors", label: "Top Investors" },
     { value: "new_investors", label: "New Investors" },
     { value: "returning_investors", label: "Returning Investors" },
   ]);
-
   const [payeeNames, setpayeeNames] = useState([
     { value: "ABC", label: "ABC" },
     { value: "XYZ", label: "XYZ" },
     { value: "DEF", label: "DEF" },
     { value: "DEF", label: "DEF" },
   ]);
-
   let options = [
     { value: "0125437873498", label: "0125437873498" },
     { value: "0012356578901", label: "0012356578901" },
     { value: "0012356578902", label: "0012356578902" },
   ];
-
   const [incomeAccounts, setIncomeAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
     { value: "0012356578901", label: "0012356578901" },
     { value: "0012356578902", label: "0012356578902" },
   ]);
-
   const [adDate, setAdDate] = useState<Record<string, any>>({});
   const [bsDate, setBsDate] = useState<Record<string, any>>({});
-
   const handleInputChange = (name: any, value: any) => {
     setEditValue({
       ...editValue,
       [name]: value,
     });
   };
-  console.log("edited file", editValue?.file.name);
-
   const handleAddNewOption = (newOption: string) => {
     setPaymentMethods((prev) => [
       ...prev,
       { value: newOption, label: newOption },
     ]);
-
     setpayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
-
     setIncomeAccounts((prev) => [
       ...prev,
       { value: newOption, label: newOption },
     ]);
-
     setIncomeCategories((prev) => [
       ...prev,
       { value: newOption, label: newOption },
@@ -96,13 +81,11 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
   };
   const handleSelectChange = (field: any, value: any) => {
     console.log("select 111", value);
-
     setEditValue((prevData: any) => ({
       ...prevData,
       [field]: value,
     }));
   };
-
   const handleFileChange = async (file: File | null) => {
     if (file) {
       setEditValue((prevData: any) => ({
@@ -111,12 +94,10 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       }));
     }
   };
-
   const handleEnglishDateChange = (adDate: any) => {
     const dayjsDate = dayjs(adDate);
     const formattedDate = dayjsDate.format("YYYY-MM-DD");
     const bsDate = ADToBS(formattedDate);
-
     setAdDate({ adDate: formattedDate, bsDate });
     setEditValue((prevData: any) => ({
       ...prevData,
@@ -124,11 +105,9 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       bsDate,
     }));
   };
-
   const handleNepaliDateChange = (bsDate: string) => {
     const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
     const adDate = BSToAD(convertedBSDate);
-
     setBsDate({ adDate, bsDate: convertedBSDate });
     setEditValue((prevData: any) => ({
       ...prevData,
@@ -136,7 +115,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       bsDate: convertedBSDate,
     }));
   };
-
   const rules = {
     incomeTitle: [{ required: true, message: "Please enter income title!" }],
     incomeAccount: [
@@ -164,9 +142,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       { required: true, message: "Please enter income remainder date (AD)!" },
     ],
   };
-
-  console.log("initial datasss", initialValues.file.name);
-
+  console.log({editValue})
   return (
     <div className="w-full flex flex-col my-2">
       <Form
@@ -178,6 +154,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
         <div className="px-2">
           <div className="grid grid-cols-2 md:grid-cols-2 gap-x-4">
             <InputField
+              type="text"
               label="Income Title"
               name="incomeTitle"
               className=""
@@ -186,7 +163,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
               placeholder="Enter First Name"
               onChange={(value: any) => handleInputChange("incomeTitle", value)}
             />
-
             <Form.Item rules={rules.incomeAccount}>
               <SelectField
                 label="Income Account"
@@ -201,7 +177,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
                 required
               />
             </Form.Item>
-
             <Form.Item rules={rules.incomeCategory}>
               <SelectField
                 label="Income Category"
@@ -218,7 +193,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
                 required
               />
             </Form.Item>
-
             <InputField
               label="Income Amount"
               name="incomeAmount"
@@ -231,7 +205,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
                 handleInputChange("incomeAmount", value)
               }
             />
-
             <Form.Item>
               <EnglishDatePicker
                 label="Received Date (AD)"
@@ -239,7 +212,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
                 onChange={handleEnglishDateChange}
               />
             </Form.Item>
-
             <Form.Item>
               <NepaliDatePicker
                 label="Received Date (BS)"
@@ -247,7 +219,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
                 onChange={handleNepaliDateChange}
               />
             </Form.Item>
-
             <Form.Item name="chooseInvestors" rules={rules.chooseInvestors}>
               <SelectField
                 label="Choose Investors"
@@ -296,7 +267,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
           <Form.Item name="file">
             <FileUploader
               label="file"
-              name={editValue?.file.name}
+              name={editValue?.file != null && editValue?.file.name}
               onFileSubmit={handleFileChange}
               onFileValidate={(file) => {
                 if (!file) return false;
@@ -308,7 +279,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
               width="720px"
             />
           </Form.Item>
-
           <InputField
             label="Remarks"
             name="remarks"
@@ -322,5 +292,4 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
     </div>
   );
 };
-
 export default EditIncomeForm;

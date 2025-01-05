@@ -4,7 +4,7 @@ import { validationRules } from "./ValidationRules";
 
 type InputFieldProps = {
   label: string;
-  name: string;
+  name?: string;
   required?: boolean;
   type?: "text" | "textarea" | "number" | "password";
   placeholder?: string;

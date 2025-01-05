@@ -71,7 +71,7 @@ const IncomeDashboard: React.FC = () => {
       income.id === updatedIncome.id ? updatedIncome : income
     );
     setIncomeData(updatedData);
-    console.log("Updated incomeData:", updatedData);
+    console.log("Updated incomeData:", {updatedData});
     message.success("Income updated successfully.");
     setModalOpen(false);
     setIsEditMode(false);
@@ -181,7 +181,7 @@ const IncomeDashboard: React.FC = () => {
                 ) : isViewMode ? (
                   <IncomeViewPage
                     incomeData={viewData}
-                    onClose={() => setModalOpen(false)}
+                   
                   />
                 ) : (
                   <AddIncomeForm
