@@ -1,5 +1,5 @@
 import { useState } from "react";
-import {Form} from "antd";
+import { Form } from "antd";
 import Buttons from "@components/Button";
 import { MdDone } from "react-icons/md";
 import dayjs from "dayjs";
@@ -65,7 +65,6 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     { value: "paypal", label: "PayPal" },
     { value: "cheque", label: "Cheque" },
     { value: "bank_transfer", label: "Bank Transfer" },
-    { value: "phone_pay", label: "Phone Pay" },
   ]);
   const [payeeNames, setpayeeNames] = useState([
     { value: "ABC", label: "ABC" },
@@ -117,16 +116,16 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
   };
 
   const handleDateChange = (date: any) => {
-    setexpensesData((prev) => ({
-      ...prev,
-      dateRemainderAD: date ? date.format("YYYY-MM-DD") : null,
+    setexpensesData((prevData) => ({
+      ...prevData,
+      dateRemainderAD: date,
     }));
   };
 
-  const handleInputChange = (field: string, value: string) => {
+  const handleInputChange = (name: string, value: string | number) => {
     setexpensesData((prevData) => ({
       ...prevData,
-      [field]: value,
+      [name]: value,
     }));
   };
 
@@ -155,11 +154,9 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
 
   const handleSubmit = () => {
     onSubmit(expensesData);
+    console.log(expensesData);
   };
   const rules = {
-    expensesTitle: [
-      { required: true, message: "Please enter expenses title!" },
-    ],
     expensesAccount: [
       { required: true, message: "Please enter expenses account!" },
     ],
@@ -202,22 +199,17 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
           <InputField
             label="Expenses Title"
             name="expensesTitle"
-            type="text"
             required
-            placeholder="Enter Expenses Title"
-            onChange={() =>
-              handleInputChange("expensesTitle", expensesData.expensesTitle)
-            }
+            placeholder="Enter expenses title"
+            onChange={(value) => handleInputChange("expensesTitle", value)}
           />
 
-          <Form.Item name="expensesAccounts" rules={rules.expensesAccount}>
+          <Form.Item name="expensesAccount" rules={rules.expensesAccount}>
             <Selects
-              label="Expenses Accounts"
-              placeholder="Select Expenses Account"
+              label="Expenses Account"
               value={expensesData.expensesAccount}
-              onChange={(value) =>
-                handleSelectChange("expensesAccounts", value)
-              }
+              placeholder="select expenses account"
+              onChange={(value) => handleSelectChange("expensesAccount", value)}
               options={expensesAccounts}
               onAddNewOption={handleAddNewOption}
               showSearch={true}
@@ -233,7 +225,7 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             placeholder="Enter expenses Amount"
           />
 
-<Form.Item rules={rules.dateReceivedAD}>
+          <Form.Item rules={rules.dateReceivedAD}>
             <EnglishDatePicker
               label="Received Date (AD)"
               value={expensesData.dateReceivedAD}
@@ -246,7 +238,7 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               label="Received Date (BS)"
               value={expensesData.dateReceivedBS}
               onChange={handleNepaliDateChange}
-            required
+              required
             />
           </Form.Item>
           <EnglishDatePicker
@@ -254,7 +246,6 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             value={expensesData.dateRemainderAD}
             onChange={handleDateChange}
             required
-        
           />
 
           <Form.Item name="expensesCategories" rules={rules.expensesCategory}>
@@ -294,8 +285,6 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
               required
             />
           </Form.Item>
-          
-          
         </div>
 
         <Form.Item name="file">
@@ -310,7 +299,6 @@ const ExpensesForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             supportedFormats="PNG, JPG"
             height="150px"
             width="760px"
-            
           />
         </Form.Item>
         <InputField

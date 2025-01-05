@@ -4,7 +4,7 @@ import { FourthModel } from '@components/Modal/ModelSize';
 import Buttons from '@components/Button';
 import { FaPlus } from 'react-icons/fa';
 import ExpensesForm from './ExpensesForm';
-import ExpensesTable from './Table';
+import ExpensesTable from './Table/Table';
 
 const ExpensesPage = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
