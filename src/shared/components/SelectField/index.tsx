@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { Select, Modal, Input, Button, Form } from "antd";
-import { validationRules } from "@components/ReusableInputs/ValidationRules";
+// import { validationRules } from "@components/ReusableInputs/ValidationRules";
 
 interface SelectFieldProps {
   label?: string;
   name?: string;
   placeholder: string;
   value?: string;
+  defaultValue?: string;
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
   showSearch?: boolean;
@@ -17,15 +18,17 @@ interface SelectFieldProps {
 
 const { Option } = Select;
 
-const Selects: React.FC<SelectFieldProps> = ({
+const SelectField: React.FC<SelectFieldProps> = ({
   label,
   placeholder,
   required = false,
   showSearch=true,
   value,
+  defaultValue,
   onChange,
   options,
   onAddNewOption,
+  name,
   //rules = [],
 }) => {
   const displayLabel = (
@@ -40,6 +43,8 @@ const Selects: React.FC<SelectFieldProps> = ({
   const [newOption, setNewOption] = useState("");
 
   const handleAddNewOption = () => {
+    console.log("cccc");
+
     if (newOption.trim()) {
       const newOptionObj = {
         value: newOption.toLowerCase().replace(/\s+/g, "_"),
@@ -59,6 +64,7 @@ const Selects: React.FC<SelectFieldProps> = ({
       showSearch={showSearch}
         placeholder={placeholder}
         value={value}
+        defaultValue={defaultValue}
         onChange={onChange}
         className="h-9 rounded-md transition duration-300 focus:border-blue-500 hover:border-blue-500"
         filterOption={(input, option) =>
@@ -67,9 +73,7 @@ const Selects: React.FC<SelectFieldProps> = ({
         }
         dropdownRender={(menu) => (
           <>
-            {/* <div className=" text-gray-200 rounded-md transition duration-300 focus:border-blue-500 hover:border-blue-500"> */}
-              {menu}
-            {/* </div> */}
+            {menu}
             {onAddNewOption && ( // Conditionally show Add New option if onAddNewOption is provided
               <div
                 className="px-2 py-1 text-blue-500 cursor-pointer bg-blue-100"
@@ -111,6 +115,4 @@ const Selects: React.FC<SelectFieldProps> = ({
   );
 };
 
-export default Selects;
-
-
+export default SelectField;

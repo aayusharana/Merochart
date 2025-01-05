@@ -1,6 +1,5 @@
 import React from "react";
 import TableCompo from "@components/TableCompo";
-import dayjs from "dayjs";
 
 interface IncomeTableProps {
   data: any[];
@@ -29,18 +28,23 @@ const IncomeTable: React.FC<IncomeTableProps> = ({
       key: "incomeCategory",
     },
 
-    { title: "Income Amount", dataIndex: "incomeAmount", key: "incomeAmount",  render: (date: string) => date ? dayjs(date).format('YYYY-MM-DD') : 'N/A', },
+    { title: "Income Amount", dataIndex: "incomeAmount", key: "incomeAmount" },
     { title: "Received (A.D)", dataIndex: "adDate", key: "recivedAD" },
     { title: "Received (B.S)", dataIndex: "bsDate", key: "recivedBS" },
+    {
+      title: "Investor type",
+      dataIndex: "chooseInvestors",
+      key: "chooseInvestors",
+    },
     {
       title: "Payment Method",
       dataIndex: "paymentMethod",
       key: "paymentMethod",
     },
-    { title: "Payee Name", dataIndex: "payeeName", key: "payeeName" }, // Updated field name
+    { title: "Payee Name", dataIndex: "payeeName", key: "payeeName" },
     {
       title: "Attachments",
-      dataIndex: "file", // Updated field name
+      dataIndex: "file",
       key: "file",
       render: (file: File | null) =>
         file ? (
@@ -62,11 +66,11 @@ const IncomeTable: React.FC<IncomeTableProps> = ({
       render: (record: any) => (
         <div className="flex gap-2">
           <button
-        onClick={() => onView(record)}
-        className="bg-green-400 hover:bg-green-500 text-white rounded-md p-2"
-      >
-        View
-      </button>
+            onClick={() => onView(record)}
+            className="bg-green-400 hover:bg-green-500 text-white rounded-md p-2"
+          >
+            view
+          </button>
           <button
             onClick={() => onEdit(record)}
             className="bg-blue-400 hover:bg-blue-500 text-white rounded-md p-2"

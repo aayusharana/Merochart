@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { Form, Checkbox } from 'antd';
-import Buttons from '@components/Button';
-import dayjs from 'dayjs';
-import { CheckboxChangeEvent } from 'antd/es/checkbox';
-import { FiSave } from 'react-icons/fi';
-import Selects from '@components/SelectField';
-import FileUploader from '@components/FileUploader';
-import InputField from '@components/ReusableInputs/InputFieldProps';
-import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
-import NepaliDatePicker from '@components/NepaliDatePicker/NepaliDatePicker';
-import {convertNepaliToEnglishDigits} from '../../../../../src/utils/dateConversion';
-import { ADToBS, BSToAD } from 'ad-bs-date-conversion';
+import { useState } from "react";
+import { Form, Checkbox } from "antd";
+import Buttons from "@components/Button";
+import dayjs from "dayjs";
+import { CheckboxChangeEvent } from "antd/es/checkbox";
+import { FiSave } from "react-icons/fi";
+import Selects from "@components/SelectField";
+import FileUploader from "@components/FileUploader";
+import InputField from "@components/ReusableInputs/InputFieldProps";
+import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
+import { convertNepaliToEnglishDigits } from "../../../../utils/dateConversion";
+import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 
 interface IncomeFormProps {
   incomeTitle: string;
@@ -32,30 +32,16 @@ interface IncomeFormProps {
 
 interface IncomeRemainderFormProps {
   onSubmit: (data: IncomeFormProps) => void;
+  incomeRemainderData: any;
+  setIncomeRemainderData: any;
 }
 
 const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
   onSubmit,
+  incomeRemainderData,
+  setIncomeRemainderData
 }) => {
   const [form] = Form.useForm();
-  const [incomeRemainderData, setIncomeRemainderData] = useState<IncomeFormProps>({
-    incomeTitle: '',
-    incomeAccount: '',
-    incomeCategory: '',
-    incomeAmount: '',
-    dateReceivedAD: '',
-    dateReceivedBS: '',
-    paymentMethod: '',
-    payeeName: '',
-    file: null,
-    remarks: '',
-    dateRemainderAD: '',
-    isRecurring: false,
-    incomeFrequency: '',
-    withInterest: false,
-    interestRate: '',
-
-  });
 
   const [incomeAccounts, setIncomeAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
@@ -105,14 +91,14 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
   };
 
   const handleDateChange = (date: any) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       dateRemainderAD: date
     }));
   };
 
   const handleInputFieldChange = (field: string, value: string | number) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       [field]: value,
     }));
@@ -121,14 +107,14 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
 
 
   const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       [key]: e.target.checked,
     }));
   };
 
   const handleSelectChange = (key: string, value: any) => {
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       [key]: value,
     }));
@@ -137,7 +123,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
-      setIncomeRemainderData((prevData) => ({
+      setIncomeRemainderData((prevData:any) => ({
         ...prevData,
         file, 
       }));
@@ -154,31 +140,36 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
     const dayjsDate = dayjs(adDate); 
     const formattedDate = dayjsDate.format("YYYY-MM-DD");
 
-    const bsDate = ADToBS(formattedDate);
-    setIncomeRemainderData((prevData) => ({
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       dateReceivedAD: formattedDate,
       dateReceivedBS: bsDate,
     }));
   };
 
-const handleNepaliDateChange = (bsDate: string) => {
-  const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
-  const adDate = BSToAD(convertedBSDate);
-    setIncomeRemainderData((prevData) => ({
+  const handleNepaliDateChange = (bsDate: string) => {
+    const convertedBSDate = convertNepaliToEnglishDigits(bsDate); // Converts Nepali digits to English
+    const adDate = BSToAD(convertedBSDate); // Converts BS to AD
+
+    // Update both BS and AD dates in the state
+    setIncomeRemainderData((prevData:any) => ({
       ...prevData,
       dateReceivedBS: convertedBSDate,
-      dateReceivedAD: adDate,
+      dateReceivedAD: adDate, // Update AD date here
     }));
-};
 
-  
-  
-  
-   const rules = {
-    incomeTitle: [{ required: true, message: 'Please enter income title!' }],
-    incomeAccount: [{ required: true, message: 'Please enter income account!' }],
-     incomeCategory: [{ required: true, message: 'Please enter income category!' }],
+    console.log("Converted BS Date:", convertedBSDate);
+    console.log("Corresponding AD Date:", adDate);
+  };
+
+  const rules = {
+    incomeTitle: [{ required: true, message: "Please enter income title!" }],
+    incomeAccount: [
+      { required: true, message: "Please enter income account!" },
+    ],
+    incomeCategory: [
+      { required: true, message: "Please enter income category!" },
+    ],
     incomeAmount: [
       { required: true, message: "Please enter income amount!" },
       {
@@ -343,6 +334,21 @@ const handleNepaliDateChange = (bsDate: string) => {
   )}
 </div>
 
+        {/* File Upload and Remarks */}
+        <div className="w-full mt-6 space-y-6">
+          <FileUploader
+          
+            label="file"
+            onFileSubmit={handleFileChange}
+            onFileValidate={(file) => {
+              if (!file) return false;
+              const allowedTypes = ["image/png", "image/jpeg"];
+              return allowedTypes.includes(file.type);
+            }}
+            supportedFormats="PNG, JPG"
+            height="150px"
+            width="750px"
+          />
 
   {/* File Upload and Remarks */}
   <div className="w-full mt-6 space-y-6">
@@ -386,3 +392,4 @@ const handleNepaliDateChange = (bsDate: string) => {
 };
 
 export default IncomeRemainderForm;
+

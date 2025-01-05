@@ -17,8 +17,6 @@ interface FormValues {
   incomeAccount: string;
   incomeCategory: string;
   incomeAmount: string;
-  recivedAD: string;
-  recivedBS: string;
   paymentMethod: string;
   payeeName: string;
   file: File | null;
@@ -39,8 +37,6 @@ const IncomeDashboard: React.FC = () => {
     incomeAccount: "",
     incomeCategory: "",
     incomeAmount: "",
-    recivedAD: "",
-    recivedBS: "",
     paymentMethod: "",
     payeeName: "",
     file: null,
@@ -53,10 +49,21 @@ const IncomeDashboard: React.FC = () => {
       id: incomeData.length + 1,
       ...formValues,
     };
+
     setIncomeData([...incomeData, newIncome]);
     console.log("Income Data:", incomeData);
     message.success("Income added successfully.");
     setModalOpen(false);
+    setFormValues({
+      incomeTitle: "",
+      incomeAccount: "",
+      incomeCategory: "",
+      incomeAmount: "",
+      paymentMethod: "",
+      payeeName: "",
+      file: null,
+      remarks: "",
+    });
   };
 
   const handleEditIncome = (updatedIncome: any) => {
@@ -64,12 +71,15 @@ const IncomeDashboard: React.FC = () => {
       income.id === updatedIncome.id ? updatedIncome : income
     );
     setIncomeData(updatedData);
+    console.log("Updated incomeData:", {updatedData});
     message.success("Income updated successfully.");
     setModalOpen(false);
     setIsEditMode(false);
   };
 
   const handleEditClick = (record: any) => {
+    console.log("rr", record);
+
     setEditData(record);
     setIsEditMode(true);
     setIsViewMode(false);
@@ -151,7 +161,13 @@ const IncomeDashboard: React.FC = () => {
               setIsEditMode(false);
               setIsViewMode(false);
             }}
-            titleContent="Add Income"
+            titleContent={
+              isEditMode
+                ? "Edit Income"
+                : isViewMode
+                  ? "View Income"
+                  : "Add Income"
+            }
             content={
               <>
                 {isEditMode ? (
@@ -159,11 +175,13 @@ const IncomeDashboard: React.FC = () => {
                     initialValues={editData}
                     onCancel={() => setModalOpen(false)}
                     onSubmit={handleEditIncome}
+                    editValue={editData}
+                    setEditValue={setEditData}
                   />
                 ) : isViewMode ? (
                   <IncomeViewPage
                     incomeData={viewData}
-                    onClose={() => setModalOpen(false)}
+                   
                   />
                 ) : (
                   <AddIncomeForm
@@ -175,9 +193,6 @@ const IncomeDashboard: React.FC = () => {
                 )}
               </>
             }
-           
-           
-
             buttons={
               isViewMode
                 ? [
@@ -187,22 +202,22 @@ const IncomeDashboard: React.FC = () => {
                       type: "secondary",
                     },
                   ]
-                  : isEditMode
+                : isEditMode
                   ? [
-                    {
-                      label: "Cancel",
-                      onClick: () => setModalOpen(false), 
-                      type: "secondary",
-                    },
-                    {
-                      label: "save",
-                      onClick: () => {
-                          handleEditIncome(formValues); 
-                      }, 
-                      type: "primary",
-                    },
-                  ]
-                  :[]
+                      {
+                        label: "Cancel",
+                        onClick: () => setModalOpen(false),
+                        type: "secondary",
+                      },
+                      {
+                        label: "Update",
+                        onClick: () => {
+                          handleEditIncome(editData);
+                        },
+                        type: "primary",
+                      },
+                    ]
+                  : []
             }
             width="50%"
             height="auto"
@@ -224,4 +239,3 @@ const IncomeDashboard: React.FC = () => {
 };
 
 export default IncomeDashboard;
-
