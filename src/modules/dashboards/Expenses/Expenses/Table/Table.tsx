@@ -25,9 +25,8 @@ interface CustomTableProps extends TableProps<ExpensesReminder> {
 const columns: TableProps<ExpensesReminder>['columns'] = [
   {
     title: 'Expenses Title',
-    dataIndex: 'ExpensesTitle',
+    dataIndex: 'expensesTitle',
     key: 'expensesTitle',
-    
   },
   {
     title: 'Expenses Account',
@@ -42,22 +41,22 @@ const columns: TableProps<ExpensesReminder>['columns'] = [
   },
   {
     title: 'Amount',
-    dataIndex: 'ExpensesAmount',
+    dataIndex: 'expensesAmount',
     key: 'expensesAmount',
     
   },
-  // {
-  //   title: 'Date Received (AD)',
-  //   dataIndex: 'dateReceivedAD',
-  //   key: 'dateReceivedAD',
+  {
+    title: 'Date Received (AD)',
+    dataIndex: 'dateReceivedAD',
+    key: 'dateReceivedAD',
     
-  // },
-  // {
-  //   title: 'Date Received (BS)',
-  //   dataIndex: 'dateReceivedBS',
-  //   key: 'dateReceivedBS',
+  },
+  {
+    title: 'Date Received (BS)',
+    dataIndex: 'dateReceivedBS',
+    key: 'dateReceivedBS',
    
-  // },
+  },
   {
     title: 'Payment Method',
     dataIndex: 'paymentMethod',
@@ -97,10 +96,10 @@ const ExpensesTable: React.FC<CustomTableProps> = ({ data, ...props }) => (
       dataSource={data}
       rowKey={(record) => record.expensesTitle}
       pagination={false}
-      // scroll={{
-      //   y: 'calc(80vh - 100px)', 
-      //   x: '1500px', 
-      // }}
+      scroll={{
+        // y: 'calc(80vh - 100px)', 
+        x: '1500px', 
+      }}
       {...props}
     />
   </div>

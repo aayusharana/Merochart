@@ -6,7 +6,7 @@ export const Rules= {
     purchaseDateAD:[{required: true, message: 'Please enter a purchase date'}],
     sellDateAD:[{required: true, message: 'Please enter a sell date'}],
     receivedDate:[{required: true, message: 'Please enter a received date'}],
-    sellDateBS:[{required: true, message: 'Please enter a sell date'}],
+    sellDataBS: [{ required: true, message: "Please select the Received Date (AD)" }],
     date:[{required: true, message: 'Please enter a date'}],
     purchaseDateBS:[{required: true, message: 'Please enter a purchase date'}],
     company:[{required: true, message: 'Please enter a company name'}],

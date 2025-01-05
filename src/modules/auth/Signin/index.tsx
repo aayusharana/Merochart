@@ -8,8 +8,11 @@ const ParentComponent = () => {
     // <ApiAuthProvider>
     //   <SignInApi />
     // </ApiAuthProvider>
+    
+    
     <>
     <SignInFirebase />
+   
     </>
   );
 };

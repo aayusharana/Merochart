@@ -4,14 +4,14 @@ import { FourthModel } from '@components/Modal/ModelSize';
 import Buttons from '@components/Button';
 import { FaPlus } from 'react-icons/fa';
 import ExpensesForm from './ExpensesForm';
-import ExpensesTable from './Table';
+import ExpensesTable from './Table/Table';
 
 const ExpensesPage = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [expensesData, setExpensesData] = useState([]);
 
  
-  const handleSaveExpenses = (formData) => {
+  const handleSaveExpenses = (formData:any) => {
     console.log('Saved Expenses:', formData);
 
     setExpensesData((prevData) => [...prevData, formData]);

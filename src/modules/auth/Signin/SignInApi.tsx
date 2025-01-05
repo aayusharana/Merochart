@@ -27,7 +27,7 @@ import { useAuthMethod } from "@crema/hooks/APIAuthHooks";
 
 const SignInApi = () => {
   const navigate = useNavigate();
-  const {login,register, logout} = useAuthMethod();
+  const {login, register, logout} = useAuthMethod();
   const { messages } = useIntl();
 
   const onFinishFailed = (errorInfo: any) => {
@@ -50,9 +50,10 @@ const SignInApi = () => {
             email: "abbhan052@gmail.com",
             password: "arun@123",
           }}
-          onFinish={(values) =>
-            login(values as SignInProps)
-            
+          onFinish={(values) => {
+            console.log("x", values);
+            login(values as SignInProps) 
+            } 
           }
           onFinishFailed={onFinishFailed}
         >

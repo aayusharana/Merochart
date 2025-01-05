@@ -2,7 +2,7 @@ export const validationRules = {
     // Required field validation
     required: (fieldName: string) => ({
       required: true,
-      message: `Please enter ${fieldName.toLowerCase()}!`,
+      message: `Please enter ${fieldName.toLowerCase()}!`
     }),
   
     // Minimum value validation

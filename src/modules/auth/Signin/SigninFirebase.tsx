@@ -23,7 +23,7 @@ import {
   StyledSignSocialLink,
   StyledSignTextGrey,
 } from "./index.styled";
-import { SignInProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
+import { SignInProps } from "@crema/services/auth/api/ApiAuthProvider";
 
 const SignInFirebase = () => {
   const navigate = useNavigate();

@@ -11,7 +11,9 @@ export const useAuthUser = () => {
 };
 
 export const useAuthMethod = () => {
-    const {login,register, logout} = useAuthActions();
+    console.log("hooks---");
+    
+    const {login, register, logout} = useAuthActions();
     return {
         login,
         register,
