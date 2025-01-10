@@ -18,7 +18,9 @@ function App() {
     <AppContextProvider>
       <AppThemeProvider>
         <AppLocaleProvider>
-          <BrowserRouter>
+          < BrowserRouter future={{
+            v7_startTransition: true,
+          }}>
             <AppAuthProvider>
               <AuthRoutes>
                 <GlobalStyles theme={theme} />
