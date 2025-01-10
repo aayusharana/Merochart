@@ -1,12 +1,14 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import { Form} from 'antd';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
+import { ADToBS } from 'ad-bs-date-conversion';
 
 const SIPForm = () => {
     const [form] = Form.useForm();
@@ -17,33 +19,57 @@ const SIPForm = () => {
         action: '',
         shareQuantity: '',
     });
-
-    // Handle changes in input fields
-    const handleSipDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        setSIPData((prevData) => ({
-            ...prevData,
-            [name]: value,
-        }));
-    };
-
-    const handleDateChange = (date: dayjs.Dayjs | null) => {
-        setSIPData((prevData) => ({
-            ...prevData,
-            receivedDate: date ? date.format('YYYY-MM-DD') : '',
-        }));
-    };
-
-    const handleSelectChange = (name: string, value: string) => {
-        setSIPData((prevData) => ({
-            ...prevData,
-            [name]: value,
-        }));
-    };
     const [shareholder, setShareholder] = useState([
         { value: '1', label: 'Shareholder A' },
         { value: '2', label: 'Shareholder B' },
     ])
+    const [mutualFund, setMutualFund] = useState([
+        { value: 'KSLY-Kumari Sunaulo Lagani Yojana', label: 'KSLY-Kumari Sunaulo Lagani Yojana' },
+        { value: 'NFCF-Nabil Flexi Cap Fund', label: 'NFCF-Nabil Flexi Cap Fund' },
+        { value: 'NIBLSF-NIBL Sahabhagita Fund', label: 'NIBLSF-NIBL Sahabhagita Fund' },
+        { value: 'NICADF-NIC Asia Dynamic Dept Fund', label: 'NICADF-NIC Asia Dynamic Dept Fund' },
+        { value: 'NMBSBFE-NMB Saral Bachat Fund-E', label: 'NMBSBFE-NMB Saral Bachat Fund-E' },
+
+    ])
+    const [action, setAction] = useState([
+        { value: 'Buy', label: 'Buy' },
+        { value: 'Sell', label: 'Sell' },
+        { value: 'Bonus', label: 'Bonus' },
+
+    ])
+
+
+    // Handle changes in InputField fields
+    const handleSipDataChange = (field: string, value: string | number) => {
+        setSIPData((prevData) => ({
+            ...prevData,
+            [field]: value,
+        }));
+    }
+       
+
+      const handleDateChange = (adDate: string) => {
+                   const dayjsDate = dayjs(adDate); 
+                      const formattedDate = dayjsDate.format("YYYY-MM-DD");
+                  
+                      const bsDate = ADToBS(formattedDate);
+           
+                   setSIPData((prevData) => ({
+                       ...prevData,
+                       receivedDate: adDate, // Update BS date
+                   }));
+                   console.log("BS Date:", bsDate);
+               };
+
+    const handleSelectChange = (field: string, value: string) => {
+        const selectedField = field === 'shareholder' ? shareholder : field === 'mutualFund' ? mutualFund : action;
+        const selectedOption = selectedField.find((option) => option.value === value);
+        setSIPData((prevData) => ({
+            ...prevData,
+            [field]: selectedOption ? selectedOption.label : value,
+        }));
+    };
+    
 
     const handleAddNewOption = (newOption: any) => {
         setShareholder((prev) => [
@@ -51,12 +77,7 @@ const SIPForm = () => {
 
     }
 
-    const handleShareholderChange = (value: string) => {
-        setSIPData((prevData) => ({
-            ...prevData,
-            shareholder: value,
-        }));
-    };
+   
     // Submit the form data
     const handleSubmit = () => {
         console.log(sipData);
@@ -69,85 +90,88 @@ const SIPForm = () => {
                 name='sip_form'
                 layout='vertical'
                 onFinish={handleSubmit}
+                requiredMark={false}
             >
                 <div className='h-[400px]'>
                     <div className="grid grid-cols-3 gap-6">
                         <Form.Item
                             name='shareholder'
-                            label='Shareholder'
+                           // label='Shareholder'
                             className='h-[40px]'
                             rules={Rules.shareholder}>
                             <Selects
                                 label='Shareholder'
                                 placeholder='select shareholder'
                                 value={sipData.shareholder}
-                                onChange={value => handleShareholderChange(value)}
+                                onChange={value => handleSelectChange('shareholder', value)}
                                 options={shareholder}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
+                                required
                             />
 
                         </Form.Item>
                         <Form.Item
                             className='h-[40px]'
                             name="receivedDate"
-                            label="Received Date"
+                            //label="Received Date"
                             rules={Rules.receivedDate}
                         >
-                            <DatePickers
-                                pickerType="date"
-                                value={sipData.receivedDate ? dayjs(sipData.receivedDate) : null}
-                                onChange={handleDateChange}
-                                placeholder="Select Date"
-                            />
+                             <EnglishDatePicker
+                                    label='Remainder Date (AD)'
+                                    value={sipData.receivedDate}
+                                    onChange={handleDateChange}
+                                    required
+                                />
                         </Form.Item>
                         <Form.Item
                             className='h-[40px]'
                             name="mutualFund"
-                            label="Mutual Fund"
+                            //label="Mutual Fund"
                             rules={Rules.mutualFund}
                         >
-                            <Select
-                                value={sipData.mutualFund}
-                                onChange={value => handleSelectChange('mutualFund', value)}
+                            <Selects
+                                label="Mutual Fund"
                                 placeholder="Select Mutual Fund"
-                            >
-                                <Select.Option value="KSLY-Kumari Sunaulo Lagani Yojana">KSLY-Kumari Sunaulo Lagani Yojana</Select.Option>
-                                <Select.Option value="NFCF-Nabil Flexi Cap Fund">NFCF-Nabil Flexi Cap Fund</Select.Option>
-                                <Select.Option value="NIBLSF-NIBL Sahabhagita Fund">NIBLSF-NIBL Sahabhagita Fund</Select.Option>
-                                <Select.Option value="NICADF-NIC Asia Dynamic Dept Fund">NICADF-NIC Asia Dynamic Dept Fund</Select.Option>
-                                <Select.Option value="NMBSBFE-NMB Saral Bachat Fund-E">NMBSBFE-NMB Saral Bachat Fund-E</Select.Option>
-                            </Select>
+                                value={sipData.mutualFund}
+                                onChange={(value) => handleSelectChange('mutualFund', value)}
+                                options={mutualFund}
+                                onAddNewOption={handleAddNewOption}
+                                showSearch={true}
+                                required
+                            />
                         </Form.Item>
                         <Form.Item
                             name="action"
-                            label="Action"
+                            //label="Action"
                             rules={Rules.action}
                         >
-                            <Select
-                                value={sipData.action}
-                                onChange={value => handleSelectChange('action', value)}
+                            <Selects
+                                label="Action"  
                                 placeholder="Select Action"
-                            >
-                                <Select.Option value="Buy">Buy</Select.Option>
-                                <Select.Option value="Sell">Sell</Select.Option>
-                                <Select.Option value="Bonus">Bonus</Select.Option>
-                            </Select>
+                                value={sipData.action}
+                                onChange={(value) => handleSelectChange('action', value)}
+                                options={action}
+                                onAddNewOption={handleAddNewOption}
+                                showSearch={true}  
+                                required                              
+                            />  
                         </Form.Item>
-                        <Form.Item
+                        {/* <Form.Item
                             name="shareQuantity"
                             label="Share Quantity"
                             rules={Rules.shareQuantity}
-                        >
-                            <Input
+                        > */}
+                            <InputField
+                            label='Share Quantity'
                                 name="shareQuantity"
                                 type="number"
-                                value={sipData.shareQuantity}
-                                onChange={handleSipDataChange}
+                                //value={sipData.shareQuantity}
+                                onChange={(value) => handleSipDataChange('shareQuantity', value)}
                                 placeholder="Enter Quantity"
 
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
 
                     </div>
                 </div>

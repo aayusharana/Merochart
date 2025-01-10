@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Input } from 'antd';
 import { StyledAppSelect, StyledOption } from './index.styled';
+import JayModal from 'shared/components/Modal/JayModel';
 
 type AddNewSelectProps = {
   menus: any[];

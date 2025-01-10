@@ -6,6 +6,7 @@ import {
   ModalHeader,
   ModalFooter,
 } from './index.styled';
+import { RxCross2 } from 'react-icons/rx';
 
 interface ButtonProps {
   label: string;
@@ -15,10 +16,10 @@ interface ButtonProps {
 
 interface ModalProps {
   open: boolean; 
-  cancelFn: () => void; 
-  titleContent: string; 
-  content: React.ReactNode;
-  buttons: ButtonProps[];
+  cancelFn?: () => void; 
+  titleContent?: string; 
+  content?: React.ReactNode;
+  buttons?: ButtonProps[];
   width?: string; 
   height?: string; 
   position?: 'center' | 'top' | 'bottom';
@@ -43,6 +44,7 @@ const JayModal: React.FC<ModalProps> = ({
   }, [cancelFn]);
 
   if (!open) return null;
+  
 
   return (
     <Overlay>
@@ -50,7 +52,7 @@ const JayModal: React.FC<ModalProps> = ({
         <ModalHeader>
           {titleContent}
           <button onClick={cancelFn} aria-label="Close Modal">
-            ✖
+          {<RxCross2/>}
           </button>
         </ModalHeader>
         <div>{content}</div>

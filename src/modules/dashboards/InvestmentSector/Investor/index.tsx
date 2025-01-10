@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import Buttons from '../../../../shared/components/Button';
-import { ThirdModel } from '../../../../shared/components/Modal/ModelSize';
+import Buttons from '@components/Button';
+import { ThirdModel } from '@components/Modal/ModelSize';
 import { FaPlus} from 'react-icons/fa';
-import InvestorForm from '../../../../shared/components/InvestorPage/Investorform';
-import Investortable from '../../../../shared/components/InvestorPage/Investortable';
+import InvestorForm from '../../Investor/InvestorPage/Investorform';
+import Investortable from '../../Investor/InvestorPage/Table/Investortable';
+
 
 
 interface NewInvestor {
@@ -40,13 +41,13 @@ const Investor = () => {
         <div>
         <div className="flex flex-row space-x-4 justify-center">
                 <Buttons
-                    color="success"
+                    color="primary"
                     label="Add Current Investor"
                     icon={<FaPlus />}
                     onClick={() => setIsAddCurrentInvestorModelOpen(true)}
                 />
                 <Buttons
-                    color="success"
+                    color="primary"
                     label="Manage Current Investor"
                     onClick={() => setIsManageCurrentInvestorModelOpen(true)}
                     />

@@ -1,17 +1,14 @@
 import React, { useState } from "react";
-import AppCard from '@crema/components/AppCard';
-import { FaPlus } from 'react-icons/fa';
-import Buttons from '../../../../shared/components/Button';
-import TitleWithButtons from '../../../../shared/components/TitleWithButtons';
-import TransactionModel from '../../../../shared/components/TransactionModel';
-import IncomeRemainderForm from '../Form';
-import Heading from '../../../../shared/components/Heading';
-import IncomeRemainderTable from '../Table';
-import { FourthModel } from '../../../../shared/components/Modal/ModelSize';
-import AppConfirmationModal from '@crema/components/AppConfirmationModal';
-import { Modal } from 'antd';
-import EditIncomeForm from '../../../../modules/dashboards/Financial/Income/IncomeForm/EditIncomeForm';
+import AppCard from "@crema/components/AppCard";
+import { FaPlus } from "react-icons/fa";
+import Buttons from "@components/Button";
+import TitleWithButtons from "@components/TitleWithButtons";
+import IncomeRemainderForm from "../Form/AddIncomeRemainder";
+import IncomeRemainderTable from "../Table";
+import { FourthModel } from "@components/Modal/ModelSize";
+import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import EditIncomeRemainderForm from "../Form/EditIncomeRemainder";
+import ViewincomeRemainderPage from "../Form/ViewIncomeRemainder";
 
 interface IncomeFormProps {
   key?: number;
@@ -33,56 +30,72 @@ interface IncomeFormProps {
 }
 
 const IncomeRemainderPage = () => {
-  const [isAddIncomeRemainderModelOpen, setIsAddIncomeRemainderModelOpen] = useState(false);
+  const [isAddIncomeRemainderModelOpen, setIsAddIncomeRemainderModelOpen] =
+    useState(false);
   const [tableData, setTableData] = useState<IncomeFormProps[]>([]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [deleteKey, setDeleteKey] = useState<number | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [editKey, setEditKey] = useState<number | null>(null);
-  const [editFormData, setEditFormData] = useState<IncomeFormProps | null>(null);
+  const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+  const [viewData, setViewData] = useState<any>(null);
+
+  const [deleteKey, setDeleteKey] = useState<number | null>(null);
+  const [data, setData] = useState<any>(null);
+  const [incomeRemainderData, setIncomeRemainderData] =
+    useState<IncomeFormProps>({
+      incomeTitle: "",
+      incomeAccount: "",
+      incomeCategory: "",
+      incomeAmount: "",
+      dateReceivedAD: "",
+      dateReceivedBS: "",
+      paymentMethod: "",
+      payeeName: "",
+      file: null,
+      remarks: "",
+      dateRemainderAD: "",
+      isRecurring: false,
+      incomeFrequency: "",
+      withInterest: false,
+      interestRate: "",
+    });
 
   const handleAddIncomeRemainder = (formData: IncomeFormProps) => {
     setTableData((prevData) => [...prevData, { ...formData, key: Date.now() }]);
     setIsAddIncomeRemainderModelOpen(false);
+  };
+  const submitEditedIncomeRemainderData = (formData: any) => {
+    const updatedData = tableData.map((incomeRemainder) =>
+      incomeRemainder.key === formData.key ? formData : incomeRemainder
+    );
+    setTableData(updatedData);
+    setIsEditModalOpen(false);
+    console.log({ formData });
   };
 
   const handleDeleteClick = (key: number) => {
     setDeleteKey(key);
     setIsDeleteModalOpen(true);
   };
-  
+
+  const handleEditIncomeRemainder = (data: any) => {
+    setIsEditModalOpen(true);
+    setIncomeRemainderData(data);
+  };
+
+  const handleViewClick = (record: any) => {
+    console.log("view button clicked for record:", record);
+    setViewData(record);
+    setIsViewModalOpen(true);
+    setIsEditModalOpen(false);
+    setIsAddIncomeRemainderModelOpen(false);
+  };
+
   const handleDeleteConfirm = () => {
     if (deleteKey !== null) {
       setTableData((prev) => prev.filter((item) => item.key !== deleteKey));
       setDeleteKey(null);
     }
     setIsDeleteModalOpen(false);
-  };
-
-  const handleEditClick = (key: number) => {
-    setEditKey(key);
-    const currentRecord = tableData.find(item => item.key === key);
-    if (currentRecord) {
-      setEditFormData(currentRecord); // Store the current record's data for editing
-    }
-    setIsEditModalOpen(true);
-  };
-  
-  const handleEditFieldChange = (field: keyof IncomeFormProps, value: string | boolean) => {
-    if (editFormData) {
-      setEditFormData({ ...editFormData, [field]: value });
-    }
-  };
-
-  const handleEditConfirm = () => {
-    if (editKey !== null && editFormData) {
-      setTableData((prev) =>
-        prev.map((item) => (item.key === editKey ? { ...editFormData } : item))
-      );
-      setEditKey(null);
-      setEditFormData(null);
-    }
-    setIsEditModalOpen(false);
   };
 
   return (
@@ -95,12 +108,12 @@ const IncomeRemainderPage = () => {
               buttons={[
                 <Buttons
                   key="add-income-remainder"
-                  color="success"
+                  color="primary"
                   label="Add Income Remainder"
                   icon={<FaPlus />}
                   variant=""
                   onClick={() => setIsAddIncomeRemainderModelOpen(true)}
-                />
+                />,
               ]}
             />
           </div>
@@ -108,7 +121,7 @@ const IncomeRemainderPage = () => {
           <div className="flex items-end justify-end mb-4">
             <Buttons
               key="add-income-remainder"
-              color="success"
+              color="primary"
               label="Add Income Remainder"
               icon={<FaPlus />}
               variant=""
@@ -120,8 +133,9 @@ const IncomeRemainderPage = () => {
         {tableData.length > 0 && (
           <IncomeRemainderTable
             dataSource={tableData}
-            onEdit={handleEditClick} // Use handleEditClick here
-            onDelete={handleDeleteClick} // Use handleDeleteClick here
+            onEdit={handleEditIncomeRemainder}
+            onDelete={handleDeleteClick}
+            onView={handleViewClick}
           />
         )}
 
@@ -131,7 +145,44 @@ const IncomeRemainderPage = () => {
         >
           <div className="flex flex-col">
             <h3 className="text-xl">Add Income Remainder</h3>
-            <IncomeRemainderForm onSubmit={handleAddIncomeRemainder} />
+            <IncomeRemainderForm
+              onSubmit={handleAddIncomeRemainder}
+              setIncomeRemainderData={setIncomeRemainderData}
+              incomeRemainderData={incomeRemainderData}
+            />
+          </div>
+        </FourthModel>
+
+        <FourthModel
+          isOpen={isViewModalOpen}
+          onClose={() => setIsViewModalOpen(false)}
+        >
+          <div className="flex flex-col">
+            <h3 className="text-xl">View Income Remainder</h3>
+            <ViewincomeRemainderPage incomeRemainderData={viewData} />
+          </div>
+          <div className="flex justify-end mt-auto">
+            <Buttons
+              color="danger"
+              label="close"
+              variant=""
+              type="submit"
+              onClick={() => setIsViewModalOpen(false)}
+            />
+          </div>
+        </FourthModel>
+
+        <FourthModel
+          isOpen={isEditModalOpen}
+          onClose={() => setIsEditModalOpen(false)}
+        >
+          <div className="flex flex-col">
+            <h3 className="text-xl">Edit Income Remainder</h3>
+            <EditIncomeRemainderForm
+              onSubmit={submitEditedIncomeRemainderData}
+              setIncomeRemainderData={setIncomeRemainderData}
+              incomeRemainderData={incomeRemainderData}
+            />
           </div>
         </FourthModel>
 
@@ -145,23 +196,6 @@ const IncomeRemainderPage = () => {
           onConfirm={handleDeleteConfirm}
           paragraph="Are you sure you want to delete this item?"
         />
-
-        <Modal
-          title="Edit Income Remainder"
-          open={isEditModalOpen}
-          onOk={handleEditConfirm}
-          onCancel={() => {
-            setIsEditModalOpen(false);
-            setEditKey(null);
-            setEditFormData(null);
-          }}
-        >
-              < EditIncomeRemainderForm
-                initialValues={editFormData}
-                onCancel={() => setIsEditModalOpen(false)}
-                onSubmit={handleEditConfirm}
-              />
-        </Modal>
       </AppCard>
     </div>
   );

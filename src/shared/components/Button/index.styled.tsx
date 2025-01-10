@@ -5,26 +5,25 @@ export const StyledButton = styled(Button)`
   ${(props) =>
     props.color === "primary" &&
     css`
-      background-color: #1890ff;
-      border-color: #1890ff;
-      color: white;
+      background-color: #0e76ab !important;
+      border-color: #0e76ab !important;
+      color: white !important;
     `}
 
   ${(props) =>
     props.color === "danger" &&
     css`
-      background-color: #ff4d4f;
-      border-color: #ff4d4f;
-      color: white;
+      background-color: #ff4d4f !important;
+      border-color: #ff4d4f !important;
+      color: white !important;
     `}
 
-  ${(props) =>
-    props.color === "success" &&
+  ${( props: { color?: string }) =>
+    props.color === "success" && 
     css`
-      background-color: #31abe8;
-      border-color: #31abe8;
-      color: white;
-      padding: 20px 20px;
+      background-color: #52c41a !important;
+      border-color: #52c41a !important;
+      color: white !important;
     `}
 
   ${(props) =>

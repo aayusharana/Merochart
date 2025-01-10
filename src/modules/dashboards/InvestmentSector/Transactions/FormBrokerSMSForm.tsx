@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Select, Input, Form } from 'antd';
-import Buttons from '../../../../shared/components/Button';
+import { Form } from 'antd';
+import Buttons from '@components/Button';
 import { FaEye } from 'react-icons/fa';
 import DataTable from './DataTable';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 
 // Define the type for the data
 interface DataSource {
@@ -24,14 +24,7 @@ const FormBrokerSMSForm = () => {
         shareholder: '',
         message: '',
     });
-    const handleShareholderChange = (value: string) => {
-        setFormData((prevData) => ({
-            ...prevData,
-            shareholder: value,
-        }));
-    };
-
-
+    
     const [isTableVisible, setIsTableVisible] = useState(false);
 
     const [dataSource, setDataSource] = useState<DataSource[]>([
@@ -65,15 +58,22 @@ const FormBrokerSMSForm = () => {
 
     }
 
-    const handleSelectChange = (value: string) => {
-        setFormData((prev) => ({ ...prev, shareholder: value }));
+    const handleShareholderChange = (value: string) => {
+        const selectedShareholder = shareholder.find(option => option.value === value);
+        setFormData((prevData) => ({
+            ...prevData,
+            shareholder: selectedShareholder ? selectedShareholder.label : value, // Store the label
+        }));
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-        const { value } = e.target;
-        setFormData((prev) => ({ ...prev, message: value }));
-    };
+    const handleInputChange = (field: string, value: string | number) => {
+        setFormData((prev) => ({ 
+            ...prev, 
+            [field]: value }));
 
+        console.log("Form Data:", formData);
+        };
+         
     const handleToggleTable = () => {
         setIsTableVisible((prev) => !prev);
     };
@@ -82,7 +82,7 @@ const FormBrokerSMSForm = () => {
         console.log('Saving data:', data); // For debugging
     };
 
-    const handleInputEdit = (id: number, field: string, value: string | number) => {
+    const handleInputFieldEdit = (id: number, field: string, value: string | number) => {
         setDataSource((prev) =>
             prev.map((item) =>
                 item.id === id
@@ -111,11 +111,12 @@ const FormBrokerSMSForm = () => {
                 name='form_broker_sms_form'
                 layout='vertical'
             // onFinish={handleSubmit}
+                requiredMark={false}
             >
                 <div className="flex flex-col w-full">
                     <Form.Item
                         name='shareholder'
-                        label='Shareholder'
+                       // label='Shareholder'
                         className='h-[70px]'
                         rules={Rules.shareholder}>
                         <Selects
@@ -126,21 +127,24 @@ const FormBrokerSMSForm = () => {
                             options={shareholder}
                             onAddNewOption={handleAddNewOption}
                             showSearch={true}
+                            required
                         />
                     </Form.Item>
 
-                    <Form.Item
+                    {/* <Form.Item
                         className='h-[120px]'
                         name="message"
                         label="Message"
-                    >
-                        <Input.TextArea
+                    > */}
+                        <InputField
+                            label='Message'
+                            name='message'
+                            type="textarea"
                             placeholder="Sample Message: BNo.XX Purchased on 2023-07-05 (MKHC 50 kitta @ 227) - BAmt.11,422.10"
-                            rows={4}
-                            onChange={handleInputChange}
-                            value={formData.message}
+                            onChange={(value) => handleInputChange('message', value)}
+                            //value={formData.message}
                         />
-                    </Form.Item>
+                    {/* </Form.Item> */}
 
                 </div>
             </Form>
@@ -161,7 +165,7 @@ const FormBrokerSMSForm = () => {
                         <DataTable
                             scroll={{ y: 400 }}
                             dataSource={dataSource}
-                            onEdit={handleInputEdit}
+                            onEdit={handleInputFieldEdit}
                             onDelete={handleDeleteRow}
                             onSave={handleSaveData}
                         />

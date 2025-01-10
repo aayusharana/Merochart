@@ -1,132 +1,329 @@
-import React from "react";
-import { Upload, Button } from "antd";
-import { FcUpload } from "react-icons/fc";
-import Input from "@components/Input";
-import NepaliCalendar from "@components/testing/Calender";
-import AppSelect from "@crema/components/AppSelect";
-import AddNewSelect from "@crema/components/AddNewSelect";
+import React, { useState } from "react";
+import { Form } from "antd";
+import InputField from "@components/ReusableInputs/InputFieldProps";
+import FileUploader from "@components/FileUploader";
+import SelectField from "@components/SelectField";
+import Buttons from "@components/Button";
+import { FiSave } from "react-icons/fi";
+import { ADToBS, BSToAD } from "ad-bs-date-conversion";
+import dayjs from "dayjs";
+import { convertNepaliToEnglishDigits } from "../../../../../../src/utils/dateConversion";
+import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
 
 interface AddIncomeFormProps {
   onCancel: () => void;
-  onSubmit: (values: FormValues) => void;
+  onSubmit: (values: any) => void;
+  formValues: any;
+  setFormValues: (values: any) => void;
 }
 
+const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
+  onSubmit,
+  formValues,
+  setFormValues,
+}) => {
+  const [form] = Form.useForm();
 
-const AddIncomeForm: React.FC<AddIncomeFormProps> = ({ formValues, setFormValues }: any) => {
+  const [incomeCategories, setIncomeCategories] = useState([
+    { value: "Cash", label: "Cash" },
+    { value: "Bank", label: "Bank" },
+    { value: "Investment", label: "Investment" },
+  ]);
 
+  const [paymentMethods, setPaymentMethods] = useState([
+    { value: "credit_card", label: "Credit Card" },
+    { value: "paypal", label: "PayPal" },
+    { value: "cheque", label: "Cheque" },
+    { value: "bank_transfer", label: "Bank Transfer" },
+    { value: "phone_pay", label: "Phone Pay" },
+  ]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormValues({ ...formValues, [name]: value });
+  const [chooseInvestors, setChooseInvestors] = useState([
+    { value: "all_investors", label: "All Investors" },
+    { value: "top_investors", label: "Top Investors" },
+    { value: "new_investors", label: "New Investors" },
+    { value: "returning_investors", label: "Returning Investors" },
+  ]);
+
+  const [payeeNames, setpayeeNames] = useState([
+    { value: "ABC", label: "ABC" },
+    { value: "XYZ", label: "XYZ" },
+    { value: "DEF", label: "DEF" },
+  ]);
+
+  const [incomeAccounts, setIncomeAccounts] = useState([
+    { value: "0125437873498", label: "0125437873498" },
+    { value: "0012356578901", label: "0012356578901" },
+    { value: "0012356578901", label: "0012356578901" },
+  ]);
+
+  const [adDate, setAdDate] = useState<Record<string, any>>({});
+  const [bsDate, setBsDate] = useState<Record<string, any>>({});
+
+  const handleInputChange = (name: any, value: any) => {
+    setFormValues({
+      ...formValues,
+      [name]: value,
+    });
   };
 
+  const handleAddNewOption = (newOption: string) => {
+    setPaymentMethods((prev) => [
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
 
+    setpayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
+
+    setIncomeAccounts((prev) => [
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+
+    setIncomeCategories((prev) => [
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
+  };
 
   const handleDateChange = (adDate: string, bsDate: string) => {
     setFormValues({ ...formValues, recivedAD: adDate, recivedBS: bsDate });
   };
 
-  const handleSelectionType = (field: keyof FormValues , value: string) => {
-    setFormValues({ ...formValues, [field]: value });
+  const handleSelectChange = (key: string, value: any) => {
+    setFormValues((prevData: any) => ({
+      ...prevData,
+      [key]: value,
+    }));
   };
 
-  const handleFileChange = (file: any) => {
-    setFormValues({ ...formValues, attachments: file.name });
-    console.log("file: ", file);
+  const handleFileChange = async (file: File | null) => {
+    if (file) {
+      setFormValues((prevData: any) => ({
+        ...prevData,
+        file,
+      }));
+      console.log("File uploaded successfully:", file);
+    }
   };
 
-  const handleAddNewSelectChange = (value: string) => {
-    console.log("Selected Value from AddNewSelect: ", value);
+  const handleEnglishDateChange = (adDate: any) => {
+    const dayjsDate = dayjs(adDate);
+    const formattedDate = dayjsDate.format("YYYY-MM-DD");
+    const bsDate = ADToBS(formattedDate);
+
+    setAdDate({ adDate: formattedDate, bsDate });
+    setFormValues((prevData: any) => ({
+      ...prevData,
+      adDate: formattedDate,
+      bsDate,
+    }));
+  };
+
+  const handleNepaliDateChange = (bsDate: string) => {
+    const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+    const adDate = BSToAD(convertedBSDate);
+
+    setBsDate({ adDate, bsDate: convertedBSDate });
+    setFormValues((prevData: any) => ({
+      ...prevData,
+      adDate,
+      bsDate: convertedBSDate,
+    }));
+
+    console.log("Updated Form Values:", { adDate, bsDate: convertedBSDate });
+  };
+
+  const rules = {
+    incomeTitle: [{ required: true, message: "Please enter income title!" }],
+    incomeAccount: [
+      { required: true, message: "Please enter income account!" },
+    ],
+    incomeCategory: [
+      { required: true, message: "Please enter income category!" },
+    ],
+    incomeAmount: [
+      { required: true, message: "Please enter income amount!" },
+      {
+        pattern: /^[0-9]+(\.[0-9]{1,2})?$/,
+        message: "Please enter a valid amount!",
+      },
+    ],
+    dateReceivedAD: [
+      { required: true, message: "Please enter income received date (AD)!" },
+    ],
+    chooseInvestors: [{ required: true, message: "please choose Investors" }],
+    paymentMethod: [
+      { required: true, message: "Please enter payment method!" },
+    ],
+    payeeName: [{ required: true, message: "Please enter payment name!" }],
+    dateRemainderAD: [
+      { required: true, message: "Please enter income remainder date (AD)!" },
+    ],
+  };
+
+  const handlechangeInput = (e: any) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value,
+    });
   };
 
   return (
-    <div className="p-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Input
-          placeholder="Enter Income Title"
-          label="Income Title"
-          name="incomeTitle"
-          value={formValues.incomeTitle}
-          onChange={handleInputChange}
-        />
-        <div className="flex flex-col space-y-1">
-          <label className="text-gray-700 font-semibold ml-2 text-xl">Account:</label>
-          <AppSelect
-            menus={["Account 1", "Account 2", "Account 3"]}
-            defaultValue="Account 1"
-            onChange={(value) => handleSelectionType("account", value)}
+    <div className="w-full flex flex-col my-2">
+      <Form
+        form={form}
+        layout="vertical"
+        requiredMark={false}
+        onFinish={() => onSubmit(formValues)}
+      >
+        <div className="px-2">
+          <div className="grid grid-cols-2 md:grid-cols-2 gap-x-4">
+            <InputField
+              type="text"
+              label="Income Title"
+              name="incomeTitle"
+              className=""
+              value={formValues.incomeTitle}
+              required
+              placeholder="Enter First Name"
+              onChange={(value: any) => handleInputChange("incomeTitle", value)}
+            />
+
+            <Form.Item name="incomeAccount" rules={rules.incomeAccount}>
+              <SelectField
+                label="Income Account"
+                name="incomeAccount"
+                placeholder="Select Income Account"
+                value={formValues.incomeAccount}
+                onChange={(value) => handleSelectChange("incomeAccount", value)}
+                options={incomeAccounts}
+                onAddNewOption={handleAddNewOption}
+                showSearch={true}
+                required
+              />
+            </Form.Item>
+
+            <Form.Item name="incomeCategory" rules={rules.incomeCategory}>
+              <SelectField
+                label="Income Category"
+                placeholder="Select Income Category"
+                value={formValues.incomeCategory}
+                onChange={(value) =>
+                  handleSelectChange("incomeCategory", value)
+                }
+                options={incomeCategories}
+                onAddNewOption={handleAddNewOption}
+                showSearch={true}
+                required
+              />
+            </Form.Item>
+
+            <InputField
+              label="Income Amount"
+              name="incomeAmount"
+              type="number"
+              className=""
+              required
+              value={formValues.incomeAmount}
+              placeholder="Enter amount"
+              onChange={(value: any) =>
+                handleInputChange("incomeAmount", value)
+              }
+            />
+
+            <Form.Item>
+              <EnglishDatePicker
+                label="Received Date (AD)"
+                value={formValues.adDate}
+                onChange={handleEnglishDateChange}
+              />
+            </Form.Item>
+
+            <Form.Item>
+              <NepaliDatePicker
+                label="Received Date (BS)"
+                value={formValues.bsDate}
+                onChange={handleNepaliDateChange}
+              />
+            </Form.Item>
+
+            <Form.Item name="chooseInvestors" rules={rules.chooseInvestors}>
+              <SelectField
+                label="Choose Investors"
+                placeholder="Choose Investors Types"
+                value={formValues.chooseInvestors}
+                onChange={(value) =>
+                  handleSelectChange("chooseInvestors", value)
+                }
+                options={chooseInvestors}
+                onAddNewOption={handleAddNewOption}
+                showSearch={true}
+                required
+              />
+            </Form.Item>
+            <Form.Item name="paymentMethod" rules={rules.paymentMethod}>
+              <SelectField
+                label="Payment Method"
+                placeholder="Select Payment Method"
+                value={formValues.paymentMethod}
+                onChange={(value) => handleSelectChange("paymentMethod", value)}
+                options={paymentMethods}
+                onAddNewOption={handleAddNewOption}
+                showSearch={true}
+                required
+              />
+            </Form.Item>
+            <Form.Item name="payeeName" rules={rules.payeeName}>
+              <SelectField
+                label="Payee Name"
+                placeholder="Select Payee Name"
+                value={formValues.payeeName}
+                onChange={(value) => handleSelectChange("payeeName", value)}
+                options={payeeNames}
+                onAddNewOption={handleAddNewOption}
+                showSearch={true}
+                required
+              />
+            </Form.Item>
+          </div>
+          <Form.Item name="file">
+            <FileUploader
+              label="file"
+              onFileSubmit={handleFileChange}
+              onFileValidate={(file) => {
+                if (!file) return false;
+                const allowedTypes = ["image/png", "image/jpeg"];
+                return allowedTypes.includes(file.type);
+              }}
+              supportedFormats="PNG, JPG"
+              height="150px"
+              width="720px"
+            />
+          </Form.Item>
+
+          <InputField
+            label="Remarks"
+            name="remarks"
+            type="textarea"
+            value={formValues.remarks}
+            className=""
+            onChange={(value: any) => handleInputChange("remarks", value)}
           />
         </div>
-        <div className="flex flex-col space-y-1">
-          <label className="text-gray-700 font-semibold ml-2 text-xl">Category:</label>
-          <AppSelect
-            menus={["Category 1", "Category 2", "Category 3"]}
-            defaultValue="Category 1"
-            onChange={(value) => handleSelectionType("category", value)}
+
+        <div className="flex bottom-0 justify-end mb-[-15px]">
+          <Buttons
+            type="submit"
+            color="success"
+            label="Submit Income"
+            variant=""
+            htmlType="submit"
+            icon={<FiSave />}
           />
         </div>
-        <Input
-          label="Amount"
-          name="amount"
-          value={formValues.amount}
-          onChange={handleInputChange}
-        />
-      </div>
-      <div className="my-2">
-        <NepaliCalendar onDateChange={handleDateChange} />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="flex flex-col space-y-1">
-          <label className="text-gray-700 font-semibold text-xl ml-2">Choose Investor:</label>
-          <AddNewSelect
-            menus={["All Investors", "Top Investors", "New Investors", "Returning Investors"]}
-            defaultValue="All Investors"
-            onChange={handleAddNewSelectChange}
-            fieldName="Investor"
-          />
-        </div>
-        <div className="flex flex-col space-y-1">
-          <label className="text-gray-700 font-semibold text-xl ml-2">Payment Method:</label>
-          <AppSelect
-            menus={["Cash", "Bank", "Mobile"]}
-            defaultValue="Bank"
-            onChange={(value) => handleSelectionType("paymentMethod", value)}
-          />
-        </div>
-        <div className="flex flex-col space-y-1">
-          <label className="text-gray-700 font-semibold text-xl ml-2">Payer Name:</label>
-          <AppSelect
-            menus={["Anil", "Jay", "John"]}
-            defaultValue="Jay"
-            onChange={(value) => handleSelectionType("payerName", value)}
-          />
-        </div>
-        <div className="flex flex-col space-y-1">
-          <label className="text-gray-700 font-semibold text-xl ml-2">Attachment:</label>
-          <Upload
-            customRequest={({ file }) => {
-              handleFileChange(file);
-            }}
-            showUploadList={false}
-          >
-            <Button icon={<FcUpload />}>Upload Attachment</Button>
-          </Upload>
-        </div>
-        <Input
-          label="Remarks"
-          name="remarks"
-          value={formValues.remarks}
-          onChange={handleInputChange}
-        />
-      </div>
-      {/* <div className="flex flex-wrap justify-end gap-4 mt-4">
-        <Button onClick={onCancel} className="bg-gray-400 text-white rounded-md px-4 py-2">
-          Cancel
-        </Button>
-        <Button onClick={handleFormSubmit} className="bg-green-500 text-white rounded-md px-4 py-2">
-          Save
-        </Button>
-      </div> */}
+      </Form>
     </div>
   );
 };

@@ -1,12 +1,14 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { FiSave } from 'react-icons/fi';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import { Form } from 'antd';
+import InputField from '@components/ReusableInputs/InputFieldProps';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
+import { ADToBS } from 'ad-bs-date-conversion';
 
 
 interface auctionData {
@@ -54,11 +56,10 @@ const AuctionsForm = () => {
 
 
 
-    const handleAuctionDataChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
+    const handleAuctionDataChange = (field: string, value: string | number) => {
         setAuctionData((prevData) => ({
             ...prevData,
-            [name]: value,
+            [field]: value,
         }));
     };
 
@@ -78,27 +79,29 @@ const AuctionsForm = () => {
     //     }));
     // };
 
-    const handleCompanyChange = (value: string) => {
+    const handleSelectChange = (field: string, value: string) => {
+        const selectedField = field === 'shareholder' ? shareholder : company;
+        const selectedOption = selectedField.find((option) => option.value === value);
         setAuctionData((prevData) => ({
             ...prevData,
-            company: value,
-        }));
-    };
-    const handleShareholderChange = (value: string) => {
-        setAuctionData((prevData) => ({
-            ...prevData,
-            shareholder: value,
+            [field]: selectedOption ? selectedOption.label : value,
         }));
     };
 
 
-    const handleDateChange = (date: dayjs.Dayjs | null) => {
-        setAuctionData((prevData) => ({
-            ...prevData,
-            date: date ? date.format('YYYY-MM-DD') : '',
-        }));
-    };
 
+     const handleEnglishDateChange = (adDate: string) => {
+           const dayjsDate = dayjs(adDate); 
+              const formattedDate = dayjsDate.format("YYYY-MM-DD");
+          
+              const bsDate = ADToBS(formattedDate);
+   
+           setAuctionData((prevData) => ({
+               ...prevData,
+               dateReceivedAD: adDate, // Update BS date
+           }));
+           console.log("BS Date:", bsDate);
+       };
 
     const handleSubmit = () => {
         console.log(auctionData);
@@ -111,19 +114,22 @@ const AuctionsForm = () => {
                 name='auction_form'
                 layout='vertical'
                 onFinish={handleSubmit}
+                requiredMark={false}
             >
                 <div className='h-[400px]'>
                     <div className="grid grid-cols-3 gap-6">
                         <Form.Item
                             name='shareholder'
-                            label='Shareholder'
+                            //label='Shareholder'
                             className='h-[40px]'
                             rules={Rules.shareholder}>
+
                             <Selects
+                                name='shareholder'
                                 label='Shareholder'
                                 placeholder='select shareholder'
                                 value={auctionData.shareholder}
-                                onChange={value => handleShareholderChange(value)}
+                                onChange={value => handleSelectChange('shareholder', value)}
                                 options={shareholder}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
@@ -132,14 +138,15 @@ const AuctionsForm = () => {
                         <Form.Item
                             className='h-[40px]'
                             name="company"
-                            label="Company"
+                            //label="Company"
                             rules={Rules.company}
                         >
                             <Selects
+                                name='company'
                                 label="Company"
                                 placeholder="Select Company"
                                 value={auctionData.company}
-                                onChange={(value) => handleCompanyChange(value)}
+                                onChange={(value) => handleSelectChange('company', value)}
                                 options={company}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
@@ -149,61 +156,62 @@ const AuctionsForm = () => {
                         <Form.Item
                             className='h-[40px]'
                             name="date"
-                            label="Date"
+                            //label="Date"
                             rules={Rules.date}
                         >
-                            <DatePickers
-                                pickerType="date"
-                                value={auctionData.date ? dayjs(auctionData.date) : null}
-                                onChange={handleDateChange}
-                                placeholder="Select Date"
+                            <EnglishDatePicker
+                                label='Received Date (AD)'
+                                value={auctionData.date}
+                                onChange={handleEnglishDateChange}
+                                required
+
                             />
                         </Form.Item>
 
-                        <Form.Item
+                        {/* <Form.Item
                             name="quantity"
                             label="Quantity"
                             rules={Rules.quantity}
-                        >
-                            <Input
+                        > */}
+                            <InputField
+                                label='Quantity'
                                 name="quantity"
                                 type="number"
-                                value={auctionData.quantity}
-                                onChange={handleAuctionDataChange}
+                                onChange={(value) => handleAuctionDataChange('quantity', value)}
                                 placeholder="Enter Quantity"
 
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
 
-                        <Form.Item
+                        {/* <Form.Item
                             name="rate"
                             label="Rate"
                             rules={Rules.rate}
-                        >
-                            <Input
+                        > */}
+                            <InputField
+                                label='Rate'
                                 name="rate"
                                 type="number"
-                                value={auctionData.rate}
-                                onChange={handleAuctionDataChange}
+                                onChange={(value) => handleAuctionDataChange('rate', value)}
                                 placeholder="Enter Rate"
 
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
 
-                        <Form.Item
+                        {/* <Form.Item
                             //name="totalAmount"
                             label="Total Amount"
                             rules={Rules.totalAmount}
-                        >
-                            <Input
+                        > */}
+                            <InputField
+                                label='Total Amount'
                                 name="totalAmount"
                                 type="text"
-                                value={auctionData.totalAmount}
-                                readOnly
+                                onChange={() => handleAuctionDataChange('totalAmount', auctionData.totalAmount)}
                                 placeholder="Total Amount"
 
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
                     </div>
                 </div>
                 <div className="flex justify-end ">

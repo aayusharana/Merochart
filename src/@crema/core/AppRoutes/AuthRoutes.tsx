@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Signin = React.lazy(
-  () => import('../../../modules/auth/Signin/SigninFirebase'),
+  () => import('../../../modules/auth/Signin'),
 );
 const Signup = React.lazy(() => import('../../../modules/auth/Signup'));
 const ForgotPassword = React.lazy(
@@ -39,3 +39,4 @@ export const authRouteConfig = [
     element: <ResetPasswordAwsCognito />,
   },
 ];
+

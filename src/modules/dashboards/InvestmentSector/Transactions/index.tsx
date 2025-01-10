@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import Buttons from '../../../../shared/components/Button';
-import TransactionModel from '../../../../shared/components/TransactionModel';
-import CustomTabs from '../../../../shared/components/Tabs';
+import Buttons from '@components/Button';
+import TransactionModel from '@components/TransactionModel';
+import CustomTabs from '@components/Tabs';
 import 'nepali-datepicker-reactjs/dist/index.css';
-import TitleWithButtons from '../../../../shared/components/TitleWithButtons';
-import { FourthModel } from '../../../../shared/components/Modal/ModelSize';
+import TitleWithButtons from '@components/TitleWithButtons';
+import { FourthModel } from '@components/Modal/ModelSize';
 import { MdFileDownloadDone } from 'react-icons/md';
 import { FaFileImport, FaPlus } from 'react-icons/fa';
 import { items } from './Items';
-import FileUploader from '../../../../shared/components/FileUploader';
+import FileUploader from '@components/FileUploader';
 
 const Transaction = () => {
     const [isAddTransactionModelOpen, setIsAddTransactionModelOpen] = useState(false);
@@ -40,14 +40,14 @@ const Transaction = () => {
                 subTitle="Currently, we do not have any transactions in your portfolio"
                 buttons={[
                     <Buttons
-                        color="success"
+                        color="primary"
                         label="Add Transaction"
                         icon={<FaPlus />}
                         variant=""
                         onClick={() => setIsAddTransactionModelOpen(true)}
                     />,
                     <Buttons
-                        color="success"
+                        color="primary"
                         label="Import Portfolio"
                         variant=""
                         icon={<FaFileImport />}
@@ -74,17 +74,20 @@ const Transaction = () => {
                 <div className="flex flex-col m-2">
                     <div className='mb-4'>
                     <h3>Import Portfolio</h3>
-                    <p>Upload your recommended CSV file</p>
+                    {/* <p>Upload your recommended CSV file</p> */}
                     </div>
                     
                     <div className="flex flex-col justify-center items-center">
                         <FileUploader
+                         label='Upload your recommended CSV file'
                             onFileSubmit={(file) => {
                                 setFile(file); // Save file for later use
                                 return Promise.resolve();
                             }}
                             onFileValidate={(file) => file?.type === "text/csv"} // Validate CSV files
                             supportedFormats="CSV"
+                            width='740px'
+                           
                         />
 
                         <div className="mt-4 w-full flex justify-end items-end">

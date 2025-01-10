@@ -32,7 +32,7 @@ export const StyledQueueAnim = styled(Table)`
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 3px 10px 0 ${() => rgba('black', 0.2)};
-        background-color: #dbf3f3;
+        background-color: #e3fcfc;
       }
     }
 

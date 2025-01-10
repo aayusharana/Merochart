@@ -1,6 +1,16 @@
-import { 
-  RiCustomerService2Line,  
-} from "react-icons/ri"; 
+import { AiFillMoneyCollect } from "react-icons/ai";
+import { TbLayoutNavbarExpand } from "react-icons/tb";
+import { MdOutlineMoney } from "react-icons/md";
+import { GiCapitol, GiCash } from "react-icons/gi";
+import {
+  RiBankCardFill,
+  RiBankFill,
+  RiCustomerService2Line,
+  RiDashboardFill,
+  RiMoneyDollarBoxLine,
+  RiMoneyDollarCircleFill,
+} from "react-icons/ri";
+import { FaSortAmountUpAlt } from "react-icons/fa";
 
 const routesConfig = [
   {
@@ -8,69 +18,113 @@ const routesConfig = [
     title: "Application",
     messageId: "sidebar.application",
     type: "group",
-    children: [ 
-      {
-        id: "InvestmentSector",
-        title: "InvestmentSector",
-        messageId: "sidebar.app.dashboard.investmentSector",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/investmentSector",
-      },
-      {
-        id: "IncomeRemainder",
-        title: "IncomeRemainder",
-        messageId: "sidebar.app.dashboard.incomeRemainder",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/incomeRemainder",
-      },
+    children: [
       {
         id: "portfolio",
         title: "Portfolio",
         messageId: "sidebar.app.dashboard.Portfolio",
-        icon: <RiCustomerService2Line />,
+        icon: <RiDashboardFill />,
         url: "Portfolio/dashboards",
       },
       {
-        id: "financial",
-        title: "Financial",
-        messageId: "sidebar.app.dashboard.Financial",
-        icon: <RiCustomerService2Line />,
-        url: "Financial/dashboards",
+        id: "InvestmentSector",
+        title: "Investment Sector",
+        messageId: "sidebar.app.dashboard.investmentSector",
+        icon: <RiBankCardFill />,
+        url: "/dashboards/investmentSector",
+      },
+
+      {
+        id: "Investor",
+        title: "Investor",
+        messageId: "sidebar.app.dashboard.Investor",
+        icon: <RiMoneyDollarBoxLine />,
+        url: "/dashboards/Investor",
       },
       {
         id: "income",
         title: "Income",
         messageId: "sidebar.app.dashboard.Income",
-        icon: <RiCustomerService2Line />,
+        icon: <RiMoneyDollarCircleFill />,
         url: "Financial/Income",
       },
       {
-        id: "expenses",
+        id: "IncomeRemainder",
+        title: "Income Remainder",
+        messageId: "sidebar.app.dashboard.incomeRemainder",
+        icon: <AiFillMoneyCollect />,
+        url: "/dashboards/incomeRemainder",
+      },
+
+      {
+        id: "Expenses",
         title: "Expenses",
         messageId: "sidebar.app.dashboard.Expenses",
-        icon: <RiCustomerService2Line />,
-        url: "Financial/Expenses",
+        icon: <FaSortAmountUpAlt />,
+        url: "/dashboards/Expenses",
       },
+
+      {
+        id: "ExpensesReminder",
+        title: "Expenses Reminder",
+        messageId: "sidebar.app.dashboard.ExpensesReminder",
+        icon: <MdOutlineMoney />,
+        url: "/dashboards/ExpensesReminder",
+      },
+
+      {
+        id: "Capital",
+        title: "Capital",
+        messageId: "sidebar.app.dashboard.Capital",
+        icon: <GiCapitol />,
+        url: "/dashboards/Capital",
+      },
+
       {
         id: "budget",
         title: "Budget",
         messageId: "sidebar.app.dashboard.Budget",
-        icon: <RiCustomerService2Line />,
+        icon: <GiCash />,
         url: "Financial/Budget",
       },
+
       {
-        id: "crm",
-        title: "CRM",
-        messageId: "sidebar.app.dashboard.crm",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/crm",
+        id: "financial",
+        title: "Financial",
+        messageId: "sidebar.app.dashboard.Financial",
+        icon: <RiBankFill />,
+        url: "Financial/dashboards",
       },
+    ],
+  },
+  // {
+  //   id: "crm",
+  //   title: "CRM",
+  //   messageId: "sidebar.app.dashboard.crm",
+  //   icon: <RiCustomerService2Line />,
+  //   url: "/dashboards/crm",
+  // },
+
+  {
+    id: "dashboards",
+    title: "Components",
+    messageId: "sidebar.components",
+    type: "group",
+    children: [
       {
         id: "button",
         title: "Button",
         messageId: "sidebar.app.dashboard.button",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/button",
+      },
+
+      {
+        id: "Navbar",
+        title: "Navbar",
+        messageId: "sidebar.app.dashboard.Navbar",
+        icon: <TbLayoutNavbarExpand />,
+        url: "/dashboards/Navbar",
       },
 
       {
@@ -82,43 +136,15 @@ const routesConfig = [
       },
       {
         id: "normalInput",
-        title: "NormalInput",
+        title: "Normal Input",
         messageId: "sidebar.app.dashboard.normalinput",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/normalinput",
       },
-      {
-        id: "Investor",
-        title: "Investor",
-        messageId: "sidebar.app.dashboard.Investor",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/Investor",
-      },
-      {
-        id: "Capital",
-        title: "Capital",
-        messageId: "sidebar.app.dashboard.Capital",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/Capital",
-      },
-      {
-        id: "Expenses",
-        title: "Expenses",
-        messageId: "sidebar.app.dashboard.Expenses",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/Expenses",
-      },
-      {
-        id: "ExpensesReminder",
-        title: "ExpensesReminder",
-        messageId: "sidebar.app.dashboard.ExpensesReminder",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/ExpensesReminder",
-      },
 
       {
         id: "radiobutton",
-        title: "RadioButton",
+        title: "Radio Button",
         messageId: "sidebar.app.dashboard.radiobutton",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/radiobutton",
@@ -129,21 +155,11 @@ const routesConfig = [
         messageId: "sidebar.app.dashboard.datepicker",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/datepicker",
-
       },
-      
-      {
-        id: "Navbar",
-        title: "Navbar",
-        messageId: "sidebar.app.dashboard.Navbar",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/Navbar",
 
-
-      },
       {
         id: "FormWizard",
-        title: "FormWizard",
+        title: "Form Wizard",
         messageId: "sidebar.app.dashboard.FormWizard",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/FormWizard",
@@ -162,8 +178,14 @@ const routesConfig = [
         icon: <RiCustomerService2Line />,
         url: "/dashboards/Form",
       },
-      
+      {
+        id: "ReusableInputs",
+        title: "Reusable Inputs",
+        messageId: "sidebar.app.dashboard.ReusableInputs",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/ReusableInputs",
+      },
     ],
-  }, 
+  },
 ];
 export default routesConfig;

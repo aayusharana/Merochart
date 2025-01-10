@@ -1,12 +1,14 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePickers from '../../../../shared/components/DatePicker/DateRange';
+import Buttons from '@components/Button';
+import { Form, Select } from 'antd';
+import DatePickers from '@components/DatePicker/DateRange';
 import { useState } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
 import { FaSave } from 'react-icons/fa';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
+import { ADToBS } from 'ad-bs-date-conversion';
 
 interface BonusDividendData {
   shareholder: string;
@@ -23,12 +25,7 @@ const BonusDividendForm = () => {
     company: '',
     bonusShareQuantity: '',
   });
-  const handleCompanyChange = (value: string) => {
-    setBonusDividendData((prevData) => ({
-      ...prevData,
-      company: value,
-    }));
-  };
+ 
   const [shareholder, setShareholder] = useState([
     { value: '1', label: 'Shareholder A' },
     { value: '2', label: 'Shareholder B' },
@@ -55,38 +52,36 @@ const BonusDividendForm = () => {
   }
 
 
-  const handleShareholderChange = (value: string) => {
+  const handleSelectChange = (field: string, value: string) => {
+    const selectedField = field === 'shareholder' ? shareholder : company;
+    const selectedOption = selectedField.find((option) => option.value === value);
     setBonusDividendData((prevData) => ({
-      ...prevData,
-      shareholder: value,
+        ...prevData,
+        [field]: selectedOption ? selectedOption.label : value,
     }));
-  };
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    if (!name) return;
+};
+
+  const handleInputChange = (field: string, value: string | number) => {
     setBonusDividendData((prevData) => ({
-      ...prevData,
-      [name]: value,
+        ...prevData,
+        [field]: value,
     }));
-  };
+};
 
 
 
-  // const handleSelectChange = (name: string, value: string) => {
-  //   setBonusDividendData((prevData) => ({
-  //     ...prevData,
-  //     name: value,
-  //   }));
-  // };
-
-
-  const handleDateChange = (date: Dayjs | null) => {
-    setBonusDividendData((prevData) => ({
-      ...prevData,
-      receivedDate: date ? date.format('YYYY-MM-DD') : '',
-    }));
-  };
-
+  const handleDateChange = (adDate: string) => {
+                 const dayjsDate = dayjs(adDate); 
+                    const formattedDate = dayjsDate.format("YYYY-MM-DD");
+                
+                    const bsDate = ADToBS(formattedDate);
+         
+                 setBonusDividendData((prevData) => ({
+                     ...prevData,
+                     dateReceivedAD: adDate, // Update BS date
+                 }));
+                 console.log("BS Date:", bsDate);
+             };
 
   const handleSubmit = () => {
     console.log('Form Data:', bonusDividendData);
@@ -99,23 +94,26 @@ const BonusDividendForm = () => {
         name='bonus_dividend_form'
         layout='vertical'
         onFinish={handleSubmit}
+        requiredMark={false}
       >
         <div className='h-[400px]'>
           <div className="grid grid-cols-2 gap-6 ">
             <Form.Item
               name='shareholder'
-              label='Shareholder'
+             // label='Shareholder'
               className='h-[30px]'
               rules={Rules.shareholder}>
 
               <Selects
+              name='shareholder'
                 label='Shareholder'
                 placeholder='select shareholder'
                 value={bonusDividendData.shareholder}
-                onChange={value => handleShareholderChange(value)}
+                onChange={value => handleSelectChange('shareholder', value)}
                 options={shareholder}
                 onAddNewOption={handleAddNewOption}
                 showSearch={true}
+                required
               />
             </Form.Item>
 
@@ -123,19 +121,21 @@ const BonusDividendForm = () => {
             <Form.Item
               className='h-[40px]'
               name="company"
-              label="Company"
+             // label="Company"
               rules={Rules.company}
             >
 
 
               <Selects
+              name='company'
                 label="Company"
                 placeholder="Select Company"
-                value={bonusDividendData.company}
-                onChange={(value) => handleCompanyChange(value)}
+                //value={bonusDividendData.company}
+                onChange={(value) => handleSelectChange('company', value)}
                 options={company}
                 onAddNewOption={handleAddNewOption}
                 showSearch={true}
+                required
               />
             </Form.Item>
 
@@ -145,30 +145,31 @@ const BonusDividendForm = () => {
               label="Received Date"
               rules={Rules.receivedDate}
             >
-              <DatePickers
-                pickerType="date"
-                value={bonusDividendData.receivedDate ? dayjs(bonusDividendData.receivedDate) : null}
-                onChange={handleDateChange}
-                placeholder="Select Date"
-              />
+              <EnglishDatePicker
+                             label='Received Date (AD)'
+                                value={bonusDividendData.receivedDate}
+                                onChange={handleDateChange}
+                                required
+
+                            />
             </Form.Item>
 
 
-            <Form.Item
+            {/* <Form.Item
               name="bonusShareQuantity"
               label="Bonus Share Quantity (Units)"
               rules={Rules.bonusShareQuantity}
-            >
-              <Input
+            > */}
+              <InputField
+                label='Bonus Share Quantity (Units)'
                 name="bonusShareQuantity"
                 type="number"
-                value={bonusDividendData.bonusShareQuantity}
-                onChange={handleInputChange}
+                onChange={(value)=> handleInputChange('bonusShareQuantity', value)}
                 placeholder="Enter Quantity"
 
                 required
               />
-            </Form.Item>
+            {/* </Form.Item> */}
           </div>
         </div>
 

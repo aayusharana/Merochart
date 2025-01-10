@@ -1,48 +1,52 @@
 import React, { useState } from "react";
-import { message } from "antd";
+import { Col, Form, message, Select } from "antd";
 import AppCard from "@crema/components/AppCard";
 import TableCompo from "@components/TableCompo";
 import Input from "@components/Input";
 import JayModal from "@components/Modal/JayModel";
+import { companyList } from "./companyList";
 
-interface Investor {
+interface Watchlist {
     id: number;
     firstName: string;
     lastName: string;
-    investorType: string;
+    WatchlistType: string;
 }
 
 const WatchListAddPage: React.FC = () => {
     const [modalOpen, setModalOpen] = useState(false);
-    const [investors, setInvestors] = useState<Investor[]>([]);
+    const [Watchlists, setWatchlists] = useState<Watchlist[]>([]);
     const [formValues, setFormValues] = useState({
         firstName: '',
         lastName: '',
-        investorType: '',
+        WatchlistType: '',
     });
+
+    const { Option } = Select;
+    console.log(companyList);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setFormValues({ ...formValues, [name]: value });
     };
 
-    const handleAddInvestor = () => {
-        if (!formValues.firstName || !formValues.lastName || !formValues.investorType) {
+    const handleAddWatchlist = () => {
+        if (!formValues.firstName || !formValues.lastName || !formValues.WatchlistType) {
             message.error("Please fill all fields.");
             return;
         }
 
-        const newInvestor: Investor = {
-            id: investors.length + 1,
+        const newWatchlist: Watchlist = {
+            id: Watchlists.length + 1,
             firstName: formValues.firstName,
             lastName: formValues.lastName,
-            investorType: formValues.investorType,
+            WatchlistType: formValues.WatchlistType,
         };
 
-        setInvestors([...investors, newInvestor]);
-        message.success("Investor added successfully.");
+        setWatchlists([...Watchlists, newWatchlist]);
+        message.success("Watchlist added successfully.");
         setModalOpen(false);
-        setFormValues({ firstName: '', lastName: '', investorType: '' });
+        setFormValues({ firstName: '', lastName: '', WatchlistType: '' });
     };
 
     const columns = [
@@ -78,7 +82,7 @@ const WatchListAddPage: React.FC = () => {
 
     return (
         <AppCard className=" my-4">
-            {!investors.length ? (
+            {!Watchlists.length ? (
                 <div className="flex justify-center items-center my-4 h-[80px]">
                     <button onClick={() => setModalOpen(true)} style={{ backgroundColor: "green", padding: "10px 20px", color: "white", borderRadius: "5px", cursor: 'pointer' }}>
                         Add WatchList
@@ -101,7 +105,7 @@ const WatchListAddPage: React.FC = () => {
 
                         <TableCompo
                             columns={columns}
-                            data={investors}
+                            data={Watchlists}
                             pagination={{ pageSize: 3 }}
                         />
                     </div>
@@ -115,7 +119,31 @@ const WatchListAddPage: React.FC = () => {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         <Input type="text" name="firstName" placeholder="First Name" value={formValues.firstName} onChange={handleInputChange} />
                         <Input type="text" name="lastName" placeholder="Last Name" value={formValues.lastName} onChange={handleInputChange} />
-                        <Input type="text" name="investorType" placeholder="Investor Type" value={formValues.investorType} onChange={handleInputChange} />
+                        <Input type="text" name="WatchlistType" placeholder="Watchlist Type" value={formValues.WatchlistType} onChange={handleInputChange} />
+                        <Col xs={24} md={24}>
+                            <Form.Item
+                                name="company"
+                                rules={[{ required: true, message: "Please input Your company!" }]}
+                            >
+                                <Select
+                                    showSearch
+                                    style={{ width: "100%" }}
+                                    placeholder="Select a Watchlist "
+                                    optionFilterProp="children"
+                                    filterOption={(input: string, option: any) =>
+                                        option.children.toLowerCase().includes(input.toLowerCase())
+                                    }
+                                >
+                                    {companyList.map((company, index) => {
+                                        return (
+                                            <Option key={index} value={company.name}>
+                                                {company.name}
+                                            </Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                        </Col>
                     </div>
                 }
                 cancelFn={() => setModalOpen(false)}
@@ -126,8 +154,8 @@ const WatchListAddPage: React.FC = () => {
                         type: 'secondary',
                     },
                     {
-                        label: 'Add ',
-                        onClick: handleAddInvestor,
+                        label: 'Add',
+                        onClick: handleAddWatchlist,
                         type: 'primary',
                     },
                 ]}

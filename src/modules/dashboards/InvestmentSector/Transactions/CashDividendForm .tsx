@@ -1,12 +1,14 @@
-import Buttons from '../../../../shared/components/Button';
-import { Form, Input, Select } from 'antd';
-import DatePicker from '../../../../shared/components/DatePicker/DateRange';
+import { Form } from 'antd';
+import DatePicker from '@components/DatePicker/DateRange';
 import { useState } from 'react';
 import dayjs from 'dayjs';
 import { FaSave } from 'react-icons/fa';
+import Selects from '@components/SelectField';
+import InputField from '@components/ReusableInputs/InputFieldProps';
 import { Rules } from './Rules';
-import SelectWithCustomInput from '../../../../shared/components/SelectWithCustomInput';
-import Selects from '../../../../shared/components/SelectField';
+import Buttons from '@components/Button';
+import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
+import { ADToBS } from 'ad-bs-date-conversion';
 
 interface CashDividendData {
     shareholder: string;
@@ -26,7 +28,7 @@ const CashDividendForm = () => {
     const [shareholder, setShareholder] = useState([
         { value: '1', label: 'Shareholder A' },
         { value: '2', label: 'Shareholder B' },
-    ])
+    ]);
 
     const [company, setCompany] = useState([
         { value: '1', label: 'JBBL' },
@@ -39,70 +41,67 @@ const CashDividendForm = () => {
         { value: '8', label: 'NMBSBFE' },
         { value: '9', label: 'NIBLSF' },
         { value: '10', label: 'NICADF' },
-    ])
+    ]);
 
     const handleAddNewOption = (newOption: any) => {
-        setShareholder((prev) => [
-            ...prev, { value: newOption, label: newOption }])
-        setCompany((prev) => [
-            ...prev, { value: newOption, label: newOption }])
-    }
+        setShareholder((prev) => [...prev, { value: newOption, label: newOption }]);
+        setCompany((prev) => [...prev, { value: newOption, label: newOption }]);
+    };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        if (!name) return;
+    const handleInputChange = (field: string, value: any) => {
         setCashDividendData((prevData) => ({
             ...prevData,
-            [name]: value,
+            [field]: value,
         }));
     };
 
-    const handleCompanyChange = (value: string) => {
+    const handleSelectChange = (field: string, value: string) => {
+        const selectedField = field === 'shareholder' ? shareholder : company;
+        const selectedOption = selectedField.find((option) => option.value === value);
         setCashDividendData((prevData) => ({
             ...prevData,
-            company: value,
-        }));
-    };
-    const handleShareholderChange = (value: string) => {
-        setCashDividendData((prevData) => ({
-            ...prevData,
-            shareholder: value,
+            [field]: selectedOption ? selectedOption.label : value,
         }));
     };
 
-    const handleDateChange = (date: dayjs.Dayjs | null) => {
-        setCashDividendData((prevData) => ({
-            ...prevData,
-            receivedDate: date ? date.format('YYYY-MM-DD') : '',
-        }));
-    };
-
+    const handleDateChange = (adDate: string) => {
+               const dayjsDate = dayjs(adDate); 
+                  const formattedDate = dayjsDate.format("YYYY-MM-DD");
+              
+                  const bsDate = ADToBS(formattedDate);
+       
+               setCashDividendData((prevData) => ({
+                   ...prevData,
+                   dateReceivedAD: adDate, // Update BS date
+               }));
+               console.log("BS Date:", bsDate);
+           };
 
     const handleSubmit = () => {
         console.log('Form Data:', cashDividendData);
-    }
+    };
 
     return (
         <div>
             <Form
                 form={form}
-                name='cash_dividend_form'
-                layout='vertical'
+                name="cash_dividend_form"
+                layout="vertical"
                 onFinish={handleSubmit}
-
             >
-                <div className='h-[400px]'>
-                    <div className="grid grid-cols-2 gap-6 ">
+                <div className="h-[400px]">
+                    <div className="grid grid-cols-2 gap-6">
                         <Form.Item
-                            name='shareholder'
-                            label='Shareholder'
-                            className='h-[30px]'
-                            rules={Rules.shareholder}>
+                            name="shareholder"
+                            //label="Shareholder"
+                            className="h-[30px]"
+                            rules={Rules.shareholder}
+                        >
                             <Selects
-                                label='Shareholder'
-                                placeholder='select shareholder'
+                                label="Shareholder"
+                                placeholder="select shareholder"
                                 value={cashDividendData.shareholder}
-                                onChange={value => handleShareholderChange(value)}
+                                onChange={(value) => handleSelectChange('shareholder', value)}
                                 options={shareholder}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
@@ -110,16 +109,16 @@ const CashDividendForm = () => {
                         </Form.Item>
 
                         <Form.Item
-                            className='h-[40px]'
+                            className="h-[40px]"
                             name="company"
-                            label="Company"
+                           // label="Company"
                             rules={Rules.company}
                         >
                             <Selects
                                 label="Company"
                                 placeholder="Select Company"
                                 value={cashDividendData.company}
-                                onChange={(value) => handleCompanyChange(value)}
+                                onChange={(value) => handleSelectChange('company', value)}
                                 options={company}
                                 onAddNewOption={handleAddNewOption}
                                 showSearch={true}
@@ -128,46 +127,45 @@ const CashDividendForm = () => {
 
                         <Form.Item
                             name="receivedDate"
-                            label="Received Date"
+                            //label="Received Date"
                             rules={Rules.receivedDate}
                         >
-                            <DatePicker
-                                pickerType="date"
-                                value={cashDividendData.receivedDate ? dayjs(cashDividendData.receivedDate) : null}
+                             <EnglishDatePicker
+                             label='Received Date (AD)'
+                                value={cashDividendData.receivedDate}
                                 onChange={handleDateChange}
-                                placeholder="Select Date"
+                                required
+
                             />
+                            
                         </Form.Item>
 
-                        <Form.Item
+                        {/* <Form.Item
                             name="cashDividend"
                             label="Cash Dividend (Rs.)"
                             rules={Rules.cashDividend}
-                        >
-                            <Input
+                        > */}
+                            <InputField
+                                label="Cash Dividend (Rs.)"
                                 name="cashDividend"
-                                type="number"
-                                value={cashDividendData.cashDividend}
-                                onChange={handleInputChange}
+                                type="text" // Changed type to text since we're passing a string
+                                onChange={(value) => handleInputChange('cashDividend', value)}
                                 placeholder="Enter Cash Dividend Amount"
                                 required
                             />
-                        </Form.Item>
+                        {/* </Form.Item> */}
                     </div>
                 </div>
-                <div className="flex justify-end ">
+                <div className="flex justify-end">
                     <Buttons
                         color="success"
                         label="Save Cash Dividend"
                         variant=""
-                        htmlType='submit'
+                        htmlType="submit"
                         icon={<FaSave />}
-
                     />
                 </div>
-
             </Form>
-
         </div>
     );
 };
