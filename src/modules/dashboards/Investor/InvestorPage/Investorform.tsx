@@ -6,6 +6,7 @@ import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
 import axios from "@crema/services/axios";
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
@@ -28,7 +29,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
     remark: "",
   });
 
-  const token = "23a079619bf409c1bbeaca5f9ca2285b0e56fc02";
+  const token = localStorage.getItem("token");
 
   const [investorType, setInvestorType] = useState([
     { value: "individual", label: "individual" },
@@ -65,16 +66,10 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   };
 
   const handleSubmit = async () => {
-    // const {remark,...rest}  = formData
-    // const data = {...rest}
-    console.log({ formData });
+    console.log({ token });
     try {
-      //  const res = await axios.post('http://192.168.1.75:8000/api/investor',formData, {
-      //   withCredentials: true, // :white_check_mark: Add this to handle cookies/sessions
-      // })
-
-      const res = await axios.post(
-        "http://192.168.1.75:8000/api/investor",
+      const res = await jwtAxios.post(
+        "/api/investor/",
         formData,
         {
           headers: {

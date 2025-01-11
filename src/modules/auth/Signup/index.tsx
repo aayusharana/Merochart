@@ -8,15 +8,8 @@ import SignupJwtAuth from "./SignupJwtAuth";
 
 const ParentComponent = () => {
   return (
-    // <ApiAuthProvider>
-    //   <SignUpAPI />
-    // </ApiAuthProvider>
-    <>
-    {/* <SignupFirebase /> */}
+    // <SignupFirebase />
     <SignupJwtAuth />
-    </>
-
-
   );
 };
 

@@ -5,7 +5,7 @@ import { useJWTAuth, useJWTAuthActions } from '@crema/services/auth/jwt-auth/JWT
 
 export const useAuthUser = () => {
   const { user, isAuthenticated, isLoading } = useJWTAuth();
-  // console.log({isLoading, isAuthenticated, user});
+  console.log({isLoading, isAuthenticated, user});
   return {
     isLoading,
     isAuthenticated,
@@ -15,8 +15,6 @@ export const useAuthUser = () => {
 
 export const useAuthMethod = () => {
   const { signInUser, signUpUser, logout } = useJWTAuthActions();
-
-  // console.log({signInUser})
 
   return {
     signInUser,

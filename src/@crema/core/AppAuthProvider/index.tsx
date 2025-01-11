@@ -10,6 +10,8 @@ type AppAuthProviderProps = {
 const AppAuthProvider = ({children}: AppAuthProviderProps) => {
   const {fetchStart, fetchSuccess, fetchError} = useInfoViewActionsContext();
 
+  // console.log({fetchStart, fetchSuccess, fetchError});
+
   return (
     <JWTAuthAuthProvider
       fetchStart={fetchStart}

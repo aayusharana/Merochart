@@ -7,7 +7,7 @@ import React, {
 } from "react";
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import jwtAxios, { setAuthToken } from "./index";
-// import { use} from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { setToken } from "@crema/localStorage/tokenUtils";
 
 interface JWTAuthContextProps {
   user: AuthUserType | null | undefined;
@@ -68,10 +68,8 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     isLoading: true,
   });
 
-  // const = useInfoViewActionsContext();
-
   useEffect(() => {
-    fetchStart();
+    // fetchStart();
     const getAuthUser = () => {
       const token = localStorage.getItem("token");
 
@@ -85,22 +83,22 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       }
       setAuthToken(token);
       jwtAxios
-        .post("/api/auth/login")
+        .get("/api/auth/login")
         .then(({ data }: any) =>
           setJWTAuthData({
             user: data.user,
             isLoading: false,
             isAuthenticated: true,
           }),
-          fetchSuccess(),
+          // fetchSuccess(),
         )
-        .catch(() =>
+        .catch((error: any) =>
           setJWTAuthData({
             user: undefined,
             isLoading: false,
             isAuthenticated: false,
           }),
-          fetchError("Something went wrong"),
+          fetchError("Something went wrong when login"),
         );
     };
 
@@ -109,28 +107,25 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   const signInUser = async ({ email, password }: SignInProps) => {
     fetchStart();
-    // console.log({email, password});
-    // const { email, password } = data;
     try {
       const { data } = await jwtAxios.post("/api/auth/login/", { email, password });
-      console.log({data})
-      localStorage.setItem("token", data.access);
-      setAuthToken(data.access);
-      // const res = await jwtAxios.get("/api/auth/login");
+      localStorage.setItem("token", data?.access);
+      setAuthToken(data?.access);
+      setToken(data?.access);
       setJWTAuthData({
         user: data.user,
         isAuthenticated: true,
         isLoading: false,
       });
       fetchSuccess();
-    } catch (error) {
+    } catch (error: any) {
       setJWTAuthData({
         ...firebaseData,
         isAuthenticated: false,
         isLoading: false,
       });
       console.log({ error })
-      fetchError("Something went wrong");
+      fetchError(error.message);
     }
     // console.log({data})
   };
