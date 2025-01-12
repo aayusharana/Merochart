@@ -4,7 +4,7 @@ import ExpensesPage from './Expenses/ExpensesPage'
 const Expenses:React.FC= () => {
   return (
     <div>
-      <h2>Expenses Management</h2>
+      
    <ExpensesPage/>
     </div>
   )

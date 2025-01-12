@@ -1,5 +1,9 @@
 import React from "react";
 import TableCompo from "@components/TableCompo";
+import Buttons from "@components/Button";
+import { AiOutlineEye } from "react-icons/ai";
+import { FaTrash } from "react-icons/fa";
+import { FaPencil } from "react-icons/fa6";
 
 interface IncomeTableProps {
   data: any[];
@@ -64,25 +68,22 @@ const IncomeTable: React.FC<IncomeTableProps> = ({
       title: "Actions",
       key: "actions",
       render: (record: any) => (
-        <div className="flex gap-2">
-          <button
+        <div className="flex flex-row gap-2">
+          <Buttons
+            color="success"
+            icon={<AiOutlineEye />}
             onClick={() => onView(record)}
-            className="bg-green-400 hover:bg-green-500 text-white rounded-md p-2"
-          >
-            view
-          </button>
-          <button
+          />
+          <Buttons
+            color="success"
+            icon={<FaPencil />}
             onClick={() => onEdit(record)}
-            className="bg-blue-400 hover:bg-blue-500 text-white rounded-md p-2"
-          >
-            Edit
-          </button>
-          <button
-            onClick={() => onDelete(record.id)}
-            className="bg-red-400 hover:bg-red-500 text-white rounded-md p-2"
-          >
-            Delete
-          </button>
+          />
+          <Buttons
+            color="danger"
+            icon={<FaTrash/>}
+            onClick={() => onDelete(record.key!)}
+          />
         </div>
       ),
     },

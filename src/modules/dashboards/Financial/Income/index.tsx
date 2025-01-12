@@ -200,7 +200,8 @@ const IncomeDashboard: React.FC = () => {
                       label: "Close",
                       onClick: () => setModalOpen(false),
                       type: "secondary",
-                    },
+    
+                       },
                   ]
                 : isEditMode
                   ? [

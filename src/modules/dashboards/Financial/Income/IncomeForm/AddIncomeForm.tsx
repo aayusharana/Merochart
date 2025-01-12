@@ -179,7 +179,7 @@ const AddIncomeForm: React.FC<AddIncomeFormProps> = ({
         onFinish={() => onSubmit(formValues)}
       >
         <div className="px-2">
-          <div className="grid grid-cols-2 md:grid-cols-2 gap-x-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4">
             <InputField
               type="text"
               label="Income Title"
