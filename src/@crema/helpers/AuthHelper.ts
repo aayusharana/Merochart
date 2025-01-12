@@ -42,10 +42,10 @@ export const getUserFromJwtAuth = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user._id,
-      displayName: user.name,
+      uid: user.id,
+      displayName: user ? user?.first_name : 'Admin',
       email: user.email,
-      photoURL: user.avatar,
+      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
       role: authRole.User,
     };
   return user;

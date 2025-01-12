@@ -14,9 +14,9 @@ interface DataType {
 }
 
 interface CustomTableProps {
-  data: DataType[];
+  data: any[];
   onView: (record: DataType) => void;
-  onEdit: (record: DataType) => void;
+  onEdit: (record: any) => void;
   onDelete: (id: number) => void;
 }
 

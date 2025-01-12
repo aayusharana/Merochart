@@ -21,6 +21,8 @@ import { useSidebarActionsContext } from "@crema/context/AppContextProvider/Side
 const AppLayout = () => {
   const { navStyle } = useLayoutContext();
 
+  const token = localStorage.getItem("token");
+
   const { user, isAuthenticated } = useAuthUser();
   const { updateNavStyle } = useLayoutActionsContext();
   const { updateMenuStyle, setSidebarBgImage } = useSidebarActionsContext();
