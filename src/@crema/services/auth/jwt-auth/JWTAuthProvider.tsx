@@ -61,7 +61,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   fetchSuccess,
   fetchError,
 }) => {
-  const [firebaseData, setJWTAuthData] = useState<JWTAuthContextProps>({
+  const [jwtAuthData, setJWTAuthData] = useState<JWTAuthContextProps>({
     user: undefined,
     isAuthenticated: false,
     isLoading: true,

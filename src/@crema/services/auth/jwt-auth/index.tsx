@@ -2,7 +2,7 @@ import axios from '@crema/services/axios';
 import type { AxiosResponse } from 'axios';
 
 const jwtAxios = axios.create({
-  baseURL: 'https://dev.nepsetrends.com', // YOUR_API_URL HERE
+  baseURL: process.env.REACT_APP_API_URL ||'https://dev.nepsetrends.com', // YOUR_API_URL HERE
   headers: {
     'Content-Type': 'application/json',
   },
@@ -30,17 +30,17 @@ export const setAuthToken = (token?: string) => {
   }
 };
 
-export const loginWithJwt = async (email: string, password: string) => {
-  try {
-    const response = await jwtAxios.post('/auth/login', { email, password });
-    const { token } = response.data;
-    setAuthToken(token); // Store token
-    return response.data; // Return data for further use
-  } catch (error) {
-    console.error('Login failed:', error);
-    throw error; // Re-throw error for caller to handle
-  }
-};
+// export const loginWithJwt = async (email: string, password: string) => {
+//   try {
+//     const response = await jwtAxios.post('/auth/login', { email, password });
+//     const { token } = response.data;
+//     setAuthToken(token); // Store token
+//     return response.data; // Return data for further use
+//   } catch (error) {
+//     console.error('Login failed:', error);
+//     throw error; // Re-throw error for caller to handle
+//   }
+// };
 
 export default jwtAxios;
 
