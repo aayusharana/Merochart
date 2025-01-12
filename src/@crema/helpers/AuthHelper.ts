@@ -7,7 +7,8 @@ export const getUserFromAuth0 = (user: any) => {
       uid: user.sub,
       displayName: user.name,
       email: user.email,
-      photoURL: user.picture,
+      // photoURL: user.picture,
+      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
       role: authRole.User,
     };
   return user;
@@ -17,8 +18,8 @@ export const getUserFromFirebase = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user.uid,
-      displayName: user.displayName ? user.displayName : 'Admin',
+      uid: user.id,
+      displayName: user.first_name ? user.displayName : 'Admin',
       email: user.email,
       photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
       role: authRole.User,
@@ -32,7 +33,8 @@ export const getUserFromAWS = (user: any) => {
       uid: user.username,
       displayName: user.attributes.name ? user.attributes.name : 'Admin',
       email: user.attributes.email,
-      photoURL: user.photoURL,
+      // photoURL: user.photoURL,
+      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
       role: authRole.User,
     };
   return user;
@@ -42,8 +44,8 @@ export const getUserFromJwtAuth = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user._id,
-      displayName: user.name,
+      uid: user.id,
+      displayName: user.first_name,
       email: user.email,
       photoURL: user.avatar,
       role: authRole.User,
@@ -55,9 +57,10 @@ export const getUserFromJwtAuth = (user: any) => {
     return {
       id: 1,
       uid: user.id,
-      displayName: user.name,
+      displayName: user.first_name,
       email: user.email,
-      photoURL: user.avatar,
+      // photoURL: user.avatar,
+      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
       role: authRole.User,
     };
   return user;

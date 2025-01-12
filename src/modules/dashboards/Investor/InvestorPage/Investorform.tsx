@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Form } from "antd";
+import { Form, message } from "antd";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
@@ -12,24 +12,24 @@ interface InvestorFormProps {
 }
 
 interface FormData {
-  firstName: string;
-  lastName: string;
-  investorType: string;
-  isPrimaryInvestor: boolean;
-  remark: string;
+  first_name: string;
+  last_name: string;
+  investor_type: string;
+  is_primary: false;
+  remarks: string;
 }
 
 const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
-    firstName: "",
-    lastName: "",
-    investorType: "",
-    isPrimaryInvestor: false,
-    remark: "",
+    first_name: "",
+    last_name: "",
+    investor_type: "",
+    is_primary: false,
+    remarks: "",
   });
 
-  const token = "23a079619bf409c1bbeaca5f9ca2285b0e56fc02";
-
+  const token =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2Mzk4NDI2LCJpYXQiOjE3MzYzOTgxMjYsImp0aSI6IjdiY2Y0Zjg1MGJjOTRhMDliOWU5ODhmM2YxMDAxNmQ5IiwidXNlcl9pZCI6M30._nKOVc7Z6-kEQemVHaWib9Akuyt6sUwyNlzLmU1Q_jo";
   const [investorType, setInvestorType] = useState([
     { value: "individual", label: "individual" },
     { value: "corporate", label: "corporate" },
@@ -53,7 +53,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const handleChange = (checked: boolean) => {
     setFormData((prevData) => ({
       ...prevData,
-      isPrimaryInvestor: checked,
+      is_primary: checked,
     }));
   };
 
@@ -65,28 +65,40 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   };
 
   const handleSubmit = async () => {
-    // const {remark,...rest}  = formData
-    // const data = {...rest}
-    console.log({ formData });
-    try {
-      //  const res = await axios.post('http://192.168.1.75:8000/api/investor',formData, {
-      //   withCredentials: true, // :white_check_mark: Add this to handle cookies/sessions
-      // })
+    const { remarks, ...rest } = formData;
+    const data = { ...rest };
 
+    // console.log({ formData });
+    try {
       const res = await axios.post(
-        "http://192.168.1.75:8000/api/investor",
-        formData,
+        "https://nepse-trends.arjun.name.np/api/investor/",
+        data,
         {
           headers: {
-            Authorization: `Token ${token}`,
+            Authorization: `Bearer ${token}`, 
+            "Content-Type": "application/json",
+            Accept: "application/json",
           },
+          withCredentials: true,
         }
       );
-
-      console.log("response", res);
-    } catch (error) {
-      console.log("error ssssss", error);
+  
+      console.log("API Response:", res.data);
+      message.success("Successfully added!"); 
+    } catch (error:any) {
+      if (error.response) {
+        console.error("API Error Response:", error.response.data);
+       message.error(`Error: ${error.response.data.detail || "Something went wrong"}`);
+      } else if (error.request) {
+        console.error("API Error Request:", error.request);
+        message.error("Error: No response received from the server.");
+      } else {
+        console.error("Error Message:", error.message);
+        message.error("Error: Unable to submit the form.");
+      }
     }
+  
+   
     onSubmit(formData);
   };
 
@@ -105,32 +117,32 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
       >
         <div className="grid grid-cols-3 gap-x-4">
           <InputField
-            label="First Name"
-            name="firstName"
+            label="first name"
+            name="first_name"
             required
-            onChange={(value) => handleInputChange("firstName", value)}
+            onChange={(value) => handleInputChange("first_name", value)}
             placeholder="Enter First Name"
           />
 
           <InputField
-            label="Last Name"
-            name="lastName"
+            label="last name"
+            name="last_name"
             required
-            onChange={(value) => handleInputChange("lastName", value)}
+            onChange={(value) => handleInputChange("last_name", value)}
             placeholder="Enter the last name"
           />
 
           <Form.Item
-            name="InvestorType"
+            name="investor_type"
             rules={[
               { required: true, message: "Please select an investor type!" },
             ]}
           >
             <Selects
-              label="Investor Type"
+              label="investor type"
               placeholder="select Investor Type"
-              value={formData.investorType}
-              onChange={(value) => handleSelectChange("investorType", value)}
+              value={formData.investor_type}
+              onChange={(value) => handleSelectChange("investor_type", value)}
               options={investorType}
               onAddNewOption={handleAddNewOption}
               showSearch={true}
@@ -140,16 +152,16 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
         </div>
         <Form.Item className=" ">
           <CustomCheckbox
-            label="Primary Investor?"
-            checked={formData.isPrimaryInvestor}
+            label="is primary?"
+            checked={formData.is_primary}
             onChange={(checked) => handleChange(checked)}
             className={"font-semibold"}
           />
         </Form.Item>
 
         <InputField
-          label="Remark"
-          name="remark"
+          label="remarks"
+          name="remarks"
           type="textarea"
           placeholder="Enter Remarks"
           onChange={(value) => handleInputChange("remark", value)}

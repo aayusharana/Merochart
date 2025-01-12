@@ -7,11 +7,11 @@ import { FaPlus } from "react-icons/fa";
 import Investortable from "./Table/Investortable";
 
 interface NewInvestor {
-  firstName: string;
-  lastName: string;
-  investorType: string;
-  remark: string;
-  isPrimaryInvestor: boolean;
+  first_name: string;
+  last_name: string;
+  investor_type: string;
+  remarks: string;
+  is_primary: boolean;
 }
 
 interface Investor extends NewInvestor {
@@ -31,7 +31,7 @@ const InvestorPage: React.FC = () => {
       {
         ...newInvestor,
         key: (investorData.length + 1).toString(),
-        tags: newInvestor.isPrimaryInvestor? ["primary"] : [],
+        tags: newInvestor.is_primary? ["primary"] : [],
       },
     ]);
     setIsThirdModelOpen(false);

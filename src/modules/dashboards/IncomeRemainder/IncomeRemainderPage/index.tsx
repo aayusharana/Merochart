@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import Buttons from "@components/Button";
@@ -9,6 +9,8 @@ import { FourthModel } from "@components/Modal/ModelSize";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import EditIncomeRemainderForm from "../Form/EditIncomeRemainder";
 import ViewincomeRemainderPage from "../Form/ViewIncomeRemainder";
+import axios from "@crema/services/axios";
+import { message } from "antd";
 
 interface IncomeFormProps {
   key?: number;
@@ -58,7 +60,7 @@ const IncomeRemainderPage = () => {
       withInterest: false,
       interestRate: "",
     });
-
+    }
   const handleAddIncomeRemainder = (formData: IncomeFormProps) => {
     setTableData((prevData) => [...prevData, { ...formData, key: Date.now() }]);
     setIsAddIncomeRemainderModelOpen(false);

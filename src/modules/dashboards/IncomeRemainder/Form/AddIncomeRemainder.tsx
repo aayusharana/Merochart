@@ -335,7 +335,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
 </div>
 
         {/* File Upload and Remarks */}
-        <div className="w-full mt-6 space-y-6">
+        {/* <div className="w-full mt-6 space-y-6">
           <FileUploader
           
             label="file"
@@ -348,7 +348,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
             supportedFormats="PNG, JPG"
             height="150px"
             width="750px"
-          />
+          /> */}
 
   {/* File Upload and Remarks */}
   <div className="w-full mt-6 space-y-6">

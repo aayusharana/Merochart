@@ -44,7 +44,6 @@ const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
-
 export const useJWTAuthActions = () => useContext(JWTAuthActionsContext);
 
 interface JWTAuthAuthProviderProps {
@@ -54,7 +53,7 @@ interface JWTAuthAuthProviderProps {
 const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   children,
 }) => {
-  const [firebaseData, setJWTAuthData] = useState<JWTAuthContextProps>({
+  const [jwtAuthData, setJWTAuthData] = useState<JWTAuthContextProps>({
     user: null,
     isAuthenticated: false,
     isLoading: true,
@@ -63,7 +62,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   const infoViewActionsContext = useInfoViewActionsContext();
 
   useEffect(() => {
-    const getAuthUser = () => {
+    const getAuthUser = async () => {
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -75,22 +74,22 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         return;
       }
       setAuthToken(token);
-      jwtAxios
-        .get("/auth")
-        .then(({ data }: any) =>
-          setJWTAuthData({
-            user: data,
-            isLoading: false,
-            isAuthenticated: true,
-          }),
-        )
-        .catch(() =>
-          setJWTAuthData({
-            user: undefined,
-            isLoading: false,
-            isAuthenticated: false,
-          }),
-        );
+      try {
+        const response = await jwtAxios.get("/auth/login"); // Replace with your backend endpoint for fetching user
+        setJWTAuthData({
+          user: response.data,
+          isAuthenticated: true,
+          isLoading: false,
+        });
+      } catch (error) {
+        console.error("Failed to load user:", error);
+        localStorage.removeItem("token");
+        setJWTAuthData({
+          user: null,
+          isAuthenticated: false,
+          isLoading: false,
+        });
+      }
     };
 
     getAuthUser();
@@ -105,23 +104,27 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   }) => {
     infoViewActionsContext.fetchStart();
     try {
-      const { data } = await jwtAxios.post("auth", { email, password });
-      localStorage.setItem("token", data.token);
-      setAuthToken(data.token);
-      const res = await jwtAxios.get("/auth");
+      const data = await jwtAxios.post(
+        "https://nepse-trends.arjun.name.np/api/auth/login/",
+        { email, password }
+      );
+      const { access, user } = data.data;
+      localStorage.setItem("token", access);
+      setAuthToken(access);
+      // const res = await jwtAxios.get("/auth");
       setJWTAuthData({
-        user: res.data,
+        user: user,
         isAuthenticated: true,
         isLoading: false,
       });
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
       setJWTAuthData({
-        ...firebaseData,
+        ...jwtAuthData,
         isAuthenticated: false,
         isLoading: false,
       });
-      infoViewActionsContext.fetchError("Something went wrong");
+      infoViewActionsContext.fetchError("Invalid email or password");
     }
   };
 
@@ -148,7 +151,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
       setJWTAuthData({
-        ...firebaseData,
+        ...jwtAuthData,
         isAuthenticated: false,
         isLoading: false,
       });
@@ -158,7 +161,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   const logout = async () => {
     localStorage.removeItem("token");
-    setAuthToken();
+    setAuthToken('');
     setJWTAuthData({
       user: null,
       isLoading: false,
@@ -169,7 +172,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   return (
     <JWTAuthContext.Provider
       value={{
-        ...firebaseData,
+        ...jwtAuthData,
       }}
     >
       <JWTAuthActionsContext.Provider

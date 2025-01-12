@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Checkbox, Form, Input } from "antd";
+import { Checkbox, Form, Input, message } from "antd";
 import {
   GithubOutlined,
   GoogleOutlined,
@@ -41,19 +41,29 @@ const SignInFirebase = () => {
     console.log(`checked`);
   }
 
+  // const loginWithAi = async (values: any) => {
+  //   try {
+  //     const res = await axios.post(`https://nepse-trends.arjun.name.np/api/auth/login/`, values);
+  //     console.log({res})
+  //     setAuthData({isAuthenticated: true})
+  //     message.success("Login successful");
+  //     navigate("/dashboards/investmentSector");
+  //   } catch (error) {
+  //     message.error("Login failed");
+  //   }
+  // };
+
   return (
     <StyledSign>
       <StyledSignContent>
         <StyledSignForm
           name="basic"
-          initialValues={{
-            remember: true,
-            email: "crema.demo@gmail.com",
-            password: "Pass@1!@all",
-          }}
-          onFinish={(values) =>
-            logInWithEmailAndPassword(values as SignInProps)
-          }
+          // initialValues={{
+          //   remember: true,
+          //   email: "crema.demo@gmail.com",
+          //   password: "Pass@1!@all",
+          // }}
+          onFinish={(values) => logInWithEmailAndPassword(values as SignInProps)}
           onFinishFailed={onFinishFailed}
         >
           <Form.Item

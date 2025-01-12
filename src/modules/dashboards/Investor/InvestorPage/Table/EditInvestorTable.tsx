@@ -8,11 +8,11 @@ import Selects from "@components/SelectField";
 
 interface DataType {
   key: number;
-  firstName: string;
-  lastName: string;
-  investorType: string;
-  remark: string;
-  isPrimaryInvestor: boolean;
+  first_name: string;
+  last_name: string;
+  investor_type: string;
+  remarks: string;
+  is_primary: boolean;
 }
 
 interface EditInvestorTableProps {
@@ -58,43 +58,43 @@ const EditInvestorTable: React.FC<EditInvestorTableProps> = ({ record, onSubmit 
     <Form layout="vertical" onFinish={handleFormSubmit} initialValues={formData} requiredMark={false}>
       <div className="grid grid-cols-3 gap-x-4">
         <InputField
-          label="First Name"
-          name="firstName"
-          onChange={(value) => handleInputChange("firstName", value)}
+          label="first name"
+          name="first_name"
+          onChange={(value) => handleInputChange("first_name", value)}
           placeholder=""
           required
         />
         <InputField
-          label="Last Name"
-          name="lastName"
-          onChange={(value) => handleInputChange("lastName", value)}
+          label="fast name"
+          name="last_name"
+          onChange={(value) => handleInputChange("last_name", value)}
           placeholder=""
           required
         />
         <Selects
           label="Investor Type"
           placeholder="select Investor Type"
-          value={formData.investorType}
-          onChange={(value) => handleSelectChange("investorType", value)}
+          value={formData.investor_type}
+          onChange={(value) => handleSelectChange("investor_type", value)}
           options={investorType}
           onAddNewOption={handleAddNewOption}
           showSearch={true}
           required
         />
          <CustomCheckbox
-        label="Primary Investor?"
-        checked={formData.isPrimaryInvestor}
-        onChange={(checked) => handleInputChange("isPrimaryInvestor", checked)}
+        label="primary_investor?"
+        checked={formData.is_primary}
+        onChange={(checked) => handleInputChange("is_primary", checked)}
         className={""}
       />
       </div>
 
      
       <InputField
-        label="Remark"
-        name="remark"
-        value={formData.remark}
-        onChange={(value) => handleInputChange("remark", value)}
+        label="remarks"
+        name="remarks"
+        value={formData.remarks}
+        onChange={(value) => handleInputChange("remarks", value)}
         
       />
 

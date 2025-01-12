@@ -4,15 +4,25 @@ import { removeToken, setToken } from "@crema/localStorage/tokenUtils";
 import { message } from "antd";
 import { axiosInstance } from "./ApiAuthConfig";
 import { useNavigate } from "react-router-dom";
+// import {
+//   useFirebase,
+//   useFirebaseActions,
+// } from '@crema/services/auth/firebase/FirebaseAuthProvider';
 
 type AuthContextProps = {
-  user: { id: string; first_name: string; last_name: string; gender: string; email: string } | null;
+  user: {
+    id: string;
+    first_name: string;
+    last_name: string;
+    gender: string;
+    email: string;
+  } | null;
   isAuthenticated: boolean;
   isLoading: boolean;
 };
 
 export type SignUpProps = {
-  first_name: string; 
+  first_name: string;
   last_name: string;
   gender: string;
   email: string;
@@ -50,7 +60,7 @@ interface AuthProviderProps {
 }
 
 const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const [authData, setAuthData] = useState<AuthContextProps>({
     user: null,
     isAuthenticated: false,
@@ -60,11 +70,27 @@ const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = async ({ email, password }: SignInProps) => {
     setAuthData({ ...authData, isLoading: true });
     console.log("start login ... ");
-    
+    console.log({ email, password });
+
     try {
-      const { data } = await axiosInstance.post(`/login/`, { email, password });
-      setToken(data.token);
-      setAuthData({ user: data.user, isAuthenticated: true, isLoading: false });
+      const data = await axios.post(
+        `https://nepse-trends.arjun.name.np/api/auth/login/`,
+        { email, password }
+      );
+      setToken(data?.data?.access);
+      console.log({data});
+      // console.log(data.access)
+      setAuthData({
+        user: {
+          id: data?.data?.user?.id,
+          first_name: data?.data?.user?.first_name,
+          last_name: data?.data?.user?.last_name,
+          gender: data?.data?.user?.gender,
+          email: data?.data?.user?.email,
+        },
+        isAuthenticated: true,
+        isLoading: false,
+      });
       message.success("Login successful");
       navigate("/dashboards/investmentSector");
     } catch (error) {
@@ -72,17 +98,29 @@ const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setAuthData({ ...authData, isAuthenticated: false, isLoading: false });
     }
   };
-  
-  
-  const register = async ({ first_name, last_name, gender, email, password }: SignUpProps) => {
+
+  const register = async ({
+    first_name,
+    last_name,
+    gender,
+    email,
+    password,
+  }: SignUpProps) => {
+    console.log({ first_name, last_name, gender, email, password });
     setAuthData({ ...authData, isLoading: true });
     try {
-      const { data } = await axiosInstance.post("/register/", { first_name, last_name, gender, email, password });
+      const { data } = await axiosInstance.post("/register/", {
+        first_name,
+        last_name,
+        gender,
+        email,
+        password,
+      });
       //setToken(data.token);
-      setAuthData({ user: data.user, isAuthenticated: true, isLoading: false });
+      setAuthData({ user: data.data.user, isAuthenticated: true, isLoading: false });
       message.success("Registration successful");
     } catch (error) {
-    message.error("Registration failed");
+      message.error("Registration failed");
       setAuthData({ ...authData, isAuthenticated: false, isLoading: false });
     }
   };
@@ -94,7 +132,9 @@ const ApiAuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   return (
     <AuthContext.Provider value={authData}>
-      <AuthActionsContext.Provider value={{ login, register, logout }}>
+      <AuthActionsContext.Provider
+        value={{ login, register, logout }}
+      >
         {children}
       </AuthActionsContext.Provider>
     </AuthContext.Provider>
