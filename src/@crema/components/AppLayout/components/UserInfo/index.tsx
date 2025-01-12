@@ -73,7 +73,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
           >
             <StyledCrUserInfoInner className='ant-dropdown-link'>
               {user?.photoURL ? (
-                <StyledCrUserInfoAvatar src={user.photoURL} />
+                <StyledCrUserInfoAvatar src={user?.photoURL} />
               ) : (
                 <StyledCrUserInfoAvatar>
                   {getUserAvatar()}

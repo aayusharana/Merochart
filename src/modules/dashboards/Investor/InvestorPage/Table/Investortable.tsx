@@ -66,16 +66,16 @@ const Investortable: React.FC<CustomTableProps> = ({
   };
 
   const columns = [
-    { title: "First Name", dataIndex: "firstName", key: "firstName" },
-    { title: "Last Name", dataIndex: "lastName", key: "lastName" },
-    { title: "Investor Type", dataIndex: "investorType", key: "investorType" },
-    { title: "Remark", dataIndex: "remark", key: "remark" },
+    { title: "First Name", dataIndex: "first_name", key: "firstNname" },
+    { title: "Last Name", dataIndex: "last_name", key: "lastName" },
+    { title: "Investor Type", dataIndex: "investor_type", key: "investorType" },
+    // { title: "Remark", dataIndex: "remark", key: "remark" },
     {
       title: "Primary Investor",
-      key: "isPrimaryInvestor",
-      dataIndex: "isPrimaryInvestor",
-      render: (isPrimaryInvestor: boolean) =>
-        isPrimaryInvestor ? "Yes" : "No",
+      key: "is_primary",
+      dataIndex: "is_primary",
+      render: (is_primary: boolean) =>
+        is_primary ? "Yes" : "No",
     },
     {
       title: "Actions",
@@ -101,6 +101,8 @@ const Investortable: React.FC<CustomTableProps> = ({
       ),
     },
   ];
+
+  console.log({data})
 
   return (
     <>

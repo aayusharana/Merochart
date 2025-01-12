@@ -1,17 +1,18 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Buttons from "@components/Button";
 import { ThirdModel } from "@components/Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import Investortable from "./Table/Investortable";
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface NewInvestor {
   firstName: string;
   lastName: string;
   investorType: string;
   remark: string;
-  isPrimaryInvestor: boolean;
+  is_primary: boolean;
 }
 
 interface Investor extends NewInvestor {
@@ -22,20 +23,37 @@ interface Investor extends NewInvestor {
 const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
+  const [investorGetData, setInvestorGetData] = useState<Investor[]>([]);
+
+  console.log({ investorData });
+
+  const getAllInvestors = async () => {
+    try {
+      const res = await jwtAxios.get("/api/investor/");
+      // console.log("res", res.data);
+      setInvestorData(res?.data?.results);
+    } catch (error) {
+      console.log("error", error);
+    }
+  };
+
+  useEffect(() => {
+    getAllInvestors();
+  }, []);
 
   // console.log({investorData})
 
-  const addInvestor = (newInvestor: NewInvestor) => {
-    setInvestorData([
-      ...investorData,
-      {
-        ...newInvestor,
-        key: (investorData.length + 1).toString(),
-        tags: newInvestor.isPrimaryInvestor? ["primary"] : [],
-      },
-    ]);
-    setIsThirdModelOpen(false);
-  };
+  // const addInvestor = (newInvestor: NewInvestor) => {
+  //   setInvestorData([
+  //     ...investorData,
+  //     {
+  //       ...newInvestor,
+  //       key: (investorData.length + 1).toString(),
+  //       tags: newInvestor.is_primary? ["primary"] : [],
+  //     },
+  //   ]);
+  //   setIsThirdModelOpen(false);
+  // };
 
   const handleView = (record: any) => {
     console.log("View record:", record);
@@ -83,7 +101,7 @@ const InvestorPage: React.FC = () => {
           isOpen={isThirdModelOpen}
           onClose={() => setIsThirdModelOpen(false)}
         >
-          <InvestorForm onSubmit={addInvestor}/>
+          <InvestorForm />
         </ThirdModel>
         <div className="w-full">
           {investorData.length > 0 && (

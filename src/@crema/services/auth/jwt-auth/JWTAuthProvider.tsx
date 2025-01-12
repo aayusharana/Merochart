@@ -69,8 +69,8 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   });
 
   useEffect(() => {
-    // fetchStart();
-    const getAuthUser = () => {
+    fetchStart();
+    const getAuthUser = async () => {
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -83,34 +83,24 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       }
       setAuthToken(token);
 
-      console.log({token, firebaseData})
+      console.log({ token, firebaseData })
 
-      // if(token) {
-      //   setJWTAuthData({
-      //     ...firebaseData,
-      //     isAuthenticated: true,
-      //   });
-      // }
-
-      jwtAxios
-        .get("/api/auth/login")
-        .then(({ data }: any) =>
-          setJWTAuthData({
-            user: data.user,
-            isLoading: false,
-            isAuthenticated: true,
-          }),
-          // fetchSuccess(),
-          // console.log({data})
-        )
-        .catch((error: any) =>
-          setJWTAuthData({
-            user: undefined,
-            isLoading: false,
-            isAuthenticated: false,
-          }),
-          // fetchError("Something went wrong when login"),
-        );
+      try {
+        const { data } = await jwtAxios.get("/api/auth/login");
+        setJWTAuthData({
+          user: data.user,
+          isAuthenticated: true,
+          isLoading: false,
+        });
+        fetchSuccess();
+      } catch (error) {
+        setJWTAuthData({
+          user: null,
+          isAuthenticated: false,
+          isLoading: false,
+        });
+        fetchError("Failed to fetch user");
+      }
     };
 
     getAuthUser();
@@ -130,6 +120,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           isLoading: false,
         });
         fetchSuccess();
+        console.log({ data })
       }
     } catch (error: any) {
       setJWTAuthData({
@@ -140,7 +131,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       console.log({ error })
       fetchError(error.message);
     }
-    // console.log({data})
   };
 
   const signUpUser = async ({
@@ -155,7 +145,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       const { data } = await jwtAxios.post("/api/auth/register", { first_name, last_name, email, password1, password2 });
       localStorage.setItem("token", data.access);
       setAuthToken(data.access);
-      // const res = await jwtAxios.get("/auth");
       setJWTAuthData({
         user: data.data,
         isAuthenticated: true,
