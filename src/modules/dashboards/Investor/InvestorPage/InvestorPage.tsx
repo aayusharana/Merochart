@@ -23,7 +23,7 @@ const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
 
-  console.log({investorData})
+  // console.log({investorData})
 
   const addInvestor = (newInvestor: NewInvestor) => {
     setInvestorData([

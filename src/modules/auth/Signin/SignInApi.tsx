@@ -1,5 +1,5 @@
 // import { useNavigate } from "react-router-dom";
-// import { Checkbox, Form, Input, message } from "antd";
+// import { Checkbox, Form, Input } from "antd";
 // import {
 //   GithubOutlined,
 //   GoogleOutlined,
@@ -22,9 +22,8 @@
 //   StyledSignSocialLink,
 //   StyledSignTextGrey,
 // } from "./index.styled";
-// import { SignInProps, useFirebase } from "@crema/services/auth/firebase/FirebaseAuthProvider";
+// import { SignInProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
 // import { useAuthMethod } from "@crema/hooks/APIAuthHooks";
-// import axios from "axios";
 
 // const SignInApi = () => {
 //   const navigate = useNavigate();
@@ -41,28 +40,16 @@
 //     console.log(`checked`);
 //   }
 
-//   //  const loginWithAi = async (values: any) => {
-//   //   try {
-//   //     const res = await axios.post(`https://nepse-trends.arjun.name.np/api/auth/login/`, values);
-//   //     console.log({res})
-//   //     // setAuthData({isAuthenticated: true})
-//   //     message.success("Login successful");
-//   //     navigate("/dashboards/investmentSector");
-//   //   } catch (error) {
-//   //     message.error("Login failed");
-//   //   }
-//   // };
-
 //   return (
 //     <StyledSign>
 //       <StyledSignContent>
 //         <StyledSignForm
 //           name="basic"
-//           // initialValues={{
-//           //   remember: true,
-//           //   email: "crema.demo@gmail.com",
-//           //   password: "Pass@1!@allsss",
-//           // }}
+//           initialValues={{
+//             remember: true,
+//             email: "abbhan052@gmail.com",
+//             password: "arun@123",
+//           }}
 //           onFinish={(values) => {
 //             console.log("x", values);
 //             login(values as SignInProps) 

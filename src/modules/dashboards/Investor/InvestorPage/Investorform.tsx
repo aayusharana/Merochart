@@ -6,6 +6,7 @@ import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
 import axios from "@crema/services/axios";
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface InvestorFormProps {
   onSubmit: (data: FormData) => void;
@@ -28,8 +29,8 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
     remarks: "",
   });
 
-  const token =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2Mzk4NDI2LCJpYXQiOjE3MzYzOTgxMjYsImp0aSI6IjdiY2Y0Zjg1MGJjOTRhMDliOWU5ODhmM2YxMDAxNmQ5IiwidXNlcl9pZCI6M30._nKOVc7Z6-kEQemVHaWib9Akuyt6sUwyNlzLmU1Q_jo";
+  const token = localStorage.getItem("token");
+
   const [investorType, setInvestorType] = useState([
     { value: "individual", label: "individual" },
     { value: "corporate", label: "corporate" },
@@ -65,14 +66,11 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   };
 
   const handleSubmit = async () => {
-    const { remarks, ...rest } = formData;
-    const data = { ...rest };
-
-    // console.log({ formData });
+    console.log({ token });
     try {
-      const res = await axios.post(
-        "https://nepse-trends.arjun.name.np/api/investor/",
-        data,
+      const res = await jwtAxios.post(
+        "/api/investor/",
+        formData,
         {
           headers: {
             Authorization: `Bearer ${token}`, 

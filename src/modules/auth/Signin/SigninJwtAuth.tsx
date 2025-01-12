@@ -14,7 +14,7 @@ import {
   StyledSignLinkTag,
   StyledSignTextGrey,
 } from './index.styled';
-import { SignInProps } from '@crema/services/auth/api/ApiAuthProvider';
+import { SignInProps } from '@crema/services/auth/firebase/FirebaseAuthProvider';
 
 const SignInJwtAuth = () => {
   const navigate = useNavigate();
@@ -25,30 +25,35 @@ const SignInJwtAuth = () => {
   };
 
   const onGoToForgetPassword = () => {
-    navigate('/forget-password', { tab: 'jwtAuth' });
+    navigate('/forget-password', { tab: 'jwtAuth' } as any);
   };
 
   function onRememberMe(e: any) {
     console.log(`checked = ${e.target.checked}`);
   }
 
-  const customFunction = (value: any) => {
-    console.log(value)
+  const { messages } = useIntl();
+
+  const clickbtn = (values: any) => {
+    console.log({values});
+    signInUser(values);
   }
 
-  const { messages } = useIntl();
+  // console.log({signInUser});
 
   return (
     <StyledSign>
       <StyledSignContent>
         <StyledSignForm
           name="basic"
-          // initialValues={{
-          //   remember: true,
-          //   email: 'crema.demo@gmail.com',
-          //   password: 'Pass@1!@all',
-          // }}
-          onFinish={(values) => signInUser(values as SignInProps)}
+          initialValues={{
+            remember: true,
+            email: 'crema.demo@gmail.com',
+            password: 'Pass@1!@all',
+          }}
+          onFinish={(values)=>
+            clickbtn(values as SignInProps)
+          }
           onFinishFailed={onFinishFailed}
         >
           <Form.Item
@@ -56,7 +61,7 @@ const SignInJwtAuth = () => {
             className="form-field"
             rules={[{ required: true, message: 'Please input your Email!' }]}
           >
-            <Input placeholder={messages['common.email']} />
+            <Input placeholder={messages['common.email'] as string} />
           </Form.Item>
 
           <Form.Item
@@ -64,7 +69,7 @@ const SignInJwtAuth = () => {
             className="form-field"
             rules={[{ required: true, message: 'Please input your Password!' }]}
           >
-            <Input.Password placeholder={messages['common.password']} />
+            <Input.Password placeholder={messages['common.password'] as string} />
           </Form.Item>
 
           <StyledRememberMe>

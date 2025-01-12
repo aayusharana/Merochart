@@ -7,7 +7,7 @@ import React, {
 } from "react";
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import jwtAxios, { setAuthToken } from "./index";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { setToken } from "@crema/localStorage/tokenUtils";
 
 interface JWTAuthContextProps {
   user: AuthUserType | null | undefined;
@@ -16,9 +16,11 @@ interface JWTAuthContextProps {
 }
 
 interface SignUpProps {
-  name: string;
+  first_name: string;
+  last_name: string;
   email: string;
-  password: string;
+  password1: string;
+  password2: string;
 }
 
 interface SignInProps {
@@ -38,9 +40,9 @@ const JWTAuthContext = createContext<JWTAuthContextProps>({
   isLoading: true,
 });
 const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
-  signUpUser: () => {},
-  signInUser: () => {},
-  logout: () => {},
+  signUpUser: () => { },
+  signInUser: () => { },
+  logout: () => { },
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
@@ -48,21 +50,26 @@ export const useJWTAuthActions = () => useContext(JWTAuthActionsContext);
 
 interface JWTAuthAuthProviderProps {
   children: ReactNode;
+  fetchStart: () => void;
+  fetchSuccess: () => void;
+  fetchError: (data: string) => void;
 }
 
 const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   children,
+  fetchStart,
+  fetchSuccess,
+  fetchError,
 }) => {
-  const [jwtAuthData, setJWTAuthData] = useState<JWTAuthContextProps>({
-    user: null,
+  const [firebaseData, setJWTAuthData] = useState<JWTAuthContextProps>({
+    user: undefined,
     isAuthenticated: false,
     isLoading: true,
   });
 
-  const infoViewActionsContext = useInfoViewActionsContext();
-
   useEffect(() => {
-    const getAuthUser = async () => {
+    // fetchStart();
+    const getAuthUser = () => {
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -74,92 +81,85 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         return;
       }
       setAuthToken(token);
-      try {
-        const response = await jwtAxios.get("/auth/login"); // Replace with your backend endpoint for fetching user
-        setJWTAuthData({
-          user: response.data,
-          isAuthenticated: true,
-          isLoading: false,
-        });
-      } catch (error) {
-        console.error("Failed to load user:", error);
-        localStorage.removeItem("token");
-        setJWTAuthData({
-          user: null,
-          isAuthenticated: false,
-          isLoading: false,
-        });
-      }
+      jwtAxios
+        .get("/api/auth/login")
+        .then(({ data }: any) =>
+          setJWTAuthData({
+            user: data.user,
+            isLoading: false,
+            isAuthenticated: true,
+          }),
+          // fetchSuccess(),
+        )
+        .catch((error: any) =>
+          setJWTAuthData({
+            user: undefined,
+            isLoading: false,
+            isAuthenticated: false,
+          }),
+          fetchError("Something went wrong when login"),
+        );
     };
 
     getAuthUser();
   }, []);
 
-  const signInUser = async ({
-    email,
-    password,
-  }: {
-    email: string;
-    password: string;
-  }) => {
-    infoViewActionsContext.fetchStart();
+  const signInUser = async ({ email, password }: SignInProps) => {
+    fetchStart();
     try {
-      const data = await jwtAxios.post(
-        "https://nepse-trends.arjun.name.np/api/auth/login/",
-        { email, password }
-      );
-      const { access, user } = data.data;
-      localStorage.setItem("token", access);
-      setAuthToken(access);
-      // const res = await jwtAxios.get("/auth");
+      const { data } = await jwtAxios.post("/api/auth/login/", { email, password });
+      localStorage.setItem("token", data?.access);
+      setAuthToken(data?.access);
+      setToken(data?.access);
       setJWTAuthData({
-        user: user,
+        user: data.user,
         isAuthenticated: true,
         isLoading: false,
       });
-      infoViewActionsContext.fetchSuccess();
-    } catch (error) {
+      fetchSuccess();
+    } catch (error: any) {
       setJWTAuthData({
         ...jwtAuthData,
         isAuthenticated: false,
         isLoading: false,
       });
-      infoViewActionsContext.fetchError("Invalid email or password");
+      console.log({ error })
+      fetchError(error.message);
     }
+    // console.log({data})
   };
 
   const signUpUser = async ({
-    name,
+    first_name,
+    last_name,
     email,
-    password,
-  }: {
-    name: string;
-    email: string;
-    password: string;
-  }) => {
-    infoViewActionsContext.fetchStart();
+    password1,
+    password2,
+  }: SignUpProps) => {
+    fetchStart();
     try {
-      const { data } = await jwtAxios.post("users", { name, email, password });
-      localStorage.setItem("token", data.token);
-      setAuthToken(data.token);
-      const res = await jwtAxios.get("/auth");
+      const { data } = await jwtAxios.post("/api/auth/register", { first_name, last_name, email, password1, password2 });
+      localStorage.setItem("token", data.access);
+      setAuthToken(data.access);
+      // const res = await jwtAxios.get("/auth");
       setJWTAuthData({
-        user: res.data,
+        user: data.data,
         isAuthenticated: true,
         isLoading: false,
       });
-      infoViewActionsContext.fetchSuccess();
+      fetchSuccess();
     } catch (error) {
       setJWTAuthData({
         ...jwtAuthData,
         isAuthenticated: false,
         isLoading: false,
       });
-      infoViewActionsContext.fetchError("Something went wrong");
+      fetchError("Something went wrong");
     }
   };
 
   const logout = async () => {
+    console.log("logout");
     localStorage.removeItem("token");
     setAuthToken('');
     setJWTAuthData({

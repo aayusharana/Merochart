@@ -29,11 +29,11 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
   const {allowSidebarBgImage} = useSidebarContext();
 
   const getUserAvatar = () => {
-    if (user.displayName) {
-      return user.displayName.charAt(0).toUpperCase();
+    if (user?.displayName) {
+      return user?.displayName.charAt(0).toUpperCase();
     }
-    if (user.email) {
-      return user.email.charAt(0).toUpperCase();
+    if (user?.email) {
+      return user?.email.charAt(0).toUpperCase();
     }
   };
 
@@ -72,8 +72,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
             }}
           >
             <StyledCrUserInfoInner className='ant-dropdown-link'>
-              {
-              user.photoURL ? (
+              {user?.photoURL ? (
                 <StyledCrUserInfoAvatar src={user.photoURL} />
               ) :
                (
@@ -88,7 +87,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
                       light: themeMode === 'light',
                     })}
                   >
-                    {user.displayName ? user.displayName : 'admin user '}
+                    {user?.displayName ? user?.displayName : 'admin user '}
                   </StyledUsername>
                   <StyledUserArrow className='cr-user-arrow'>
                     <FaChevronDown />
@@ -117,8 +116,8 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
             }}
           >
             <StyledCrUserInfoInner className='ant-dropdown-link'>
-              {user.photoURL ? (
-                <StyledCrUserInfoAvatar src={user.photoURL} />
+              {user?.photoURL ? (
+                <StyledCrUserInfoAvatar src={user?.photoURL} />
               ) : (
                 <StyledCrUserInfoAvatar>
                   {getUserAvatar()}
@@ -131,7 +130,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
                       light: themeMode === 'light',
                     })}
                   >
-                    {user.displayName ? user.displayName : 'admin user '}
+                    {user?.displayName ? user?.displayName : 'admin user '}
                   </StyledUsername>
                   <StyledUserArrow className='cr-user-arrow'>
                     <FaChevronDown />
