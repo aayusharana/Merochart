@@ -4,11 +4,10 @@ export const getUserFromAuth0 = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user.sub,
-      displayName: user.name,
-      email: user.email,
-      // photoURL: user.picture,
-      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
+      uid: user?.sub,
+      displayName: user?.name,
+      email: user?.email,
+      photoURL: user?.picture,
       role: authRole.User,
     };
   return user;
@@ -18,10 +17,10 @@ export const getUserFromFirebase = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user.id,
-      displayName: user.first_name ? user.displayName : 'Admin',
-      email: user.email,
-      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
+      uid: user?.uid,
+      displayName: user?.displayName ? user?.displayName : 'Admin',
+      email: user?.email,
+      photoURL: user?.photoURL ? user?.photoURL : '/assets/images/avatar/A11.jpg',
       role: authRole.User,
     };
   return user;
@@ -30,11 +29,10 @@ export const getUserFromAWS = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user.username,
-      displayName: user.attributes.name ? user.attributes.name : 'Admin',
-      email: user.attributes.email,
-      // photoURL: user.photoURL,
-      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
+      uid: user?.name,
+      displayName: user?.attributes.name ? user?.attributes.name : 'Admin',
+      email: user?.attributes.email,
+      photoURL: user?.photoURL,
       role: authRole.User,
     };
   return user;
@@ -44,10 +42,10 @@ export const getUserFromJwtAuth = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user.id,
+      uid: user?.id,
       displayName: user ? user?.first_name : 'Admin',
       email: user.email,
-      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
+      photoURL: user?.photoURL ? user?.photoURL : '/assets/images/avatar/A11.jpg',
       role: authRole.User,
     };
   return user;
@@ -56,11 +54,10 @@ export const getUserFromJwtAuth = (user: any) => {
   if (user)
     return {
       id: 1,
-      uid: user.id,
-      displayName: user.first_name,
-      email: user.email,
-      // photoURL: user.avatar,
-      photoURL: user.photoURL ? user.photoURL : '/assets/images/avatar/A11.jpg',
+      uid: user?.id,
+      displayName: user?.name,
+      email: user?.email,
+      photoURL: user?.avatar,
       role: authRole.User,
     };
   return user;

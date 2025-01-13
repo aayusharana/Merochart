@@ -29,7 +29,7 @@ const AppLayout = () => {
   const AppLayout = Layouts[navStyle];
   const [params] = useUrlSearchParams();
   const generatedRoutes = generateRoutes({
-    isAuthenticated: isAuthenticated,
+    token,
     userRole: user?.role,
     publicStructure,
     authorizedStructure,
@@ -51,7 +51,7 @@ const AppLayout = () => {
 
   return (
     <>
-      {isAuthenticated ? (
+      {token ? (
         <AppLayout routes={routes} routesConfig={routesConfig} />
       ) : (
         <AuthWrapper>

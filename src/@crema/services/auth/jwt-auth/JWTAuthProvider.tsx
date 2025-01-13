@@ -81,6 +81,16 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         return;
       }
       setAuthToken(token);
+
+      console.log({token, jwtAuthData})
+
+      // if(token) {
+      //   setJWTAuthData({
+      //     ...firebaseData,
+      //     isAuthenticated: true,
+      //   });
+      // }
+
       jwtAxios
         .get("/api/auth/login")
         .then(({ data }: any) =>
@@ -90,6 +100,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
             isAuthenticated: true,
           }),
           // fetchSuccess(),
+          // console.log({data})
         )
         .catch((error: any) =>
           setJWTAuthData({
@@ -97,7 +108,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
             isLoading: false,
             isAuthenticated: false,
           }),
-          fetchError("Something went wrong when login"),
+          // fetchError("Something went wrong when login"),
         );
     };
 
@@ -108,15 +119,17 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     fetchStart();
     try {
       const { data } = await jwtAxios.post("/api/auth/login/", { email, password });
-      localStorage.setItem("token", data?.access);
-      setAuthToken(data?.access);
-      setToken(data?.access);
-      setJWTAuthData({
-        user: data.user,
-        isAuthenticated: true,
-        isLoading: false,
-      });
-      fetchSuccess();
+      if (data) {
+        localStorage.setItem("token", data?.access);
+        setAuthToken(data?.access);
+        setToken(data?.access);
+        setJWTAuthData({
+          user: data.user,
+          isAuthenticated: true,
+          isLoading: false,
+        });
+        fetchSuccess();
+      }
     } catch (error: any) {
       setJWTAuthData({
         ...jwtAuthData,

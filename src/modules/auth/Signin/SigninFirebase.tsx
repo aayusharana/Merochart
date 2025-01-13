@@ -39,6 +39,7 @@ const SignInFirebase = () => {
 
   function onRememberMe() {
     console.log(`checked`);
+    
   }
 
   // const loginWithAi = async (values: any) => {

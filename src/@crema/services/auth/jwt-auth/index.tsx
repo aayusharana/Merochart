@@ -2,7 +2,7 @@ import axios from '@crema/services/axios';
 import type { AxiosResponse } from 'axios';
 
 const jwtAxios = axios.create({
-  baseURL: process.env.REACT_APP_API_URL ||'https://dev.nepsetrends.com', // YOUR_API_URL HERE
+  baseURL: 'https://dev.nepsetrends.com', // YOUR_API_URL HERE
   headers: {
     'Content-Type': 'application/json',
   },
