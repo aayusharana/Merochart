@@ -15,10 +15,12 @@ import {
   StyledSignTextGrey,
 } from './index.styled';
 import { SignInProps } from '@crema/services/auth/firebase/FirebaseAuthProvider';
+import authStore from 'src/zustand/authZustand';
 
 const SignInJwtAuth = () => {
   const navigate = useNavigate();
   const { signInUser } = useAuthMethod();
+  // const { signInUser } = authStore();
 
   const onFinishFailed = (errorInfo:any) => {
     console.log('Failed:', errorInfo);
@@ -34,7 +36,14 @@ const SignInJwtAuth = () => {
 
   const { messages } = useIntl();
 
-  const clickbtn = (values: any) => {
+  const clickbtn = async (values: any) => {
+
+    try {
+      
+    } catch (error) {
+      
+    }
+
     console.log({values});
     signInUser(values);
   }

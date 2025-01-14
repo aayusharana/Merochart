@@ -8,6 +8,8 @@ import React, {
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import jwtAxios, { setAuthToken } from "./index";
 import { setToken } from "@crema/localStorage/tokenUtils";
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware';
 
 interface JWTAuthContextProps {
   user: AuthUserType | null | undefined;
@@ -83,7 +85,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       }
       setAuthToken(token);
       jwtAxios
-        .get("/api/auth/login")
+        .get("/api/auth/login/")
         .then(({ data }: any) =>
           setJWTAuthData({
             user: data.user,
