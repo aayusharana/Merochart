@@ -6,7 +6,7 @@ import { checkPermission } from "./RouteHelper";
 
 /**
  * @param {Object} structure - The passed object that defines the routes.
- * @param {boolean} structure.isAuthenticated - [Required] in order to differentiate between LoggedIn/Loggedout users
+ * @param {boolean} structure.token - [Required] in order to differentiate between LoggedIn/Loggedout users
  * @param {string} structure.userRole - [Optional] in order to differentiate between admin and normal users
  * @param {object} [structure.anonymousStructure] - it's an object that has only [ routes ] array, [ these routes available for All personas ]
  * @param {object} [structure.authorizedStructure] - it's an object that has [ fallbackPath: {string}, routes: {array} ], fallbackPath: is used for redirect when a logged [in] user tried to access unAuthorized route, routes: only The Logged [in] Routes Available
@@ -16,9 +16,11 @@ import { checkPermission } from "./RouteHelper";
  * @returns {Array} - [Array of routes]
  */
 
+const token = localStorage.getItem("token");
+
 const generateRoutes = (structure: any) => {
   const {
-    isAuthenticated = false,
+     token,
     anonymousStructure = {},
     authorizedStructure = {},
     publicStructure = {},
@@ -29,24 +31,24 @@ const generateRoutes = (structure: any) => {
 
   if (anonymousStructure) {
     dynamicRoutes.push(
-      ...routesGenerator(isAuthenticated, anonymousStructure, 'anonymous'),
+      ...routesGenerator(token, anonymousStructure, 'anonymous'),
     );
   }
 
   if (authorizedStructure) {
     dynamicRoutes.push(
       ...routesGenerator(
-        isAuthenticated,
+        token,
         authorizedStructure,
         'authorized',
-        isAuthenticated ? userRole : null,
+        token ? userRole : null,
       ),
     );
   }
 
   if (publicStructure) {
     dynamicRoutes.push(
-      ...routesGenerator(isAuthenticated, publicStructure, 'public'),
+      ...routesGenerator(token, publicStructure, 'public'),
     );
   }
   return dynamicRoutes;
@@ -61,7 +63,7 @@ const generateRoutes = (structure: any) => {
  * showRouteIf: to override when to show the component or when to [ Navigate ]
  */
 const routesGenerator = (
-  isAuthenticated = false,
+  token = false,
   routeSet: any = {},
   type = 'anonymous',
   userRole?: any,
@@ -89,7 +91,7 @@ const routesGenerator = (
           if (!path) {
             console.log(
               `A [route] is skipped because one of the following, No valid [path] prop provided for the route`,
-              isAuthenticated,
+              token,
             );
           } else {
             if (isAnonymous) {
@@ -97,8 +99,8 @@ const routesGenerator = (
             }
             if (isAuthorized) {
               const renderCondition = isAuthorized
-                ? isAuthenticated
-                : !isAuthenticated;
+                ? token
+                : !token;
 
               if (Array.isArray(route.path)) {
                 route.path.map((path: string) => {
@@ -145,8 +147,8 @@ const routesGenerator = (
               return generatedRoutes;
             }
             const renderCondition = isAuthorized
-              ? isAuthenticated
-              : !isAuthenticated;
+              ? token
+              : !token;
             if (Array.isArray(route.path)) {
               route.path.map((path: string) => {
                 generatedRoutes.push(
