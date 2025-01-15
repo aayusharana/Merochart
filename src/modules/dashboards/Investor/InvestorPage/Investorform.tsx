@@ -34,9 +34,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ onSubmit }) => {
   const [investorType, setInvestorType] = useState([
     { value: "individual", label: "individual" },
     { value: "corporate", label: "corporate" },
-    { value: "institutional", label: "institutional" },
-    { value: "institutional", label: "institutional" },
-  ]);
+    { value: "institutional", label: "institutional" },  ]);
 
   const handleAddNewOption = (newOption: string) => {
     setInvestorType((prev) => [
