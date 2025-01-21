@@ -13,13 +13,39 @@ import {
   StyledSignUpTestGrey,
 } from './index.styled';
 import { SignUpProps } from '@crema/services/auth/firebase/FirebaseAuthProvider';
+import { useDispatch } from 'react-redux';
+import jwtAxios, { setAuthToken } from '@crema/services/auth/jwt-auth';
+import { loginRedux } from '@crema/context/AppContextProvider/Redux/authSlice';
+import { setToken } from '@crema/localStorage/tokenUtils';
 
 const SignupJwtAuth = () => {
   const { messages } = useIntl();
-  const { signUpUser } = useAuthMethod();
+  // const { signUpUser } = useAuthMethod();
+  
+  const dispatch = useDispatch();
 
   const onFinishFailed = (errorInfo:any) => {
     console.log('Failed:', errorInfo);
+  };
+  const clickbtn = async ({ first_name, last_name, email, password1, password2 }: any) => {
+    try {
+      const { data } = await jwtAxios.post("api/auth/register", {
+        first_name,
+        last_name,
+        email,
+        password1,
+        password2,
+      });
+      if (data) {
+        localStorage.setItem("token", data?.access);
+        dispatch(loginRedux(data.user));
+        setAuthToken(data?.access);
+        setToken(data?.access);
+        console.log({ data });
+      }
+    } catch (error: any) {
+      console.log({ error });
+    }
   };
 
   return (
@@ -28,7 +54,7 @@ const SignupJwtAuth = () => {
         <StyledSignUpForm
           name="basic"
           initialValues={{ remember: true }}
-          onFinish={(values)=> signUpUser(values as SignUpProps)} 
+          onFinish={(values)=> clickbtn(values as SignUpProps)} 
           onFinishFailed={onFinishFailed}
         >
           <Form.Item

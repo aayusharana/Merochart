@@ -7,7 +7,7 @@ import Selects from "@components/SelectField";
 
 
 interface DataType {
-  key: number;
+  id: number;
   first_name: string;
   last_name: string;
   investor_type: string;

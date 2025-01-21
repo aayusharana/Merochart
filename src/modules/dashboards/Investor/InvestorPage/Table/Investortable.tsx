@@ -5,7 +5,7 @@ import { SecondModel, ThirdModel } from "@components/Modal/ModelSize";
 import EditInvestorTable from "./EditInvestorTable";
 
 interface DataType {
-  key: number;
+  id: number;
   first_name: string;
   last_name: string;
   investor_type: string;
@@ -43,11 +43,13 @@ const Investortable: React.FC<CustomTableProps> = ({
   };
 
   const handleDeleteClick = (id: number) => {
+    console.log("id isss",{id})
     setDeleteId(id);
     setIsSecondModelOpen(true);
   };
 
   const confirmDelete = () => {
+    console.log({deleteId})
     if (deleteId !== null) {
       onDelete(deleteId);
       setDeleteId(null);
@@ -66,23 +68,25 @@ const Investortable: React.FC<CustomTableProps> = ({
   };
 
   const columns = [
-    // { title: "ID", dataIndex: "id", key: "id" },
-    { title: "first name", dataIndex: "first_name", key: "first_name" },
-    { title: "last name", dataIndex: "last_name", key: "last_name" },
-    { title: "investor type", dataIndex: "investor_type", key: "investor_type" },
-    { title: "remarks", dataIndex: "remarks", key: "remarks" },
+    { title: "id", dataIndex: "id", key: "id" },
+    { title: "First Name", dataIndex: "first_name", key: "firstNname" },
+    { title: "Last Name", dataIndex: "last_name", key: "lastName" },
+    { title: "Investor Type", dataIndex: "investor_type", key: "investorType" },
+    { title: "Remarks", dataIndex: "remarks", key: "remarks" },
     {
-      title: "primary investor",
+      title: "Primary Investor",
       key: "is_primary",
       dataIndex: "is_primary",
       render: (is_primary: boolean) =>
-        is_primary? "Yes" : "No",
+        is_primary ? "Yes" : "No",
     },
     {
       title: "Actions",
       key: "actions",
       render: (record: DataType) => (
         <div className="flex gap-2">
+          {/* <div>{record.id}</div> */}
+          
           <Buttons
             color="success"
             label="View"
@@ -96,20 +100,21 @@ const Investortable: React.FC<CustomTableProps> = ({
           <Buttons
             color="danger"
             label="Delete"
-            onClick={() => handleDeleteClick(record.key)}
+            onClick={() => handleDeleteClick(record?.id)}
           />
         </div>
       ),
     },
   ];
 
+  console.log({data})
+
   return (
     <>
       <TableCompo
         columns={columns}
         data={data}
-        rowKey="key"
-        pagination={{ pageSize: 5 }}
+        pagination={{ pageSize: 2 }}
         hoverColor
         size="large"
       />
@@ -143,7 +148,7 @@ const Investortable: React.FC<CustomTableProps> = ({
               <strong>Investor Type:</strong> {viewRecord.investor_type}
             </p>
             <p>
-              <strong>Remark:</strong> {viewRecord.remarks}
+              <strong>Remarks:</strong> {viewRecord.remarks}
             </p>
             <p>
               <strong>Primary Investor:</strong>{" "}

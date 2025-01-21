@@ -60,7 +60,6 @@ const IncomeRemainderPage = () => {
       withInterest: false,
       interestRate: "",
     });
-    }
   const handleAddIncomeRemainder = (formData: IncomeFormProps) => {
     setTableData((prevData) => [...prevData, { ...formData, key: Date.now() }]);
     setIsAddIncomeRemainderModelOpen(false);
