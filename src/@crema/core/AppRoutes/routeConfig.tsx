@@ -12,6 +12,10 @@ import {
 } from "react-icons/ri";
 import { FaSortAmountUpAlt } from "react-icons/fa";
 
+const router = localStorage.getItem("activeRoute");
+
+console.log({ router });
+
 const routesConfig = [
   {
     id: "dashboards",
@@ -19,91 +23,172 @@ const routesConfig = [
     messageId: "sidebar.application",
     type: "group",
     children: [
-      {
-        id: "portfolio",
-        title: "Portfolio",
-        messageId: "sidebar.app.dashboard.Portfolio",
-        icon: <RiDashboardFill />,
-        url: "Portfolio/dashboards",
-      },
-      {
-        id: "InvestmentSector",
-        title: "Investment Sector",
-        messageId: "sidebar.app.dashboard.investmentSector",
-        icon: <RiBankCardFill />,
-        url: "/dashboards/investmentSector",
-      },
+      ...(router === "Portfolio"
+        ? [
+            {
+              id: "portfolio",
+              title: "Portfolio",
+              messageId: "sidebar.app.dashboard.Portfolio",
+              icon: <RiDashboardFill />,
+              url: "Portfolio/dashboards",
+            },
+            {
+              id: "Capital",
+              title: "Capital",
+              messageId: "sidebar.app.dashboard.Capital",
+              icon: <GiCapitol />,
+              url: "/Portfolio/Capital",
+            },
+          ]
+        : router === "Financial"
+          ? [
+            {
+              id: "financial",
+              title: "Financial",
+              messageId: "sidebar.app.dashboard.Financial",
+              icon: <RiBankFill />,
+              url: "Financial/dashboards",
+            },
+              {
+                id: "InvestmentSector",
+                title: "Investment Sector",
+                messageId: "sidebar.app.dashboard.investmentSector",
+                icon: <RiBankCardFill />,
+                url: "/Financial/investmentSector",
+              },
+              {
+                id: "income",
+                title: "Income",
+                messageId: "sidebar.app.dashboard.Income",
+                icon: <RiMoneyDollarCircleFill />,
+                url: "Financial/Income",
+              },
+              {
+                id: "IncomeRemainder",
+                title: "Income Remainder",
+                messageId: "sidebar.app.dashboard.incomeRemainder",
+                icon: <AiFillMoneyCollect />,
+                url: "/Financial/incomeRemainder",
+              },
 
-      {
-        id: "Investor",
-        title: "Investor",
-        messageId: "sidebar.app.dashboard.Investor",
-        icon: <RiMoneyDollarBoxLine />,
-        url: "/dashboards/Investor",
-      },
-      {
-        id: "income",
-        title: "Income",
-        messageId: "sidebar.app.dashboard.Income",
-        icon: <RiMoneyDollarCircleFill />,
-        url: "Financial/Income",
-      },
-      {
-        id: "IncomeRemainder",
-        title: "Income Remainder",
-        messageId: "sidebar.app.dashboard.incomeRemainder",
-        icon: <AiFillMoneyCollect />,
-        url: "/dashboards/incomeRemainder",
-      },
+             
+            ]
+          : router === "Investor"
+            ? [
+                {
+                  id: "Investor",
+                  title: "Investor",
+                  messageId: "sidebar.app.dashboard.Investor",
+                  icon: <RiMoneyDollarBoxLine />,
+                  url: "/Investor/dashboards",
+                },
+                {
+                  id: "budget",
+                  title: "Budget",
+                  messageId: "sidebar.app.dashboard.Budget",
+                  icon: <GiCash />,
+                  url: "/Investor/Budget",
+                },
+              ]
+            : router === "Technical"
+              ? [
+                {
+                  id: "Expenses",
+                  title: "Expenses",
+                  messageId: "sidebar.app.dashboard.Expenses",
+                  icon: <FaSortAmountUpAlt />,
+                  url: "/Technical/dashboards/expenses",
+                },
+                
+                  {
+                    id: "ExpensesReminder",
+                    title: "Expenses Reminder",
+                    messageId: "sidebar.app.dashboard.ExpensesReminder",
+                    icon: <MdOutlineMoney />,
+                    url: "/Technical/ExpensesReminder",
+                  },
+                ]
+              : [
+                  {
+                    id: "portfolio",
+                    title: "Portfolio",
+                    messageId: "sidebar.app.dashboard.Portfolio",
+                    icon: <RiDashboardFill />,
+                    url: "Portfolio/dashboards",
+                  },
+                  {
+                    id: "InvestmentSector",
+                    title: "Investment Sector",
+                    messageId: "sidebar.app.dashboard.investmentSector",
+                    icon: <RiBankCardFill />,
+                    url: "/Financial/investmentSector",
+                  },
+                  {
+                    id: "Investor",
+                    title: "Investor",
+                    messageId: "sidebar.app.dashboard.Investor",
+                    icon: <RiMoneyDollarBoxLine />,
+                    url: "/Investor/dashboards",
+                  },
+                  {
+                    id: "income",
+                    title: "Income",
+                    messageId: "sidebar.app.dashboard.Income",
+                    icon: <RiMoneyDollarCircleFill />,
+                    url: "Financial/Income",
+                  },
+                  {
+                    id: "IncomeRemainder",
+                    title: "Income Remainder",
+                    messageId: "sidebar.app.dashboard.incomeRemainder",
+                    icon: <AiFillMoneyCollect />,
+                    url: "/Financial/incomeRemainder",
+                  },
 
-      {
-        id: "Expenses",
-        title: "Expenses",
-        messageId: "sidebar.app.dashboard.Expenses",
-        icon: <FaSortAmountUpAlt />,
-        url: "/dashboards/Expenses",
-      },
+                  {
+                    id: "expenses",
+                    title: "Expenses",
+                    messageId: "sidebar.app.dashboard.Expenses",
+                    icon: <FaSortAmountUpAlt />,
+                    url: "/Technical/dashboards/expenses",
+                  },
 
-      {
-        id: "ExpensesReminder",
-        title: "Expenses Reminder",
-        messageId: "sidebar.app.dashboard.ExpensesReminder",
-        icon: <MdOutlineMoney />,
-        url: "/dashboards/ExpensesReminder",
-      },
+                  {
+                    id: "ExpensesReminder",
+                    title: "Expenses Reminder",
+                    messageId: "sidebar.app.dashboard.ExpensesReminder",
+                    icon: <MdOutlineMoney />,
+                    url: "/Technical/ExpensesReminder",
+                  },
 
-      {
-        id: "Capital",
-        title: "Capital",
-        messageId: "sidebar.app.dashboard.Capital",
-        icon: <GiCapitol />,
-        url: "/dashboards/Capital",
-      },
+                  {
+                    id: "Capital",
+                    title: "Capital",
+                    messageId: "sidebar.app.dashboard.Capital",
+                    icon: <GiCapitol />,
+                    url: "/Portfolio/Capital",
+                  },
 
-      {
-        id: "budget",
-        title: "Budget",
-        messageId: "sidebar.app.dashboard.Budget",
-        icon: <GiCash />,
-        url: "Financial/Budget",
-      },
+                  {
+                    id: "budget",
+                    title: "Budget",
+                    messageId: "sidebar.app.dashboard.Budget",
+                    icon: <GiCash />,
+                    url: "Financial/Budget",
+                  },
 
-      {
-        id: "financial",
-        title: "Financial",
-        messageId: "sidebar.app.dashboard.Financial",
-        icon: <RiBankFill />,
-        url: "Financial/dashboards",
-      },
+                  {
+                    id: "financial",
+                    title: "Financial",
+                    messageId: "sidebar.app.dashboard.Financial",
+                    icon: <RiBankFill />,
+                    url: "Financial/dashboards",
+                  },
+                ]),
     ],
   },
-  // {
-  //   id: "crm",
-  //   title: "CRM",
-  //   messageId: "sidebar.app.dashboard.crm",
-  //   icon: <RiCustomerService2Line />,
-  //   url: "/dashboards/crm",
-  // },
+
+
 
   {
     id: "dashboards",

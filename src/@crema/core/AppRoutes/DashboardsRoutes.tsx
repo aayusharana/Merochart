@@ -14,7 +14,6 @@ const CheckBox = React.lazy(() => import("../../../modules/dashboards/CheckBox")
 const DatePicker = React.lazy(() => import("../../../modules/dashboards/DatePicker"));
 const RadioButton = React.lazy(() => import("../../../modules/dashboards/RadioButton"));
 const Table = React.lazy(() => import("../../../modules/dashboards/Table"));
-
 const Form = React.lazy(() => import('../../../modules/dashboards/Form'));
 const InputField = React.lazy(() => import('../../../modules/dashboards/NormalInput'));
 const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
@@ -28,12 +27,12 @@ const Inputs = React.lazy(() => import('../../../shared/components/ReusableInput
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/investmentSector",
+    path: "/Financial/investmentSector",
     element: <InvestmentSector />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/incomeRemainder",
+    path: "/Financial/incomeRemainder",
     element: <IncomeRemainder />,
   },
   {
@@ -52,12 +51,12 @@ export const dashboardConfig = [
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: 'Financial/Expenses',
+    path: 'Technical/Expenses',
     element: <ExpensesDashboard />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: 'Financial/Budget',
+    path: 'Investor/Budget',
     element: <BudgetDashboard />,
   },
   {
@@ -83,22 +82,22 @@ export const dashboardConfig = [
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/dashboards/Investor',
+    path: '/Investor/dashboards',
     element: <Investor/>,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/dashboards/Capital',
+    path: '/Portfolio/Capital',
     element: <Capital/>,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/dashboards/Expenses',
+    path: '/Technical/dashboards/expenses',
     element: <Expenses/>,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/dashboards/ExpensesReminder',
+    path: '/Technical/ExpensesReminder',
     element: <ExpensesReminder/>,
   },
   {
