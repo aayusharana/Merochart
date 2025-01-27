@@ -1,7 +1,7 @@
 import { Checkbox, Form, Input } from 'antd';
 import IntlMessages from '@crema/helpers/IntlMessages';
 import { useIntl } from 'react-intl';
-import { useAuthMethod } from '@crema/hooks/AuthHooks';
+// import { useAuthMethod } from '@crema/hooks/AuthHooks';
 import {
   StyledSignLinkTag,
   StyledSignUp,

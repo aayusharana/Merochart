@@ -14,9 +14,10 @@ export const authSlice = createSlice({
         loginRedux: (state, action) => { 
             // same as login with api
             // console.log({action})
-            state.user = action.payload
+            state.user = action.payload.user
             state.isAuthenticated = true
             state.isLoading = false
+            state.accessToken = action.payload.access
         },
         logoutRedux: (state, action) => {
             state.user = null

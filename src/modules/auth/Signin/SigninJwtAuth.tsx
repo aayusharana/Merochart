@@ -48,7 +48,7 @@ const SignInJwtAuth = () => {
       });
       if (data) {
         localStorage.setItem("token", data?.access);
-        dispatch(loginRedux(data.user));
+        dispatch(loginRedux(data));
         setAuthToken(data?.access);
         setToken(data?.access);
         console.log({ data });
