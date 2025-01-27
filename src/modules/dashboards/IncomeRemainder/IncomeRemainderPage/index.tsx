@@ -9,8 +9,7 @@ import { FourthModel } from "@components/Modal/ModelSize";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import EditIncomeRemainderForm from "../Form/EditIncomeRemainder";
 import ViewincomeRemainderPage from "../Form/ViewIncomeRemainder";
-import axios from "@crema/services/axios";
-import { message } from "antd";
+import Heading from "@components/Heading";
 
 interface IncomeFormProps {
   key?: number;
@@ -101,6 +100,7 @@ const IncomeRemainderPage = () => {
 
   return (
     <div className="flex flex-col w-full justify-center">
+    <Heading title="Income Remainder" />
       <AppCard>
         {tableData.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-[300px]">

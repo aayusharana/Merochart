@@ -109,7 +109,7 @@ const IncomeDashboard: React.FC = () => {
       income.id === updatedIncome.id ? updatedIncome : income
     );
     setIncomeData(updatedData);
-    console.log("Updated incomeData:", {updatedData});
+    console.log("Updated incomeData:", { updatedData });
     message.success("Income updated successfully.");
     setModalOpen(false);
     setIsEditMode(false);
@@ -145,134 +145,129 @@ const IncomeDashboard: React.FC = () => {
   };
 
   return (
-    <>
-      <div className="flex flex-col w-full">
-        <Heading title="Income" />
-
-        <div className="flex flex-col w-full justify-center">
-          <AppCard className="my-4">
-            {!incomeData.length ? (
-              <div className="flex flex-col items-center justify-center h-[300px]">
-                <TitleWithButtons
-                  title="Please Add your income to get started"
-                  buttons={[
-                    <Buttons
-                      key="add-income"
-                      color="primary"
-                      label="Add Income"
-                      icon={<FaPlus />}
-                      variant=""
-                      onClick={() => setModalOpen(true)}
-                    />,
-                  ]}
-                />
-              </div>
-            ) : (
-              <div className="flex items-end justify-end mb-4">
-                <Buttons
-                  key="add-income"
-                  color="primary"
-                  label="Add Income"
-                  icon={<FaPlus />}
-                  variant=""
-                  onClick={() => setModalOpen(true)}
-                />
-              </div>
-            )}
-            {incomeData.length > 0 && (
-              <IncomeTable
-                data={incomeData}
-                onEdit={handleEditClick}
-                onDelete={handleDeleteClick}
-                onView={handleViewClick}
+    <div className="flex flex-col w-full justify-center">
+      <Heading title="Income" />
+   {/* <div className="flex flex-col w-full justify-center"> */}
+        <AppCard>
+          {incomeData.length==0 ? (
+            <div className="flex flex-col items-center justify-center h-[300px]">
+              <TitleWithButtons
+                title="Please Add your income to get started"
+                buttons={[
+                  <Buttons
+                    key="add-income"
+                    color="primary"
+                    label="Add Income"
+                    icon={<FaPlus />}
+                    variant=""
+                    onClick={() => setModalOpen(true)}
+                  />,
+                ]}
               />
-            )}
-          </AppCard>
-        </div>
+            </div>
+          ) : (
+            <div className="flex items-end justify-end mb-4">
+              <Buttons
+                key="add-income"
+                color="primary"
+                label="Add Income"
+                icon={<FaPlus />}
+                variant=""
+                onClick={() => setModalOpen(true)}
+              />
+            </div>
+          )}
+          {incomeData.length > 0 && (
+            <IncomeTable
+              data={incomeData}
+              onEdit={handleEditClick}
+              onDelete={handleDeleteClick}
+              onView={handleViewClick}
+            />
+          )}
+     
+      {/* </div> */}
 
-        {modalOpen && (
-          <JayModal
-            open={modalOpen}
-            cancelFn={() => {
-              console.log("Modal closed");
-              setModalOpen(false);
-              setIsEditMode(false);
-              setIsViewMode(false);
-            }}
-            titleContent={
-              isEditMode
-                ? "Edit Income"
-                : isViewMode
-                  ? "View Income"
-                  : "Add Income"
-            }
-            content={
-              <>
-                {isEditMode ? (
-                  <EditIncomeForm
-                    initialValues={editData}
-                    onCancel={() => setModalOpen(false)}
-                    onSubmit={handleEditIncome}
-                    editValue={editData}
-                    setEditValue={setEditData}
-                  />
-                ) : isViewMode ? (
-                  <IncomeViewPage
-                    incomeData={viewData}
-                   
-                  />
-                ) : (
-                  <AddIncomeForm
-                    onCancel={() => setModalOpen(false)}
-                    onSubmit={handleAddIncome}
-                    formValues={formValues}
-                    setFormValues={setFormValues}
-                  />
-                )}
-              </>
-            }
-            buttons={
-              isViewMode
+      {modalOpen && (
+        <JayModal
+          open={modalOpen}
+          cancelFn={() => {
+            console.log("Modal closed");
+            setModalOpen(false);
+            setIsEditMode(false);
+            setIsViewMode(false);
+          }}
+          titleContent={
+            isEditMode
+              ? "Edit Income"
+              : isViewMode
+                ? "View Income"
+                : "Add Income"
+          }
+          content={
+            <>
+              {isEditMode ? (
+                <EditIncomeForm
+                  initialValues={editData}
+                  onCancel={() => setModalOpen(false)}
+                  onSubmit={handleEditIncome}
+                  editValue={editData}
+                  setEditValue={setEditData}
+                />
+              ) : isViewMode ? (
+                <IncomeViewPage incomeData={viewData} />
+              ) : (
+                <AddIncomeForm
+                  onCancel={() => setModalOpen(false)}
+                  onSubmit={handleAddIncome}
+                  formValues={formValues}
+                  setFormValues={setFormValues}
+                />
+              )}
+            </>
+          }
+          buttons={
+            isViewMode
+              ? [
+                  {
+                    label: "Close",
+                    onClick: () => setModalOpen(false),
+                    type: "secondary",
+                  },
+                ]
+              : isEditMode
                 ? [
                     {
-                      label: "Close",
+                      label: "Cancel",
                       onClick: () => setModalOpen(false),
                       type: "secondary",
                     },
+                    {
+                      label: "Update",
+                      onClick: () => {
+                        handleEditIncome(editData);
+                      },
+                      type: "primary",
+                    },
                   ]
-                : isEditMode
-                  ? [
-                      {
-                        label: "Cancel",
-                        onClick: () => setModalOpen(false),
-                        type: "secondary",
-                      },
-                      {
-                        label: "Update",
-                        onClick: () => {
-                          handleEditIncome(editData);
-                        },
-                        type: "primary",
-                      },
-                    ]
-                  : []
-            }
-            width="50%"
-            height="auto"
-          />
-        )}
-        <AppConfirmationModal
-          modalTitle="Confirm Deletion"
-          open={isDeleteModalOpen}
-          onDeny={() => {
-            setIsDeleteModalOpen(false);
-            setDeleteid(null);
-          }}
-          onConfirm={handleDeleteConfirm}
-          paragraph="Are you sure you want to delete this item?"
+                : []
+          }
+          width="50%"
+          height="auto"
         />
-      </div>
-    </>
+      )}
+      <AppConfirmationModal
+        modalTitle="Confirm Deletion"
+        open={isDeleteModalOpen}
+        onDeny={() => {
+          setIsDeleteModalOpen(false);
+          setDeleteid(null);
+        }}
+        onConfirm={handleDeleteConfirm}
+        paragraph="Are you sure you want to delete this item?"
+      />
+         </AppCard>
+    </div>
   );
 };
 

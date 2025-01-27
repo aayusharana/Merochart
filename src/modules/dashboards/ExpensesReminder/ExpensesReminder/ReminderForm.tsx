@@ -1,22 +1,22 @@
 import { useState } from "react";
-import { Form } from "antd";
-import dayjs from "dayjs";
-import { MdDone } from "react-icons/md";
+import { Form, Checkbox } from "antd";
 import Buttons from "@components/Button";
+import dayjs from "dayjs";
+import { CheckboxChangeEvent } from "antd/es/checkbox";
+import { FiSave } from "react-icons/fi";
+import Selects from "@components/SelectField";
 import FileUploader from "@components/FileUploader";
-import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
-import { ADToBS, BSToAD } from "ad-bs-date-conversion";
-import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
+import InputField from "@components/ReusableInputs/InputFieldProps";
 import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
-import Selects from "@components/SelectField";
-import InputField from "@components/ReusableInputs/InputFieldProps";
+import { convertNepaliToEnglishDigits } from "../../../../utils/dateConversion";
+import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 
-interface expensesFormProps {
-  expensesTitle: string;
-  expensesAccount: string;
-  expensesCategory: string;
-  expensesAmount: string;
+interface ExpenseFormProps {
+  expenseTitle: string;
+  expenseAccount: string;
+  expenseCategory: string;
+  expenseAmount: string;
   dateReceivedAD: string;
   dateReceivedBS: string;
   paymentMethod: string;
@@ -25,47 +25,35 @@ interface expensesFormProps {
   remarks: string;
   dateRemainderAD: string;
   isRecurring: boolean;
-  expensesFrequency: string;
+  expenseFrequency: string;
   withInterest: boolean;
   interestRate: string;
 }
 
-interface expensesRemainderFormProps {
-  onSubmit: (data: expensesFormProps) => void;
+interface ExpenseRemainderFormProps {
+  onSubmit: (data: ExpenseFormProps) => void;
+  expenseRemainderData: any;
+  setExpenseRemainderData: any;
 }
 
-const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
+const ExpenseRemainderForm: React.FC<ExpenseRemainderFormProps> = ({
+  onSubmit,
+  expenseRemainderData,
+  setExpenseRemainderData,
+}) => {
   const [form] = Form.useForm();
 
-  const [expensesRemainderData, setexpensesRemainderData] =
-    useState<expensesFormProps>({
-      expensesTitle: "",
-      expensesAccount: "",
-      expensesCategory: "",
-      expensesAmount: "",
-      dateReceivedAD: "",
-      dateReceivedBS: "",
-      paymentMethod: "",
-      payeeName: "",
-      file: null,
-      remarks: "",
-      dateRemainderAD: "",
-      isRecurring: false,
-      expensesFrequency: "",
-      withInterest: false,
-      interestRate: "",
-    });
-
-  const [expensesAccounts, setExpensesAccounts] = useState([
+  const [expenseAccounts, setExpenseAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
     { value: "0012356578901", label: "0012356578901" },
-    { value: "0012323242432", label: "0012323242432" },
+    { value: "0012356578901", label: "0012356578901" },
   ]);
-  const [expensesCategories, setExpensesCategories] = useState([
-    { value: "cash", label: "cash" },
-    { value: "bank", label: "bank" },
-    { value: "investment", label: "investment" },
+  const [expenseCategories, setExpenseCategories] = useState([
+    { value: "Cash", label: "Cash" },
+    { value: "Bank", label: "Bank" },
+    { value: "Investment", label: "Investment" },
   ]);
+
   const [paymentMethods, setPaymentMethods] = useState([
     { value: "credit_card", label: "Credit Card" },
     { value: "paypal", label: "PayPal" },
@@ -73,12 +61,12 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
     { value: "bank_transfer", label: "Bank Transfer" },
     { value: "phone_pay", label: "Phone Pay" },
   ]);
-  const [payeeNames, setPayeeNames] = useState([
+  const [payeeNames, setpayeeNames] = useState([
     { value: "ABC", label: "ABC" },
     { value: "XYZ", label: "XYZ" },
     { value: "DEF", label: "DEF" },
   ]);
-  const [expensesFrequency, setExpensesFrequency] = useState([
+  const [expenseFrequency, setExpenseFrequency] = useState([
     { value: "Daily", label: "Daily" },
     { value: "Weekly", label: "Weekly" },
     { value: "Monthly", label: "Monthly" },
@@ -91,88 +79,52 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
       ...prev,
       { value: newOption, label: newOption },
     ]);
-    setPayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
-
-    setExpensesAccounts((prev) => [
+    setpayeeNames((prev) => [...prev, { value: newOption, label: newOption }]);
+    setExpenseAccounts((prev) => [
       ...prev,
       { value: newOption, label: newOption },
     ]);
-    setExpensesCategories((prev) => [
+    setExpenseCategories((prev) => [
       ...prev,
       { value: newOption, label: newOption },
     ]);
-    setExpensesFrequency((prev) => [
+    setExpenseFrequency((prev) => [
       ...prev,
       { value: newOption, label: newOption },
     ]);
   };
 
-  // const [ setIsModalVisible] = useState(false);
-  // const [setNewOption] = useState("");
-  // const [setTargetSelect] = useState("");
-
-  const handleEnglishDateChange = (adDate: any) => {
-    const dayjsDate = dayjs(adDate);
-    const formattedDate = dayjsDate.format("YYYY-MM-DD");
-
-    const bsDate = ADToBS(formattedDate);
-    setexpensesRemainderData((prevData) => ({
-      ...prevData,
-      dateReceivedAD: formattedDate,
-      dateReceivedBS: bsDate,
-    }));
-    console.log("nepali", bsDate);
-  };
-
-  const handleNepaliDateChange = (bsDate: string) => {
-    const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
-    const adDate = BSToAD(convertedBSDate);
-    setexpensesRemainderData((prevData) => ({
-      ...prevData,
-      dateReceivedBS: convertedBSDate,
-      dateReceivedAD: adDate,
-    }));
-    console.log("english", adDate);
-  };
   const handleDateChange = (date: any) => {
-    setexpensesRemainderData((prevData) => ({
+    setExpenseRemainderData((prevData: any) => ({
       ...prevData,
       dateRemainderAD: date,
     }));
   };
 
-  const handleInputChange = (name: string, value: string | number) => {
-    setexpensesRemainderData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
-  const handleChange = (
-    checked: boolean,
-    field: "isRecurring" | "withInterest"
-  ) => {
-    setexpensesRemainderData((prevData) => ({
-      ...prevData,
-      [field]: checked,
-    }));
-  };
-
-  const handleSelectChange = (field: string, value: string) => {
-    setexpensesRemainderData((prevData) => ({
+  const handleInputFieldChange = (field: string, value: string | number) => {
+    setExpenseRemainderData((prevData: any) => ({
       ...prevData,
       [field]: value,
     }));
   };
 
-  // const showAddNewModal = (selectKey: string) => {
-  //   setTargetSelect(selectKey);
-  //   setNewOption("");
-  //   setIsModalVisible(true);
-  // };
+  const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
+    setExpenseRemainderData((prevData: any) => ({
+      ...prevData,
+      [key]: e.target.checked,
+    }));
+  };
+
+  const handleSelectChange = (key: string, value: any) => {
+    setExpenseRemainderData((prevData: any) => ({
+      ...prevData,
+      [key]: value,
+    }));
+  };
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
-      setexpensesRemainderData((prevData: any) => ({
+      setExpenseRemainderData((prevData: any) => ({
         ...prevData,
         file,
       }));
@@ -181,118 +133,144 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
   };
 
   const handleSubmit = () => {
-    console.log(expensesRemainderData);
-
-    onSubmit(expensesRemainderData);
+    console.log(expenseRemainderData);
+    onSubmit(expenseRemainderData);
   };
+
+  const handleEnglishDateChange = (adDate: any) => {
+    const dayjsDate = dayjs(adDate);
+    const formattedDate = dayjsDate.format("YYYY-MM-DD");
+    const bsDate = ADToBS(formattedDate);
+    setExpenseRemainderData((prevData: any) => ({
+      ...prevData,
+      dateReceivedAD: formattedDate,
+      dateReceivedBS: bsDate,
+    }));
+  };
+
+  const handleNepaliDateChange = (bsDate: string) => {
+    const convertedBSDate = convertNepaliToEnglishDigits(bsDate); // Converts Nepali digits to English
+    const adDate = BSToAD(convertedBSDate); // Converts BS to AD
+
+    // Update both BS and AD dates in the state
+    setExpenseRemainderData((prevData: any) => ({
+      ...prevData,
+      dateReceivedBS: convertedBSDate,
+      dateReceivedAD: adDate, // Update AD date here
+    }));
+
+    console.log("Converted BS Date:", convertedBSDate);
+    console.log("Corresponding AD Date:", adDate);
+  };
+
   const rules = {
-    expensesAccount: [
-      { required: true, message: "Please enter expenses account!" },
+    expenseTitle: [{ required: true, message: "Please enter expense title!" }],
+    expenseAccount: [
+      { required: true, message: "Please enter expense account!" },
     ],
-    expensesCategory: [
-      { required: true, message: "Please enter expenses category!" },
+    expenseCategory: [
+      { required: true, message: "Please enter expense category!" },
+    ],
+    expenseAmount: [
+      { required: true, message: "Please enter expense amount!" },
+      {
+        pattern: /^[0-9]+(\.[0-9]{1,2})?$/,
+        message: "Please enter a valid amount!",
+      },
     ],
     dateReceivedAD: [
-      { required: true, message: "Please enter expenses received date (AD)!" },
+      { required: true, message: "Please enter expense received date (AD)!" },
     ],
     paymentMethod: [
       { required: true, message: "Please enter payment method!" },
     ],
     payeeName: [{ required: true, message: "Please enter payment name!" }],
     dateRemainderAD: [
-      { required: true, message: "Please enter expenses remainder date (AD)!" },
+      { required: true, message: "Please enter expense remainder date (AD)!" },
     ],
-    expensesFrequency: [
-      { required: true, message: "Please enter expenses frequency!" },
+    expenseFrequency: [
+      { required: true, message: "Please enter expense frequency!" },
     ],
     interestRate: [{ required: true, message: "Please enter interest rate!" }],
   };
-
   return (
-    <div>
+    <>
       <Form
         form={form}
-        name="expenses_remainder_form"
+        name="expense_remainder_form"
         layout="vertical"
-        requiredMark={false}
-        initialValues={{ dateRemainderAD: null }}
         onFinish={handleSubmit}
+        requiredMark={false}
       >
-        <div className="grid grid-cols-3 gap-x-4 ">
+        <div className="grid grid-cols-3 gap-x-6 ">
+          {/* Input Fields */}
           <InputField
-            label="Expenses Title"
-            name="expensesTitle"
+            label="Expense Title"
+            name="expenseTitle"
             type="text"
+            onChange={(value) => handleInputFieldChange("expenseTitle", value)}
+            placeholder="Enter Expense Title"
             required
-            onChange={(value) => handleInputChange("expensesTitle", value)}
-            placeholder="Enter Expenses Title"
           />
-          <Form.Item name="expensesAccounts" rules={rules.expensesAccount}>
+
+          <Form.Item name="expenseAccount" rules={rules.expenseAccount}>
             <Selects
-              label="Expenses Account"
-              placeholder="Select Expenses Account"
-              value={expensesRemainderData.expensesAccount}
-              onChange={(value) =>
-                handleSelectChange("expensesAccount", value)
-              }
-              options={expensesAccounts}
-              onAddNewOption={handleAddNewOption}
-              showSearch={true}
-              required
-            />
-          </Form.Item>
-          <Form.Item name="expensesCategories" rules={rules.expensesCategory}>
-            <Selects
-              label="Expenses Category"
-              placeholder="Select Income Category"
-              value={expensesRemainderData.expensesCategory}
-              onChange={(value) =>
-                handleSelectChange("expensesCategory", value)
-              }
-              options={expensesCategories}
+              label="Expense Account"
+              placeholder="Select Expense Account"
+              value={expenseRemainderData.expenseAccount}
+              onChange={(value) => handleSelectChange("expenseAccount", value)}
+              options={expenseAccounts}
               onAddNewOption={handleAddNewOption}
               required
             />
           </Form.Item>
-          <Form.Item rules={rules.dateReceivedAD}>
+
+          <Form.Item name="expenseCategory" rules={rules.expenseCategory}>
+            <Selects
+              label="Expense Category"
+              placeholder="Select Expense Category"
+              value={expenseRemainderData.expenseCategory}
+              onChange={(value) => handleSelectChange("incomeCategory", value)}
+              options={expenseCategories}
+              onAddNewOption={handleAddNewOption}
+              required
+            />
+          </Form.Item>
+
+          <InputField
+            label="Expense Amount"
+            name="expenseAmount"
+            type="number"
+            onChange={(value) => handleInputFieldChange("expenseAmount", value)}
+            placeholder="Enter Expense Amount"
+            required
+          />
+
+          <Form.Item name="dateReceivedAD" rules={rules.dateReceivedAD}>
             <EnglishDatePicker
               label="Received Date (AD)"
-              value={expensesRemainderData.dateReceivedAD}
+              value={expenseRemainderData.dateReceivedAD}
               onChange={handleEnglishDateChange}
-              required
             />
           </Form.Item>
+
           <Form.Item>
             <NepaliDatePicker
               label="Received Date (BS)"
-              value={expensesRemainderData.dateReceivedBS}
+              value={expenseRemainderData.dateReceivedBS}
               onChange={handleNepaliDateChange}
-              required
             />
           </Form.Item>
-          <EnglishDatePicker
-            label="Remainder Date (AD)"
-            value={expensesRemainderData.dateRemainderAD}
-            onChange={handleDateChange}
-            required
-          />
-          <InputField
-            label="Expenses Amount"
-            name="expensesAmount"
-            type="number"
-            required
-            onChange={(value) => handleInputChange("expensesAmount", value)}
-            placeholder="Enter expenses Amount"
-          />
 
           <Form.Item name="paymentMethod" rules={rules.paymentMethod}>
             <Selects
               label="Payment Method"
               placeholder="Select Payment Method"
-              value={expensesRemainderData.paymentMethod}
+              value={expenseRemainderData.paymentMethod}
               onChange={(value) => handleSelectChange("paymentMethod", value)}
               options={paymentMethods}
               onAddNewOption={handleAddNewOption}
+              showSearch={true}
               required
             />
           </Form.Item>
@@ -301,61 +279,78 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             <Selects
               label="Payee Name"
               placeholder="Select Payee Name"
-              value={expensesRemainderData.payeeName}
+              value={expenseRemainderData.payeeName}
               onChange={(value) => handleSelectChange("payeeName", value)}
               options={payeeNames}
               onAddNewOption={handleAddNewOption}
               required
             />
           </Form.Item>
+
+          <EnglishDatePicker
+            label="Remainder Date (AD)"
+            value={expenseRemainderData.dateRemainderAD}
+            onChange={handleDateChange}
+            className="bg-black"
+          />
         </div>
-        <div className="grid grid-cols-2 gap-x-4">
-          <Form.Item>
-            <CustomCheckbox
-              label="isRecurring"
-              checked={expensesRemainderData.isRecurring}
-              onChange={(e) => handleChange(e, "isRecurring")}
-              className={"font-semibold"}
-            />
-          </Form.Item>
-          {expensesRemainderData.isRecurring && (
-            <Form.Item name="expensesFrequency" rules={rules.expensesFrequency}>
+
+        {/* Checkbox Section */}
+        <div className="grid grid-cols-4 gap-x-6  items-center mt-4">
+          {/* Regular Recurring Expense */}
+          <div className="flex items-center">
+            <Checkbox
+              name="isRecurring"
+              checked={expenseRemainderData.isRecurring}
+              onChange={(e) => handleCheckboxChange(e, "isRecurring")}
+            >
+              Regular Recurring Expense
+            </Checkbox>
+          </div>
+
+          {expenseRemainderData.isRecurring && (
+            <Form.Item name="expenseFrequency" rules={rules.expenseFrequency}>
               <Selects
-                label="Expenses Frequency"
-                placeholder="Select Expenses Frequency"
+                label="Expense Frequency"
+                placeholder="Select Expense Frequency"
                 onChange={(value) =>
-                  handleSelectChange("expensesFrequency", value)
+                  handleSelectChange("expenseFrequency", value)
                 }
-                options={expensesFrequency}
+                options={expenseCategories}
                 required
               />
             </Form.Item>
           )}
 
-          <Form.Item>
-            <CustomCheckbox
-              label="withinterest"
-              checked={expensesRemainderData.withInterest}
-              onChange={(e) => handleChange(e, "withInterest")}
-              className={"font-semibold"}
-            />
-          </Form.Item>
+          {/* With Interest */}
+          <div className="flex items-center">
+            <Checkbox
+              name="withInterest"
+              checked={expenseRemainderData.withInterest}
+              onChange={(e) => handleCheckboxChange(e, "withInterest")}
+            >
+              With Interest
+            </Checkbox>
+          </div>
 
-          {expensesRemainderData.withInterest && (
+          {expenseRemainderData.withInterest && (
             <InputField
-              label="Interest Rate (%)"
               name="interestRate"
+              label="Interest Rate (%)"
               type="number"
-              placeholder="Select Interest Rate"
-              onChange={(value) => handleInputChange("interestRate", value)}
+              onChange={(value) =>
+                handleInputFieldChange("interestRate", value)
+              }
+              placeholder="Enter Interest Rate"
               required
             />
           )}
         </div>
 
-        <Form.Item name="file">
+        {/* File Upload and Remarks */}
+        <div className="w-full mt-6 space-y-6">
           <FileUploader
-            label="File"
+            label="Attach File"
             onFileSubmit={handleFileChange}
             onFileValidate={(file) => {
               if (!file) return false;
@@ -364,30 +359,32 @@ const ReminderForm: React.FC<expensesRemainderFormProps> = ({ onSubmit }) => {
             }}
             supportedFormats="PNG, JPG"
             height="150px"
-            width="760px"
+            width="750px"
           />
-        </Form.Item>
 
-        <InputField
-          label="Remark"
-          name="remark"
-          type="textarea"
-          placeholder="Enter Remarks"
-          onChange={(value) => handleInputChange("remark", value)}
-        />
+          <InputField
+            name="remarks"
+            label="Remarks"
+            type="textarea"
+            onChange={(value) => handleInputFieldChange("remarks", value)}
+            placeholder="Remarks"
+          />
+        </div>
 
-        <div className="flex justify-end bottom-0">
+        {/* Submit Button */}
+        <div className="flex justify-end mt-6">
           <Buttons
             color="primary"
-            label="Add"
+            label="Submit Expense Remainder"
             variant=""
-            icon={<MdDone size={15} />}
             htmlType="submit"
+            icon={<FiSave />}
           />
         </div>
       </Form>
-    </div>
+    </>
   );
 };
 
-export default ReminderForm;
+export default ExpenseRemainderForm;
+

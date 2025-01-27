@@ -291,6 +291,7 @@ import { persist } from 'zustand/middleware';
   const logout = async () => {
     console.log("logout");
     localStorage.removeItem("token");
+    localStorage.removeItem("activeRoute");
     setAuthToken();
     setJWTAuthData({
       user: null,

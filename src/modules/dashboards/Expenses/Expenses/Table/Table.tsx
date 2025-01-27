@@ -1,134 +1,16 @@
-// import React from 'react';
-// import type { TableProps } from 'antd';
-// import TableCompo from '@components/TableCompo';
-// import Buttons from '@components/Button';
-
-// interface ExpensesReminder {
-//   expensesTitle: string;
-//   expensesAccount: string;
-//   expensesCategory: string;
-//   expensesAmount: string;
-//   dateReceivedAD: string;
-//   dateReceivedBS: string;
-//   paymentMethod: string;
-//   payeeName: string;
-//   file: File | null;
-//   remarks: string;
-//   dateRemainderAD: string;
-// }
-
-// interface CustomTableProps extends TableProps<ExpensesReminder> {
-//   data: ExpensesReminder[];
-//   onView: (record: ExpensesReminder) => void;
-//   onEdit: (record: ExpensesReminder) => void;
-//   onDelete: (id: number) => void;
-// }
-
-
-//   const columns = [
-//     {
-//       title: 'Expenses Title',
-//       dataIndex: 'expensesTitle',
-//       key: 'expensesTitle',
-//     },
-//     {
-//       title: 'Expenses Account',
-//       dataIndex: 'expensesAccount',
-//       key: 'expensesAccount',
-//     },
-//     {
-//       title: 'Expenses Category',
-//       dataIndex: 'expensesCategory',
-//       key: 'expensesCategory',
-//     },
-//     {
-//       title: 'Amount',
-//       dataIndex: 'expensesAmount',
-//       key: 'expensesAmount',
-//     },
-//     {
-//       title: 'Date Received (AD)',
-//       dataIndex: 'dateReceivedAD',
-//       key: 'dateReceivedAD',
-//     },
-//     {
-//       title: 'Date Received (BS)',
-//       dataIndex: 'dateReceivedBS',
-//       key: 'dateReceivedBS',
-//     },
-//     {
-//       title: 'Payment Method',
-//       dataIndex: 'paymentMethod',
-//       key: 'paymentMethod',
-//     },
-//     {
-//       title: 'Payee Name',
-//       dataIndex: 'payeeName',
-//       key: 'payeeName',
-//     },
-//     {
-//       title: 'File',
-//       dataIndex: 'file',
-//       key: 'file',
-//       render: (file: File | null) => (file?.name ? file.name : 'N/A'),
-//     },
-//     {
-//       title: 'Remarks',
-//       dataIndex: 'remarks',
-//       key: 'remarks',
-//     },
-//     {
-//       title: 'Reminder Date (AD)',
-//       dataIndex: 'dateRemainderAD',
-//       key: 'dateRemainderAD',
-//     },
-//     {
-//       title: "Actions",
-//       key: "actions",
-//       render: (record: ExpensesReminder) => (
-//         <div className="flex gap-2">
-//           <Buttons
-//             color="success"
-//             label="View"
-//             onClick={() => handleViewClick(ExpensesReminder)}
-//           />
-//           <Buttons
-//             color="default"
-//             label="Edit"
-//             onClick={() => handleEditClick(ExpensesReminder)}
-//           />
-//           <Buttons
-//             color="danger"
-//             label="Delete"
-//             onClick={() => handleDeleteClick(ExpensesReminder)}
-//           />
-//         </div>
-//       ),
-//     },
-//   ];
-
-//   return (
-//     <TableCompo
-//       columns={columns}
-//       data={data}
-//       pagination={{ pageSize: 5 }}
-//       hoverColor
-//       size="large"
-//     />
-//   );
-// };
-
-// export default ExpensesTable;
-import React from "react";
-import TableCompo from "@components/TableCompo";
+import {  FaTrash } from "react-icons/fa";
+import { FaPencil } from "react-icons/fa6";
 import Buttons from "@components/Button";
+import TableCompo from "@components/TableCompo";
+import dayjs from "dayjs";
+import { AiOutlineEye } from "react-icons/ai";
 
-interface ExpensesReminder {
-  key:number;
-  expensesTitle: string;
-  expensesAccount: string;
-  expensesCategory: string;
-  expensesAmount: string;
+interface ExpenseFormProps {
+  key?: number;
+  expenseTitle: string;
+  expenseAccount: string;
+  expenseCategory: string;
+  expenseAmount: string;
   dateReceivedAD: string;
   dateReceivedBS: string;
   paymentMethod: string;
@@ -136,52 +18,52 @@ interface ExpensesReminder {
   file: File | null;
   remarks: string;
   dateRemainderAD: string;
+ 
 }
-
 interface CustomTableProps {
-  data: ExpensesReminder[];
-  onView: (record: ExpensesReminder) => void;
-  onEdit: (record: ExpensesReminder) => void;
+  dataSource: ExpenseFormProps[];
   onDelete: (id: number) => void;
+  onEdit: (data: any) => void;
+  onView: (data: any) => void;
 }
 
-const ExpensesTable: React.FC<CustomTableProps> = ({
-  data,
-  onView,
+const ExpenseTable: React.FC<CustomTableProps> = ({
+  dataSource,
+  onDelete,
   onEdit,
-  onDelete }) => {
-  const handleViewClick = (record: ExpensesReminder) => onView(record);
-  const handleEditClick = (record: ExpensesReminder) => onEdit(record);
-  const handleDeleteClick = (record: ExpensesReminder) => {
-    const id = data.indexOf(record); // Get the record's index as an ID (adjust as needed)
-    onDelete(id);
+  onView,
+}) => {
+  const truncateFileName = (name: string, maxLength: number = 10) => {
+    if (name.length <= maxLength) return name;
+    const extension = name.split(".").pop(); // Get the file extension
+    const baseName = name.substring(0, maxLength - 3); // Adjust for ellipsis
+    return `${baseName}...${extension}`;
   };
-
   const columns = [
     {
-      title: "Expenses Title",
-      dataIndex: "expensesTitle",
-      key: "expensesTitle",
+      title: "S.No",
+      dataIndex: "key",
+      key: "key",
+      render: (_: any, __: any, index: number) => index + 1,
+    },
+    { title: "Expense Title", dataIndex: "expenseTitle", key: "expenseTitle" },
+    {
+      title: "Expense Account",
+      dataIndex: "expenseAccount",
+      key: "expenseAccount",
     },
     {
-      title: "Expenses Account",
-      dataIndex: "expensesAccount",
-      key: "expensesAccount",
+      title: "Expense Category",
+      dataIndex: "expenseCategory",
+      key: "expenseCategory",
     },
-    {
-      title: "Expenses Category",
-      dataIndex: "expensesCategory",
-      key: "expensesCategory",
-    },
-    {
-      title: "Amount",
-      dataIndex: "expensesAmount",
-      key: "expensesAmount",
-    },
+    { title: "Expense Amount", dataIndex: "expenseAmount", key: "expenseAmount" },
     {
       title: "Date Received (AD)",
       dataIndex: "dateReceivedAD",
       key: "dateReceivedAD",
+      render: (date: string) =>
+        date ? dayjs(date).format("YYYY-MM-DD") : "N/A",
     },
     {
       title: "Date Received (BS)",
@@ -193,61 +75,77 @@ const ExpensesTable: React.FC<CustomTableProps> = ({
       dataIndex: "paymentMethod",
       key: "paymentMethod",
     },
+    { title: "Payee Name", dataIndex: "payeeName", key: "payeeName" },
+
     {
-      title: "Payee Name",
-      dataIndex: "payeeName",
-      key: "payeeName",
-    },
-    {
-      title: "File",
-      dataIndex: "file",
-      key: "file",
-      render: (file: File | null) => (file?.name ? file.name : "N/A"),
-    },
-    {
-      title: "Remarks",
-      dataIndex: "remarks",
-      key: "remarks",
-    },
-    {
-      title: "Reminder Date (AD)",
+      title: "Remainder Date (AD)",
       dataIndex: "dateRemainderAD",
       key: "dateRemainderAD",
+      render: (date: string) =>
+        date ? dayjs(date).format("YYYY-MM-DD") : "N/A",
     },
+
+   
+
+    
+
+    {
+      title: "Attachments",
+      dataIndex: "file",
+      key: "file",
+      render: (file: File | null) =>
+        file ? (
+          <a
+            href={URL.createObjectURL(file)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View File
+          </a>
+        ) : (
+          "No Attachments"
+        ),
+    },
+    { title: "Remarks", dataIndex: "remarks", key: "remarks" },
     {
       title: "Actions",
       key: "actions",
-      render: (record: ExpensesReminder) => (
-        <div className="flex gap-2">
+      render: (_: any, record: ExpenseFormProps) => (
+        <div className="flex flex-row gap-2">
           <Buttons
             color="success"
-            label="View"
-            onClick={() => handleViewClick(record)}
+            icon={<AiOutlineEye />}
+            onClick={() => onView(record)}
           />
           <Buttons
-            color="default"
-            label="Edit"
-            onClick={() => handleEditClick(record)}
+            color="success"
+            icon={<FaPencil />}
+            onClick={() => onEdit(record)}
           />
           <Buttons
             color="danger"
-            label="Delete"
-            onClick={() => handleDeleteClick(record)}
+            icon={<FaTrash />}
+            onClick={() => onDelete(record.key!)}
           />
         </div>
       ),
     },
   ];
-
   return (
-    <TableCompo
-      columns={columns}
-      data={data}
-      pagination={{ pageSize: 5 }}
-      hoverColor
-      size="large"
-    />
+    <div>
+      <TableCompo
+        columns={columns}
+        data={dataSource}
+        rowKey="key"
+        pagination={{ pageSize: 4 }}
+        
+        size="large"
+        tableColor="white"
+      />
+    </div>
   );
 };
 
-export default ExpensesTable;
+export default ExpenseTable;
+
+
