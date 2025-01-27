@@ -33,6 +33,7 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
     { value: "Individual", label: "Individual" },
     { value: "Institutional", label: "Institutional" },
     { value: "Others", label: "Others" },
+    { value: "Others", label: "Others" },
   ]);
 
   const handleAddNewOption = (newOption: string) => {
