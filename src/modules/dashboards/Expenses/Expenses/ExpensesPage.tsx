@@ -24,33 +24,29 @@ interface ExpenseFormProps {
   file: File | null;
   remarks: string;
   dateRemainderAD: string;
-  
 }
 
 const ExpensePage = () => {
-  const [isAddExpenseModelOpen, setIsAddExpenseModelOpen] =
-    useState(false);
+  const [isAddExpenseModelOpen, setIsAddExpenseModelOpen] = useState(false);
   const [tableData, setTableData] = useState<ExpenseFormProps[]>([]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [viewData, setViewData] = useState<any>(null);
   const [deleteKey, setDeleteKey] = useState<number | null>(null);
-  const [expenseData, setExpenseData] =
-    useState<ExpenseFormProps>({
-      expenseTitle: "",
-      expenseAccount: "",
-      expenseCategory: "",
-      expenseAmount: "",
-      dateReceivedAD: "",
-      dateReceivedBS: "",
-      paymentMethod: "",
-      payeeName: "",
-      file: null,
-      remarks: "",
-      dateRemainderAD: "",
-      
-    });
+  const [expenseData, setExpenseData] = useState<ExpenseFormProps>({
+    expenseTitle: "",
+    expenseAccount: "",
+    expenseCategory: "",
+    expenseAmount: "",
+    dateReceivedAD: "",
+    dateReceivedBS: "",
+    paymentMethod: "",
+    payeeName: "",
+    file: null,
+    remarks: "",
+    dateRemainderAD: "",
+  });
 
   const handleAddExpense = (formData: ExpenseFormProps) => {
     setTableData((prevData) => [...prevData, { ...formData, key: Date.now() }]);
@@ -132,7 +128,7 @@ const ExpensePage = () => {
             onView={handleViewClick}
           />
         )}
-      <FourthModel
+        <FourthModel
           isOpen={isAddExpenseModelOpen}
           onClose={() => setIsAddExpenseModelOpen(false)}
         >
@@ -152,8 +148,7 @@ const ExpensePage = () => {
         >
           <div className="flex flex-col">
             <h3 className="text-xl">View Expenses</h3>
-            <ViewExpensePage
-             expenseData={viewData} />
+            <ViewExpensePage expenseData={viewData} />
           </div>
           <div className="flex justify-end mt-auto">
             <Buttons
@@ -190,9 +185,7 @@ const ExpensePage = () => {
                 label="Update"
                 variant=""
                 type="submit"
-                onClick={() =>
-                  submitEditedExpenseData(expenseData)
-                }
+                onClick={() => submitEditedExpenseData(expenseData)}
               />
             </div>
           </div>
@@ -214,4 +207,3 @@ const ExpensePage = () => {
 };
 
 export default ExpensePage;
-

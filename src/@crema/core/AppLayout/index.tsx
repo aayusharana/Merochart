@@ -17,13 +17,15 @@ import { useRoutes } from "react-router-dom";
 import routesConfig from "../AppRoutes/routeConfig";
 import AuthWrapper from "./AuthWrapper";
 import { useSidebarActionsContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
+import { useSelector } from "react-redux";
 
 const AppLayout = () => {
   const { navStyle } = useLayoutContext();
 
   const token = localStorage.getItem("token");
 
-  const { user, isAuthenticated } = useAuthUser();
+  // const { user, isAuthenticated } = useAuthUser()
+const {user}= useSelector((state: any) => state.auth);
   const { updateNavStyle } = useLayoutActionsContext();
   const { updateMenuStyle, setSidebarBgImage } = useSidebarActionsContext();
   const AppLayout = Layouts[navStyle];

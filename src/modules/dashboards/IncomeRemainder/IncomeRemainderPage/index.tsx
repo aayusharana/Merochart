@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import Buttons from "@components/Button";
@@ -59,7 +59,6 @@ const IncomeRemainderPage = () => {
       withInterest: false,
       interestRate: "",
     });
-
   const handleAddIncomeRemainder = (formData: IncomeFormProps) => {
     setTableData((prevData) => [...prevData, { ...formData, key: Date.now() }]);
     setIsAddIncomeRemainderModelOpen(false);

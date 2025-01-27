@@ -10,9 +10,11 @@ import {
   StyledInfoUploadContent,
 } from "./index.styled";
 import { StyledUserProfileGroupBtn } from "../index.styled";
+import { useSelector } from "react-redux";
 
 const PersonalInfo = () => {
-  const { user } = useAuthUser();
+  // const { user } = useAuthUser();
+  const {user}= useSelector((state: any) => state.auth);
 
   const [userImage, setUserImage] = useState("/assets/images/placeholder.jpg");
 
@@ -39,8 +41,8 @@ const PersonalInfo = () => {
       onFinish={onFinish}
       initialValues={{
         ...user,
-        userImage: user.photoURL
-          ? user.photoURL
+        userImage: user?.photoURL
+          ? user?.photoURL
           : "/assets/images/placeholder.jpg",
       }}
     >
@@ -63,7 +65,7 @@ const PersonalInfo = () => {
       <AppRowContainer gutter={16}>
         <Col xs={24} md={12}>
           <Form.Item
-            name="displayName"
+            name="first_name"
             rules={[
               { required: true, message: "Please input your Full Name!" },
             ]}
@@ -73,14 +75,24 @@ const PersonalInfo = () => {
         </Col>
         <Col xs={24} md={12}>
           <Form.Item
+            name="last_name"
+            rules={[
+              { required: true, message: "Please input your Full Name!" },
+            ]}
+          >
+            <Input placeholder="Full Name" />
+          </Form.Item>
+        </Col>
+        {/* <Col xs={24} md={12}>
+          <Form.Item
             name="username"
             rules={[
               { required: true, message: "Please input your User Name!" },
             ]}
           >
-            <Input placeholder="User Name" />
+            <Input placeholder="Last Name" />
           </Form.Item>
-        </Col>
+        </Col> */}
         <Col xs={24} md={12}>
           <Form.Item
             name="email"

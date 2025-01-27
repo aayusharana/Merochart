@@ -34,7 +34,10 @@ const InputField: React.FC<InputFieldProps> = ({
   );
 
   const baseRules = required ? [validationRules.required(label)] : [];
-
+      //  const handleNumberChange =(e:React.ChangeEvent<HTMLInputElement>)=>{
+      //   const numericValue = e.target.value.replace(/[^0-9]/g, "");
+      //   onChange(Number(numericValue));
+      //  }
   return (
     <Form.Item
       label={displayLabel}

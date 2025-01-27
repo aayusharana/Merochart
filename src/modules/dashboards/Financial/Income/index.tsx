@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { message } from "antd";
 import AppCard from "@crema/components/AppCard";
 import AddIncomeForm from "./IncomeForm/AddIncomeForm";
@@ -11,6 +11,7 @@ import Buttons from "@components/Button";
 import { FaPlus } from "react-icons/fa";
 import Heading from "@components/Heading";
 import JayModal from "@components/Modal/JayModel";
+import axios from "@crema/services/axios";
 
 interface FormValues {
   incomeTitle: string;
@@ -42,6 +43,43 @@ const IncomeDashboard: React.FC = () => {
     file: null,
     remarks: "",
   });
+
+  const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2MzI5MjI2LCJpYXQiOjE3MzYzMjg5MjYsImp0aSI6IjM1MTZmZGY2MWQwYTQ1NmU4ZDgwMDhlOWMwNmMwZmM4IiwidXNlcl9pZCI6M30.8tvfAwBLQsL51O-Z0yqrma4cAjZSYe7dv4Rz3nCSbZc'
+  const getdata = async () => {
+    try {
+      const res = await axios.get(
+        "https://nepse-trends.arjun.name.np/api/investor/",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`, 
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          Credential: true,
+        }
+      );
+  
+      console.log("API Response:", res.data);
+      message.success("Successfully added!"); 
+    } catch (error:any) {
+      if (error.response) {
+        console.error("API Error Response:", error.response.data);
+       message.error(`Error: ${error.response.data.detail || "Something went wrong"}`);
+      } else if (error.request) {
+        console.error("API Error Request:", error.request);
+        message.error("Error: No response received from the server.");
+      } else {
+        console.error("Error Message:", error.message);
+        message.error("Error: Unable to submit the form.");
+      }
+    }
+  
+   
+    // onSubmit(formData);
+  };
+  useEffect(()=> {
+    getdata()
+  },[])
 
   const handleAddIncome = () => {
     console.log("Form Values:", formValues);
