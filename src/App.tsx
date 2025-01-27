@@ -18,7 +18,7 @@ function App() {
     <AppContextProvider>
       <AppThemeProvider>
         <AppLocaleProvider>
-          <BrowserRouter>
+          < BrowserRouter>
             <AppAuthProvider>
               <AuthRoutes>
                 <GlobalStyles theme={theme} />

@@ -8,6 +8,7 @@ type AuthRoutesProps = {
 
 const AuthRoutes: React.FC<AuthRoutesProps> = ({children}) => {
   const {isLoading} = useAuthUser();
+  console.log({isLoading});
   return isLoading ? <AppLoader /> : <>{children}</>;
 };
 

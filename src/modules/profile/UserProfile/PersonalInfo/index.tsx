@@ -39,8 +39,8 @@ const PersonalInfo = () => {
       onFinish={onFinish}
       initialValues={{
         ...user,
-        userImage: user.photoURL
-          ? user.photoURL
+        userImage: user?.photoURL
+          ? user?.photoURL
           : "/assets/images/placeholder.jpg",
       }}
     >

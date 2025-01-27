@@ -18,6 +18,7 @@ import {
   updateProfile,
 } from "./firebase";
 import type { AuthUserType } from "@crema/types/models/AuthUser";
+import jwtAxios from "../jwt-auth";
 
 type FirebaseContextProps = {
   user: AuthUserType | null | undefined;
@@ -154,7 +155,9 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
   const logInWithEmailAndPassword = async ({email, password}: SignInProps) => {
     fetchStart();
     try {
+      console.log({email, password});
       const {user} = await signInWithEmailAndPassword(auth, email, password);
+      // const { data } = await jwtAxios.post("/api/auth/login", { email, password });
       setFirebaseData({
         user: user as AuthUserType,
         isAuthenticated: true,

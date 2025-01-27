@@ -21,13 +21,15 @@ import { useSidebarActionsContext } from "@crema/context/AppContextProvider/Side
 const AppLayout = () => {
   const { navStyle } = useLayoutContext();
 
+  const token = localStorage.getItem("token");
+
   const { user, isAuthenticated } = useAuthUser();
   const { updateNavStyle } = useLayoutActionsContext();
   const { updateMenuStyle, setSidebarBgImage } = useSidebarActionsContext();
   const AppLayout = Layouts[navStyle];
   const [params] = useUrlSearchParams();
   const generatedRoutes = generateRoutes({
-    isAuthenticated: isAuthenticated,
+    token,
     userRole: user?.role,
     publicStructure,
     authorizedStructure,
@@ -49,7 +51,7 @@ const AppLayout = () => {
 
   return (
     <>
-      {isAuthenticated ? (
+      {token ? (
         <AppLayout routes={routes} routesConfig={routesConfig} />
       ) : (
         <AuthWrapper>
