@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import Buttons from "@components/Button";
 import { ThirdModel } from "@components/Modal/ModelSize";
@@ -6,34 +7,29 @@ import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import Investortable from "./Table/Investortable";
 import jwtAxios from "@crema/services/auth/jwt-auth";
+import { message } from "antd";
+import { useSelector } from "react-redux";
 
-interface NewInvestor {
-  firstName: string;
-  lastName: string;
-  investorType: string;
-  remark: string;
-  is_primary: boolean;
-}
-
-interface Investor extends NewInvestor {
-  key: string;
-  tags: string[];
-}
 
 const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
-  const [investorGetData, setInvestorGetData] = useState<Investor[]>([]);
+  const [tableKey, setTableKey] = useState(0);
+  const{accessToken} =useSelector((state :any)=>state.auth);
 
-  console.log({ investorData });
+
 
   const getAllInvestors = async () => {
     try {
-      const res = await jwtAxios.get("/api/investor/");
-      // console.log("res", res.data);
+      const res = await jwtAxios.get("/api/investor/", {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
       setInvestorData(res?.data?.results);
     } catch (error) {
-      console.log("error", error);
+      console.error("Error fetching investors:", error);
+      message.error("Failed to fetch investors.");
     }
   };
 
@@ -41,37 +37,66 @@ const InvestorPage: React.FC = () => {
     getAllInvestors();
   }, []);
 
-  // console.log({investorData})
-
-  // const addInvestor = (newInvestor: NewInvestor) => {
-  //   setInvestorData([
-  //     ...investorData,
-  //     {
-  //       ...newInvestor,
-  //       key: (investorData.length + 1).toString(),
-  //       tags: newInvestor.is_primary? ["primary"] : [],
-  //     },
-  //   ]);
-  //   setIsThirdModelOpen(false);
-  // };
-
   const handleView = (record: any) => {
     console.log("View record:", record);
   };
 
-  const handleEdit = (updatedRecord: Investor) => {
-    setInvestorData((preData)=>
-    preData.map((investor)=>
-      investor.key=== updatedRecord.key? {...updatedRecord} :investor
-    )
-    );
+  const handleEdit = async (updatedRecord: any) => {
+    
+    if (!updatedRecord?.id) {
+      console.error("Invalid record: Missing id", updatedRecord);
+      message.error("Failed to edit investor. Missing identifier.");
+      return;
+    }
+   
+    try {
+      const res = await jwtAxios.patch(
+        `/api/investor/${updatedRecord.id}/`,
+        updatedRecord,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+          withCredentials: true,
+        }
+      );
+  
+      console.log("API Response:", res.data);
+      message.success("Successfully updated!"); 
+      setIsThirdModelOpen(false);
+      getAllInvestors();
+    } catch (error:any) {
+      if (error.response) {
+        console.error("API Error Response:", error.response.data);
+       message.error(`Error: ${error.response.data.detail || "Something went wrong"}`);
+      } else if (error.request) {
+        console.error("API Error Request:", error.request);
+        message.error("Error: No response received from the server.");
+      } else {
+        console.error("Error Message:", error.message);
+        message.error("Error: Unable to submit the form.");
+      }
+    }
   };
 
-  const handleDelete = (id: number) => {
-    setInvestorData(
-      investorData.filter((investor) => investor.key !== id.toString())
-    );
+ 
+  const handleDelete = async (id:number) => {
+    try {
+      await jwtAxios.delete(`/api/investor/${id}/`, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      setInvestorData((prevData) =>
+        prevData.filter((investor) => investor.id !== id)
+      );
+      message.success("Investor deleted successfully!");
+    } catch (error) {
+      console.error("Error deleting investor:", error);
+      message.error("Failed to delete investor. Please try again.");
+    }
   };
+
 
   return (
     <AppCard
@@ -101,11 +126,12 @@ const InvestorPage: React.FC = () => {
           isOpen={isThirdModelOpen}
           onClose={() => setIsThirdModelOpen(false)}
         >
-          <InvestorForm />
+          <InvestorForm setIsThirdModelOpen={setIsThirdModelOpen}/>
         </ThirdModel>
         <div className="w-full">
           {investorData.length > 0 && (
             <Investortable
+              key={tableKey}
               data={investorData}
               onView={handleView}
               onEdit={handleEdit}
@@ -119,3 +145,10 @@ const InvestorPage: React.FC = () => {
 };
 
 export default InvestorPage;
+
+
+
+
+
+
+

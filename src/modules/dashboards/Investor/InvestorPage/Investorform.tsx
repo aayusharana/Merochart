@@ -1,37 +1,38 @@
 import React, { useState } from "react";
-import { Form } from "antd";
+import { Form, message } from "antd";
 import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
-import axios from "@crema/services/axios";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
 
 interface FormData {
+  id: number;
   first_name: string;
   last_name: string;
   investor_type: string;
   is_primary: boolean;
-  remark: string;
+  remarks: string;
 }
 
-const InvestorForm: React.FC<any> = () => {
+const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
   const [formData, setFormData] = useState<FormData>({
+    id: 0,
     first_name: "",
     last_name: "",
     investor_type: "",
     is_primary: false,
-    remark: "",
+    remarks: "",
   });
 
   const token = localStorage.getItem("token");
 
   const [investorType, setInvestorType] = useState([
     { value: "Individual", label: "Individual" },
-    // { value: "corporate", label: "corporate" },
     { value: "Institutional", label: "Institutional" },
+    { value: "Others", label: "Others" },
     { value: "Others", label: "Others" },
   ]);
 
@@ -73,12 +74,24 @@ const InvestorForm: React.FC<any> = () => {
           headers: {
             Authorization: `Bearer ${token}`,
           },
+          withCredentials: true,
         }
       );
-
-      console.log("response", res);
-    } catch (error) {
-      console.log("error ssssss", error);
+  
+      console.log("API Response:", res.data);
+      message.success("Successfully added!"); 
+      setIsThirdModelOpen(false);
+    } catch (error:any) {
+      if (error.response) {
+        console.error("API Error Response:", error.response.data);
+       message.error(`Error: ${error.response.data.detail || "Something went wrong"}`);
+      } else if (error.request) {
+        console.error("API Error Request:", error.request);
+        message.error("Error: No response received from the server.");
+      } else {
+        console.error("Error Message:", error.message);
+        message.error("Error: Unable to submit the form.");
+      }
     }
   };
 
@@ -113,17 +126,17 @@ const InvestorForm: React.FC<any> = () => {
           />
 
           <Form.Item
-            name="InvestorType"
+            name="investor_type"
             rules={[
               { required: true, message: "Please select an investor type!" },
             ]}
           >
             <Selects
-              label="Investor Type"
-              placeholder="select Investor Type"
+              label="investor type"
               value={formData.investor_type}
               onChange={(value) => handleSelectChange("investor_type", value)}
               options={investorType}
+              placeholder={"select Investor Type"} 
               onAddNewOption={handleAddNewOption}
               showSearch={true}
               required
@@ -140,11 +153,11 @@ const InvestorForm: React.FC<any> = () => {
         </Form.Item>
 
         <InputField
-          label="Remark"
-          name="remark"
+          label="remarks"
+          name="remarks"
           type="textarea"
           placeholder="Enter Remarks"
-          onChange={(value) => handleInputChange("remark", value)}
+          onChange={(value) => handleInputChange("remarks", value)}
         />
 
         <div className="flex justify-end items-center">

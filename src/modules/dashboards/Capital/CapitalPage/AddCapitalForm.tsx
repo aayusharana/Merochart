@@ -5,14 +5,16 @@ import { MdDone } from "react-icons/md";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
 import InputField from "@components/ReusableInputs/InputFieldProps";
+import { FiSave } from "react-icons/fi";
 
 interface AddCapitalFormProps {
   onSubmit: (data: FormData) => void;
+  
 }
 interface FormData {
   capitalType: string;
   source: string;
-  amount: number;
+  amount: string;
   remarks: string;
   hasInterestRate: boolean;
 }
@@ -21,7 +23,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
   const [formData, setFormData] = useState<FormData>({
     capitalType: "",
     source: "",
-    amount: 0,
+    amount: "",
     remarks: "",
     hasInterestRate: false,
   });
@@ -125,11 +127,11 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
           </Form.Item>
           <InputField
             label="Amount"
-            name="Amount"
+            name="amount"
             type="number"
             required
-            onChange={(value) => handleInputChanges("expensesAmount", value)}
-            placeholder="Enter expenses Amount"
+            onChange={(value) => handleInputChanges("amount", value)}
+            placeholder="Enter Amount"
           />
           <Form.Item name="hasInterestRate" valuePropName="checked">
             <CustomCheckbox
@@ -141,7 +143,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
           </Form.Item>
         </div>
         <InputField
-          label="Remark"
+          label="Remarks"
           name="remark"
           type="textarea"
           placeholder="Enter Remarks"
@@ -149,12 +151,12 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
         />
 
         <div className="flex justify-end items-center">
-          <Buttons
+        <Buttons
             color="primary"
-            label="Add"
+            label="Submit Capital"
             variant=""
             htmlType="submit"
-            icon={<MdDone size={15} />}
+            icon={<FiSave />}
           />
         </div>
       </Form>

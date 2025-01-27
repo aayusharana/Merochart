@@ -16,8 +16,10 @@ import InvestmentAllocationChart from "./PortfolioCharts/InvestmentAllocationCha
 import WatchListAddPage from "./WatchListAdd";
 import StatusMiniCard from "../CommonComponents/StatusMiniCard";
 const PortfolioPage = () => {
+
     const [{ apiData: crmData, loading }] =
         useGetDataApi<CRMType>("/dashboard/crm");
+        
     const handleSelectionType = (data: CRMType) => {
         console.log("data: ", data);
     };

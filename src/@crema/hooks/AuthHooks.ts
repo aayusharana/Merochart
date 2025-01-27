@@ -1,27 +1,27 @@
-// ForJWT Auth
-import { getUserFromJwtAuth } from '@crema/helpers/AuthHelper';
-import { useFirebase } from '@crema/services/auth/firebase/FirebaseAuthProvider';
-import { useJWTAuth, useJWTAuthActions } from '@crema/services/auth/jwt-auth/JWTAuthProvider';
+// // ForJWT Auth
+// import { getUserFromJwtAuth } from '@crema/helpers/AuthHelper';
+// import { useFirebase } from '@crema/services/auth/firebase/FirebaseAuthProvider';
+// import { useJWTAuth, useJWTAuthActions } from '@crema/services/auth/jwt-auth/JWTAuthProvider';
 
-export const useAuthUser = () => {
-  const { user, isAuthenticated, isLoading } = useJWTAuth();
-  console.log({isLoading, isAuthenticated, user});
-  return {
-    isLoading,
-    isAuthenticated,
-    user: getUserFromJwtAuth(user),
-  };
-};
+// export const useAuthUser = () => {
+//   const { user, isAuthenticated, isLoading } = useJWTAuth();
+//   console.log({isLoading, isAuthenticated, user});
+//   return {
+//     isLoading,
+//     isAuthenticated,
+//     user: getUserFromJwtAuth(user),
+//   };
+// };
 
-export const useAuthMethod = () => {
-  const { signInUser, signUpUser, logout } = useJWTAuthActions();
+// export const useAuthMethod = () => {
+//   const { signInUser, signUpUser, logout } = useJWTAuthActions();
 
-  return {
-    signInUser,
-    logout,
-    signUpUser,
-  };
-};
+//   return {
+//     signInUser,
+//     logout,
+//     signUpUser,
+//   };
+// };
 
 //For Firebase Auth
 

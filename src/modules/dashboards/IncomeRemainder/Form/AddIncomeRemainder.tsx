@@ -39,7 +39,7 @@ interface IncomeRemainderFormProps {
 const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
   onSubmit,
   incomeRemainderData,
-  setIncomeRemainderData
+  setIncomeRemainderData,
 }) => {
   const [form] = Form.useForm();
 
@@ -67,11 +67,11 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
     { value: "DEF", label: "DEF" },
   ]);
   const [incomeFrequency, setincomeFrequency] = useState([
-    { value: 'Daily', label: 'Daily' },
-    { value: 'Weekly', label: 'Weekly' },
-    { value: 'Monthly', label: 'Monthly' },
-    { value: 'Quarterly', label: 'Quarterly' },
-    { value: 'Yearly', label: 'Yearly' },
+    { value: "Daily", label: "Daily" },
+    { value: "Weekly", label: "Weekly" },
+    { value: "Monthly", label: "Monthly" },
+    { value: "Quarterly", label: "Quarterly" },
+    { value: "Yearly", label: "Yearly" },
   ]);
 
   const handleAddNewOption = (newOption: string) => {
@@ -85,15 +85,19 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
       { value: newOption, label: newOption },
     ]);
     setIncomeCategories((prev) => [
-      ...prev, { value: newOption, label: newOption }]);
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
     setincomeFrequency((prev) => [
-      ...prev, { value: newOption, label: newOption }]);
+      ...prev,
+      { value: newOption, label: newOption },
+    ]);
   };
 
   const handleDateChange = (date: any) => {
     setIncomeRemainderData((prevData: any) => ({
       ...prevData,
-      dateRemainderAD: date
+      dateRemainderAD: date,
     }));
   };
 
@@ -103,8 +107,6 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
       [field]: value,
     }));
   };
-
-
 
   const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
     setIncomeRemainderData((prevData: any) => ({
@@ -119,7 +121,6 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
       [key]: value,
     }));
   };
-
 
   const handleFileChange = async (file: File | null) => {
     if (file) {
@@ -177,12 +178,20 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
         message: "Please enter a valid amount!",
       },
     ],
-    dateReceivedAD: [{ required: true, message: 'Please enter income received date (AD)!' }],
-    paymentMethod: [{ required: true, message: 'Please enter payment method!' }],
-    payeeName: [{ required: true, message: 'Please enter payment name!' }],
-    dateRemainderAD: [{ required: true, message: 'Please enter income remainder date (AD)!' }],
-    incomeFrequency: [{ required: true, message: 'Please enter income frequency!' }],
-    interestRate: [{ required: true, message: 'Please enter interest rate!' }],
+    dateReceivedAD: [
+      { required: true, message: "Please enter income received date (AD)!" },
+    ],
+    paymentMethod: [
+      { required: true, message: "Please enter payment method!" },
+    ],
+    payeeName: [{ required: true, message: "Please enter payment name!" }],
+    dateRemainderAD: [
+      { required: true, message: "Please enter income remainder date (AD)!" },
+    ],
+    incomeFrequency: [
+      { required: true, message: "Please enter income frequency!" },
+    ],
+    interestRate: [{ required: true, message: "Please enter interest rate!" }],
   };
   return (
     <>
@@ -199,7 +208,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
             label="Income Title"
             name="incomeTitle"
             type="text"
-            onChange={(value) => handleInputFieldChange('incomeTitle', value)}
+            onChange={(value) => handleInputFieldChange("incomeTitle", value)}
             placeholder="Enter Income Title"
             required
           />
@@ -209,7 +218,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
               label="Income Account"
               placeholder="Select Income Account"
               value={incomeRemainderData.incomeAccount}
-              onChange={(value) => handleSelectChange('incomeAccount', value)}
+              onChange={(value) => handleSelectChange("incomeAccount", value)}
               options={incomeAccounts}
               onAddNewOption={handleAddNewOption}
               required
@@ -221,7 +230,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
               label="Income Category"
               placeholder="Select Income Category"
               value={incomeRemainderData.incomeCategory}
-              onChange={(value) => handleSelectChange('incomeCategory', value)}
+              onChange={(value) => handleSelectChange("incomeCategory", value)}
               options={incomeCategories}
               onAddNewOption={handleAddNewOption}
               required
@@ -232,7 +241,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
             label="Income Amount"
             name="incomeAmount"
             type="number"
-            onChange={(value) => handleInputFieldChange('incomeAmount', value)}
+            onChange={(value) => handleInputFieldChange("incomeAmount", value)}
             placeholder="Enter Income Amount"
             required
           />
@@ -258,7 +267,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
               label="Payment Method"
               placeholder="Select Payment Method"
               value={incomeRemainderData.paymentMethod}
-              onChange={(value) => handleSelectChange('paymentMethod', value)}
+              onChange={(value) => handleSelectChange("paymentMethod", value)}
               options={paymentMethods}
               onAddNewOption={handleAddNewOption}
               showSearch={true}
@@ -271,7 +280,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
               label="Payee Name"
               placeholder="Select Payee Name"
               value={incomeRemainderData.payeeName}
-              onChange={(value) => handleSelectChange('payeeName', value)}
+              onChange={(value) => handleSelectChange("payeeName", value)}
               options={payeeNames}
               onAddNewOption={handleAddNewOption}
               required
@@ -282,7 +291,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
             label="Remainder Date (AD)"
             value={incomeRemainderData.dateRemainderAD}
             onChange={handleDateChange}
-            className='bg-black'
+            className="bg-black"
           />
         </div>
 
@@ -293,7 +302,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
             <Checkbox
               name="isRecurring"
               checked={incomeRemainderData.isRecurring}
-              onChange={(e) => handleCheckboxChange(e, 'isRecurring')}
+              onChange={(e) => handleCheckboxChange(e, "isRecurring")}
             >
               Regular Recurring Income
             </Checkbox>
@@ -304,7 +313,9 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
               <Selects
                 label="Income Frequency"
                 placeholder="Select Income Frequency"
-                onChange={(value) => handleSelectChange('incomeFrequency', value)}
+                onChange={(value) =>
+                  handleSelectChange("incomeFrequency", value)
+                }
                 options={incomeCategories}
                 required
               />
@@ -316,7 +327,7 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
             <Checkbox
               name="withInterest"
               checked={incomeRemainderData.withInterest}
-              onChange={(e) => handleCheckboxChange(e, 'withInterest')}
+              onChange={(e) => handleCheckboxChange(e, "withInterest")}
             >
               With Interest
             </Checkbox>
@@ -327,7 +338,9 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
               name="interestRate"
               label="Interest Rate (%)"
               type="number"
-              onChange={(value) => handleInputFieldChange('interestRate', value)}
+              onChange={(value) =>
+                handleInputFieldChange("interestRate", value)
+              }
               placeholder="Enter Interest Rate"
               required
             />
@@ -335,10 +348,9 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
         </div>
 
         {/* File Upload and Remarks */}
-        <div className="w-full mt-6 space-y-6">
+        {/* <div className="w-full mt-6 space-y-6">
           <FileUploader
-
-            label="file"
+            label="Attach File"
             onFileSubmit={handleFileChange}
             onFileValidate={(file) => {
               if (!file) return false;
@@ -350,27 +362,12 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
             width="750px"
           />
         </div>
-
-        {/* File Upload and Remarks */}
-        <div className="w-full mt-6 space-y-6">
-          <FileUploader
-            label='Attach File'
-            onFileSubmit={handleFileChange}
-            onFileValidate={(file) => {
-              if (!file) return false;
-              const allowedTypes = ['image/png', 'image/jpeg'];
-              return allowedTypes.includes(file.type);
-            }}
-            supportedFormats="PNG, JPG"
-            height="150px"
-            width="750px"
-          />
-
+        <div>
           <InputField
             name="remarks"
             label="Remarks"
             type="textarea"
-            onChange={(value) => handleInputFieldChange('remarks', value)}
+            onChange={(value) => handleInputFieldChange("remarks", value)}
             placeholder="Remarks"
           />
         </div>
@@ -386,11 +383,8 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
           />
         </div>
       </Form>
-
-
     </>
   );
 };
 
 export default IncomeRemainderForm;
-

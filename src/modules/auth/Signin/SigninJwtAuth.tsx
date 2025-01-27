@@ -1,9 +1,9 @@
-import { useNavigate } from 'react-router-dom';
-import { useIntl } from 'react-intl';
-import { Checkbox, Form, Input } from 'antd';
+import { useNavigate } from "react-router-dom";
+import { useIntl } from "react-intl";
+import { Checkbox, Form, Input } from "antd";
 
-import IntlMessages from '@crema/helpers/IntlMessages';
-import { useAuthMethod } from '@crema/hooks/AuthHooks';
+import IntlMessages from "@crema/helpers/IntlMessages";
+// import { useAuthMethod } from '@crema/hooks/AuthHooks';
 import {
   SignInButton,
   StyledRememberMe,
@@ -13,21 +13,25 @@ import {
   StyledSignLink,
   StyledSignLinkTag,
   StyledSignTextGrey,
-} from './index.styled';
-import { SignInProps } from '@crema/services/auth/firebase/FirebaseAuthProvider';
-import authStore from 'src/zustand/authZustand';
+} from "./index.styled";
+import { SignInProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
+import { useDispatch } from "react-redux";
+import { setToken } from "@crema/localStorage/tokenUtils";
+import jwtAxios, { setAuthToken } from "@crema/services/auth/jwt-auth";
+import { loginRedux } from "@crema/context/AppContextProvider/Redux/authSlice";
 
 const SignInJwtAuth = () => {
   const navigate = useNavigate();
-  const { signInUser } = useAuthMethod();
-  // const { signInUser } = authStore();
+  // const { signInUser } = useAuthMethod();
+  const dispatch = useDispatch();
+  // const {loginRedux} = useSelector((state: any) => state.auth);
 
-  const onFinishFailed = (errorInfo:any) => {
-    console.log('Failed:', errorInfo);
+  const onFinishFailed = (errorInfo: any) => {
+    console.log("Failed:", errorInfo);
   };
 
   const onGoToForgetPassword = () => {
-    navigate('/forget-password', { tab: 'jwtAuth' } as any);
+    navigate("/forget-password", { tab: "jwtAuth" } as any);
   };
 
   function onRememberMe(e: any) {
@@ -36,20 +40,23 @@ const SignInJwtAuth = () => {
 
   const { messages } = useIntl();
 
-  const clickbtn = async (values: any) => {
-
+  const clickbtn = async ({ email, password }: any) => {
     try {
-      
-    } catch (error) {
-      
+      const { data } = await jwtAxios.post("/api/auth/login/", {
+        email,
+        password,
+      });
+      if (data) {
+        localStorage.setItem("token", data?.access);
+        dispatch(loginRedux(data));
+        setAuthToken(data?.access);
+        setToken(data?.access);
+        console.log({ data });
+      }
+    } catch (error: any) {
+      console.log({ error });
     }
-
-    console.log({values});
-    signInUser(values);
-  }
-
-  // console.log({signInUser});
-
+  };
   return (
     <StyledSign>
       <StyledSignContent>
@@ -57,28 +64,28 @@ const SignInJwtAuth = () => {
           name="basic"
           initialValues={{
             remember: true,
-            email: 'crema.demo@gmail.com',
-            password: 'Pass@1!@all',
+            email: "crema.demo@gmail.com",
+            password: "Pass@1!@all",
           }}
-          onFinish={(values)=>
-            clickbtn(values as SignInProps)
-          }
+          onFinish={(values) => clickbtn(values as SignInProps)}
           onFinishFailed={onFinishFailed}
         >
           <Form.Item
             name="email"
             className="form-field"
-            rules={[{ required: true, message: 'Please input your Email!' }]}
+            rules={[{ required: true, message: "Please input your Email!" }]}
           >
-            <Input placeholder={messages['common.email'] as string} />
+            <Input placeholder={messages["common.email"] as string} />
           </Form.Item>
 
           <Form.Item
             name="password"
             className="form-field"
-            rules={[{ required: true, message: 'Please input your Password!' }]}
+            rules={[{ required: true, message: "Please input your Password!" }]}
           >
-            <Input.Password placeholder={messages['common.password'] as string} />
+            <Input.Password
+              placeholder={messages["common.password"] as string}
+            />
           </Form.Item>
 
           <StyledRememberMe>

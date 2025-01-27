@@ -1,108 +1,151 @@
-import React from 'react';
-import { Table } from 'antd';
-import type { TableProps } from 'antd';
+import {  FaTrash } from "react-icons/fa";
+import { FaPencil } from "react-icons/fa6";
+import Buttons from "@components/Button";
+import TableCompo from "@components/TableCompo";
+import dayjs from "dayjs";
+import { AiOutlineEye } from "react-icons/ai";
 
-interface ExpensesReminder {
-  expensesTitle: string;
-  expensesAccount: string;
-  expensesCategory: string;
-  expensesAmount: string;
+interface ExpenseFormProps {
+  key?: number;
+  expenseTitle: string;
+  expenseAccount: string;
+  expenseCategory: string;
+  expenseAmount: string;
   dateReceivedAD: string;
   dateReceivedBS: string;
   paymentMethod: string;
   payeeName: string;
-  file: File | null ,
+  file: File | null;
   remarks: string;
   dateRemainderAD: string;
-
-  
+ 
+}
+interface CustomTableProps {
+  dataSource: ExpenseFormProps[];
+  onDelete: (id: number) => void;
+  onEdit: (data: any) => void;
+  onView: (data: any) => void;
 }
 
-interface CustomTableProps extends TableProps<ExpensesReminder> {
-  data: ExpensesReminder[];
-}
+const ExpenseTable: React.FC<CustomTableProps> = ({
+  dataSource,
+  onDelete,
+  onEdit,
+  onView,
+}) => {
+  const truncateFileName = (name: string, maxLength: number = 10) => {
+    if (name.length <= maxLength) return name;
+    const extension = name.split(".").pop(); // Get the file extension
+    const baseName = name.substring(0, maxLength - 3); // Adjust for ellipsis
+    return `${baseName}...${extension}`;
+  };
+  const columns = [
+    {
+      title: "S.No",
+      dataIndex: "key",
+      key: "key",
+      render: (_: any, __: any, index: number) => index + 1,
+    },
+    { title: "Expense Title", dataIndex: "expenseTitle", key: "expenseTitle" },
+    {
+      title: "Expense Account",
+      dataIndex: "expenseAccount",
+      key: "expenseAccount",
+    },
+    {
+      title: "Expense Category",
+      dataIndex: "expenseCategory",
+      key: "expenseCategory",
+    },
+    { title: "Expense Amount", dataIndex: "expenseAmount", key: "expenseAmount" },
+    {
+      title: "Date Received (AD)",
+      dataIndex: "dateReceivedAD",
+      key: "dateReceivedAD",
+      render: (date: string) =>
+        date ? dayjs(date).format("YYYY-MM-DD") : "N/A",
+    },
+    {
+      title: "Date Received (BS)",
+      dataIndex: "dateReceivedBS",
+      key: "dateReceivedBS",
+    },
+    {
+      title: "Payment Method",
+      dataIndex: "paymentMethod",
+      key: "paymentMethod",
+    },
+    { title: "Payee Name", dataIndex: "payeeName", key: "payeeName" },
 
-const columns: TableProps<ExpensesReminder>['columns'] = [
-  {
-    title: 'Expenses Title',
-    dataIndex: 'expensesTitle',
-    key: 'expensesTitle',
-  },
-  {
-    title: 'Expenses Account',
-    dataIndex: 'expensesAccount',
-    key: 'expensesAccount',
-  },
-  {
-    title: 'Expenses Category',
-    dataIndex: 'expensesCategory',
-    key: 'expensesCategory',
-    
-  },
-  {
-    title: 'Amount',
-    dataIndex: 'expensesAmount',
-    key: 'expensesAmount',
-    
-  },
-  {
-    title: 'Date Received (AD)',
-    dataIndex: 'dateReceivedAD',
-    key: 'dateReceivedAD',
-    
-  },
-  {
-    title: 'Date Received (BS)',
-    dataIndex: 'dateReceivedBS',
-    key: 'dateReceivedBS',
+    {
+      title: "Remainder Date (AD)",
+      dataIndex: "dateRemainderAD",
+      key: "dateRemainderAD",
+      render: (date: string) =>
+        date ? dayjs(date).format("YYYY-MM-DD") : "N/A",
+    },
+
    
-  },
-  {
-    title: 'Payment Method',
-    dataIndex: 'paymentMethod',
-    key: 'paymentMethod',
-  
-  },
-  {
-    title: 'Payee Name',
-    dataIndex: 'payeeName',
-    key: 'payeeName',
-  
-  },
-  { title: 'File', 
-    dataIndex: 'file',
-     key: 'file', 
-     render: (file: File) => file?.name || 'N/A' },
-  
 
-  {
-    title: 'Remarks',
-    dataIndex: 'remarks',
-    key: 'remarks',
     
-  },
-  {
-    title: 'Reminder Date (AD)',
-    dataIndex: 'dateRemainderAD',
-    key: 'dateRemainderAD',
-   
-  },
-];
 
-const ExpensesTable: React.FC<CustomTableProps> = ({ data, ...props }) => (
-  <div className="w-full h-[80vh]">
-    <Table<ExpensesReminder>
-      columns={columns}
-      dataSource={data}
-      rowKey={(record) => record.expensesTitle}
-      pagination={false}
-      scroll={{
-        // y: 'calc(80vh - 100px)', 
-        x: '1500px', 
-      }}
-      {...props}
-    />
-  </div>
-);
+    {
+      title: "Attachments",
+      dataIndex: "file",
+      key: "file",
+      render: (file: File | null) =>
+        file ? (
+          <a
+            href={URL.createObjectURL(file)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View File
+          </a>
+        ) : (
+          "No Attachments"
+        ),
+    },
+    { title: "Remarks", dataIndex: "remarks", key: "remarks" },
+    {
+      title: "Actions",
+      key: "actions",
+      render: (_: any, record: ExpenseFormProps) => (
+        <div className="flex flex-row gap-2">
+          <Buttons
+            color="success"
+            icon={<AiOutlineEye />}
+            onClick={() => onView(record)}
+          />
+          <Buttons
+            color="success"
+            icon={<FaPencil />}
+            onClick={() => onEdit(record)}
+          />
+          <Buttons
+            color="danger"
+            icon={<FaTrash />}
+            onClick={() => onDelete(record.key!)}
+          />
+        </div>
+      ),
+    },
+  ];
+  return (
+    <div>
+      <TableCompo
+        columns={columns}
+        data={dataSource}
+        rowKey="key"
+        pagination={{ pageSize: 4 }}
+        
+        size="large"
+        tableColor="white"
+      />
+    </div>
+  );
+};
 
-export default ExpensesTable;
+export default ExpenseTable;
+
+
