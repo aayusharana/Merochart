@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import {Dropdown} from 'antd';
 import {FaChevronDown} from 'react-icons/fa';
 import {useThemeContext} from '@crema/context/AppContextProvider/ThemeContextProvider';
-import {useAuthMethod, useAuthUser} from '@crema/hooks/AuthHooks';
+// import {useAuthMethod, useAuthUser} from '@crema/hooks/AuthHooks';
 import {useSidebarContext} from '@crema/context/AppContextProvider/SidebarContextProvider';
 import {
   StyledCrUserDesignation,
@@ -16,21 +16,30 @@ import {
   StyledUsername,
   StyledUsernameInfo,
 } from './index.styled';
+import { logoutRedux } from '@crema/context/AppContextProvider/Redux/authSlice';
+import { useDispatch, useSelector } from 'react-redux';
 
 type UserInfoProps = {
   hasColor?: boolean;
 };
 const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
   const {themeMode} = useThemeContext();
-  const {logout} = useAuthMethod();
-  const {user} = useAuthUser();
+  // const {logout} = useAuthMethod();
+  // const {user} = useAuthUser();
+  const {user} = useSelector((state: any) => state.auth);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const {sidebarColorSet} = useSidebarContext();
   const {allowSidebarBgImage} = useSidebarContext();
+  const handleLogout = () => {
+    dispatch(logoutRedux({}));
+  };
+
+  // console.log({user})
 
   const getUserAvatar = () => {
-    if (user?.displayName) {
-      return user?.displayName.charAt(0).toUpperCase();
+    if (user?.first_name) {
+      return user?.first_name.charAt(0).toUpperCase();
     }
     if (user?.email) {
       return user?.email.charAt(0).toUpperCase();
@@ -44,7 +53,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
     },
     {
       key: 2,
-      label: <div onClick={() => logout()}>Logout</div>,
+      label: <div onClick={handleLogout}>Logout</div>,
     },
   ];
 
@@ -86,7 +95,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
                       light: themeMode === 'light',
                     })}
                   >
-                    {user?.displayName ? user?.displayName : 'admin user '}
+                    {user?.first_name ? user?.first_name : 'admin user '}
                   </StyledUsername>
                   <StyledUserArrow className='cr-user-arrow'>
                     <FaChevronDown />
@@ -129,7 +138,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
                       light: themeMode === 'light',
                     })}
                   >
-                    {user?.displayName ? user?.displayName : 'admin user '}
+                    {user?.first_name ? user?.first_name : 'admin user '}
                   </StyledUsername>
                   <StyledUserArrow className='cr-user-arrow'>
                     <FaChevronDown />

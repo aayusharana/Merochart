@@ -12,7 +12,6 @@ import {
   githubAuthProvider,
   googleAuthProvider,
   sendEmailVerification,
-  signInWithEmailAndPassword,
   signInWithPopup,
   twitterAuthProvider,
   updateProfile,
@@ -105,7 +104,7 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
           isLoading: false,
           isAuthenticated: true,
         });
-      },
+      }
     );
 
     return () => {
@@ -115,16 +114,16 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
 
   const getProvider = (providerName: string) => {
     switch (providerName) {
-      case 'google': {
+      case "google": {
         return googleAuthProvider;
       }
-      case 'facebook': {
+      case "facebook": {
         return facebookAuthProvider;
       }
-      case 'twitter': {
+      case "twitter": {
         return twitterAuthProvider;
       }
-      case 'github': {
+      case "github": {
         return githubAuthProvider;
       }
       default:
@@ -135,14 +134,14 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
   const logInWithPopup = async (providerName: string) => {
     fetchStart();
     try {
-      const {user} = await signInWithPopup(auth, getProvider(providerName));
+      const { user } = await signInWithPopup(auth, getProvider(providerName));
       setFirebaseData({
         user: user as AuthUserType,
         isAuthenticated: true,
         isLoading: false,
       });
       fetchSuccess();
-    } catch ({message}: any) {
+    } catch ({ message }: any) {
       setFirebaseData({
         ...firebaseData,
         isAuthenticated: false,
@@ -152,25 +151,47 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
     }
   };
 
-  const logInWithEmailAndPassword = async ({email, password}: SignInProps) => {
+  const logInWithEmailAndPassword = async ({
+    email,
+    password,
+  }: SignInProps) => {
     fetchStart();
+    // try {
+    //   const {user} = await signInWithEmailAndPassword(auth, email, password);
+    //   console.log({user})
+    //   setFirebaseData({
+    //     user: user as AuthUserType,
+    //     isAuthenticated: true,
+    //     isLoading: false,
+    //   });
+    //   fetchSuccess();
+    // } catch ({message}: any) {
+    //   setFirebaseData({
+    //     ...firebaseData,
+    //     isAuthenticated: false,
+    //     isLoading: false,
+    //   });
+    //   fetchError(message as string);
+    // }
+
     try {
       console.log({email, password});
       const {user} = await signInWithEmailAndPassword(auth, email, password);
       // const { data } = await jwtAxios.post("/api/auth/login", { email, password });
       setFirebaseData({
-        user: user as AuthUserType,
+        user: data?.data?.user as AuthUserType,
         isAuthenticated: true,
         isLoading: false,
       });
       fetchSuccess();
-    } catch ({message}: any) {
+      console.log(data);
+    } catch (error) {
       setFirebaseData({
         ...firebaseData,
         isAuthenticated: false,
         isLoading: false,
       });
-      fetchError(message as string);
+      fetchError(error as string);
     }
   };
   const registerUserWithEmailAndPassword = async ({
@@ -180,10 +201,10 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
   }: SignUpProps) => {
     fetchStart();
     try {
-      const {user} = await createUserWithEmailAndPassword(
+      const { user } = await createUserWithEmailAndPassword(
         auth,
         email,
-        password,
+        password
       );
       await sendEmailVerification(auth.currentUser!, {
         url: window.location.href,
@@ -193,12 +214,12 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
         displayName: name,
       });
       setFirebaseData({
-        user: {...user, displayName: name} as AuthUserType,
+        user: { ...user, displayName: name } as AuthUserType,
         isAuthenticated: true,
         isLoading: false,
       });
       fetchSuccess();
-    } catch ({message}: any) {
+    } catch ({ message }: any) {
       setFirebaseData({
         ...firebaseData,
         isAuthenticated: false,
@@ -209,7 +230,7 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
   };
 
   const logout = async () => {
-    setFirebaseData({...firebaseData, isLoading: true});
+    setFirebaseData({ ...firebaseData, isLoading: true });
     try {
       await auth.signOut();
       setFirebaseData({

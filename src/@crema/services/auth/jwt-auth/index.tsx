@@ -8,18 +8,19 @@ const jwtAxios = axios.create({
   },
   withCredentials: true,
 });
+
 jwtAxios.interceptors.response.use(
-  (res: AxiosResponse<any, any>) => res,
-  (err: any) => {
-    if (err.response && err.response.data.msg === 'Token is not valid') {
-      console.log('Need to logout user');
-      // store.dispatch({type: LOGOUT});
+  (res) => res,
+  (err) => {
+    if (err.response && err.response.data?.msg === 'Token is not valid') {
+      console.log('Token is invalid or expired. Redirecting to login.');
+      // Implement a logout action or token refresh if applicable
     }
     return Promise.reject(err);
-  },
+  }
 );
 export const setAuthToken = (token?: string) => {
-  // console.log({token})
+  console.log({token})
   if (token) {
     jwtAxios.defaults.headers.common.Authorization = `Bearer ${token}`;
     localStorage.setItem('token', token);
@@ -29,4 +30,18 @@ export const setAuthToken = (token?: string) => {
   }
 };
 
+// export const loginWithJwt = async (email: string, password: string) => {
+//   try {
+//     const response = await jwtAxios.post('/auth/login', { email, password });
+//     const { token } = response.data;
+//     setAuthToken(token); // Store token
+//     return response.data; // Return data for further use
+//   } catch (error) {
+//     console.error('Login failed:', error);
+//     throw error; // Re-throw error for caller to handle
+//   }
+// };
+
 export default jwtAxios;
+
+
