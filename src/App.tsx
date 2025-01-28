@@ -10,32 +10,37 @@ import { GlobalStyles } from "@crema/core/theme/GlobalStyle";
 import { Normalize } from "styled-normalize";
 import { useThemeContext } from "@crema/context/AppContextProvider/ThemeContextProvider";
 import "./styles/index.css";
-import { persistor, store } from "@crema/context/AppContextProvider/Redux/store";
-import { Provider as ReduxProvider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
+import {
+  persistor,
+  store,
+} from "@crema/context/AppContextProvider/Redux/store";
+import { Provider as ReduxProvider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
 
 function App() {
   const { theme } = useThemeContext();
 
   return (
     <ReduxProvider store={store}>
-    <PersistGate persistor={persistor}>
-    <AppContextProvider>
-      <AppThemeProvider>
-        <AppLocaleProvider>
-          < BrowserRouter>
-            {/* <AppAuthProvider> */}
-              <AuthRoutes>
-                <GlobalStyles theme={theme} />
-                <Normalize />
-                <AppLayout />
-              </AuthRoutes>
-            {/* </AppAuthProvider> */}
-          </BrowserRouter>
-        </AppLocaleProvider>
-      </AppThemeProvider>
-    </AppContextProvider>
-    </PersistGate>
+      <PersistGate persistor={persistor}>
+        <AppContextProvider>
+          <AppThemeProvider>
+            <AppLocaleProvider>
+              {/* <Switch> */}
+              <BrowserRouter>
+                {/* <AppAuthProvider> */}
+                <AuthRoutes>
+                  <GlobalStyles theme={theme} />
+                  <Normalize />
+                  <AppLayout />
+                </AuthRoutes>
+                {/* </AppAuthProvider> */}
+              </BrowserRouter>
+              {/* </Switch> */}
+            </AppLocaleProvider>
+          </AppThemeProvider>
+        </AppContextProvider>
+      </PersistGate>
     </ReduxProvider>
   );
 }

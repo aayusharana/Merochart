@@ -106,20 +106,17 @@ const ExpenseRemainderPage = () => {
       <AppCard>
         {tableData.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-[300px]">
-            <TitleWithButtons
-              title=" Please Add Expenses Reminder to get started"
-              buttons={[
-                <Buttons
-                  key="add-expense-remainder"
-                  color="primary"
-                  label="Add Expense Remainder"
-                  icon={<FaPlus />}
-                  variant=""
-                  onClick={() => setIsAddExpenseRemainderModelOpen(true)}
-                />,
-              ]}
-            />
-          </div>
+          <h2 className="text-lg font-semibold mb-4">
+            Please Add Expenses Reminder to get started
+          </h2>
+          <Buttons
+            color="primary"
+            label="Add Expense Remainder"
+            icon={<FaPlus />}
+            onClick={() => setIsAddExpenseRemainderModelOpen(true)}
+          />
+        </div>
+        
         ) : (
           <div className="flex items-end justify-end mb-4">
             <Buttons

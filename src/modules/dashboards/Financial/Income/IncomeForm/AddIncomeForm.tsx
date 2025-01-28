@@ -12,7 +12,7 @@ import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
 
 interface AddIncomeFormProps {
-  onCancel: () => void;
+  // onCancel: () => void;
   onSubmit: (values: any) => void;
   formValues: any;
   setFormValues: (values: any) => void;

@@ -104,20 +104,17 @@ const IncomeRemainderPage = () => {
       <AppCard>
         {tableData.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-[300px]">
-            <TitleWithButtons
-              title="Add your income remainders to track your cash flow"
-              buttons={[
-                <Buttons
-                  key="add-income-remainder"
-                  color="primary"
-                  label="Add Income Remainder"
-                  icon={<FaPlus />}
-                  variant=""
-                  onClick={() => setIsAddIncomeRemainderModelOpen(true)}
-                />,
-              ]}
-            />
-          </div>
+          <h2 className="text-lg font-semibold mb-4">
+            Add your income remainders to track your cash flow
+          </h2>
+          <Buttons
+            color="primary"
+            label="Add Income Remainder"
+            icon={<FaPlus />}
+            onClick={() => setIsAddIncomeRemainderModelOpen(true)}
+          />
+        </div>
+        
         ) : (
           <div className="flex items-end justify-end mb-4">
             <Buttons

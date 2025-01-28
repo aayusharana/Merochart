@@ -12,6 +12,8 @@ import { FaPlus } from "react-icons/fa";
 import Heading from "@components/Heading";
 import JayModal from "@components/Modal/JayModel";
 import axios from "@crema/services/axios";
+import { FourthModel } from "@components/Modal/ModelSize";
+import EditIncomeRemainderForm from "../../IncomeRemainder/Form/EditIncomeRemainder";
 
 interface FormValues {
   incomeTitle: string;
@@ -44,27 +46,30 @@ const IncomeDashboard: React.FC = () => {
     remarks: "",
   });
 
-  const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2MzI5MjI2LCJpYXQiOjE3MzYzMjg5MjYsImp0aSI6IjM1MTZmZGY2MWQwYTQ1NmU4ZDgwMDhlOWMwNmMwZmM4IiwidXNlcl9pZCI6M30.8tvfAwBLQsL51O-Z0yqrma4cAjZSYe7dv4Rz3nCSbZc'
+  const token =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2MzI5MjI2LCJpYXQiOjE3MzYzMjg5MjYsImp0aSI6IjM1MTZmZGY2MWQwYTQ1NmU4ZDgwMDhlOWMwNmMwZmM4IiwidXNlcl9pZCI6M30.8tvfAwBLQsL51O-Z0yqrma4cAjZSYe7dv4Rz3nCSbZc";
   const getdata = async () => {
     try {
       const res = await axios.get(
         "https://nepse-trends.arjun.name.np/api/investor/",
         {
           headers: {
-            Authorization: `Bearer ${token}`, 
+            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
             Accept: "application/json",
           },
           Credential: true,
         }
       );
-  
+
       console.log("API Response:", res.data);
-      message.success("Successfully added!"); 
-    } catch (error:any) {
+      message.success("Successfully added!");
+    } catch (error: any) {
       if (error.response) {
         console.error("API Error Response:", error.response.data);
-       message.error(`Error: ${error.response.data.detail || "Something went wrong"}`);
+        message.error(
+          `Error: ${error.response.data.detail || "Something went wrong"}`
+        );
       } else if (error.request) {
         console.error("API Error Request:", error.request);
         message.error("Error: No response received from the server.");
@@ -73,13 +78,12 @@ const IncomeDashboard: React.FC = () => {
         message.error("Error: Unable to submit the form.");
       }
     }
-  
-   
+
     // onSubmit(formData);
   };
-  useEffect(()=> {
-    getdata()
-  },[])
+  useEffect(() => {
+    getdata();
+  }, []);
 
   const handleAddIncome = () => {
     console.log("Form Values:", formValues);
@@ -147,66 +151,47 @@ const IncomeDashboard: React.FC = () => {
   return (
     <div className="flex flex-col w-full justify-center">
       <Heading title="Income" />
-   {/* <div className="flex flex-col w-full justify-center"> */}
-        <AppCard>
-          {incomeData.length==0 ? (
-            <div className="flex flex-col items-center justify-center h-[300px]">
-              <TitleWithButtons
-                title="Please Add your income to get started"
-                buttons={[
-                  <Buttons
-                    key="add-income"
-                    color="primary"
-                    label="Add Income"
-                    icon={<FaPlus />}
-                    variant=""
-                    onClick={() => setModalOpen(true)}
-                  />,
-                ]}
-              />
-            </div>
-          ) : (
-            <div className="flex items-end justify-end mb-4">
-              <Buttons
-                key="add-income"
-                color="primary"
-                label="Add Income"
-                icon={<FaPlus />}
-                variant=""
-                onClick={() => setModalOpen(true)}
-              />
-            </div>
-          )}
-          {incomeData.length > 0 && (
-            <IncomeTable
-              data={incomeData}
-              onEdit={handleEditClick}
-              onDelete={handleDeleteClick}
-              onView={handleViewClick}
+      
+      <AppCard>
+        {incomeData.length == 0 ? (
+         <div className="flex flex-col items-center justify-center h-[300px]">
+         <h2 className="text-lg font-semibold mb-4">
+           Please Add your income to get started
+         </h2>
+         <Buttons
+           color="primary"
+           label="Add Income"
+           icon={<FaPlus />}
+           onClick={() => setModalOpen(true)}
+         />
+       </div>
+       
+        ) : (
+          <div className="flex items-end justify-end mb-4">
+            <Buttons
+              key="add-income"
+              color="primary"
+              label="Add Income"
+              icon={<FaPlus />}
+              variant=""
+              onClick={() => setModalOpen(true)}
             />
-          )}
-     
-      {/* </div> */}
+          </div>
+        )}
+        {incomeData.length > 0 && (
+          <IncomeTable
+            data={incomeData}
+            onEdit={handleEditClick}
+            onDelete={handleDeleteClick}
+            onView={handleViewClick}
+          />
+        )}
 
-      {modalOpen && (
-        <JayModal
-          open={modalOpen}
-          cancelFn={() => {
-            console.log("Modal closed");
-            setModalOpen(false);
-            setIsEditMode(false);
-            setIsViewMode(false);
-          }}
-          titleContent={
-            isEditMode
-              ? "Edit Income"
-              : isViewMode
-                ? "View Income"
-                : "Add Income"
-          }
-          content={
-            <>
-              {isEditMode ? (
+  <FourthModel isOpen={modalOpen} onClose={() => setModalOpen(false)}>
+          <div className="flex flex-col">
+            {isEditMode ? (
+              <>
+                <h3 className="text-xl">Edit Income</h3>
                 <EditIncomeForm
                   initialValues={editData}
                   onCancel={() => setModalOpen(false)}
@@ -214,59 +199,45 @@ const IncomeDashboard: React.FC = () => {
                   editValue={editData}
                   setEditValue={setEditData}
                 />
-              ) : isViewMode ? (
+              </>
+            ) : isViewMode ? (
+              <>
+                <h3 className="text-xl">View Income</h3>
                 <IncomeViewPage incomeData={viewData} />
-              ) : (
+                <div className="flex justify-end mt-auto">
+                  <Buttons
+                    color="danger"
+                    label="Close"
+                    variant=""
+                    type="submit"
+                    onClick={() => setModalOpen(false)}
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                <h3 className="text-xl">Add Income</h3>
                 <AddIncomeForm
-                  onCancel={() => setModalOpen(false)}
                   onSubmit={handleAddIncome}
                   formValues={formValues}
                   setFormValues={setFormValues}
                 />
-              )}
-            </>
-          }
-          buttons={
-            isViewMode
-              ? [
-                  {
-                    label: "Close",
-                    onClick: () => setModalOpen(false),
-                    type: "secondary",
-                  },
-                ]
-              : isEditMode
-                ? [
-                    {
-                      label: "Cancel",
-                      onClick: () => setModalOpen(false),
-                      type: "secondary",
-                    },
-                    {
-                      label: "Update",
-                      onClick: () => {
-                        handleEditIncome(editData);
-                      },
-                      type: "primary",
-                    },
-                  ]
-                : []
-          }
-          width="50%"
-          height="auto"
+              </>
+            )}
+          </div>
+        </FourthModel>
+
+        <AppConfirmationModal
+          modalTitle="Confirm Deletion"
+          open={isDeleteModalOpen}
+          onDeny={() => {
+            setIsDeleteModalOpen(false);
+            setDeleteid(null);
+          }}
+          onConfirm={handleDeleteConfirm}
+          paragraph="Are you sure you want to delete this item?"
         />
-      )}
-      <AppConfirmationModal
-        modalTitle="Confirm Deletion"
-        open={isDeleteModalOpen}
-        onDeny={() => {
-          setIsDeleteModalOpen(false);
-          setDeleteid(null);
-        }}
-        onConfirm={handleDeleteConfirm}
-        paragraph="Are you sure you want to delete this item?"
-      />
-         </AppCard>
+      </AppCard>
     </div>
   );
 };
