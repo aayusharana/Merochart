@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { Form, Input } from "antd";
-import IntlMessages from "@crema/helpers/IntlMessages";
 import { useIntl } from "react-intl";
+
+import IntlMessages from "@crema/helpers/IntlMessages";
+import jwtAxios from "@crema/services/auth/jwt-auth";
 import {
   StyledForgotForm,
   StyledForgotContent,
@@ -10,12 +12,19 @@ import {
   StyledForgotBtn,
 } from "./index.styled";
 
-const onFinish = (values: any) => {
-  console.log("Success:", values);
+
+const onFinish = async ({ email }: any) => {
+  try {
+    const { data } = await jwtAxios.post("api/auth/password/reset/", {
+      email,
+    });
+  } catch (error) {
+    console.error("Error sending password reset email:", error);
+  }
 };
 
 const onFinishFailed = (errorInfo: any) => {
-  console.log("Failed:", errorInfo);
+  // console.log("Failed:", errorInfo);
 };
 
 const ForgetPasswordJwtAuth = () => {

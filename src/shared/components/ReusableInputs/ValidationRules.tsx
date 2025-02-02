@@ -32,8 +32,11 @@ export const validationRules = {
   
     // Email validation
     email: {
-      type: "email",
-      message: "Must be a valid email address!",
+      pattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    message: "Must be a valid email address!"
+      
+      // type: "email",
+      // message: "Must be a valid email address!",
     },
   
     // Password validation (at least 8 characters, one uppercase, one lowercase, one digit, and one special character)

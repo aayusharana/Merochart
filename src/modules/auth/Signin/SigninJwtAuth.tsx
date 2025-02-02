@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useIntl } from "react-intl";
+import { useDispatch } from "react-redux";
 import { Checkbox, Form, Input } from "antd";
 
 import IntlMessages from "@crema/helpers/IntlMessages";
@@ -15,10 +16,10 @@ import {
   StyledSignTextGrey,
 } from "./index.styled";
 import { SignInProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
-import { useDispatch } from "react-redux";
 import { setToken } from "@crema/localStorage/tokenUtils";
 import jwtAxios, { setAuthToken } from "@crema/services/auth/jwt-auth";
 import { loginRedux } from "@crema/context/AppContextProvider/Redux/authSlice";
+import { validationRules } from "@components/ReusableInputs/ValidationRules";
 
 const SignInJwtAuth = () => {
   const navigate = useNavigate();
@@ -34,9 +35,7 @@ const SignInJwtAuth = () => {
     navigate("/forget-password", { tab: "jwtAuth" } as any);
   };
 
-  function onRememberMe(e: any) {
-    console.log(`checked = ${e.target.checked}`);
-  }
+  function onRememberMe(e: any) { }
 
   const { messages } = useIntl();
 
@@ -51,7 +50,6 @@ const SignInJwtAuth = () => {
         dispatch(loginRedux(data));
         setAuthToken(data?.access);
         setToken(data?.access);
-        console.log({ data });
       }
     } catch (error: any) {
       console.log({ error });
@@ -73,7 +71,7 @@ const SignInJwtAuth = () => {
           <Form.Item
             name="email"
             className="form-field"
-            rules={[{ required: true, message: "Please input your Email!" }]}
+            rules={[validationRules.email]}
           >
             <Input placeholder={messages["common.email"] as string} />
           </Form.Item>
@@ -81,7 +79,7 @@ const SignInJwtAuth = () => {
           <Form.Item
             name="password"
             className="form-field"
-            rules={[{ required: true, message: "Please input your Password!" }]}
+            rules={[validationRules.password]}
           >
             <Input.Password
               placeholder={messages["common.password"] as string}

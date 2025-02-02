@@ -10,8 +10,11 @@ const ForgotPassword = React.lazy(
 const ConfirmSignupAwsCognito = React.lazy(
   () => import('../../../modules/auth/Signup/ConfirmSignupAwsCognito'),
 );
-const ResetPasswordAwsCognito = React.lazy(
-  () => import('../../../modules/auth/ForgetPassword/ResetPasswordAwsCognito'),
+// const ResetPasswordAwsCognito = React.lazy(
+//   () => import('../../../modules/auth/ForgetPassword/ResetPasswordAwsCognito'),
+// );
+const ResetPasswordForm = React.lazy(
+  () => import('../../../modules/auth/ForgetPassword/ResetPasswordForm/'),
 );
 export const authRouteConfig = [
   {
@@ -34,9 +37,17 @@ export const authRouteConfig = [
     path: '/confirm-signup',
     element: <ConfirmSignupAwsCognito />,
   },
+  // {
+  //   path: '/reset-password',
+  //   element: <ResetPasswordAwsCognito />,
+  // },
+  // {
+  //   path: '/reset-password ',
+  //   element: <ResetPassword />,
+  // },
   {
-    path: '/reset-password',
-    element: <ResetPasswordAwsCognito />,
+    path: '/reset/password/:uid/:token',
+    element: <ResetPasswordForm />,
   },
 ];
 
