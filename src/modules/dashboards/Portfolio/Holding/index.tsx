@@ -19,6 +19,11 @@ type HoldingStocksType = {
   Realised: string;
 };
 
+interface MyHoldingProps {
+  sectorData: string[];
+  companyData: { symbol: string }[];
+}
+
 const HoldingStocks: HoldingStocksType[] = [
     {
         SN: '1',
@@ -87,7 +92,7 @@ const columns: ColumnsType<HoldingStocksType> = [
   { title: 'Realised', dataIndex: 'Realised', key: 'Realised' },
 ];
 
-const MyHolding = () => {
+const MyHolding: React.FC<MyHoldingProps> = ({ sectorData, companyData }) => {
   const [loading] = useState(false);
 
   const handleSelectionType = (data: CRMType) => {
@@ -103,20 +108,20 @@ const MyHolding = () => {
         <Col xs={24} sm={12}>
           <Row justify="end" gutter={[16, 16]}>
             <Col>
-              <div className="text-gray-500 font-medium">
-                Sector:
+              <div className="text-gray-500 flex gap-2 font-bold items-center">
+               <h1 className='text-base'> Sector:</h1>
                 <AppSelect
-                  menus={['Banking', 'Microfinance', 'Insurance', 'Hotels']}
+                  menus={sectorData}
                   defaultValue="All Investors"
                   onChange={handleSelectionType}
                 />
               </div>
             </Col>
             <Col>
-              <div className="text-gray-500 font-medium">
-                Company:
+              <div className="text-gray-500 flex gap-2 font-bold items-center">
+               <h1 className='text-base'> Company:</h1>
                 <AppSelect
-                  menus={['NFS', 'HRL', 'ULBSL', 'Hathy', 'SONA']}
+                  menus={companyData}
                   defaultValue="Individual"
                   onChange={handleSelectionType}
                 />
@@ -129,7 +134,7 @@ const MyHolding = () => {
         columns={columns}
         data={HoldingStocks}
         loading={loading}
-        pagination={{ pageSize: 3 }}
+        pagination={{ pageSize: 5 }}
         tableColor="pink-50"
         hoverColor
         responsive
@@ -138,4 +143,4 @@ const MyHolding = () => {
   );
 };
 
-export default MyHolding;
+export default MyHolding; 

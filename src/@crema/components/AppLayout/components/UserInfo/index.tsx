@@ -17,7 +17,7 @@ import {
   StyledUsernameInfo,
 } from './index.styled';
 import { useDispatch, useSelector } from 'react-redux';
-import { logoutSet } from '@store/authSlice'
+import { logoutSet } from '../../../../../store/authSlice'
 
 
 type UserInfoProps = {

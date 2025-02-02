@@ -49,7 +49,7 @@ const PortfolioPage = () => {
   const [{ apiData: crmData, loading }] =
     useGetDataApi<CRMType>("/dashboard/crm");
 
-  const handleSelectionType = (value: any) => {
+  const handleSelectionType = (data: CRMType) => {
     setInvestorType(value);
   };
 
@@ -183,4 +183,4 @@ const PortfolioPage = () => {
   );
 };
 
-export default PortfolioPage;
+export default PortfolioPage; 
