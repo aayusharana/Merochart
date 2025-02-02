@@ -13,7 +13,6 @@ export const authSlice = createSlice({
   reducers: {
     loginRedux: (state, action) => {
       // same as login with api
-      // console.log({action})
       state.user = action.payload.user;
       state.isAuthenticated = true;
       state.isLoading = false;
@@ -30,10 +29,13 @@ export const authSlice = createSlice({
       state.isAuthenticated = false;
       state.isLoading = false;
       localStorage.removeItem("token");
+
     },
+    ForgetPasswordRedux: () => { }
+
   },
 });
 
-export const { loginRedux, logoutRedux, SignupRedux } = authSlice.actions;
+export const { loginRedux, logoutRedux, SignupRedux, ForgetPasswordRedux } = authSlice.actions;
 
 export default authSlice.reducer;
