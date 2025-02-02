@@ -4,6 +4,7 @@ import { GiCapitol, GiCash } from "react-icons/gi";
 import {
   RiBankCardFill,
   RiBankFill,
+  RiCustomerService2Line,
   RiDashboardFill,
   RiMoneyDollarBoxLine,
   RiMoneyDollarCircleFill,
@@ -28,6 +29,8 @@ const routesConfig = [
       },
     ],
   },
+
+
 
   {
     id: "financial-dashboards",
@@ -93,6 +96,13 @@ const routesConfig = [
         messageId: "sidebar.app.dashboard.ExpensesReminder",
         icon: <MdOutlineMoney />,
         url: "/technical/expenses-remainder",
+      },
+      {
+        id: "ReusableDropDown",
+        title: "ReusableDropDown",
+        messageId: "sidebar.app.dashboard.ReusableDropDown",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/ReusableDropDown",
       },
     ],
   },

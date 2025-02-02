@@ -2,17 +2,21 @@ import React, { useState } from "react";
 import { IoMdArrowDropup } from "react-icons/io";
 import Selects from "@components/SelectField";
 
-
 const FundamentalMetrics = () => {
   const [selectedValues, setSelectedValues] = useState({});
   const [showRangeInputs, setShowRangeInputs] = useState({});
 
   const options = [
     { label: "Any", value: "Any" },
-    { label: "Overbought (70+)", value: "overbought" },
-    { label: "Neutral (30-70)", value: "neutral" },
-    { label: "Oversold (-30)", value: "oversold" },
     { label: "Select Range", value: "Select Range" },
+  ];
+
+  const Cap =[
+    { label: "Any", value: "Any" },
+    { label: "Large", value: "Large" },
+    { label: "Middle", value: "Middle" },
+    { label: "Small", value: "Small" },
+
   ];
 
   const handleSelectChange = (key, value) => {
@@ -47,11 +51,14 @@ const FundamentalMetrics = () => {
 
   return (
     <div>
-      <div className="font-bold p-2 mt-12 flex justify-center">Fundamental Metrics</div>
-      <div className="grid grid-cols-5 gap-x-4 gap-y-4 mt-5">
+
+<h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
+Fundamental Metrics
+</h3>
+
+      <div className="grid grid-cols-4 gap-x-4 gap-y-4 mt-5">
         {[
           "PB Ratio",
-          "Market Cap",
           "Dividend Yield%",
           "EPS",
           "ROE%",
@@ -93,9 +100,22 @@ const FundamentalMetrics = () => {
             )}
           </div>
         ))}
+          <Selects
+      label="Market Cap"
+      placeholder="Any"
+      onChange={(value) => handleSelectChange('Market Cap', value)}
+      options={Cap}
+      />
       </div>
+
     </div>
   );
 };
 
 export default FundamentalMetrics;
+
+
+
+
+
+

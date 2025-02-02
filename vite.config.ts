@@ -24,9 +24,15 @@ export default defineConfig({
           new URL("./src/shared/components", import.meta.url)
         ),
       },
+      {
+        find: "@store",
+        replacement: fileURLToPath(
+          new URL("./src/store", import.meta.url)
+        ),
+      },
     ],
   },
   optimizeDeps: {
-    include: ["nepali-date-picker"], 
+    include: ["nepali-date-picker"],
   },
 });

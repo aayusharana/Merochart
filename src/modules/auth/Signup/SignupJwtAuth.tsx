@@ -15,7 +15,7 @@ import {
 import { SignUpProps } from '@crema/services/auth/firebase/FirebaseAuthProvider';
 import { useDispatch } from 'react-redux';
 import jwtAxios, { setAuthToken } from '@crema/services/auth/jwt-auth';
-import { SignupSet } from '../../../Redux/authSlice';
+import { SignupSet } from '@store/authSlice';
 import { setToken } from '@crema/localStorage/tokenUtils';
 
 const SignupJwtAuth = () => {

@@ -11,7 +11,7 @@ import {
 import { StyledUserProfileGroupBtn } from "../index.styled";
 import { useDispatch, useSelector } from "react-redux";
 import jwtAxios from "@crema/services/auth/jwt-auth";
-import { setUserData } from "../../../../Redux/authSlice";
+import { setUserData } from "@store/authSlice";
 
 const PersonalInfo = () => {
   // const { user } = useAuthUser();

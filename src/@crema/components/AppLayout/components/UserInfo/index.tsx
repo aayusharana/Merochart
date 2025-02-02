@@ -17,7 +17,7 @@ import {
   StyledUsernameInfo,
 } from './index.styled';
 import { useDispatch, useSelector } from 'react-redux';
-import { logoutSet } from '../../../../../Redux/authSlice'
+import { logoutSet } from '@store/authSlice'
 
 
 type UserInfoProps = {
@@ -103,7 +103,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
                   </StyledUserArrow>
                 </StyledUsernameInfo>
                 <StyledCrUserDesignation className='text-truncate'>
-                  System Manager
+                 
                 </StyledCrUserDesignation>
               </StyledCrUserInfoContent>
             </StyledCrUserInfoInner>

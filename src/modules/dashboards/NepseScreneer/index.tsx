@@ -11,29 +11,28 @@ import { AllData, ScreenerData } from "./ScreenerTable/ScreenerData";
 
 const NepseScreneer = () => {
   const [selectedValue, setSelectedValue] = useState("");
-  const [tableData, setTableData] = useState([]);  
+  const [tableData, setTableData] = useState([]);
 
-  useEffect(() => {
-   
-  }, []);
+  useEffect(() => {}, []);
 
   const handleSelectChange = (value: string) => {
     setSelectedValue(value);
 
     if (value) {
-     
-      const filteredData = ScreenerData.filter((item) => item.sector.toLowerCase() === value.toLowerCase()); // Case insensitive comparison
+      const filteredData = ScreenerData.filter(
+        (item) => item.sector.toLowerCase() === value.toLowerCase()
+      );
       console.log("Selected Sector:", value);
       console.log("Filtered Data:", filteredData);
       setTableData(filteredData);
     } else {
-      setTableData([]); 
+      setTableData([]);
     }
   };
 
   const handleReset = () => {
     setSelectedValue("");
-    setTableData([]); 
+    setTableData([]);
   };
 
   return (
@@ -75,18 +74,14 @@ const NepseScreneer = () => {
             />
           </div>
         </div>
-
-        <div className="mt-20 font-bold flex justify-center">
-          Trend And Moving Averages
-        </div>
-
+        <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
+  Trend And Moving Averages
+</h3>
         <ScreneerAdvanced />
       </AppCard>
-
       <ScreenerTable data={tableData} />
     </div>
   );
 };
-
 
 export default NepseScreneer;
