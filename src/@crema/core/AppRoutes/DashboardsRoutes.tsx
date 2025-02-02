@@ -166,5 +166,10 @@ export const dashboardConfig = [
     path: '/dashboards/ReusableDropDown',
     element: <ReusableDropDown/>,
   },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/ReusableDropDown',
+    element: <ReusableDropDown/>,
+  },
 
 ];

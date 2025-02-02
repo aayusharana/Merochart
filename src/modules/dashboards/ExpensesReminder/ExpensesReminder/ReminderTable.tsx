@@ -39,7 +39,7 @@ const ExpenseRemainderTable: React.FC<CustomTableProps> = ({
   const truncateFileName = (name: string, maxLength: number = 10) => {
     if (name.length <= maxLength) return name;
     const extension = name.split(".").pop(); // Get the file extension
-    const baseName = name.substring(0, maxLength - 3); // Adjust for ellipsis
+    const baseName = name.substring(0, maxLength - 3); 
     return `${baseName}...${extension}`;
   };
   const columns = [

@@ -16,8 +16,9 @@ import {
   StyledUsername,
   StyledUsernameInfo,
 } from './index.styled';
-import { logoutRedux } from '@crema/context/AppContextProvider/Redux/authSlice';
 import { useDispatch, useSelector } from 'react-redux';
+import { logoutSet } from '../../../../../Redux/authSlice'
+
 
 type UserInfoProps = {
   hasColor?: boolean;
@@ -32,7 +33,7 @@ const UserInfo: React.FC<UserInfoProps> = ({hasColor}) => {
   const {sidebarColorSet} = useSidebarContext();
   const {allowSidebarBgImage} = useSidebarContext();
   const handleLogout = () => {
-    dispatch(logoutRedux({}));
+    dispatch(logoutSet({}));
   };
 
   // console.log({user})
