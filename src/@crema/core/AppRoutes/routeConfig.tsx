@@ -148,7 +148,20 @@ const routesConfig = [
                   icon: <AiFillMoneyCollect />,
                   url: "/Financial/incomeRemainder",
                 },
-
+                {
+                  id: "advancedscreener",
+                  title: "AdvancedScreener",
+                  messageId: "sidebar.app.dashboard.AdvancedScreener",
+                  icon: <RiDashboardFill />,
+                  url: "advancedscreener/dashboards",
+                },
+                {
+                  id: "nepsescreneer",
+                  title: "nepsescreneer",
+                  messageId: "sidebar.app.dashboard.nepsescreneer",
+                  icon: <RiDashboardFill />,
+                  url: "nepsescreneer/dashboards",
+                },
                 {
                   id: "expenses",
                   title: "Expenses",
@@ -277,6 +290,13 @@ const routesConfig = [
         messageId: "sidebar.app.dashboard.ReusableInputs",
         icon: <RiCustomerService2Line />,
         url: "/dashboards/ReusableInputs",
+      },
+      {
+        id: "ReusableDropDown",
+        title: "ReusableDropDown",
+        messageId: "sidebar.app.dashboard.ReusableDropDown",
+        icon: <RiCustomerService2Line />,
+        url: "/dashboards/ReusableDropDown",
       },
     ],
   },

@@ -1,9 +1,8 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import { Form, message } from "antd";
-
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import { validationRules } from "@components/ReusableInputs/ValidationRules";
+import { Form, message } from "antd";
 import Buttons from "@components/Button";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
@@ -40,7 +39,6 @@ const ResetPassword = () => {
         }
       );
       message.success("Password reset successfully!");
-      // Optionally, you can redirect the user to a login page or another route
     } catch (error) {
       console.error("Error resetting password:", error);
       message.error("Failed to reset password. Please try again.");

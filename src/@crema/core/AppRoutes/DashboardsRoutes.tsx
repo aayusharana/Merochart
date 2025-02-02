@@ -1,6 +1,9 @@
 import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 
+
+
+
 const InvestmentSector = React.lazy(() => import("../../../modules/dashboards/InvestmentSector"));
 const IncomeRemainder = React.lazy(() => import("../../../modules/dashboards/IncomeRemainder"));
 const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));
@@ -24,7 +27,9 @@ const Capital = React.lazy(() => import('../../../modules/dashboards/Capital'));
 const Expenses = React.lazy(() => import('../../../modules/dashboards/Expenses'));
 const ExpensesReminder = React.lazy(() => import('../../../modules/dashboards/ExpensesReminder'));
 const Inputs = React.lazy(() => import('../../../shared/components/ReusableInputs/Inputs'));
-
+const AdvancedScreener = React.lazy(() => import('../../../modules/dashboards/AdvancedScreener/screener'));
+const NepseScreneer = React.lazy(() => import('../../../modules/dashboards/NepseScreneer'));
+const ReusableDropDown = React.lazy(() => import('../../../shared/components/ReusableDropDown'));
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
@@ -39,6 +44,14 @@ export const dashboardConfig = [
   {
     path: 'Portfolio/dashboards',
     element: <PortfolioPage />,
+  },
+  {
+    path: 'advancedscreener/dashboards',
+    element: <AdvancedScreener/>,
+  },
+  {
+    path: 'nepsescreneer/dashboards',
+    element: <NepseScreneer/>,
   },
   {
     permittedRole: RoutePermittedRole.User,
@@ -147,6 +160,11 @@ export const dashboardConfig = [
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/ReusableInputs',
     element: <Inputs />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/dashboards/ReusableDropDown',
+    element: <ReusableDropDown/>,
   },
 
 ];

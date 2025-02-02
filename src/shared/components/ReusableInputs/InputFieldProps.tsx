@@ -35,6 +35,7 @@ const InputField: React.FC<InputFieldProps> = ({
   );
 
   const baseRules = required ? [validationRules.required(label)] : [];
+<<<<<<< HEAD
   //  const handleNumberChange =(e:React.ChangeEvent<HTMLInputElement>)=>{
   //   const numericValue = e.target.value.replace(/[^0-9]/g, "");
   //   onChange(Number(numericValue));
@@ -51,6 +52,24 @@ const InputField: React.FC<InputFieldProps> = ({
       onChange(inputValue);
     }
   };
+=======
+      //  const handleNumberChange =(e:React.ChangeEvent<HTMLInputElement>)=>{
+      //   const numericValue = e.target.value.replace(/[^0-9]/g, "");
+      //   onChange(Number(numericValue));
+      //  }
+      const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        let inputValue = e.target.value;
+        if (type === "text") {
+          inputValue = inputValue.replace(/[^a-zA-Z\s]/g, ""); // Remove non-alphabetical characters
+        }
+        if (type === "number") {
+          inputValue = inputValue.replace(/[^0-9]/g, ""); // Remove non-numeric characters
+          onChange(Number(inputValue));
+        } else {
+          onChange(inputValue);
+        }
+      };
+>>>>>>> 5cd50cf (feat(advance screener):min max)
 
   return (
     <Form.Item
