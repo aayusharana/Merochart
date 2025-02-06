@@ -1,29 +1,30 @@
-import React from 'react';
-import languageData from './data';
+import React from "react";
+import { Dropdown } from "antd";
+import { RiEnglishInput } from "react-icons/ri";
 
-import {Dropdown} from 'antd';
-import {LayoutDirection} from '@crema/constants/AppEnums';
+import { LayoutDirection } from "@crema/constants/AppEnums";
 import {
   useLocaleActionsContext,
   useLocaleContext,
-} from '@crema/context/AppContextProvider/LocaleContextProvider';
-import {useLayoutActionsContext} from '@crema/context/AppContextProvider/LayoutContextProvider';
-import {IoLanguageOutline} from 'react-icons/io5';
+} from "@crema/context/AppContextProvider/LocaleContextProvider";
+import { useLayoutActionsContext } from "@crema/context/AppContextProvider/LayoutContextProvider";
+import { LanguageProps } from "@crema/types/models/Apps";
+
+import languageData from "./data";
 import {
   StyledLangBtn,
   StyledLangIcon,
   StyledLangText,
   StyledLangItem,
-} from './index.styled';
-import {LanguageProps} from '@crema/types/models/Apps';
+} from "./index.styled";
 
 type AppLanguageSwitcherProps = {
   iconOnly?: boolean;
 };
 const AppLanguageSwitcher: React.FC<AppLanguageSwitcherProps> = () => {
-  const {rtlLocale, locale} = useLocaleContext();
-  const {updateLocale} = useLocaleActionsContext();
-  const {updateDirection} = useLayoutActionsContext();
+  const { rtlLocale, locale } = useLocaleContext();
+  const { updateLocale } = useLocaleActionsContext();
+  const { updateDirection } = useLayoutActionsContext();
 
   const changeLanguage = (language: LanguageProps) => {
     if (rtlLocale.indexOf(language.locale) !== -1) {
@@ -32,7 +33,9 @@ const AppLanguageSwitcher: React.FC<AppLanguageSwitcherProps> = () => {
       updateDirection(LayoutDirection.LTR);
     }
     updateLocale(language);
+
   };
+
 
   const items = languageData.map((language, index) => {
     return {
@@ -48,18 +51,18 @@ const AppLanguageSwitcher: React.FC<AppLanguageSwitcherProps> = () => {
   return (
     <>
       <Dropdown
-        menu={{items}}
-        trigger={['click']}
-        overlayStyle={{zIndex: 1052}}
+        menu={{ items }}
+        trigger={["click"]}
+        overlayStyle={{ zIndex: 1052 }}
       >
         <StyledLangBtn
-          className='ant-dropdown-link langBtn'
+          className="ant-dropdown-link langBtn"
           onClick={(e) => e.preventDefault()}
         >
           <StyledLangIcon>
-            <IoLanguageOutline />
+            {locale.locale === "np" ? "ने" : <RiEnglishInput />}
           </StyledLangIcon>
-          <StyledLangText className='lang-text'>{locale.name}</StyledLangText>
+          <StyledLangText className="lang-text">{locale.name}</StyledLangText>
         </StyledLangBtn>
       </Dropdown>
     </>
