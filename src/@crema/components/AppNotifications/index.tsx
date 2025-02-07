@@ -51,10 +51,9 @@ const AppNotifications = () => {
         menu={{ items }}
         className="dropdown"
         overlayClassName="header-notify-messages"
-        getPopupContainer={(triggerNode) => triggerNode}
+        // getPopupContainer={(triggerNode) => triggerNode}
         trigger={["click"]}
-        overlayStyle={{ zIndex: 1052 }}
-        
+        overlayStyle={{ zIndex: 9999, minWidth: "300px" }}
       >
         <StyledNotifyLink onClick={(e) => e.preventDefault()}>
           <StyledNotifyIcon>

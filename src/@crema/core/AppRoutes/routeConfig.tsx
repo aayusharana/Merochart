@@ -14,8 +14,6 @@ import { FaSortAmountUpAlt } from "react-icons/fa";
 
 const router = localStorage.getItem("activeRoute");
 
-console.log({ router });
-
 const routesConfig = [
   {
     id: "dashboards",
@@ -42,13 +40,13 @@ const routesConfig = [
           ]
         : router === "Financial"
           ? [
-            {
-              id: "financial",
-              title: "Financial",
-              messageId: "sidebar.app.dashboard.Financial",
-              icon: <RiBankFill />,
-              url: "Financial/dashboards",
-            },
+              {
+                id: "financial",
+                title: "Financial",
+                messageId: "sidebar.app.dashboard.Financial",
+                icon: <RiBankFill />,
+                url: "Financial/dashboards",
+              },
               {
                 id: "InvestmentSector",
                 title: "Investment Sector",
@@ -70,8 +68,6 @@ const routesConfig = [
                 icon: <AiFillMoneyCollect />,
                 url: "/Financial/incomeRemainder",
               },
-
-             
             ]
           : router === "Investor"
             ? [
@@ -92,14 +88,14 @@ const routesConfig = [
               ]
             : router === "Technical"
               ? [
-                {
-                  id: "Expenses",
-                  title: "Expenses",
-                  messageId: "sidebar.app.dashboard.Expenses",
-                  icon: <FaSortAmountUpAlt />,
-                  url: "/Technical/dashboards/expenses",
-                },
-                
+                  {
+                    id: "Expenses",
+                    title: "Expenses",
+                    messageId: "sidebar.app.dashboard.Expenses",
+                    icon: <FaSortAmountUpAlt />,
+                    url: "/Technical/dashboards/expenses",
+                  },
+
                   {
                     id: "ExpensesReminder",
                     title: "Expenses Reminder",
@@ -188,89 +184,6 @@ const routesConfig = [
     ],
   },
 
-
-
-  {
-    id: "dashboards",
-    title: "Components",
-    messageId: "sidebar.components",
-    type: "group",
-    children: [
-      {
-        id: "button",
-        title: "Button",
-        messageId: "sidebar.app.dashboard.button",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/button",
-      },
-
-      {
-        id: "Navbar",
-        title: "Navbar",
-        messageId: "sidebar.app.dashboard.Navbar",
-        icon: <TbLayoutNavbarExpand />,
-        url: "/dashboards/Navbar",
-      },
-
-      {
-        id: "checkbox",
-        title: "CheckBox",
-        messageId: "sidebar.app.dashboard.checkbox",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/checkbox",
-      },
-      {
-        id: "normalInput",
-        title: "Normal Input",
-        messageId: "sidebar.app.dashboard.normalinput",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/normalinput",
-      },
-
-      {
-        id: "radiobutton",
-        title: "Radio Button",
-        messageId: "sidebar.app.dashboard.radiobutton",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/radiobutton",
-      },
-      {
-        id: "datepicker",
-        title: "DatePicker",
-        messageId: "sidebar.app.dashboard.datepicker",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/datepicker",
-      },
-
-      {
-        id: "FormWizard",
-        title: "Form Wizard",
-        messageId: "sidebar.app.dashboard.FormWizard",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/FormWizard",
-      },
-      {
-        id: "table",
-        title: "Table",
-        messageId: "sidebar.app.dashboard.table",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/table",
-      },
-      {
-        id: "form",
-        title: "Table",
-        messageId: "sidebar.app.dashboard.form",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/Form",
-      },
-      {
-        id: "ReusableInputs",
-        title: "Reusable Inputs",
-        messageId: "sidebar.app.dashboard.ReusableInputs",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/ReusableInputs",
-      },
-    ],
-  },
+ 
 ];
 export default routesConfig;

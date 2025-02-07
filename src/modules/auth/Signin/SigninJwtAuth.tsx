@@ -79,7 +79,6 @@ const SignInJwtAuth = () => {
           <Form.Item
             name="password"
             className="form-field"
-            rules={[validationRules.password]}
           >
             <Input.Password
               placeholder={messages["common.password"] as string}
