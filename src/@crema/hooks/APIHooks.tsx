@@ -12,13 +12,12 @@ import {
 } from "@crema/types/models/APIDataProps";
 import { AxiosResponse } from "axios";
 
-
 export const useGetDataApi = <T,>(
   url: string,
   initialData?: T,
   params?: any,
   initialCall?: boolean,
-  callbackFun?: (data: T) => void,
+  callbackFun?: (data: T) => void
 ) => {
   if (initialCall === undefined) {
     initialCall = true;
@@ -28,7 +27,7 @@ export const useGetDataApi = <T,>(
   const [allowApiCall, setAllowApiCall] = useState<boolean>(initialCall);
   const [loading, setLoading] = useState<boolean>(initialCall);
   const [apiData, setData] = useState<T>(
-    initialData ? initialData : (undefined as T),
+    initialData ? initialData : (undefined as T)
   );
   const [queryParams, updateQueryParams] = useState<object>(params);
   const resStateRef = useRef<boolean>(false);
@@ -66,7 +65,7 @@ export const useGetDataApi = <T,>(
             initialUrl,
             data.data,
             didCancelRef.current,
-            isRequestSuccessful(data.status),
+            isRequestSuccessful(data.status)
           );
           resStateRef.current = false;
           if (!didCancelRef.current) {
@@ -132,7 +131,7 @@ const handleApiResponse = <T,>(
   fetchSuccess: () => void,
   data: AxiosResponse<T>,
   resolve: (data: T) => void,
-  reject: (data: APIErrorResProps) => void,
+  reject: (data: APIErrorResProps) => void
 ) => {
   console.log("data: ", url);
   fetchSuccess();
@@ -147,7 +146,7 @@ const handleAPIError = (
   url: string,
   fetchSuccess: () => void,
   error: APIErrorProps,
-  reject: (data: APIErrorResProps) => void,
+  reject: (data: APIErrorResProps) => void
 ) => {
   console.log("error: ", url);
   fetchSuccess();
@@ -163,9 +162,8 @@ export const postDataApi = <T,>(
   infoViewContext: InfoViewActions,
   payload: object,
   isHideLoader?: boolean,
-  headers = {},
+  headers = {}
 ): Promise<T> => {
-  
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
@@ -185,7 +183,7 @@ export const putDataApi = <T,>(
   url: string,
   infoViewContext: InfoViewActions,
   payload: object,
-  isHideLoader = false,
+  isHideLoader = false
 ): Promise<T> => {
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {
@@ -207,7 +205,7 @@ export const getDataApi = <T,>(
   infoViewContext: InfoViewActions,
   params = {},
   isHideLoader = false,
-  headers = {},
+  headers = {}
 ): Promise<T> => {
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {
@@ -228,7 +226,7 @@ export const deleteDataApi = <T,>(
   url: string,
   infoViewContext: InfoViewActions,
   params = {},
-  isHideLoader = false,
+  isHideLoader = false
 ): Promise<T> => {
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {
@@ -253,7 +251,7 @@ export const uploadDataApi = <T,>(
   onUploadProgress = () => {
     console.log("");
   },
-  allowDownload = false,
+  allowDownload = false
 ): Promise<T> => {
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {
@@ -280,7 +278,7 @@ export const uploadPutDataApi = <T,>(
   url: string,
   infoViewContext: InfoViewActions,
   payload = {},
-  isHideLoader = false,
+  isHideLoader = false
 ) => {
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {

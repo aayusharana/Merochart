@@ -1,7 +1,7 @@
-import React, { ReactNode } from 'react';
-import { useSelector } from 'react-redux';
+import React, { ReactNode } from "react";
+import { useSelector } from "react-redux";
 
-import AppLoader from './AppLoader';
+import AppLoader from "./AppLoader";
 
 type AuthRoutesProps = {
   children: ReactNode;

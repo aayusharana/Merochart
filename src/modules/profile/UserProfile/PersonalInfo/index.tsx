@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Form, Col, Input, Button } from "antd";
+import { Form, Col, Input, Button, Select, message } from "antd";
 import AppRowContainer from "@crema/components/AppRowContainer";
 import { useDropzone } from "react-dropzone";
-import { useAuthUser } from "@crema/hooks/AuthHooks";
 import {
   StyledInfoUpload,
   StyledInfoUploadAvatar,
@@ -10,11 +9,15 @@ import {
   StyledInfoUploadContent,
 } from "./index.styled";
 import { StyledUserProfileGroupBtn } from "../index.styled";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import { setUserData } from "../../../../Redux/authSlice";
 
 const PersonalInfo = () => {
   // const { user } = useAuthUser();
-  const {user}= useSelector((state: any) => state.auth);
+  const dispatch = useDispatch();
+  const { user } = useSelector((state: any) => state.auth);
+  const { accessToken } = useSelector((state: any) => state.auth);
 
   const [userImage, setUserImage] = useState("/assets/images/placeholder.jpg");
 
@@ -32,13 +35,43 @@ const PersonalInfo = () => {
     setUserImage("/assets/images/placeholder.jpg");
   };
 
-  const onFinish = (values: any) => {
-    console.log("Finish:", values);
+  const onFinish = async (value: any) => {
+    const { first_name, last_name, email, gender, phone } = value;
+    try {
+      const data = await jwtAxios.put(
+        "api/auth/user/",
+        {
+          first_name,
+          last_name,
+          email,
+          phone,
+          gender,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+          withCredentials: true,
+        }
+      );
+
+      let user = data.data;
+
+      if (data.status === 200) {
+        dispatch(setUserData(user));
+        message.success("Profile updated successfully!");
+      } else {
+        message.error("Failed to update profile.");
+      }
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      message.error("Error updating profile. Please try again.");
+    }
   };
 
   return (
     <Form
-      onFinish={onFinish}
+      onFinish={(value) => onFinish(value)}
       initialValues={{
         ...user,
         userImage: user?.photoURL
@@ -83,16 +116,6 @@ const PersonalInfo = () => {
             <Input placeholder="Full Name" />
           </Form.Item>
         </Col>
-        {/* <Col xs={24} md={12}>
-          <Form.Item
-            name="username"
-            rules={[
-              { required: true, message: "Please input your User Name!" },
-            ]}
-          >
-            <Input placeholder="Last Name" />
-          </Form.Item>
-        </Col> */}
         <Col xs={24} md={12}>
           <Form.Item
             name="email"
@@ -105,12 +128,25 @@ const PersonalInfo = () => {
         </Col>
         <Col xs={24} md={12}>
           <Form.Item
-            name="company"
-            rules={[{ required: true, message: "Please input your company!" }]}
+            name="phone"
+            rules={[{ required: true, message: "Please input your number!" }]}
           >
-            <Input type="text" placeholder="Company" />
+            <Input type="text" placeholder="Phone" />
           </Form.Item>
         </Col>
+
+        <Col xs={24} md={12}>
+          <Form.Item
+            name="gender"
+            rules={[{ required: true, message: "Please select your gender!" }]}
+          >
+            <Select placeholder="Select Gender">
+              <Select.Option value="MALE">MALE</Select.Option>
+              <Select.Option value="FEMALE">FEMALE</Select.Option>
+            </Select>
+          </Form.Item>
+        </Col>
+
         <Col xs={24} md={24}>
           <StyledUserProfileGroupBtn
             shouldUpdate

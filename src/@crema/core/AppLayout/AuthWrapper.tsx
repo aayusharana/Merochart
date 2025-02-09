@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   StyledAuth,
   StyledAuthCard,
@@ -8,27 +8,28 @@ import {
   StyledAuthWellAction,
   StyledAuthWrap,
   StyledMainAuthScrollbar,
-} from './AuthWrapper.styled';
-import AppLogo from '@crema/components/AppLayout/components/AppLogo';
-import AppAnimateGroup from '@crema/components/AppAnimateGroup';
-import AppInfoView from '@crema/components/AppInfoView';
+} from "./AuthWrapper.styled";
+import AppLogo from "@crema/components/AppLayout/components/AppLogo";
+import AppAnimateGroup from "@crema/components/AppAnimateGroup";
+import AppInfoView from "@crema/components/AppInfoView";
 
 type Props = {
   children: React.ReactNode;
 };
-const AuthWrapper: React.FC<Props> = ({children}) => {
+
+const AuthWrapper: React.FC<Props> = ({ children }) => {
   return (
     <StyledAuth>
       <StyledMainAuthScrollbar>
         <AppAnimateGroup
-          type='scale'
-          animateStyle={{flex: 1}}
+          type="scale"
+          animateStyle={{ flex: 1 }}
           delay={0}
-          style={{height: '100%'}}
+          style={{ height: "100%" }}
           interval={10}
           duration={200}
         >
-          <StyledAuthWrap key={'wrap'}>
+          <StyledAuthWrap key={"wrap"}>
             <StyledAuthCard>
               <StyledAuthMainContent>
                 <StyledAuthCardHeader>
@@ -37,12 +38,10 @@ const AuthWrapper: React.FC<Props> = ({children}) => {
                 {children}
               </StyledAuthMainContent>
               <StyledAuthWellAction>
-                <StyledAuthWelContent>
-                  <h2>Welcome to NepseTrends!</h2>
-                  <p>
-                    Revolutionizing Your Financial Experience.
-                  </p>
-                </StyledAuthWelContent>
+                  <StyledAuthWelContent>
+                    <h2 className="">Welcome to NepseTrends!</h2>
+                    <p>Revolutionizing Your Financial Experience.</p>
+                  </StyledAuthWelContent>
               </StyledAuthWellAction>
             </StyledAuthCard>
           </StyledAuthWrap>

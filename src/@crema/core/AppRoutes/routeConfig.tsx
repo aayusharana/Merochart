@@ -39,7 +39,7 @@ const routesConfig = [
     children: [
       {
         id: "investmentSector",
-        title: "Investment Sector",
+        title: "Investment ",
         messageId: "sidebar.app.dashboard.investmentSector",
         icon: <RiBankCardFill />,
         url: "/financial/investment-sector",
