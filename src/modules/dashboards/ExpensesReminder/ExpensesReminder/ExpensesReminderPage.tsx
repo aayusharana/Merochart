@@ -71,7 +71,7 @@ const ExpenseRemainderPage = () => {
     );
     setTableData(updatedData);
     setIsEditModalOpen(false);
-    console.log({ formData });
+    
   };
 
   const handleDeleteClick = (key: number) => {
@@ -85,7 +85,6 @@ const ExpenseRemainderPage = () => {
   };
 
   const handleViewClick = (record: any) => {
-    console.log("view button clicked for record:", record);
     setViewData(record);
     setIsViewModalOpen(true);
     setIsEditModalOpen(false);

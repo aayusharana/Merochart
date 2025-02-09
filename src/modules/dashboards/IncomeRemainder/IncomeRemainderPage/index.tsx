@@ -69,7 +69,6 @@ const IncomeRemainderPage = () => {
     );
     setTableData(updatedData);
     setIsEditModalOpen(false);
-    console.log({ formData });
   };
 
   const handleDeleteClick = (key: number) => {
@@ -83,7 +82,6 @@ const IncomeRemainderPage = () => {
   };
 
   const handleViewClick = (record: any) => {
-    console.log("view button clicked for record:", record);
     setViewData(record);
     setIsViewModalOpen(true);
     setIsEditModalOpen(false);
@@ -100,7 +98,7 @@ const IncomeRemainderPage = () => {
 
   return (
     <div className="flex flex-col w-full justify-center">
-    <Heading title="Income Remainder" />
+      <Heading title="Income Remainder" />
       <AppCard>
         {tableData.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-[300px]">

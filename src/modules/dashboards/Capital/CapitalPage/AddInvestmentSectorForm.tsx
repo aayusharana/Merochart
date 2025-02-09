@@ -56,7 +56,7 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
 
   const handleFinish = () => {
     onSubmit(formData);
-    console.log(formData);
+    
   };
 
   return (

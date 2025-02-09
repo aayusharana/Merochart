@@ -27,6 +27,8 @@ const AppSidebar = ({ visible, onClose, routesConfig }: AppSidebarProps) => {
   const { direction } = useLayoutContext();
   const { pathname } = useLocation();
 
+  // console.log({ routesConfig });
+
   useEffect(() => {
     onClose();
   }, [pathname]);

@@ -43,8 +43,6 @@ const EditExpenseRemainderForm: React.FC<ExpenseRemainderFormProps> = ({
 }) => {
   const [form] = Form.useForm();
 
-  console.log({expenseRemainderData})
-
   const [expenseAccounts, setExpenseAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
     { value: "0012356578901", label: "0012356578901" },
@@ -108,7 +106,7 @@ const EditExpenseRemainderForm: React.FC<ExpenseRemainderFormProps> = ({
       ...prevData,
       [field]: value,
     }));
-    console.log(expenseRemainderData);
+    
   };
 
   const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
@@ -131,12 +129,12 @@ const EditExpenseRemainderForm: React.FC<ExpenseRemainderFormProps> = ({
         ...prevData,
         file,
       }));
-      console.log("File uploaded successfully:", file);
+      
     }
   };
 
   const handleSubmit = () => {
-    console.log({ expenseRemainderData });
+    
     onSubmit(expenseRemainderData);
   };
 
@@ -149,8 +147,8 @@ const EditExpenseRemainderForm: React.FC<ExpenseRemainderFormProps> = ({
       dateReceivedAD: formattedDate,
       dateReceivedBS: bsDate,
     }));
-    console.log("Updated AD Date:", formattedDate);
-    console.log("Converted BS Date:", bsDate);
+    
+    
   };
 
   const handleNepaliDateChange = (bsDate: string) => {

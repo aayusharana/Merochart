@@ -29,9 +29,7 @@ const ViewExpenseRemainderPage: React.FC<ViewexpenseDataPageProps> = ({
     return <p>No data to display.</p>;
   }
 
-  console.log("Expense Remainder Data in View Page:", expenseRemainderData);
-
-  return (
+return (
     <div>
       <div className="grid grid-cols-2 gap-y-4 p-10 py-6">
         <div>

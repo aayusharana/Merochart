@@ -15,27 +15,29 @@ type Props = {
 
 const AppVerticalNav: React.FC<Props> = ({ routesConfig }) => {
   const { menuStyle, sidebarColorSet } = useSidebarContext();
-
   const { pathname } = useLocation();
-  const selectedKeys = pathname.substr(1);
-  const [openKeys, setOpenKeys] = useState([selectedKeys[0]]);
-  const defaultOpenKeys = selectedKeys?.split("/")[1];
+  const selectedKeys = pathname.substr(1).split("/");
+  const [openKeys, setOpenKeys] = useState<string[]>([]);
+
+  console.log(selectedKeys[0]);
   useEffect(() => {
-    // setOpenKeys([selectedKeys[selectedKeys.length - 2]]);
-    if (pathname && document.getElementById(pathname)) {
-      setTimeout(() => {
-        document
-          .getElementById(pathname)
-          ?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 1);
-    }
-  }, []);
+    // Open the parent menu when navigating to a child route
+    // if (selectedKeys.length > 1) {
+    //   setOpenKeys([selectedKeys[0]]);
+    // }
+  }, [pathname]);
+
+  // const onOpenChange = (keys: string[]) => {
+  //   setOpenKeys(keys);
+  //   console.log({ keys });
+  // };
 
   const onOpenChange = (keys: string[]) => {
-    const latestOpenKey = keys.find(
-      (key: string) => openKeys.indexOf(key) === -1,
-    );
-    setOpenKeys(latestOpenKey ? [latestOpenKey] : []);
+    if (keys.length > 0) {
+      setOpenKeys([keys[keys.length - 1]]);
+    } else {
+      setOpenKeys([]);
+    }
   };
 
   const { messages } = useIntl();
@@ -44,29 +46,10 @@ const AppVerticalNav: React.FC<Props> = ({ routesConfig }) => {
     <StyledVerticalNav
       theme={sidebarColorSet}
       color={sidebarColorSet?.sidebarMenuSelectedTextColor}
-      // bgcolor={sidebarColorSet?.sidebarMenuSelectedBgColor}
       mode="inline"
-      className={clsx({
-        "rounded-menu": menuStyle === MenuStyle.ROUNDED,
-        "rounded-menu-reverse": menuStyle === MenuStyle.ROUNDED_REVERSE,
-        "standard-menu": menuStyle === MenuStyle.STANDARD,
-        "default-menu": menuStyle === MenuStyle.DEFAULT,
-        "rounded-menu curved-menu": menuStyle === MenuStyle.CURVED_MENU,
-        "menu-rounded": menuStyle === MenuStyle.ROUNDED,
-        "menu-rounded rounded-menu-reverse":
-          menuStyle === MenuStyle.ROUNDED_REVERSE,
-        "menu-rounded standard-menu": menuStyle === MenuStyle.STANDARD,
-        "menu-rounded curved-menu": menuStyle === MenuStyle.CURVED_MENU,
-        "bg-color-menu":
-          sidebarColorSet.sidebarBgColor !==
-          defaultConfig.sidebar.colorSet.sidebarBgColor,
-      })}
       openKeys={openKeys}
       onOpenChange={onOpenChange}
-      selectedKeys={selectedKeys.split("/")}
-      defaultOpenKeys={[defaultOpenKeys]} /*
-      selectedKeys={[selectedKeys[selectedKeys.length - 1]]}
-      defaultSelectedKeys={[selectedKeys[selectedKeys.length - 1]]}*/
+      selectedKeys={[pathname]}
       items={getRouteMenus(routesConfig, messages)}
     />
   );

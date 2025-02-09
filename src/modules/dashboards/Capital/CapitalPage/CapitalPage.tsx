@@ -63,7 +63,7 @@ const CapitalPage: React.FC = () => {
     setSelectedModalType(null);
   };
 
-  console.log(investmentSectorData);
+  
   const handleDeleteConfirm = () => {
     if (deleteKey !== null) {
       if (selectedModalType === "capital") {
@@ -89,7 +89,6 @@ const CapitalPage: React.FC = () => {
 
   const handleEditClick = (data: any, type: "capital" | "investmentSector") => {
     setSelectedModalType(type);
-    console.log("view button clicked for record:", data);
     setIsEditModalOpen(true);
     setViewData(data);
   };
@@ -98,7 +97,7 @@ const CapitalPage: React.FC = () => {
     record: any,
     type: "capital" | "investmentSector"
   ) => {
-    console.log("view button clicked for record:", record);
+    
     setViewData(record);
     setSelectedModalType(type);
     setIsViewModalOpen(true);
