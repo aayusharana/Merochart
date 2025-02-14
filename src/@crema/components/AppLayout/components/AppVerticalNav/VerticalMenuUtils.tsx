@@ -26,14 +26,14 @@ const renderMenuItemChildren = (
           to={url}
           className={({ isActive }) =>
             isActive
-              ? "text-blue px-4 py-2 w-full rounded"
-              : " text-black w-full px-4 py-2 rounded"
+              ? "text-blue px-3 py-2 w-full rounded"
+              : " text-black w-full px-3 py-2 rounded"
           }
           style={({ isActive }) => ({
             color: isActive ? "#0A8FDC" : "black",
             font: isActive ? "bold" : "normal",
-            // backgroundColor: isActive ? "rgba(10, 143, 220, 0.1)" : "",
-            // border: isActive ? "1px solid #0A8FDC" : "none"
+            paddingLeft: "12px",
+           
           })}
           onClick={() => clickUrl(url)}
         >
@@ -50,26 +50,13 @@ const renderMenuItemChildren = (
             data-testid={`${messageId.toLowerCase()}-nav`}
             className="text-sm w-full"
           >
-            {item?.title}
+            {messages[item.messageId] as string}
           </span>
         </NavLink>
       ),
     };
-  } 
-  // else {
-  //   // parent (like application)
-  //   return {
-  //     key: item.id,
-  //     label: (
-  //       <span
-  //         data-testid={`${messageId.toLowerCase()}-nav`}
-  //         className="text-sm bg-blue-500"
-  //       >
-  //         {messages[messageId] as string}
-  //       </span>
-  //     ),
-  //   };
-  // }
+  }
+  
 };
 
 const renderMenuItem: any = (
@@ -109,5 +96,3 @@ export const getRouteMenus = (
 ) => {
   return routesConfig.map((route) => renderMenuItem(route, messages));
 };
-
-

@@ -6,6 +6,7 @@ const EnLang = {
     ...enMessages,
   },
   antLocale: enUS,
-  locale: 'en-US',
+  // locale: 'en-US',
+  locale: 'en',
 };
 export default EnLang;

@@ -7,5 +7,7 @@ const NpLang = {
   },
   antLocale: ne_NP,
   locale: 'ne-NP',
+  
+
 };
 export default NpLang;

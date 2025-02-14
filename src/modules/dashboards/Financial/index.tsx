@@ -7,10 +7,14 @@ import PortfolioMiniCard from "../CommonComponents/PortfolioMiniCard";
 import AppCard from "@crema/components/AppCard";
 import SimpleLineChart from "@components/charts/SimpleLineChart";
 import { FinancialType } from "@crema/types/models/dashboards/Financial";
+import useIntl from "react-intl/lib/src/components/useIntl";
 
 const FinancialDashboard = () => {
-  const [{ apiData: financialData, loading }] =
-    useGetDataApi<FinancialType>("/dashboard/financial");
+  const [{ apiData: financialData, loading }] = useGetDataApi<FinancialType>(
+    "/dashboard/financial"
+  );
+
+  const { messages } = useIntl();
 
   return (
     <>
@@ -19,7 +23,9 @@ const FinancialDashboard = () => {
       ) : (
         <AppAnimate animation="transition.slideUpIn" delay={200}>
           <div className="flex w-full justify-start gap-2 p-2 mb-2">
-            <div className="text-gray-600 font-bold text-xl">Dashboard</div>
+            <div className="text-gray-600 font-bold text-xl">
+              {messages["sidebar.financial.Dashboards"] as string}
+            </div>
           </div>
 
           <AppRowContainer delay={150}>
@@ -70,10 +76,12 @@ const FinancialDashboard = () => {
                   </div>
                 </AppCard>
               </div>
-
             </div>
             <div className="w-full pb-4">
-              <AppCard title="Saving growth/ Category-Wisse Spending" className="p-2 ">
+              <AppCard
+                title="Saving growth/ Category-Wisse Spending"
+                className="p-2 "
+              >
                 <SimpleLineChart
                   data={financialData?.IncomeChartdata || []}
                   xAxisKey="name"
@@ -85,11 +93,7 @@ const FinancialDashboard = () => {
                 />
               </AppCard>
             </div>
-           
           </div>
-
-
-
         </AppAnimate>
       )}
     </>
