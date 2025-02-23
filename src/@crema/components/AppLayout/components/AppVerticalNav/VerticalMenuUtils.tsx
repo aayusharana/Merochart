@@ -18,7 +18,7 @@ const renderMenuItemChildren = (
   };
 
   if (url && url.includes("/")) {
-    // child (vitra ko items portfolo haru)
+    // child (vitra ko items portfolio haru)
     return {
       key: item.id,
       label: (
@@ -27,12 +27,12 @@ const renderMenuItemChildren = (
           className={({ isActive }) =>
             isActive
               ? "text-blue px-4 py-2 w-full rounded"
-              : "bg-black text-black w-full px-4 py-2 rounded"
+              : " text-black w-full px-4 py-2 rounded"
           }
           style={({ isActive }) => ({
             color: isActive ? "#0A8FDC" : "black",
-            font: isActive ? "bold": "normal",
-            backgroundColor: isActive ? "rgba(10, 143, 220, 0.1)": "",
+            font: isActive ? "bold" : "normal",
+            // backgroundColor: isActive ? "rgba(10, 143, 220, 0.1)" : "",
             // border: isActive ? "1px solid #0A8FDC" : "none"
           })}
           onClick={() => clickUrl(url)}
@@ -55,21 +55,21 @@ const renderMenuItemChildren = (
         </NavLink>
       ),
     };
-  } else {
-
-    // parent (like application)
-    return {
-      key: item.id,
-      label: (
-        <span
-          data-testid={`${messageId.toLowerCase()}-nav`}
-          className="text-sm"
-        >
-          {messages[messageId] as string}
-        </span>
-      ),
-    };
-  }
+  } 
+  // else {
+  //   // parent (like application)
+  //   return {
+  //     key: item.id,
+  //     label: (
+  //       <span
+  //         data-testid={`${messageId.toLowerCase()}-nav`}
+  //         className="text-sm bg-blue-500"
+  //       >
+  //         {messages[messageId] as string}
+  //       </span>
+  //     ),
+  //   };
+  // }
 };
 
 const renderMenuItem: any = (
@@ -80,7 +80,7 @@ const renderMenuItem: any = (
     ? {
         ...renderMenuItemChildren(item, messages),
         children: item.children?.map((item) => renderMenuItem(item, messages)),
-        type: "collapse",
+        type: "item",
       }
     : {
         ...renderMenuItemChildren(item, messages),
@@ -107,5 +107,7 @@ export const getRouteMenus = (
   routesConfig: RouterConfigData[],
   messages: Record<string, string> | Record<string, MessageFormatElement[]>
 ) => {
-  return routesConfig.map((route) => renderMenu(route, messages));
+  return routesConfig.map((route) => renderMenuItem(route, messages));
 };
+
+

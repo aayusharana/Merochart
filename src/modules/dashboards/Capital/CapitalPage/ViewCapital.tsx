@@ -6,8 +6,6 @@ interface VieweCapitalProps {
 }
 
 const ViewCapital: React.FC<VieweCapitalProps> = ({ formData }) => {
-  console.log("Capital Data in View Page:", formData);
-
   let hasInterestRate = formData.hasInterestRate;
   if (hasInterestRate === true) {
     hasInterestRate = "Yes";
@@ -40,8 +38,7 @@ const ViewCapital: React.FC<VieweCapitalProps> = ({ formData }) => {
 
         <div>
           <h4>
-            <strong>Interest Rate:</strong>{" "}
-            <span>{hasInterestRate}</span>
+            <strong>Interest Rate:</strong> <span>{hasInterestRate}</span>
           </h4>
         </div>
 

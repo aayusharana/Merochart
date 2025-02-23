@@ -43,8 +43,6 @@ const EditIncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
 }) => {
   const [form] = Form.useForm();
 
-  console.log({incomeRemainderData})
-
   const [incomeAccounts, setIncomeAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
     { value: "0012356578901", label: "0012356578901" },
@@ -108,7 +106,6 @@ const EditIncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
       ...prevData,
       [field]: value,
     }));
-    console.log(incomeRemainderData);
   };
 
   const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
@@ -131,12 +128,10 @@ const EditIncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
         ...prevData,
         file,
       }));
-      console.log("File uploaded successfully:", file);
     }
   };
 
   const handleSubmit = () => {
-    console.log({ incomeRemainderData });
     onSubmit(incomeRemainderData);
   };
 
@@ -149,8 +144,6 @@ const EditIncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
       dateReceivedAD: formattedDate,
       dateReceivedBS: bsDate,
     }));
-    console.log("Updated AD Date:", formattedDate);
-    console.log("Converted BS Date:", bsDate);
   };
 
   const handleNepaliDateChange = (bsDate: string) => {
@@ -160,11 +153,8 @@ const EditIncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
     setIncomeRemainderData((prevData: any) => ({
       ...prevData,
       dateReceivedBS: convertedBSDate,
-      dateReceivedAD: adDate, // Update AD date here
+      dateReceivedAD: adDate,
     }));
-
-    console.log("Converted BS Date:", convertedBSDate);
-    console.log("Corresponding AD Date:", adDate);
   };
 
   const rules = {
@@ -407,5 +397,3 @@ const EditIncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
 };
 
 export default EditIncomeRemainderForm;
-
-

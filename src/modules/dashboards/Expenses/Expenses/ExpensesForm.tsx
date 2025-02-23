@@ -111,7 +111,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
         ...prevData,
         file,
       }));
-      console.log("File uploaded successfully:", file);
+      
     }
   };
 

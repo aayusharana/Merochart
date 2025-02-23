@@ -3,12 +3,10 @@ import React, { useState, useEffect } from "react";
 
 interface ViewincomeDataPageProps {
   incomeData: any;
-
 }
 
 const ViewincomeDataPage: React.FC<ViewincomeDataPageProps> = ({
   incomeData,
- 
 }) => {
   const [profile, setProfile] = useState<string | null>(null);
 
@@ -29,8 +27,6 @@ const ViewincomeDataPage: React.FC<ViewincomeDataPageProps> = ({
   if (!incomeData) {
     return <p>No data to display.</p>;
   }
-
-  console.log("Income Data in View Page:", incomeData);
 
   return (
     <div>

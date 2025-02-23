@@ -80,7 +80,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
     ]);
   };
   const handleSelectChange = (field: any, value: any) => {
-    console.log("select 111", value);
+    
     setEditValue((prevData: any) => ({
       ...prevData,
       [field]: value,
@@ -142,7 +142,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       { required: true, message: "Please enter income remainder date (AD)!" },
     ],
   };
-  console.log({editValue})
+  
   return (
     <div className="w-full flex flex-col my-2">
       <Form

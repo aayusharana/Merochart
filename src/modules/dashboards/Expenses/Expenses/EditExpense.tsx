@@ -43,8 +43,6 @@ const EditExpenseForm: React.FC<ExpenseRemainderFormProps> = ({
 }) => {
   const [form] = Form.useForm();
 
-  console.log({expenseData})
-
   const [expenseAccounts, setExpenseAccounts] = useState([
     { value: "0125437873498", label: "0125437873498" },
     { value: "0012356578901", label: "0012356578901" },
@@ -108,7 +106,6 @@ const EditExpenseForm: React.FC<ExpenseRemainderFormProps> = ({
       ...prevData,
       [field]: value,
     }));
-    console.log(expenseData);
   };
 
   const handleCheckboxChange = (e: CheckboxChangeEvent, key: string) => {
@@ -131,12 +128,10 @@ const EditExpenseForm: React.FC<ExpenseRemainderFormProps> = ({
         ...prevData,
         file,
       }));
-      console.log("File uploaded successfully:", file);
     }
   };
 
   const handleSubmit = () => {
-    console.log({ expenseData });
     onSubmit(expenseData);
   };
 
@@ -149,8 +144,6 @@ const EditExpenseForm: React.FC<ExpenseRemainderFormProps> = ({
       dateReceivedAD: formattedDate,
       dateReceivedBS: bsDate,
     }));
-    console.log("Updated AD Date:", formattedDate);
-    console.log("Converted BS Date:", bsDate);
   };
 
   const handleNepaliDateChange = (bsDate: string) => {
@@ -160,11 +153,8 @@ const EditExpenseForm: React.FC<ExpenseRemainderFormProps> = ({
     setExpenseData((prevData: any) => ({
       ...prevData,
       dateReceivedBS: convertedBSDate,
-      dateReceivedAD: adDate, // Update AD date here
+      dateReceivedAD: adDate, 
     }));
-
-    console.log("Converted BS Date:", convertedBSDate);
-    console.log("Corresponding AD Date:", adDate);
   };
 
   const rules = {
@@ -306,16 +296,11 @@ const EditExpenseForm: React.FC<ExpenseRemainderFormProps> = ({
           />
         </div>
 
-        
-
         {/* File Upload and Remarks */}
         <div className="w-full mt-6 space-y-6">
           <FileUploader
             label="Attach File"
-            name={
-              expenseData?.file != null &&
-              expenseData?.file.name
-            }
+            name={expenseData?.file != null && expenseData?.file.name}
             onFileSubmit={handleFileChange}
             onFileValidate={(file) => {
               if (!file) return false;
@@ -337,13 +322,9 @@ const EditExpenseForm: React.FC<ExpenseRemainderFormProps> = ({
             placeholder="Remarks"
           />
         </div>
-
-        
       </Form>
     </>
   );
 };
 
 export default EditExpenseForm;
-
-

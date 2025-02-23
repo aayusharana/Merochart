@@ -133,7 +133,6 @@ const ExpenseRemainderForm: React.FC<ExpenseRemainderFormProps> = ({
   };
 
   const handleSubmit = () => {
-    console.log(expenseRemainderData);
     onSubmit(expenseRemainderData);
   };
 
@@ -159,8 +158,7 @@ const ExpenseRemainderForm: React.FC<ExpenseRemainderFormProps> = ({
       dateReceivedAD: adDate, // Update AD date here
     }));
 
-    console.log("Converted BS Date:", convertedBSDate);
-    console.log("Corresponding AD Date:", adDate);
+    
   };
 
   const rules = {

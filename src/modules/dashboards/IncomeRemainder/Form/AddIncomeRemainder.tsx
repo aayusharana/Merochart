@@ -128,12 +128,10 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
         ...prevData,
         file,
       }));
-      console.log("File uploaded successfully:", file);
     }
   };
 
   const handleSubmit = () => {
-    console.log(incomeRemainderData);
     onSubmit(incomeRemainderData);
   };
 
@@ -149,18 +147,14 @@ const IncomeRemainderForm: React.FC<IncomeRemainderFormProps> = ({
   };
 
   const handleNepaliDateChange = (bsDate: string) => {
-    const convertedBSDate = convertNepaliToEnglishDigits(bsDate); // Converts Nepali digits to English
-    const adDate = BSToAD(convertedBSDate); // Converts BS to AD
+    const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
+    const adDate = BSToAD(convertedBSDate);
 
-    // Update both BS and AD dates in the state
     setIncomeRemainderData((prevData: any) => ({
       ...prevData,
       dateReceivedBS: convertedBSDate,
-      dateReceivedAD: adDate, // Update AD date here
+      dateReceivedAD: adDate,
     }));
-
-    console.log("Converted BS Date:", convertedBSDate);
-    console.log("Corresponding AD Date:", adDate);
   };
 
   const rules = {

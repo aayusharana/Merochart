@@ -2,12 +2,10 @@ import React, { useState, useEffect } from "react";
 
 interface ViewincomeDataPageProps {
   incomeRemainderData: any;
- 
 }
 
 const ViewincomeRemainderPage: React.FC<ViewincomeDataPageProps> = ({
   incomeRemainderData,
- 
 }) => {
   const [profile, setProfile] = useState<string | null>(null);
 
@@ -21,15 +19,13 @@ const ViewincomeRemainderPage: React.FC<ViewincomeDataPageProps> = ({
         setProfile(result);
       };
     } else {
-      setProfile(null); 
+      setProfile(null);
     }
   }, [incomeRemainderData]);
 
   if (!incomeRemainderData) {
     return <p>No data to display.</p>;
   }
-
-  console.log("Income Remainder Data in View Page:", incomeRemainderData);
 
   return (
     <div>
@@ -113,8 +109,7 @@ const ViewincomeRemainderPage: React.FC<ViewincomeDataPageProps> = ({
 
         <div>
           <h4>
-            <strong>Remarks:</strong>{" "}
-            <span>{incomeRemainderData.remarks}</span>
+            <strong>Remarks:</strong> <span>{incomeRemainderData.remarks}</span>
           </h4>
         </div>
 
