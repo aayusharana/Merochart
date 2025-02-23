@@ -15,7 +15,7 @@ import {
 import { SignUpProps } from '@crema/services/auth/firebase/FirebaseAuthProvider';
 import { useDispatch } from 'react-redux';
 import jwtAxios, { setAuthToken } from '@crema/services/auth/jwt-auth';
-import { loginRedux } from '@crema/context/AppContextProvider/Redux/authSlice';
+import { SignupSet } from '../../../Redux/authSlice';
 import { setToken } from '@crema/localStorage/tokenUtils';
 
 const SignupJwtAuth = () => {
@@ -38,7 +38,7 @@ const SignupJwtAuth = () => {
       });
       if (data) {
         localStorage.setItem("token", data?.access);
-        dispatch(loginRedux(data.user));
+        dispatch(SignupSet(data.user));
         setAuthToken(data?.access);
         setToken(data?.access);
         console.log({ data });

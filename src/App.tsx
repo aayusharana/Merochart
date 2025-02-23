@@ -10,12 +10,12 @@ import { GlobalStyles } from "@crema/core/theme/GlobalStyle";
 import { Normalize } from "styled-normalize";
 import { useThemeContext } from "@crema/context/AppContextProvider/ThemeContextProvider";
 import "./styles/index.css";
-import {
-  persistor,
-  store,
-} from "@crema/context/AppContextProvider/Redux/store";
-import { Provider as ReduxProvider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
+// import { persistor, store } from "src/Redux/store";
+// import { Provider as ReduxProvider } from 'react-redux';
+// import { PersistGate } from 'redux-persist/integration/react';
+import {Provider as ReduxProvider} from "react-redux";
+import {store, persistor} from "./Redux/store";
 
 function App() {
   const { theme } = useThemeContext();

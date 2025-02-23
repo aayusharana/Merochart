@@ -113,62 +113,55 @@ const routesConfig = [
                 },
               ]
               : [
-                {
-                  id: "portfolio",
-                  title: "Portfolio",
-                  messageId: "sidebar.app.dashboard.Portfolio",
-                  icon: <RiDashboardFill />,
-                  url: "Portfolio/dashboards",
-                },
-                {
-                  id: "InvestmentSector",
-                  title: "Investment Sector",
-                  messageId: "sidebar.app.dashboard.investmentSector",
-                  icon: <RiBankCardFill />,
-                  url: "/Financial/investmentSector",
-                },
-                {
-                  id: "Investor",
-                  title: "Investor",
-                  messageId: "sidebar.app.dashboard.Investor",
-                  icon: <RiMoneyDollarBoxLine />,
-                  url: "/Investor/dashboards",
-                },
-                {
-                  id: "income",
-                  title: "Income",
-                  messageId: "sidebar.app.dashboard.Income",
-                  icon: <RiMoneyDollarCircleFill />,
-                  url: "Financial/income",
-                },
-                {
-                  id: "IncomeRemainder",
-                  title: "Income Remainder",
-                  messageId: "sidebar.app.dashboard.incomeRemainder",
-                  icon: <AiFillMoneyCollect />,
-                  url: "/Financial/incomeRemainder",
-                },
-                {
-                  id: "advancedscreener",
-                  title: "AdvancedScreener",
-                  messageId: "sidebar.app.dashboard.AdvancedScreener",
-                  icon: <RiDashboardFill />,
-                  url: "advancedscreener/dashboards",
-                },
-                {
-                  id: "nepsescreneer",
-                  title: "nepsescreneer",
-                  messageId: "sidebar.app.dashboard.nepsescreneer",
-                  icon: <RiDashboardFill />,
-                  url: "nepsescreneer/dashboards",
-                },
-                {
-                  id: "expenses",
-                  title: "Expenses",
-                  messageId: "sidebar.app.dashboard.Expenses",
-                  icon: <FaSortAmountUpAlt />,
-                  url: "/Technical/dashboards/expenses",
-                },
+                  {
+                    id: "portfolio",
+                    title: "Portfolio",
+                    messageId: "sidebar.app.dashboard.Portfolio",
+                    icon: <RiDashboardFill />,
+                    url: "Portfolio/dashboards",
+                  },
+                  {
+                    id: "advancedscreener",
+                    title: "AdvancedScreener",
+                    messageId: "sidebar.app.dashboard.AdvancedScreener",
+                    icon: <RiDashboardFill />,
+                    url: "advancedscreener/dashboards",
+                  },
+                  {
+                    id: "nepsescreneer",
+                    title: "nepsescreneer",
+                    messageId: "sidebar.app.dashboard.nepsescreneer",
+                    icon: <RiDashboardFill />,
+                    url: "nepsescreneer/dashboards",
+                  },
+                  {
+                    id: "InvestmentSector",
+                    title: "Investment Sector",
+                    messageId: "sidebar.app.dashboard.investmentSector",
+                    icon: <RiBankCardFill />,
+                    url: "/Financial/investmentSector",
+                  },
+                  {
+                    id: "Investor",
+                    title: "Investor",
+                    messageId: "sidebar.app.dashboard.Investor",
+                    icon: <RiMoneyDollarBoxLine />,
+                    url: "/Investor/dashboards",
+                  },
+                  {
+                    id: "income",
+                    title: "Income",
+                    messageId: "sidebar.app.dashboard.Income",
+                    icon: <RiMoneyDollarCircleFill />,
+                    url: "Financial/Income",
+                  },
+                  {
+                    id: "IncomeRemainder",
+                    title: "Income Remainder",
+                    messageId: "sidebar.app.dashboard.incomeRemainder",
+                    icon: <AiFillMoneyCollect />,
+                    url: "/Financial/incomeRemainder",
+                  },
 
                 {
                   id: "ExpensesReminder",
@@ -211,6 +204,9 @@ const routesConfig = [
               ]),
     ],
   },
+
+
+
   {
     id: "dashboards",
     title: "Components",

@@ -11,29 +11,31 @@ export const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    loginRedux: (state, action) => {
+    loginSet: (state, action) => {
       // same as login with api
       state.user = action.payload.user;
       state.isAuthenticated = true;
       state.isLoading = false;
       state.accessToken = action.payload.access;
     },
-    logoutRedux: (state, action) => {
+    logoutSet: (state, action) => {
       state.user = null;
       state.isAuthenticated = false;
       state.isLoading = false;
       localStorage.removeItem("token");
       // state.accessToken = null;
     },
-    SignupRedux: (state, action) => {
+    SignupSet: (state, action) => {
       state.user = null;
       state.isAuthenticated = false;
       state.isLoading = false;
       localStorage.removeItem("token");
+
     },
+  
   },
 });
 
-export const { loginRedux, logoutRedux, SignupRedux } = authSlice.actions;
+export const { loginSet, logoutSet, SignupSet, } = authSlice.actions;
 
 export default authSlice.reducer;

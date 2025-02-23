@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { IoMdArrowDropup } from "react-icons/io";
 import Selects from "@components/SelectField";
-import InputField from "@components/ReusableInputs/InputFieldProps";
+
 
 const FundamentalMetrics = () => {
   const [selectedValues, setSelectedValues] = useState({});
@@ -47,8 +47,8 @@ const FundamentalMetrics = () => {
 
   return (
     <div>
-      <div className="font-bold p-2 mt-12">Fundamental Metrics</div>
-      <div className="grid grid-cols-5 gap-x-4 gap-y-4 mt-6">
+      <div className="font-bold p-2 mt-12 flex justify-center">Fundamental Metrics</div>
+      <div className="grid grid-cols-5 gap-x-4 gap-y-4 mt-5">
         {[
           "PB Ratio",
           "Market Cap",

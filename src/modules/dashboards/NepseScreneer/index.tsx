@@ -1,49 +1,92 @@
-import Buttons from '@components/Button'
-import AppCard from '@crema/components/AppCard'
-import React, { useState } from 'react'
+import { useState, useEffect } from "react";
+import Buttons from "@components/Button";
+import AppCard from "@crema/components/AppCard";
 import { FaRegSave, FaSearch } from "react-icons/fa";
 import { IoSaveOutline } from "react-icons/io5";
 import Selects from "@components/SelectField";
 import { RxReset } from "react-icons/rx";
-import ScreneerAdvanced from './advancedScreneer';
-
+import ScreneerAdvanced from "./advancedScreneer";
+import ScreenerTable from "./ScreenerTable";
+import { AllData, ScreenerData } from "./ScreenerTable/ScreenerData";
 
 const NepseScreneer = () => {
-     const [selectedValue, setSelectedValue] = useState("");
-      const handleSelectChange = (value: any) => {
-        setSelectedValue(value);
-      };
-    const options = [
-        { value: "option1", label: "Option 1" },
-        { value: "option2", label: "Option 2" },
-        { value: "option3", label: "Option 3" },
-      ];
+  const [selectedValue, setSelectedValue] = useState("");
+  const [tableData, setTableData] = useState([]);  
 
-    return (
-    <AppCard>
-    <div className="flex flex-row items-center justify-between px-4 py-2">
-    <h3 className="self-start flex items-center gap-2"><FaSearch /> Screener</h3>
-      <div className="flex items-center space-x-8">
-        <Buttons color="primary"label="Save Template"variant=""htmlType="submit"icon={<FaRegSave className="mr-2" />}
-        />
-        <Buttons color="primary"label="Load Template"variant=""htmlType="submit"icon={<IoSaveOutline className="mr-2" />}
-        />
-        <div className="w-48 ml-8">
-          <Selects placeholder="All Sectors"onChange={handleSelectChange}options={options}
-          />
-        </div>
-        <Buttons color="primary"label="Reset"variant="" htmlType="submit"icon={<RxReset className="mr-2" />}
-        />
-      </div>
-    </div>
-    {/* <div className=" flex font-bold bg-yellow-200 p-2 justify-center mt-12">Strategy Screener</div> */}
-
-      <div className='mt-20 font-bold  '>Trend And Moving Averages</div>
+  useEffect(() => {
    
-      <ScreneerAdvanced/>
-  </AppCard>
-);
+  }, []);
+
+  const handleSelectChange = (value: string) => {
+    setSelectedValue(value);
+
+    if (value) {
+     
+      const filteredData = ScreenerData.filter((item) => item.sector.toLowerCase() === value.toLowerCase()); // Case insensitive comparison
+      console.log("Selected Sector:", value);
+      console.log("Filtered Data:", filteredData);
+      setTableData(filteredData);
+    } else {
+      setTableData([]); 
+    }
+  };
+
+  const handleReset = () => {
+    setSelectedValue("");
+    setTableData([]); 
+  };
+
+  return (
+    <div>
+      <AppCard>
+        <div className="flex flex-row items-center justify-between px-4 py-2">
+          <h3 className="self-start flex items-center gap-2">
+            <FaSearch /> Screener
+          </h3>
+          <div className="flex items-center space-x-8">
+            <Buttons
+              color="primary"
+              label="Save Template"
+              htmlType="submit"
+              icon={<FaRegSave className="mr-2" />}
+            />
+            <Buttons
+              color="primary"
+              label="Load Template"
+              htmlType="submit"
+              icon={<IoSaveOutline className="mr-2" />}
+            />
+            <div className="w-48 ml-8">
+              <Selects
+                placeholder="All Sectors"
+                onChange={handleSelectChange}
+                options={AllData.map((item) => ({
+                  value: item.symbol,
+                  label: item.symbol,
+                }))}
+              />
+            </div>
+            <Buttons
+              color="primary"
+              label="Reset"
+              htmlType="submit"
+              onClick={handleReset}
+              icon={<RxReset className="mr-2" />}
+            />
+          </div>
+        </div>
+
+        <div className="mt-20 font-bold flex justify-center">
+          Trend And Moving Averages
+        </div>
+
+        <ScreneerAdvanced />
+      </AppCard>
+
+      <ScreenerTable data={tableData} />
+    </div>
+  );
 };
 
 
-export default NepseScreneer
+export default NepseScreneer;
