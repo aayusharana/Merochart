@@ -13,6 +13,7 @@ interface SelectFieldProps {
   showSearch?: boolean;
   onAddNewOption?: (newOption: string) => void;
   required?: boolean;
+  className?: string;
   // rules?: Array<any>;
 }
 
@@ -28,7 +29,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
   onChange,
   options,
   onAddNewOption,
-  name,
+ className
   //rules = [],
 }) => {
   const displayLabel = (
@@ -50,8 +51,8 @@ const SelectField: React.FC<SelectFieldProps> = ({
         value: newOption.toLowerCase().replace(/\s+/g, "_"),
         label: newOption,
       };
-      setLocalOptions((prevOptions) => [...prevOptions, newOptionObj]); // Update local state
-      onAddNewOption?.(newOption); // Update parent state if callback is provided
+      setLocalOptions((prevOptions) => [...prevOptions, newOptionObj]);
+      onAddNewOption?.(newOption); 
       setNewOption("");
       setIsModalVisible(false);
     }
@@ -66,7 +67,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
         value={value}
         defaultValue={defaultValue}
         onChange={onChange}
-        className="h-9 rounded-md transition duration-300 focus:border-blue-500 hover:border-blue-500"
+        className={`h-9 rounded-md transition duration-300 focus:border-blue-500 hover:border-blue-500 ${className}`}
         filterOption={(input, option) =>
           typeof option?.label === "string" &&
           option.label.toLowerCase().includes(input.toLowerCase())

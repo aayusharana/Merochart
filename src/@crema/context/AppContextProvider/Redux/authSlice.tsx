@@ -23,19 +23,17 @@ export const authSlice = createSlice({
       state.isAuthenticated = false;
       state.isLoading = false;
       localStorage.removeItem("token");
+      // state.accessToken = null;
     },
     SignupRedux: (state, action) => {
       state.user = null;
       state.isAuthenticated = false;
       state.isLoading = false;
       localStorage.removeItem("token");
-
     },
-    ForgetPasswordRedux: () => { }
-
   },
 });
 
-export const { loginRedux, logoutRedux, SignupRedux, ForgetPasswordRedux } = authSlice.actions;
+export const { loginRedux, logoutRedux, SignupRedux } = authSlice.actions;
 
 export default authSlice.reducer;
