@@ -10,31 +10,21 @@ import {
 } from "react-icons/ri";
 import { FaSortAmountUpAlt } from "react-icons/fa";
 
-const router = localStorage.getItem("activeRoute");
-
-
 const routesConfig = [
   {
     id: "portfolio-dashboards",
     title: "Portfolio",
     messageId: "sidebar.portfolio",
     icon: <RiDashboardFill />,
-    url: "/Portfolio/dashboards",
+    url: "/portfolio/dashboards",
     type: "collapse",
     children: [
-      // {
-      //   id: "portfolio",
-      //   title: "Portfolio",
-      //   messageId: "sidebar.portfolio",
-      //   icon: <RiDashboardFill />,
-      //   url: "/Portfolio/dashboards",
-      // },
       {
         id: "capital",
         title: "Capital",
         messageId: "sidebar.capital",
         icon: <GiCapitol />,
-        url: "/Portfolio/Capital",
+        url: "/portfolio/capital",
       },
     ],
   },
@@ -44,36 +34,29 @@ const routesConfig = [
     title: "Financial",
     messageId: "sidebar.financial",
     icon: <RiBankFill />,
-    url: "/Financial/dashboards",
+    url: "/financial/dashboards",
     type: "collapse",
     children: [
-      // {
-      //   id: "financial",
-      //   title: "Financial",
-      //   messageId: "sidebar.app.dashboard.Financial",
-      //   icon: <RiBankFill />,
-      //   url: "/Financial/dashboards",
-      // },
       {
         id: "investmentSector",
         title: "Investment Sector",
         messageId: "sidebar.app.dashboard.investmentSector",
         icon: <RiBankCardFill />,
-        url: "/Financial/investmentSector",
+        url: "/financial/investment-sector",
       },
       {
         id: "income",
         title: "Income",
         messageId: "sidebar.app.dashboard.Income",
         icon: <RiMoneyDollarCircleFill />,
-        url: "/Financial/Income",
+        url: "/financial/income",
       },
       {
         id: "incomeRemainder",
         title: "Income Remainder",
         messageId: "sidebar.app.dashboard.incomeRemainder",
         icon: <AiFillMoneyCollect />,
-        url: "/Financial/incomeRemainder",
+        url: "/financial/income-remainder",
       },
     ],
   },
@@ -83,22 +66,15 @@ const routesConfig = [
     title: "Investor",
     messageId: "sidebar.investor",
     icon: <RiMoneyDollarBoxLine />,
-    url: "/Investor/dashboards",
+    url: "/investor/dashboards",
     type: "collapse",
     children: [
-      // {
-      //   id: "Investor",
-      //   title: "Investor",
-      //   messageId: "sidebar.app.dashboard.Investor",
-      //   icon: <RiMoneyDollarBoxLine />,
-      //   url: "/Investor/dashboards",
-      // },
       {
         id: "budget",
         title: "Budget",
         messageId: "sidebar.app.dashboard.Budget",
         icon: <GiCash />,
-        url: "/Investor/Budget",
+        url: "/investor/budget",
       },
     ],
   },
@@ -108,23 +84,15 @@ const routesConfig = [
     title: "Technical",
     messageId: "sidebar.technical",
     icon: <FaSortAmountUpAlt />,
-    url: "/Technical/dashboards/expenses",
+    url: "/technical/dashboards/expenses",
     type: "collapse",
     children: [
-      // {
-      //   id: "Expenses",
-      //   title: "Expenses",
-      //   messageId: "sidebar.app.dashboard.Expenses",
-      //   icon: <FaSortAmountUpAlt />,
-      //   url: "/Technical/dashboards/expenses",
-      // },
-
       {
         id: "ExpensesReminder",
         title: "Expenses Reminder",
         messageId: "sidebar.app.dashboard.ExpensesReminder",
         icon: <MdOutlineMoney />,
-        url: "/Technical/ExpensesReminder",
+        url: "/technical/expenses-remainder",
       },
     ],
   },

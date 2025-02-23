@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { getRouteMenus } from "./VerticalMenuUtils";
-import clsx from "clsx";
-import defaultConfig from "@crema/constants/defaultConfig";
 import { useSidebarContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
 import { MenuStyle } from "@crema/constants/AppEnums";
 import { StyledVerticalNav } from "./index.styled";
@@ -20,17 +18,7 @@ const AppVerticalNav: React.FC<Props> = ({ routesConfig }) => {
   const [openKeys, setOpenKeys] = useState<string[]>([]);
 
   console.log(selectedKeys[0]);
-  useEffect(() => {
-    // Open the parent menu when navigating to a child route
-    // if (selectedKeys.length > 1) {
-    //   setOpenKeys([selectedKeys[0]]);
-    // }
-  }, [pathname]);
-
-  // const onOpenChange = (keys: string[]) => {
-  //   setOpenKeys(keys);
-  //   console.log({ keys });
-  // };
+  useEffect(() => {}, [pathname]);
 
   const onOpenChange = (keys: string[]) => {
     if (keys.length > 0) {
