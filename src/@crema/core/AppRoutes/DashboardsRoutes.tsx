@@ -4,6 +4,7 @@ import { RoutePermittedRole } from "@crema/constants/AppEnums";
 const InvestmentSector = React.lazy(() => import("../../../modules/dashboards/InvestmentSector"));
 const IncomeRemainder = React.lazy(() => import("../../../modules/dashboards/IncomeRemainder"));
 const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));
+const NewDashboard = React.lazy(() => import('../../../modules/dashboards/New'));
 const BudgetDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Budget'));
 const ExpensesDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Expenses'));
 const FinancialDashboard = React.lazy(() => import('../../../modules/dashboards/Financial'));
@@ -46,17 +47,17 @@ export const dashboardConfig = [
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: 'Financial/Income',
+    path: 'Financial/income',
     element: <IncomeDashboard />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: 'Technical/Expenses',
+    path: 'Technical/expenses',
     element: <ExpensesDashboard />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: 'Investor/Budget',
+    path: 'Investor/budget',
     element: <BudgetDashboard />,
   },
   {
@@ -67,7 +68,7 @@ export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/Normalinputfield',
-    element: <InputField/>
+    element: <InputField />
   },
   {
     permittedRole: RoutePermittedRole.User,
@@ -83,22 +84,27 @@ export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: '/Investor/dashboards',
-    element: <Investor/>,
+    element: <Investor />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/Portfolio/Capital',
-    element: <Capital/>,
+    path: '/Portfolio/capital',
+    element: <Capital />,
   },
   {
     permittedRole: RoutePermittedRole.User,
     path: '/Technical/dashboards/expenses',
-    element: <Expenses/>,
+    element: <Expenses />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: '/Technical/ExpensesReminder',
-    element: <ExpensesReminder/>,
+    path: 'Technical/new',
+    element: <NewDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: '/Technical/expensesReminder',
+    element: <ExpensesReminder />,
   },
   {
     permittedRole: RoutePermittedRole.User,
@@ -140,7 +146,7 @@ export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: '/dashboards/ReusableInputs',
-    element: <Inputs/>,
+    element: <Inputs />,
   },
 
 ];

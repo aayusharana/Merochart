@@ -92,21 +92,18 @@ const ExpensePage = () => {
       <Heading title="Expenses" />
       <AppCard>
         {tableData.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-[300px]">
-            <TitleWithButtons
-              title="Please Add Expenses to get started"
-              buttons={[
-                <Buttons
-                  key="add-expense"
-                  color="primary"
-                  label="Add Expenses"
-                  icon={<FaPlus />}
-                  variant=""
-                  onClick={() => setIsAddExpenseModelOpen(true)}
-                />,
-              ]}
-            />
-          </div>
+         <div className="flex flex-col items-center justify-center h-[300px]">
+         <h2 className="text-lg font-semibold mb-4">
+           Please Add Expenses to get started
+         </h2>
+         <Buttons
+           color="primary"
+           label="Add Expenses"
+           icon={<FaPlus />}
+           onClick={() => setIsAddExpenseModelOpen(true)}
+         />
+       </div>
+       
         ) : (
           <div className="flex items-end justify-end mb-4">
             <Buttons
