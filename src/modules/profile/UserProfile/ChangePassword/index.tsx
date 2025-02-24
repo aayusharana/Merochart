@@ -1,4 +1,4 @@
-import { Button, Col, Form, Input } from "antd";
+import { Button, Col, Form, Input, message } from "antd";
 import AppRowContainer from "@crema/components/AppRowContainer";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import {
@@ -6,10 +6,42 @@ import {
   StyledUserProfileFormTitle,
   StyledUserProfileGroupBtn,
 } from "../index.styled";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import { useSelector } from "react-redux";
 
 const ChangePassword = () => {
-  const onFinish = (values: any) => {
-    console.log("Success:", values);
+  const { accessToken } = useSelector((state: any) => state.auth);
+  const [form] = Form.useForm();
+
+  const onFinish = async (values: any) => {
+    const { new_password1, new_password2 } = values;
+    console.log({ new_password1, new_password2 });
+    try {
+      const response = await jwtAxios.post(
+        "api/auth/password/change/",
+        {
+          new_password1,
+          new_password2,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+          withCredentials: true,
+        }
+      );
+      console.log("API RESPONSE", response);
+      if (response.status === 200) {
+        message.success("Password changed successfully!");
+        form.resetFields();
+      } else {
+        message.error("Failed to change password.");
+      }
+    } catch (error: any) {
+      console.error("Error updating password:", error);
+      message.error(error.response.data.new_password2[0]);
+      console.log("Error updating password:", error.response.data);
+    }
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -18,6 +50,7 @@ const ChangePassword = () => {
 
   return (
     <StyledUserProfileForm
+      form={form}
       initialValues={{ remember: true }}
       onFinish={onFinish}
       onFinishFailed={onFinishFailed}
@@ -28,18 +61,7 @@ const ChangePassword = () => {
       <AppRowContainer gutter={16}>
         <Col xs={24} md={12}>
           <Form.Item
-            name="oldPassword"
-            rules={[
-              { required: true, message: "Please input your Enter Password" },
-            ]}
-          >
-            <Input.Password placeholder="Enter password" />
-          </Form.Item>
-        </Col>
-        <Col xs={24} md={12} />
-        <Col xs={24} md={12}>
-          <Form.Item
-            name="password"
+            name="new_password1"
             rules={[
               { required: true, message: "Please input your New Password!" },
             ]}
@@ -49,7 +71,7 @@ const ChangePassword = () => {
         </Col>
         <Col xs={24} md={12}>
           <Form.Item
-            name="confirmPassword"
+            name="new_password2"
             rules={[
               {
                 required: true,
@@ -57,12 +79,11 @@ const ChangePassword = () => {
               },
               ({ getFieldValue }) => ({
                 validator(rule, value) {
-                  console.log(rule);
-                  if (!value || getFieldValue("password") === value) {
+                  if (!value || getFieldValue("new_password1") === value) {
                     return Promise.resolve();
                   }
                   return Promise.reject(
-                    "The Confirm Password that you entered do not match!",
+                    "The Confirm Password that you entered do not match!"
                   );
                 },
               }),

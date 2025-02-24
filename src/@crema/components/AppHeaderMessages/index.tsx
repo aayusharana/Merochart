@@ -39,18 +39,18 @@ const AppHeaderItems = () => {
 
   return (
     <div>
-      <Dropdown
+      {/* <Dropdown
         menu={{ items: dropdownItems }}
         trigger={["click"]}
         overlayStyle={{ zIndex: 1052 }}
         overlayClassName={"appHeader-icondropdown"}
-      >
+      > */}
         <StyledHeaderAppLink className="cursor-pointer">
           <StyledHeaderAppIcon>
             <IoApps />
           </StyledHeaderAppIcon>
         </StyledHeaderAppLink>
-      </Dropdown>
+      {/* </Dropdown> */}
     </div>
   );
 };

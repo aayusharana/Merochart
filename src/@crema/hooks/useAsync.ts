@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const useAsync = (fn: any) => {
-  const initialState = {loading: false, error: null, value: null};
+  const initialState = {loading: true, error: null, value: null};
   const stateReducer = (_: any, action: any) => {
     switch (action.type) {
       case 'start':
