@@ -9,11 +9,9 @@ import "@crema/mockapi";
 import { GlobalStyles } from "@crema/core/theme/GlobalStyle";
 import { Normalize } from "styled-normalize";
 import { useThemeContext } from "@crema/context/AppContextProvider/ThemeContextProvider";
-import { persistor, store } from "src/Redux/store";
 import { PersistGate } from 'redux-persist/integration/react';
 import {Provider as ReduxProvider} from "react-redux";
-
-import "./styles/index.css";
+import {store, persistor} from "./store/store";
 
 function App() {
   const { theme } = useThemeContext();
