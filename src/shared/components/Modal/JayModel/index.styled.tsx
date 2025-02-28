@@ -1,8 +1,8 @@
 // components/Modal/index.styled.tsx
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Overlay = styled.div`
- position: fixed; /* Keeps the overlay fixed */
+  position: fixed; /* Keeps the overlay fixed */
   top: 0;
   left: 0;
   right: 0;
@@ -19,8 +19,8 @@ export const Overlay = styled.div`
 export const ModalContainer = styled.div<{ width?: string; height?: string }>`
   background: white;
   border-radius: 16px;
-  width: ${(props) => props.width || '600px'};
-  height: ${(props) => props.height || 'auto'};
+  width: ${(props) => props.width || "600px"};
+  height: ${(props) => props.height || "auto"};
   padding: 20px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   position: relative;
@@ -30,7 +30,7 @@ export const ModalHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom:20px;
+  margin-bottom: 20px;
   font-size: 1.25rem;
   font-weight: bold;
 `;
@@ -47,13 +47,13 @@ export const ModalFooter = styled.div`
     border: none;
     cursor: pointer;
 
-    &.btn-primary {
-      background-color: #007bff;
-      color: white;
-      &:hover {
-        background-color: #0056b3;
-      }
-    }
+    // &.btn-primary {
+    //   background-color: #007bff;
+    //   color: white;
+    //   &:hover {
+    //     background-color: #0056b3;
+    //   }
+    // }
 
     &.btn-secondary {
       background-color: #f0f0f0;

@@ -7,23 +7,25 @@ type ReusableTableProps<T> = {
   data: T[];
   loading?: boolean;
   pagination?: TableProps<T>["pagination"];
-  hoverColor?: boolean; 
+  hoverColor?: boolean;
   expandableContent?: (record: T) => React.ReactNode;
   rowKey?: string;
   size?: "small" | "middle" | "large";
   tableColor?: string;
   rowSelection?: TableProps<T>["rowSelection"];
   customEmptyText?: string;
+  className?: string;
 };
 
 const TableCompo = <T extends object>({
   columns,
   data,
+  className,
   loading = false,
-  pagination = false, 
-  hoverColor = false, 
+  pagination = false,
+  hoverColor = false,
   expandableContent,
-size = "small",
+  size = "small",
   tableColor,
   customEmptyText = "No Data",
 }: ReusableTableProps<T>) => {
@@ -31,7 +33,7 @@ size = "small",
     <div className={`rounded-lg border shadow-sm bg-${tableColor}`}>
       <StyledTable
         locale={{ emptyText: customEmptyText }}
-        hoverColor={hoverColor} 
+        hoverColor={hoverColor}
         columns={columns}
         dataSource={data}
         loading={loading}
@@ -42,10 +44,11 @@ size = "small",
             ? {
                 expandedRowRender: expandableContent,
               }
-            : undefined 
+            : undefined
         }
         pagination={pagination}
         size={size}
+        className={className}
       />
     </div>
   );
