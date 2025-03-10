@@ -12,6 +12,7 @@ import { StyledUserProfileGroupBtn } from "../index.styled";
 import { useDispatch, useSelector } from "react-redux";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { setUserData } from "@store/authSlice";
+// import { setUserData } from "../../../../Redux/authSlice";
 
 const PersonalInfo = () => {
   // const { user } = useAuthUser();
@@ -55,7 +56,7 @@ const PersonalInfo = () => {
         }
       );
 
-      let user = data.data;
+      const user = data.data;
 
       if (data.status === 200) {
         dispatch(setUserData(user));

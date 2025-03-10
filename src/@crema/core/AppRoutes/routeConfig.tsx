@@ -61,6 +61,13 @@ const routesConfig = [
         icon: <AiFillMoneyCollect />,
         url: "/financial/income-remainder",
       },
+      {
+        id: "nepsescreener",
+        title: "Nepse Screener",
+        messageId: "sidebar.app.dashboard.nepsescreneer",
+        icon: <AiFillMoneyCollect />,
+        url: "/financial/nepsescreener",
+      },
     ],
   },
 

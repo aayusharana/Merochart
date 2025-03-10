@@ -56,7 +56,7 @@ export const dashboardConfig = [
     element: <AdvancedScreener/>,
   },
   {
-    path: 'nepsescreneer/dashboards',
+    path: '/financial/nepsescreener',
     element: <NepseScreneer/>,
   },
   {
@@ -154,5 +154,15 @@ export const dashboardConfig = [
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/ReusableInputs",
     element: <Inputs />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "financial/dashboards",
+    element: <FinancialDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "financial/nepase",
+    element: <FinancialDashboard />,
   },
 ];
