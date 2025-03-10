@@ -16,9 +16,8 @@ type Props = {
   data: PortfolioDataType;
 };
 const StatusMiniCard = ({ data }: Props) => {
-  console.log(data, "hdfhdhhdhdhd")
   return (
-    <AppCard className="card-hover no-card-space "  >
+    <AppCard className="card-hover no-card-space ">
       <StyledFlexWrapper>
         <StyledFlexContainer>
           <StyledIconWrapper
@@ -34,12 +33,8 @@ const StatusMiniCard = ({ data }: Props) => {
             )}
           </StyledIconWrapper>
           <div style={{ marginRight: 2, overflow: "hidden" }}>
-            <Typography.Title level={5}>
-              {data.value}
-            </Typography.Title>
-            <StyledTitleWrapper>
-              {data.name}
-            </StyledTitleWrapper>
+            <Typography.Title level={5}>{data?.value}</Typography.Title>
+            <StyledTitleWrapper>{data?.label}</StyledTitleWrapper>
           </div>
         </StyledFlexContainer>
         <StyledToggleContainer>
@@ -69,9 +64,7 @@ const StatusMiniCard = ({ data }: Props) => {
             </span>
           </StyledFlexSuccessContainer>
           <StyledDurationWrapper>
-            <span>
-              {data.duration}
-            </span>
+            <span>{data.duration}</span>
           </StyledDurationWrapper>
         </StyledToggleContainer>
       </StyledFlexWrapper>

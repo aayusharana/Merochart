@@ -63,6 +63,9 @@ export type PortfolioDataType = {
   color: string;
   hidePercent?: boolean;
   icon?: any;
+  label?:string
+ 
+  
 };
 
 export type InvestmentDataType ={
