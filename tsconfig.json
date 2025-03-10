@@ -3,7 +3,11 @@
     "baseUrl": ".",
     "target": "ES2020",
     "useDefineForClassFields": true,
-    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2020",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
@@ -15,7 +19,7 @@
     "strict": true,
     "noUnusedLocals": false,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true ,
+    "noFallthroughCasesInSwitch": true,
     "typeRoots": [
       "node_modules/@types",
       "src/types",
@@ -23,11 +27,24 @@
     ],
     "types": [],
     "paths": {
-      "@components/*": ["src/shared/components/*"],
-      "@crema/*": ["src/@crema/*"]
+      "@components/*": [
+        "src/shared/components/*"
+      ],
+      "@crema/*": [
+        "src/@crema/*"
+      ],
+      "@store/*": [
+        "src/store/*"
+      ],
     }
   },
- "include": ["src", "typings"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": [
+    "src",
+    "typings"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
 }
-

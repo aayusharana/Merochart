@@ -1,31 +1,32 @@
-// components/Modal/JayModal.tsx
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
 import {
   Overlay,
   ModalContainer,
   ModalHeader,
   ModalFooter,
-} from './index.styled';
-import { RxCross2 } from 'react-icons/rx';
+} from "./index.styled";
+import { RxCross2 } from "react-icons/rx";
 
 interface ButtonProps {
   label: string;
   onClick: () => void;
-  type: 'primary' | 'secondary';
+  disabled?: boolean;
+  type: "primary" | "secondary";
+  style?: any;
 }
 
 interface ModalProps {
-  open: boolean; 
-  cancelFn?: () => void; 
-  titleContent?: string; 
+  open: boolean;
+  cancelFn?: () => void;
+  titleContent?: React.ReactNode;
   content?: React.ReactNode;
   buttons?: ButtonProps[];
-  width?: string; 
-  height?: string; 
-  position?: 'center' | 'top' | 'bottom';
+  width?: string;
+  height?: string;
+  position?: "center" | "top" | "bottom";
 }
 
-const JayModal: React.FC<ModalProps> = ({
+const Modal: React.FC<ModalProps> = ({
   open,
   cancelFn,
   titleContent,
@@ -33,35 +34,41 @@ const JayModal: React.FC<ModalProps> = ({
   buttons,
   width,
   height,
-  position = 'center',
+
+  position = "center",
 }) => {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') cancelFn();
+      if (e.key === "Escape" && cancelFn) cancelFn();
     };
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
   }, [cancelFn]);
 
   if (!open) return null;
-  
+
+  console.log({ buttons });
 
   return (
     <Overlay>
       <ModalContainer width={width} height={height} data-position={position}>
         <ModalHeader>
+         
           {titleContent}
           <button onClick={cancelFn} aria-label="Close Modal">
-          {<RxCross2/>}
+            {<RxCross2 />}
           </button>
         </ModalHeader>
         <div>{content}</div>
         <ModalFooter>
-          {buttons.map((btn, index) => (
+          {buttons?.map((btn, index) => (
             <button
               key={index}
               onClick={btn.onClick}
-              className={`btn-${btn.type}`}
+              // className={`btn-${btn.type}`}
+              className="bg-[#007bff] text-white hover:bg-[#0056b3] disabled:bg-gray-400 disabled:cursor-not-allowed"
+              disabled={btn.disabled}
+              style={btn.style}
             >
               {btn.label}
             </button>
@@ -72,4 +79,4 @@ const JayModal: React.FC<ModalProps> = ({
   );
 };
 
-export default JayModal;
+export default Modal;

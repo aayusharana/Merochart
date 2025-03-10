@@ -13,7 +13,7 @@ type ScriptHistoryType = {
 const scriptHistoryData: ScriptHistoryType[] = [
     {
         key: '1',
-        label: 'Total quentity bought',
+        label: 'Total quantity bought',
         content: <div>
             <MyHolding />
         </div>
