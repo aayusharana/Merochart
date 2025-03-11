@@ -12,13 +12,15 @@ const AppSelect: React.FC<AppSelectProps> = ({
   menus = [],
   onChange,
   defaultValue = '',
-  selectionKey = '',
+  // selectionKey = '',
 }) => {
   const [selectionType, setSelectionType] = useState(defaultValue);
+  console.log({menus})
 
   const handleSelectionType = (value: any) => {
     setSelectionType(value);
     onChange(value);
+    console.log({value})
   };
 
   return (
@@ -30,9 +32,9 @@ const AppSelect: React.FC<AppSelectProps> = ({
       {menus.map((menu, index) => (
         <StyledOption
           key={index}
-          value={selectionKey ? menu[selectionKey] : menu}
+          value={menu}
         >
-          {selectionKey ? menu[selectionKey] : menu}
+          {menu}
         </StyledOption>
       ))}
     </StyledAppSelect>

@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { useSelector } from "react-redux";
 import { Select } from "antd";
-import MyHolding from "../Holding";
+import { companySet, sectorSet } from "@store/authSlice";
+import { useDispatch } from "react-redux";
+
 
 
 
@@ -15,6 +17,9 @@ const InvestmentAllocationChart = () => {
   const { accessToken } = useSelector((state: any) => state.auth);
   const [sectorData, setSectorData] = useState<string[]>([]);
   const [companyData, setCompanyData] = useState<any>([]);
+  const dispatch = useDispatch();
+
+  
   const { Option } = Select;
   const fetchSectors = async () => {
     try {
@@ -24,6 +29,8 @@ const InvestmentAllocationChart = () => {
         },
       });
       setSectorData(response?.data?.results);
+      // sectorAndCompany(response?.data?.results);
+      dispatch(sectorSet({sector:response?.data?.results}));
     } catch (error) {
       console.log("Error fetching sectors: ", error);
     }
@@ -35,9 +42,9 @@ const InvestmentAllocationChart = () => {
           Authorization: `Bearer ${accessToken}`,
         },
       });
-      console.log("dipa: ", response.data.results);
+      // sectorAndCompany(response?.data?.results);
+      dispatch(companySet({company:response?.data?.results}));
       setCompanyData(response?.data?.results || []);
-      console.log("here: ", companyData);
     } catch (error) {
       console.log("Error fetching company: ", error);
     }
@@ -123,10 +130,7 @@ const InvestmentAllocationChart = () => {
             />
           </div>
         </div>
-        <MyHolding
-          sectorData={sectorData.map((sector) => sector.name)}
-          companyData={companyData.map((company) => company.symbol)}
-        />
+        
       </AppCard>
     </div>
   );
