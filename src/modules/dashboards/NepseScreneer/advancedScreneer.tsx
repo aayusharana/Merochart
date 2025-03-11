@@ -244,7 +244,7 @@ Volume And Market Activity
 </h3>
 
 
-      <div className="grid items-center grid-cols-4 gap-x-4 gap-y-4 mt-5">
+      <div className="grid items-baseline grid-cols-4 gap-x-4 gap-y-4 mt-5">
         {showRangeInputs["LTP"] ? (
           <div className="flex flex-col space-y-2 mb-2 items-center">
             <label className="w-full font-semibold">LTP</label>
@@ -278,16 +278,12 @@ Volume And Market Activity
           onChange={(value) => handleSelectChange("OBV", value)}
           options={OBV}
         />
-         <div >
-         <Selects
-         
-         label="Volume Surge(Today's Volume > 1.5x 10-day Avg Volume)"
-         placeholder="Any"
-         onChange={(value) => handleSelectChange("Volume Surge", value)}
-         options={volume}
-       />
-
-         </div>
+          <Selects
+          label="Volume Surge(Today's Volume > 1.5x 10-day Avg Volume)"
+          placeholder="Any"
+          onChange={(value) => handleSelectChange("Volume Surge", value)}
+          options={volume}
+        />
       </div>
      
       <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
@@ -315,3 +311,9 @@ Volume And Market Activity
 };
 
 export default ScreneerAdvanced;
+
+
+
+
+
+
