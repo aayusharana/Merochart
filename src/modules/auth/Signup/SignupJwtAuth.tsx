@@ -1,4 +1,4 @@
-import { Checkbox, Form, Input } from 'antd';
+import { Checkbox, Form, Input, message } from 'antd';
 import IntlMessages from '@crema/helpers/IntlMessages';
 import { useIntl } from 'react-intl';
 // import { useAuthMethod } from '@crema/hooks/AuthHooks';
@@ -15,7 +15,8 @@ import {
 import { SignUpProps } from '@crema/services/auth/firebase/FirebaseAuthProvider';
 import { useDispatch } from 'react-redux';
 import jwtAxios, { setAuthToken } from '@crema/services/auth/jwt-auth';
-import { SignupSet } from '@src/store/authSlice';
+// import { SignupSet } from '@src/store/authSlice';
+import { SignupSet} from "@store/authSlice";
 import { setToken } from '@crema/localStorage/tokenUtils';
 
 const SignupJwtAuth = () => {
@@ -36,12 +37,17 @@ const SignupJwtAuth = () => {
         password1,
         password2,
       });
+      console.log(data?.response)
       if (data) {
         localStorage.setItem("token", data?.access);
         dispatch(SignupSet(data.user));
         setAuthToken(data?.access);
         setToken(data?.access);
-        console.log({ data });
+
+
+        // message.success()
+      }else{
+        message.error(data?.response?.data?.error[0])
       }
     } catch (error: any) {
       console.log({ error });
