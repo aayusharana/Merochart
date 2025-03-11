@@ -103,7 +103,7 @@ const TrendAndMovingAverages = () => {
       </div>
       </div>
 
-      <div className="flex items-center gap-x-2 gap-y-2 mt-5 font-semibold">
+      <div className="flex items-center gap-x-2 mt-5 font-semibold">
         <span>Price</span>
         <Selects
           className="w-[150px]"
@@ -131,8 +131,8 @@ const TrendAndMovingAverages = () => {
         <span>EMA</span>
       </div>
 
-      <div className="flex items-center gap-x-2 gap-y-2 mt-4 font-semibold">
-        <div className="ml-12 flex items-center gap-2 font-semibold">
+      <div className="flex items-center gap-x-2 gap-y-2 mt-4  font-semibold">
+        <div className="ml-10 flex items-center gap-2 font-semibold">
           {selectedValue["price5"]?.value === "User defined" ? (
             <input
               type="number"
@@ -193,7 +193,7 @@ const TrendAndMovingAverages = () => {
       </div>
 
       <div className="flex items-center gap-x-2 gap-y-2 mt-4 font-semibold">
-        <div className="ml-12 flex items-center gap-2 font-semibold">
+        <div className="ml-10 flex items-center gap-2 font-semibold">
           {selectedValue["price8"]?.value === "User defined" ? (
             <input
               type="number"
