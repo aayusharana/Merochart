@@ -17,8 +17,6 @@ import jwtAxios from "@crema/services/auth/jwt-auth";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { FcMoneyTransfer } from "react-icons/fc";
-
-
 const PortfolioPage = () => {
   const [ltp, setLtp] = useState<any>();
   const [investorData, setInvestorData] = useState<any>([]);
@@ -49,7 +47,7 @@ const PortfolioPage = () => {
   const [{ apiData: crmData, loading }] =
     useGetDataApi<CRMType>("/dashboard/crm");
 
-  const handleSelectionType = (data: CRMType) => {
+  const handleSelectionType = (value: any) => {
     setInvestorType(value);
   };
 
