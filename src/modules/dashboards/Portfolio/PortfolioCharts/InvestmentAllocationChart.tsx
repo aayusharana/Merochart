@@ -9,9 +9,6 @@ import { Select } from "antd";
 import { companySet, sectorSet } from "@store/authSlice";
 import { useDispatch } from "react-redux";
 
-
-
-
 const InvestmentAllocationChart = () => {
   const [selectedType, setSelectedType] = useState<string>("");
   const { accessToken } = useSelector((state: any) => state.auth);
@@ -19,7 +16,6 @@ const InvestmentAllocationChart = () => {
   const [companyData, setCompanyData] = useState<any>([]);
   const dispatch = useDispatch();
 
-  
   const { Option } = Select;
   const fetchSectors = async () => {
     try {
@@ -30,7 +26,7 @@ const InvestmentAllocationChart = () => {
       });
       setSectorData(response?.data?.results);
       // sectorAndCompany(response?.data?.results);
-      dispatch(sectorSet({sector:response?.data?.results}));
+      dispatch(sectorSet({ sector: response?.data?.results }));
     } catch (error) {
       console.log("Error fetching sectors: ", error);
     }
@@ -43,7 +39,7 @@ const InvestmentAllocationChart = () => {
         },
       });
       // sectorAndCompany(response?.data?.results);
-      dispatch(companySet({company:response?.data?.results}));
+      dispatch(companySet({ company: response?.data?.results }));
       setCompanyData(response?.data?.results || []);
     } catch (error) {
       console.log("Error fetching company: ", error);
@@ -130,7 +126,6 @@ const InvestmentAllocationChart = () => {
             />
           </div>
         </div>
-        
       </AppCard>
     </div>
   );

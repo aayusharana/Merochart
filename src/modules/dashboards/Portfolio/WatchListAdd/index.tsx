@@ -43,26 +43,50 @@ const WatchListAddPage: React.FC = () => {
     setSelectedStocks(values);
   };
   
+  
   useEffect(() => {
     console.log("Selected Stocks:", selectedStocks);
   }, [selectedStocks]);
 
+  // const handleAddStocks = async () => {
+  //   try {
+  //     await jwtAxios.post(
+  //       "/api/portfolio/watchlist/",
+  //       { stock: selectedStocks[0] },
+  //       { headers: { Authorization: `Bearer ${accessToken}` } }
+  //     );
+  //     message.success("Stocks added successfully!");
+  //     setSelectedStocks([]);
+  //     setModalOpen(false);
+  //     fetchWatchlist();
+  //   } catch (error: any) {
+  //     console.error("Error adding stocks:", error);
+  //     message.error(error.response?.data?.error?.[0]);
+  //   }
+  // };
+
   const handleAddStocks = async () => {
     try {
-      await jwtAxios.post(
-        "/api/portfolio/watchlist/",
-        { stock: selectedStocks[0] },
-        { headers: { Authorization: `Bearer ${accessToken}` } }
+      await Promise.all(
+        selectedStocks.map((stockId) =>
+          jwtAxios.post(
+            "/api/portfolio/watchlist/",
+            { stock: stockId },
+            { headers: { Authorization: `Bearer ${accessToken}` } }
+          )
+        )
       );
+      
       message.success("Stocks added successfully!");
       setSelectedStocks([]);
       setModalOpen(false);
       fetchWatchlist();
     } catch (error: any) {
       console.error("Error adding stocks:", error);
-      message.error(error.response?.data?.error?.[0]);
+      message.error(error.response?.data?.error?.[0] || "Failed to add stocks");
     }
   };
+  
 
   const fetchWatchlist = async () => {
     setLoading(true);
@@ -71,9 +95,10 @@ const WatchListAddPage: React.FC = () => {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
       setWatchlist(response?.data?.stocks || []);
+      console.log("datas", response?.data?.stocks);
     } catch (error) {
       console.error("Error fetching watchlist:", error);
-      message.error("Failed to fetch watchlist");
+      // message.error("Failed to fetch watchlist");
     } finally {
       setLoading(false);
     }
@@ -99,6 +124,11 @@ const WatchListAddPage: React.FC = () => {
   };
 
   const columns = [
+    {
+      title: <span style={{ fontSize: "15px", fontWeight: "bold" }}>SN</span>,
+      key: "sn",
+      render: (_: any, __: stock, index: number) => <div>{index + 1}</div>,
+    },
     {
       title: (
         <span style={{ fontSize: "15px", fontWeight: "bold" }}>Stocks</span>
