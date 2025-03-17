@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Row, Col, Select } from "antd";
 import AppCard from "@crema/components/AppCard";
 import TableCompo from "@components/TableCompo";
-import AppSelect from "@crema/components/AppSelect";
 import { ColumnsType } from "antd/es/table";
 import { CRMType } from "@crema/types/models/dashboards/CRM";
 import { useSelector } from "react-redux";
@@ -99,13 +98,10 @@ const columns: ColumnsType<HoldingStocksType> = [
 
 const MyHolding: React.FC<MyHoldingProps> = () => {
   const [loading] = useState(false);
-  const { sector } = useSelector((state: any) => state.auth);
-  const { company } = useSelector((state: any) => state.auth);
+  const { sector } = useSelector((state: any) => state.data);
+  const { company } = useSelector((state: any) => state.data);
   const { Option } = Select;
-
-  const handleSelectionType = (data: CRMType) => {
-    console.log("Selected data:", data);
-  };
+  const handleSelectionType = (data: CRMType) => {};
 
   return (
     <AppCard className="gap-2 mx-4 mt-5">
@@ -168,7 +164,6 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
         pagination={{ pageSize: 5 }}
         tableColor="pink-50"
         hoverColor
-        responsive
       />
     </AppCard>
   );

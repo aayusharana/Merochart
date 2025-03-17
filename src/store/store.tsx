@@ -1,24 +1,26 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import storage from "redux-persist/lib/storage";
 import { persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage";
 import authSlice from "./authSlice";
+import dataSlice from "./portfolioSlice";
 
 const rootReducer = combineReducers({
-  auth: authSlice
-})
+  auth: authSlice,
+  data: dataSlice,
+});
 
 const persistConfig = {
-  key: 'root',
+  key: "root",
   version: 1,
-  storage
-}
+  storage,
+};
 
-const persistedReducer = persistReducer(persistConfig, rootReducer)
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
-    reducer: persistedReducer,
-    middleware: (getDefaultMiddleware) =>
-      getDefaultMiddleware({ serializableCheck: false })
-})
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({ serializableCheck: false }),
+});
 
-export const persistor = persistStore(store)
+export const persistor = persistStore(store);

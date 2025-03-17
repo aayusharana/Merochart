@@ -25,7 +25,6 @@ const PortfolioPage = () => {
   const [filteredInvestorData, setFilteredInvestorData] = useState<any>([]);
   const { accessToken } = useSelector((state: any) => state.auth);
 
-
   const getData = async () => {
     try {
       const data = await jwtAxios.get("/api/market/index/?symbol=nepse");
@@ -176,10 +175,10 @@ const PortfolioPage = () => {
       )}
       <WatchListAddPage />
 
-      <MyHolding/>
+      <MyHolding />
       <ScriptHistory />
     </>
   );
 };
 
-export default PortfolioPage; 
+export default PortfolioPage;

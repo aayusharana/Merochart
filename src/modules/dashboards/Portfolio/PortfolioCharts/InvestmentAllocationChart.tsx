@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { useSelector } from "react-redux";
 import { Select } from "antd";
-import { companySet, sectorSet } from "@store/authSlice";
 import { useDispatch } from "react-redux";
+import { companySet, sectorSet } from "@store/portfolioSlice";
 
 const InvestmentAllocationChart = () => {
   const [selectedType, setSelectedType] = useState<string>("");
@@ -25,7 +25,6 @@ const InvestmentAllocationChart = () => {
         },
       });
       setSectorData(response?.data?.results);
-      // sectorAndCompany(response?.data?.results);
       dispatch(sectorSet({ sector: response?.data?.results }));
     } catch (error) {
       console.log("Error fetching sectors: ", error);
@@ -38,7 +37,6 @@ const InvestmentAllocationChart = () => {
           Authorization: `Bearer ${accessToken}`,
         },
       });
-      // sectorAndCompany(response?.data?.results);
       dispatch(companySet({ company: response?.data?.results }));
       setCompanyData(response?.data?.results || []);
     } catch (error) {
@@ -50,9 +48,7 @@ const InvestmentAllocationChart = () => {
     fetchCompanies();
   }, []);
   const handleSelectionType = (data: string) => {
-    console.log("Selected Sector: ", data);
     setSelectedType(data);
-    console.log("Selected Company: ", companyData);
   };
   return (
     <div className="w-full">
@@ -65,8 +61,7 @@ const InvestmentAllocationChart = () => {
             <div className="text-gray-500 flex gap-2 font-bold items-center">
               <h1 className="text-base"> Sector:</h1>
               <Select
-                // showSearch
-                style={{ width: "70%" }}
+               style={{ width: "70%" }}
                 placeholder="Select a Sector"
                 optionFilterProp="children"
                 filterOption={(input: string, option: any) =>
