@@ -1,21 +1,29 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyledAppSelect, StyledOption} from './index.styled';
 
 type AppSelectProps = {
   menus: any[];
   onChange: (e: any) => void;
   defaultValue?: any;
+  value?: any; 
   selectionKey?: string;
 };
 
 const AppSelect: React.FC<AppSelectProps> = ({
   menus = [],
   onChange,
+  value,
   defaultValue = '',
   // selectionKey = '',
 }) => {
   const [selectionType, setSelectionType] = useState(defaultValue);
   console.log({menus})
+
+  useEffect(() => {
+    if (value !== undefined) {
+      setSelectionType(value);
+    }
+  }, [value]);
 
   const handleSelectionType = (value: any) => {
     setSelectionType(value);

@@ -61,7 +61,7 @@ const InvestmentAllocationChart = () => {
             <div className="text-gray-500 flex gap-2 font-bold items-center">
               <h1 className="text-base"> Sector:</h1>
               <Select
-               style={{ width: "70%" }}
+                style={{ width: "70%" }}
                 placeholder="Select a Sector"
                 optionFilterProp="children"
                 filterOption={(input: string, option: any) =>
