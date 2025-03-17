@@ -6,7 +6,7 @@ const initialState = {
   user: null,
   isLoading: false,
   sector: null,
-  company: null
+  company: null,
 };
 
 export const authSlice = createSlice({
@@ -42,14 +42,13 @@ export const authSlice = createSlice({
     },
     ForgetPasswordRedux: () => {},
 
-     sectorSet: (state, action) => {
+    sectorSet: (state, action) => {
       state.sector = action.payload.sector;
     },
-     companySet: (state, action) => {
+    companySet: (state, action) => {
       state.company = action.payload.company;
     },
   },
-
 });
 
 export const {

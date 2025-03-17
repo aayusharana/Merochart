@@ -102,6 +102,7 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
   const { sector } = useSelector((state: any) => state.auth);
   const { company } = useSelector((state: any) => state.auth);
   const { Option } = Select;
+
   const handleSelectionType = (data: CRMType) => {
     console.log("Selected data:", data);
   };
