@@ -8,12 +8,25 @@ import { useSelector } from "react-redux";
 import { Select } from "antd";
 import { useDispatch } from "react-redux";
 import { companySet, sectorSet } from "@store/portfolioSlice";
+import { RootState } from "@store/store";
+import { CompanyType, CompositionDataType, SectorType } from "src/utils/type";
 
-const InvestmentAllocationChart = () => {
-  const [selectedType, setSelectedType] = useState<string>("");
-  const { accessToken } = useSelector((state: any) => state.auth);
-  const [sectorData, setSectorData] = useState<string[]>([]);
-  const [companyData, setCompanyData] = useState<any>([]);
+interface InvestmentAllocationChartProps {
+  investorId: number;
+}
+
+const InvestmentAllocationChart: React.FC<InvestmentAllocationChartProps> = ({
+  investorId,
+}) => {
+  const { accessToken } = useSelector((state: RootState) => state.auth);
+  const [sectorData, setSectorData] = useState<SectorType[]>([]);
+  const [companyData, setCompanyData] = useState<CompanyType[]>([]);
+  const [compositionData, setCompositionData] = useState<CompositionDataType[]>(
+    []
+  );
+  const [selectedSector, setSelectedSector] = useState<string>("");
+  const [filteredCompanies, setFilteredCompanies] = useState<CompanyType[]>([]);
+
   const dispatch = useDispatch();
 
   const { Option } = Select;
@@ -40,6 +53,7 @@ const InvestmentAllocationChart = () => {
       });
       dispatch(companySet({ company: response?.data?.results }));
       setCompanyData(response?.data?.results || []);
+      setFilteredCompanies(response?.data?.results || []);
     } catch (error) {
       console.log("Error fetching company: ", error);
     }
@@ -48,9 +62,46 @@ const InvestmentAllocationChart = () => {
     fetchSectors();
     fetchCompanies();
   }, []);
-  const handleSelectionType = (data: string) => {
-    setSelectedType(data);
+
+  const handleSelectionType = (sector: string) => {
+    setSelectedSector(sector);
+
+    const filteredCompany = companyData.filter(
+      (company: CompanyType) => company.sector?.name === sector
+    );
+    setFilteredCompanies(filteredCompany);
   };
+
+  const portfolioComposition = async () => {
+    try {
+      if (!investorId) return;
+
+      const response = await jwtAxios.get(
+        `/api/portfolio/composition/${investorId}/`,
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      );
+
+      const investmentData = response.data.map(
+        (item: { sector: SectorType; total_investment: number }) => ({
+          label: item.sector.name,
+          value: item.total_investment,
+        })
+      );
+
+      setCompositionData(investmentData);
+    } catch (error) {
+      console.error("Error fetching portfolio data:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (investorId) {
+      portfolioComposition();
+    }
+  }, [investorId]);
+
   return (
     <div className="w-full">
       <AppCard className="gap-2 mx-4">
@@ -65,11 +116,9 @@ const InvestmentAllocationChart = () => {
                 style={{ width: "70%" }}
                 placeholder="Select a Sector"
                 optionFilterProp="children"
-                filterOption={(input: string, option: any) =>
-                  option.children.toLowerCase().includes(input.toLowerCase())
-                }
+                onChange={handleSelectionType}
               >
-                {sectorData.map((sector, index) => {
+                {sectorData?.map((sector: SectorType, index: number) => {
                   return (
                     <Option key={index} value={sector.name}>
                       {sector.name}
@@ -85,17 +134,16 @@ const InvestmentAllocationChart = () => {
                 style={{ width: "70%" }}
                 placeholder="Select a Company"
                 optionFilterProp="children"
-                filterOption={(input: string, option: any) =>
-                  option.children.toLowerCase().includes(input.toLowerCase())
-                }
               >
-                {companyData.map((company, index) => {
-                  return (
-                    <Option key={index} value={company.symbol}>
-                      {company.symbol}
-                    </Option>
-                  );
-                })}
+                {filteredCompanies?.map(
+                  (company: CompanyType, index: number) => {
+                    return (
+                      <Option key={index} value={company.symbol}>
+                        {company.symbol}
+                      </Option>
+                    );
+                  }
+                )}
               </Select>
             </div>
           </span>
@@ -104,8 +152,8 @@ const InvestmentAllocationChart = () => {
           <div className="text-gray-500 text-center w-1/2 mt-2 text-xl font-semibold">
             Investment
             <InvestmentChart
-              series={crmData.InvestmentData.map((data) => data.series)}
-              labels={crmData.InvestmentData.map((data) => data.labels)}
+              series={compositionData?.map((data) => data.value)}
+              labels={compositionData?.map((data) => data.label)}
               width={300}
               height={250}
               responsiveBreakpoint={400}
@@ -115,18 +163,16 @@ const InvestmentAllocationChart = () => {
             Market Value
             <MarketValueChart
               series={crmData.MarketValueData.map((data) => data.series)}
-              labels={crmData.MarketValueData.map((data) => data.series)}
+              labels={crmData.MarketValueData.map((data) => data.series.toString())}
               width={300}
               height={200}
               responsiveBreakpoint={400}
             />
           </div>
         </div>
-
       </AppCard>
     </div>
   );
 };
 
 export default InvestmentAllocationChart;
-

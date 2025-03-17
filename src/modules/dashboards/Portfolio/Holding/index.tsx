@@ -1,9 +1,12 @@
-import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useCallback, useState } from "react";
 import { Row, Col, Select } from "antd";
 import { ColumnsType } from "antd/es/table";
 import AppCard from "@crema/components/AppCard";
 import TableCompo from "@components/TableCompo";
+import { useSelector } from "react-redux";
+import { CompanyType} from "src/utils/type";
+import { RootState } from "@store/store";
+
 type HoldingStocksType = {
   SN: string;
   symbol: string;
@@ -16,11 +19,6 @@ type HoldingStocksType = {
   Unrealised: string;
   Realised: string;
 };
-
-interface MyHoldingProps {
-  sectorData: string[];
-  companyData: { symbol: string }[];
-}
 
 const HoldingStocks: HoldingStocksType[] = [
   {
@@ -94,12 +92,28 @@ const columns: ColumnsType<HoldingStocksType> = [
   { title: "Realised", dataIndex: "Realised", key: "Realised" },
 ];
 
-const MyHolding: React.FC<MyHoldingProps> = () => {
-  const [loading] = useState(false);
-  const { sector } = useSelector((state: any) => state.data);
-  const { company } = useSelector((state: any) => state.data);
+const MyHolding: React.FC = () => {
+  const { sector } = useSelector((state: RootState) => state.data);
+  const { company } = useSelector((state: RootState) => state.data);
   const { Option } = Select;
-  
+  const [selectedSector, setSelectedSector] = useState<string>("");
+  const [filteredCompanies, setFilteredCompanies] =
+    useState<CompanyType[]>(company);
+
+  const handleSelectionType = useCallback(
+    (sector: string) => {
+      setSelectedSector(sector);
+      if (!sector) {
+        setFilteredCompanies(company);
+        return;
+      }
+      const filteredCompany = company.filter(
+        (company: CompanyType) => company.sector?.name === sector
+      );
+      setFilteredCompanies(filteredCompany);
+    },
+    [company, setSelectedSector, setFilteredCompanies]
+  );
 
   return (
     <AppCard className="gap-2 mx-4 mt-5">
@@ -116,9 +130,7 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
                   style={{ width: "70%" }}
                   placeholder="Select a Sector"
                   optionFilterProp="children"
-                  filterOption={(input: string, option: any) =>
-                    option.children.toLowerCase().includes(input.toLowerCase())
-                  }
+                  onChange={handleSelectionType}
                 >
                   {sector?.map((sector, index) => {
                     return (
@@ -138,11 +150,8 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
                   style={{ width: "70%" }}
                   placeholder="Select a Company"
                   optionFilterProp="children"
-                  filterOption={(input: string, option: any) =>
-                    option.children.toLowerCase().includes(input.toLowerCase())
-                  }
                 >
-                  {company?.map((company, index) => {
+                  {filteredCompanies?.map((company, index) => {
                     return (
                       <Option key={index} value={company.symbol}>
                         {company.symbol}
@@ -158,7 +167,6 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
       <TableCompo<HoldingStocksType>
         columns={columns}
         data={HoldingStocks}
-        loading={loading}
         pagination={{ pageSize: 5 }}
         tableColor="pink-50"
         hoverColor
@@ -166,5 +174,4 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
     </AppCard>
   );
 };
-
 export default MyHolding;

@@ -6,24 +6,19 @@ import jwtAxios from "@crema/services/auth/jwt-auth";
 import { useSelector } from "react-redux";
 import { MdDelete } from "react-icons/md";
 import { FaPlus } from "react-icons/fa";
-
-interface stock {
-  id: number;
-  name: string;
-  close?: number;
-  percent_change?: number;
-  volume?: number;
-  difference?: number;
-}
+import { Stock } from "src/utils/type";
+import { RootState } from "@store/store";
 
 const WatchListAddPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
-  const [watchlist, setWatchlist] = useState<stock[]>([]);
-  const [stockList, setStockList] = useState<any>([]);
+  const [watchlist, setWatchlist] = useState<Stock[]>([]);
+  const [stockList, setStockList] = useState<Stock[]>([]);
   const { Option } = Select;
-  const { accessToken } = useSelector((state: any) => state.auth);
+  const { accessToken } = useSelector((state: RootState) => state.auth);
   const [selectedStocks, setSelectedStocks] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   useEffect(() => {
     const fetchStocks = async () => {
@@ -39,31 +34,31 @@ const WatchListAddPage: React.FC = () => {
     fetchStocks();
   }, []);
 
+  const fetchWatchlist = async () => {
+    setLoading(true);
+    try {
+      const response = await jwtAxios.get("/api/portfolio/watchlist/", {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      setWatchlist(response?.data?.stocks || []);
+    } catch (error) {
+      console.error("Error fetching watchlist:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchWatchlist();
+  }, [stockList]);
+  
+  const filteredStockList = stockList.filter(
+    (stock) => !watchlist.some((w) => w.name === stock.name)
+  );
+
   const handleSelectStock = (values: number[]) => {
     setSelectedStocks(values);
   };
-  
-  
-  useEffect(() => {
-    console.log("Selected Stocks:", selectedStocks);
-  }, [selectedStocks]);
-
-  // const handleAddStocks = async () => {
-  //   try {
-  //     await jwtAxios.post(
-  //       "/api/portfolio/watchlist/",
-  //       { stock: selectedStocks[0] },
-  //       { headers: { Authorization: `Bearer ${accessToken}` } }
-  //     );
-  //     message.success("Stocks added successfully!");
-  //     setSelectedStocks([]);
-  //     setModalOpen(false);
-  //     fetchWatchlist();
-  //   } catch (error: any) {
-  //     console.error("Error adding stocks:", error);
-  //     message.error(error.response?.data?.error?.[0]);
-  //   }
-  // };
 
   const handleAddStocks = async () => {
     try {
@@ -76,38 +71,15 @@ const WatchListAddPage: React.FC = () => {
           )
         )
       );
-      
       message.success("Stocks added successfully!");
       setSelectedStocks([]);
       setModalOpen(false);
-      fetchWatchlist();
-    } catch (error: any) {
+      await fetchWatchlist();
+    } catch (error:any) {
       console.error("Error adding stocks:", error);
       message.error(error.response?.data?.error?.[0] || "Failed to add stocks");
     }
   };
-  
-
-  const fetchWatchlist = async () => {
-    setLoading(true);
-    try {
-      const response = await jwtAxios.get("/api/portfolio/watchlist/", {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
-      setWatchlist(response?.data?.stocks || []);
-      console.log("datas", response?.data?.stocks);
-    } catch (error) {
-      console.error("Error fetching watchlist:", error);
-      // message.error("Failed to fetch watchlist");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchWatchlist();
-  }, []);
-
   const handleDelete = async (id: number) => {
     try {
       await jwtAxios.delete(`/api/portfolio/watchlist/${id}/`, {
@@ -127,15 +99,18 @@ const WatchListAddPage: React.FC = () => {
     {
       title: <span style={{ fontSize: "15px", fontWeight: "bold" }}>SN</span>,
       key: "sn",
-      render: (_: any, __: stock, index: number) => <div>{index + 1}</div>,
+      render: (_: number, __: Stock, index: number) => {
+        return <div>{(currentPage - 1) * pageSize + index + 1}</div>;
+      },
     },
+
     {
       title: (
         <span style={{ fontSize: "15px", fontWeight: "bold" }}>Stocks</span>
       ),
       dataIndex: "symbol",
       key: "symbol",
-      render: (text: any) => (
+      render: (text: string) => (
         <div className="font-bold text-sm text-black">{text}</div>
       ),
     },
@@ -143,7 +118,7 @@ const WatchListAddPage: React.FC = () => {
       title: <span style={{ fontSize: "15px", fontWeight: "bold" }}>LTP</span>,
       dataIndex: "close",
       key: "close",
-      render: (value: any) => (
+      render: (value: number) => (
         <div>{value % 1 === 0 ? value : value.toFixed(1)}</div>
       ),
     },
@@ -151,7 +126,7 @@ const WatchListAddPage: React.FC = () => {
       title: <span style={{ fontSize: "15px", fontWeight: "bold" }}>%Chg</span>,
       dataIndex: "percent_change",
       key: "percent_change",
-      render: (value: any) => (
+      render: (value: number) => (
         <div>{value % 1 === 0 ? value : value.toFixed(2)}</div>
       ),
     },
@@ -161,7 +136,7 @@ const WatchListAddPage: React.FC = () => {
       ),
       dataIndex: "volume",
       key: "volume",
-      render: (value: any) => (
+      render: (value: number) => (
         <div>{value % 1 === 0 ? value : value.toFixed(2)}</div>
       ),
     },
@@ -171,7 +146,7 @@ const WatchListAddPage: React.FC = () => {
       ),
       dataIndex: "difference",
       key: "difference",
-      render: (value: any) => (
+      render: (value: number) => (
         <div>{value % 1 === 0 ? value : value.toFixed(2)}</div>
       ),
     },
@@ -181,7 +156,7 @@ const WatchListAddPage: React.FC = () => {
       ),
       dataIndex: "delete",
       key: "delete",
-      render: (_: any, record: stock) => (
+      render: (_: Stock, record: Stock) => (
         <button
           className=" bg-red-400 hover:bg-red-200 text-white rounded-md p-2 "
           onClick={() => handleDelete(record.id)}
@@ -224,7 +199,13 @@ const WatchListAddPage: React.FC = () => {
             data={watchlist}
             columns={columns}
             loading={loading}
-            pagination={false}
+            pagination={{
+              current: currentPage,
+              pageSize: pageSize,
+              onChange: (page) => {
+                setCurrentPage(page);
+              },
+            }}
             className="bg-white shadow-md rounded-lg thin-rows"
           />
         </>
@@ -243,16 +224,27 @@ const WatchListAddPage: React.FC = () => {
                 mode="multiple"
                 placeholder="Select a stock"
                 optionFilterProp="children"
-                filterOption={(input: string, option: any) =>
-                  option.children.toLowerCase().includes(input.toLowerCase())
-                }
+                filterOption={(input, option) => {
+                  if (!option || !option.children || !option.value)
+                    return false;
+                  return (
+                    option.children
+                      .toString()
+                      .toLowerCase()
+                      .includes(input.toLowerCase()) ||
+                    option.value
+                      .toString()
+                      .toLowerCase()
+                      .includes(input.toLowerCase())
+                  );
+                }}
                 value={selectedStocks}
                 onChange={handleSelectStock}
                 style={{ border: "2px solid black", borderRadius: "4px" }}
               >
-                {stockList.map((stock: any, index: any) => (
-                  <Option key={index} value={stock.id}>
-                    {stock.name}
+                {filteredStockList?.map((stock) => (
+                  <Option key={stock.id} value={stock.id}>
+                    {stock.name} ({stock.symbol})
                   </Option>
                 ))}
               </Select>
@@ -274,5 +266,4 @@ const WatchListAddPage: React.FC = () => {
     </div>
   );
 };
-
 export default WatchListAddPage;

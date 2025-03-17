@@ -55,12 +55,12 @@ export type StateDataType = {
 };
 export type PortfolioDataType = {
   id: number;
-  name: string;
-  duration: string;
-  value: string;
-  percentageChange: number;
-  iconImg: string;
-  color: string;
+  name?: string;
+  duration?: string;
+  value?: string;
+  percentageChange?: number;
+  iconImg?: string;
+  color?: string;
   hidePercent?: boolean;
   icon?: any;
   label?: string
