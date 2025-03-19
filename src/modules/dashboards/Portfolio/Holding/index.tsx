@@ -169,4 +169,4 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
   );
 };
 
-export default MyHolding;
+export default MyHolding; 

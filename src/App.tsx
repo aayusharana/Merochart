@@ -27,11 +27,11 @@ function App() {
               {/* <Switch> */}
               <BrowserRouter>
                 {/* <AppAuthProvider> */}
-                <AuthRoutes>
+                {/* <AuthRoutes> */}
                   <GlobalStyles theme={theme} />
                   <Normalize />
                   <AppLayout />
-                </AuthRoutes>
+                {/* </AuthRoutes> */}
                 {/* </AppAuthProvider> */}
               </BrowserRouter>
               {/* </Switch> */}

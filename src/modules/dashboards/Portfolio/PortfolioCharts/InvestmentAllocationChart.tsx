@@ -24,6 +24,7 @@ const InvestmentAllocationChart = () => {
           Authorization: `Bearer ${accessToken}`,
         },
       });
+
       setSectorData(response?.data?.results);
       dispatch(sectorSet({ sector: response?.data?.results }));
     } catch (error) {
@@ -121,8 +122,11 @@ const InvestmentAllocationChart = () => {
             />
           </div>
         </div>
+
       </AppCard>
     </div>
   );
 };
+
 export default InvestmentAllocationChart;
+
