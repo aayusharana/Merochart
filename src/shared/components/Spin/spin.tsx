@@ -1,6 +1,6 @@
 import React from 'react';
 import { Spin } from 'antd';
-import './Spinner.css'; 
+import './spinner.css';
 
 const Spinner: React.FC = () => (
   <Spin className="custom-spin" />
