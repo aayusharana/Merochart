@@ -1,11 +1,9 @@
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { Row, Col, Select } from "antd";
+import { ColumnsType } from "antd/es/table";
 import AppCard from "@crema/components/AppCard";
 import TableCompo from "@components/TableCompo";
-import { ColumnsType } from "antd/es/table";
-import { CRMType } from "@crema/types/models/dashboards/CRM";
-import { useSelector } from "react-redux";
-
 type HoldingStocksType = {
   SN: string;
   symbol: string;
@@ -101,7 +99,7 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
   const { sector } = useSelector((state: any) => state.data);
   const { company } = useSelector((state: any) => state.data);
   const { Option } = Select;
-  const handleSelectionType = (data: CRMType) => {};
+  
 
   return (
     <AppCard className="gap-2 mx-4 mt-5">
@@ -122,7 +120,7 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
                     option.children.toLowerCase().includes(input.toLowerCase())
                   }
                 >
-                  {sector.map((sector, index) => {
+                  {sector?.map((sector, index) => {
                     return (
                       <Option key={index} value={sector.name}>
                         {sector.name}
@@ -144,7 +142,7 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
                     option.children.toLowerCase().includes(input.toLowerCase())
                   }
                 >
-                  {company.map((company, index) => {
+                  {company?.map((company, index) => {
                     return (
                       <Option key={index} value={company.symbol}>
                         {company.symbol}
@@ -169,4 +167,4 @@ const MyHolding: React.FC<MyHoldingProps> = () => {
   );
 };
 
-export default MyHolding; 
+export default MyHolding;
