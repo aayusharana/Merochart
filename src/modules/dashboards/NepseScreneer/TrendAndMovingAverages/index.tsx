@@ -103,7 +103,7 @@ const TrendAndMovingAverages = () => {
       </div>
       </div>
 
-      <div className="flex items-center gap-x-2 gap-y-2 mt-5 font-semibold">
+      <div className="flex items-center gap-x-2 mt-5 font-semibold">
         <span>Price</span>
         <Selects
           className="w-[150px]"
