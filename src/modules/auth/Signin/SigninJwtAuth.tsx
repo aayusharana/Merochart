@@ -87,9 +87,8 @@ const SignInJwtAuth = () => {
     finally{
       dispatch(loginCheck())
       setLoading(false);
-    } 
+    }
   };
-  
 
   return (
     <StyledSign>
@@ -115,7 +114,6 @@ const SignInJwtAuth = () => {
           <Form.Item
             name="password"
             className="form-field"
-        
           >
             <Input.Password
               placeholder={messages["common.password"] as string}
