@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
-
+import { CompanyType, SectorType } from "src/utils/type";
 const initialState = {
-  sector: null,
-  company: null
+  sector:[] as SectorType[],
+  company:[] as CompanyType[],
 };
 export const dataSlice= createSlice({
     name:"data",
