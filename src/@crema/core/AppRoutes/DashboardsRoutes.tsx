@@ -1,9 +1,5 @@
 import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
-
-
-
-
 const InvestmentSector = React.lazy(() => import("../../../modules/dashboards/InvestmentSector"));
 const IncomeRemainder = React.lazy(() => import("../../../modules/dashboards/IncomeRemainder"));
 const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));

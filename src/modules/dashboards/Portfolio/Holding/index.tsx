@@ -116,7 +116,7 @@ const MyHolding: React.FC = () => {
   );
 
   return (
-    <AppCard className="gap-2 mx-4 mt-5">
+    <AppCard className="mt-4">
       <Row justify="space-between" className="mb-6">
         <Col xs={24} sm={12} className="text-xl font-semibold text-gray-700">
           My Holding
