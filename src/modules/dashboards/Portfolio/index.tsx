@@ -187,11 +187,14 @@ const PortfolioPage = () => {
             <InvestmentAllocationChart
               investorId={filteredInvestorData?.id ?? 0}
             />
-            <div className=" w-full flex gap-6 p-6">
+            <div className=" w-full flex gap-4 p-4">
               <OverAllPortfolio />
               <SystemGiven />
             </div>
-            <ProgressBarPage />
+
+            
+              <ProgressBarPage />
+            
           </AppRowContainer>
         </AppAnimate>
       )}

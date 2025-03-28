@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Col, Form, message, Select } from "antd";
+import { Button, Col, Form, message, Select, Tooltip } from "antd";
 import TableCompo from "@components/TableCompo";
 import Modal from "@components/Modal/JayModel";
 import jwtAxios from "@crema/services/auth/jwt-auth";
@@ -8,6 +8,7 @@ import { MdDelete } from "react-icons/md";
 import { FaPlus } from "react-icons/fa";
 import { Stock } from "src/utils/type";
 import { RootState } from "@store/store";
+import AppCard from "@crema/components/AppCard";
 
 const WatchListAddPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -110,8 +111,12 @@ const WatchListAddPage: React.FC = () => {
       ),
       dataIndex: "symbol",
       key: "symbol",
-      render: (text: string) => (
-        <div className="font-bold text-sm text-black">{text}</div>
+      render: (text: string, record: Stock ) => (
+        <Tooltip title={record.name} >
+          <div className="font-bold text-sm cursor-pointer">
+            {text}
+          </div>
+        </Tooltip>
       ),
     },
     {
@@ -168,7 +173,8 @@ const WatchListAddPage: React.FC = () => {
   ];
 
   return (
-    <div className="my-4">
+    <AppCard className="mt-4">
+      <div>
       {loading ? (
         <div className="flex justify-center items-center mb-2 w-full h-24">
           <p>Loading watchlist...</p>
@@ -185,10 +191,10 @@ const WatchListAddPage: React.FC = () => {
         </div>
       ) : (
         <>
-          <div className="flex justify-start items-center mb-2">
+          <div className="font-semibold flex justify-start items-center mb-2">
             <Button
               type="primary"
-              className="text-lg flex items-center gap-1"
+              className="items-center gap-1"
               onClick={() => setModalOpen(true)}
             >
               <FaPlus />
@@ -264,6 +270,7 @@ const WatchListAddPage: React.FC = () => {
         height="auto"
       />
     </div>
+    </AppCard>
   );
 };
 export default WatchListAddPage;

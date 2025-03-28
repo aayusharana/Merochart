@@ -10,7 +10,7 @@ const AppHeaderItems = () => {
       id: 201,
       image: "/assets/images/avatar/A19.jpg",
       name: "Portfolio",
-      link: "/Portfolio/dashboards",
+      link: "/portfolio/dashboards",
     },
     {
       id: 202,
