@@ -1,105 +1,161 @@
 import { Col } from "antd";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import AppLoader from "@crema/components/AppLoader";
-import AppAnimate from "@crema/components/AppAnimate";
-import AppRowContainer from "@crema/components/AppRowContainer";
-import AppSelect from "@crema/components/AppSelect";
-import jwtAxios from "@crema/services/auth/jwt-auth";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
-import type { CRMType } from "@crema/types/models/dashboards/CRM";
-import ProgressBarPage from "./ProgressBarPage";
-import MyHolding from "./Holding";
-import ScriptHistory from "./ScriptHistory";
-import OverAllPortfolio from "./OverAllPortfolio";
-import SystemGiven from "./SystemGiven";
-import InvestmentAllocationChart from "./PortfolioCharts/InvestmentAllocationChart";
-import WatchListAddPage from "./WatchListAdd";
-import StatusMiniCard from "../CommonComponents/StatusMiniCard";
+import { useCallback, useEffect, useState } from "react";
 import {
   AiOutlineFund,
   AiOutlineMoneyCollect,
   AiOutlineRise,
 } from "react-icons/ai";
+import { useSelector } from "react-redux";
+
+import AppAnimate from "@crema/components/AppAnimate";
+import AppLoader from "@crema/components/AppLoader";
+import AppRowContainer from "@crema/components/AppRowContainer";
+import AppSelect from "@crema/components/AppSelect";
+import { useGetDataApi } from "@crema/hooks/APIHooks";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import type { CRMType } from "@crema/types/models/dashboards/CRM";
+import StatusMiniCard from "../CommonComponents/StatusMiniCard";
+import MyHolding from "./Holding";
+import OverAllPortfolio from "./OverAllPortfolio";
+import InvestmentAllocationChart from "./PortfolioCharts/InvestmentAllocationChart";
+import ProgressBarPage from "./ProgressBarPage";
+import ScriptHistory from "./ScriptHistory";
+import SystemGiven from "./SystemGiven";
+import WatchListAddPage from "./WatchListAdd";
+
 import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
 import { RootState } from "@store/store";
 
 const PortfolioPage = () => {
-  const [ltp, setLtp] = useState<NepseDataType[]>([]);
+  const [{ loading }] = useGetDataApi<CRMType>("/dashboard/crm");
+  const { accessToken } = useSelector((state: RootState) => state.auth);
+
+  const [nepseData, setNepseData] = useState<NepseDataType[]>([]);
   const [investorData, setInvestorData] = useState<InvestorType[]>([]);
   const [portfolioData, setPortfolioData] = useState<PortfolioDataType[]>([]);
-  const [investorType, setInvestorType] = useState<string>("");
-  const [filteredInvestorData, setFilteredInvestorData] =
-    useState<InvestorType | null>(null);
-  const { accessToken } = useSelector((state: RootState) => state.auth);
-  const [defaultInvestor, setDefaultInvestor] = useState<string>("");
-  const [defaultInvestorType, setDefaultInvestorType] = useState<string>("");
+  const [filteredInvestors, setFilteredInvestors] = useState<InvestorType[]>(
+    [],
+  );
+  const [selectedInvestor, setSelectedInvestor] = useState<InvestorType | null>(
+    null,
+  );
+  const [selectedInvestorName, setSelectedInvestorName] = useState<string>("");
+  const [selectedInvestorType, setSelectedInvestorType] = useState<string>("");
 
-  useEffect(() => {
-    const fetchNepseData = async () => {
-      try {
-        const response = await jwtAxios.get("/api/market/index/?symbol=nepse");
-        setLtp(response.data);
-      } catch (error) {
-        console.error("Error fetching Nepse data:", error);
-      }
-    };
-    fetchNepseData();
+  const defaultPortfolioData = [
+    { investment: 0, unrealized_gain: 0, realized_gain: 0 },
+  ];
+
+  const fetchNepseData = useCallback(async () => {
+    try {
+      const response = await jwtAxios.get("/api/market/index/?symbol=nepse");
+      setNepseData(response.data);
+    } catch (error) {
+      console.error("Error fetching Nepse data:", error);
+    }
   }, []);
 
-  const [{ apiData: crmData, loading }] =
-    useGetDataApi<CRMType>("/dashboard/crm");
+  const fetchInvestors = useCallback(async () => {
+    try {
+      const response = await jwtAxios.get("/api/investor/", {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      const investors = response.data.results;
 
-  useEffect(() => {
-    const fetchInvestors = async () => {
-      try {
-        const response = await jwtAxios.get("/api/investor/", {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        });
-        setInvestorData(response.data.results);
-      } catch (error) {
-        console.error("Error fetching investors:", error);
+      setInvestorData(investors);
+      setFilteredInvestors(investors);
+
+      const primaryInvestor = investors.find(
+        (investor: InvestorType) => investor.is_primary === true,
+      );
+
+      if (primaryInvestor) {
+        setSelectedInvestor(primaryInvestor);
+        setSelectedInvestorName(primaryInvestor.first_name);
+        setSelectedInvestorType(primaryInvestor.investor_type);
       }
-    };
-    fetchInvestors();
+    } catch (error) {
+      console.error("Error fetching investors:", error);
+    }
   }, [accessToken]);
 
-  useEffect(() => {
-    if (filteredInvestorData?.id) {
-      const fetchPortfolioStatus = async () => {
-        try {
-          const response = await jwtAxios.get(
-            `/api/portfolio/stats/${filteredInvestorData.id}/`,
-            {
-              headers: { Authorization: `Bearer ${accessToken}` },
-            }
-          );
-          setPortfolioData(response?.data);
-        } catch (error) {
-          console.error("Error fetching portfolio data:", error);
-        }
-      };
-      fetchPortfolioStatus();
-    }
-  }, [filteredInvestorData, accessToken]);
+  const fetchPortfolioData = useCallback(
+    async (investorId: number) => {
+      try {
+        setPortfolioData([]);
+        const response = await jwtAxios.get(
+          `/api/portfolio/stats/${investorId}/`,
+          {
+            headers: { Authorization: `Bearer ${accessToken}` },
+          },
+        );
+        setPortfolioData(response?.data);
+      } catch (error) {
+        console.error("Error fetching portfolio data:", error);
+        setPortfolioData(defaultPortfolioData);
+      }
+    },
+    [accessToken],
+  );
 
-  const handleSelectionType = (value: string) => {
-    setInvestorType(value);
-    const selectedInvestor = investorData.find(
-      (investor) => investor.first_name === value
+  useEffect(() => {
+    fetchNepseData();
+    fetchInvestors();
+  }, [fetchNepseData, fetchInvestors]);
+
+  useEffect(() => {
+    if (selectedInvestor?.id) {
+      fetchPortfolioData(selectedInvestor.id);
+    } else {
+      setPortfolioData(defaultPortfolioData);
+    }
+  }, [selectedInvestor, fetchPortfolioData]);
+
+  const handleInvestorSelection = (investorName: string) => {
+    const investor = investorData.find(
+      (investor) => investor.first_name === investorName,
     );
-    if (selectedInvestor) {
-      setDefaultInvestorType(selectedInvestor.investor_type);
-      setFilteredInvestorData(selectedInvestor);
+
+    if (investor) {
+      setSelectedInvestorName(investorName);
+      setSelectedInvestorType(investor.investor_type);
+      setSelectedInvestor(investor);
+    }
+  };
+
+  const handleInvestorTypeSelection = (investorType: string) => {
+    setSelectedInvestorType(investorType);
+
+    const filteredByType = investorType
+      ? investorData.filter(
+          (investor) => investor.investor_type === investorType,
+        )
+      : investorData;
+
+    setFilteredInvestors(filteredByType);
+
+    if (filteredByType.length > 0) {
+      const isCurrentInvestorValid = filteredByType.some(
+        (investor) => investor.first_name === selectedInvestorName,
+      );
+
+      if (!isCurrentInvestorValid) {
+        setSelectedInvestorName(filteredByType[0].first_name);
+        setSelectedInvestor(filteredByType[0]);
+      }
+    } else {
+      setSelectedInvestorName("");
+      setSelectedInvestor(null);
     }
   };
 
   const investorTypes = [
-    ...new Set(investorData.map((item) => item.investor_type)),
+    ...new Set(investorData.map((investor) => investor.investor_type)),
   ];
-  const chooseInvestor = [
-    ...new Set(investorData.map((item) => item.first_name)),
-  ];
+  const investorNames = filteredInvestors.map(
+    (investor) => investor.first_name,
+  );
+
   const totalInvestment =
     portfolioData?.reduce((sum, item) => sum + item.investment, 0) ?? 0;
   const totalUnrealizedGain =
@@ -113,95 +169,95 @@ const PortfolioPage = () => {
         <AppLoader />
       ) : (
         <AppAnimate animation="transition.slideUpIn" delay={200}>
-          <div className="flex w-full justify-between gap-4 p-2 mb-4">
+          <div className="flex md:flex-row flex-col w-full justify-between gap-4 p-2 mb-4">
             <div className="text-gray-500 font-semibold text-2xl">
               Nepse:&nbsp;
-              <span className="text-lg font-bold ">{ltp?.[0]?.close}</span>
+              <span className="text-lg font-bold ">
+                {nepseData?.[0]?.close}
+              </span>
               &nbsp;
-              {ltp?.length > 0 && ltp[0] ? (
+              {nepseData?.length > 0 && nepseData[0] ? (
                 <span
                   className={`text-sm font-medium ${
-                    ltp[0].difference < 0 ? "text-red-500" : "text-green-500"
+                    nepseData[0].difference < 0
+                      ? "text-red-500"
+                      : "text-green-500"
                   }`}
                 >
-                  {ltp[0].difference} ({ltp[0].percent_change}%)
+                  {nepseData[0].difference} ({nepseData[0].percent_change}%)
                 </span>
               ) : (
                 <span className="text-sm text-gray-600">Loading...</span>
               )}
             </div>
-            <div className="flex gap-5">
-              <div className="text-gray-500 font-bold text-xl">
-                Choose Investor:
+
+            <div className="flex gap-5 flex-col md:flex-row">
+              <div className="text-gray-500 flex font-bold">
+                <div className="text-xl md:text-[.9rem]">Choose Investor:</div>
                 <AppSelect
-                  menus={chooseInvestor}
-                  defaultValue={defaultInvestor}
-                  onChange={handleSelectionType}
+                  menus={investorNames}
+                  value={selectedInvestorName}
+                  onChange={handleInvestorSelection}
                 />
               </div>
-              <div className="text-gray-500 font-bold text-xl">
-                Investor Type:
+              <div className="text-gray-500 font-bold flex text-xl">
+                <div className="text-xl md:text-[.9rem]">Investor Type:</div>
                 <AppSelect
                   menus={investorTypes}
-                  value={defaultInvestorType}
-                  onChange={handleSelectionType}
+                  value={selectedInvestorType}
+                  onChange={handleInvestorTypeSelection}
                 />
               </div>
             </div>
           </div>
+
           <AppRowContainer delay={150}>
-            {portfolioData.length > 0 && (
-              <>
-                <Col xs={24} sm={8} lg={6} xl={4}>
-                  <StatusMiniCard
-                    data={{
-                      id: 1,
-                      label: "Investment",
-                      value: totalInvestment.toString(),
-                      icon: <AiOutlineMoneyCollect size={25} color="green" />,
-                    }}
-                  />
-                </Col>
-                <Col xs={24} sm={8} lg={6} xl={4}>
-                  <StatusMiniCard
-                    data={{
-                      id: 2,
-                      label: "Unrealized Gain",
-                      value: totalUnrealizedGain.toString(),
-                      icon: <AiOutlineFund size={25} color="green" />,
-                    }}
-                  />
-                </Col>
-                <Col xs={24} sm={8} lg={6} xl={4}>
-                  <StatusMiniCard
-                    data={{
-                      id: 3,
-                      label: "Realized Gain",
-                      value: totalRealizedGain.toString(),
-                      icon: <AiOutlineRise size={25} color="green" />,
-                    }}
-                  />
-                </Col>
-              </>
-            )}
-            <InvestmentAllocationChart
-              investorId={filteredInvestorData?.id ?? 0}
-            />
-            <div className=" w-full flex gap-4 p-4">
+            <Col xs={24} sm={8} lg={6} xl={4}>
+              <StatusMiniCard
+                data={{
+                  id: 1,
+                  label: "Investment",
+                  value: totalInvestment.toFixed(2),
+                  icon: <AiOutlineMoneyCollect size={25} color="green" />,
+                }}
+              />
+            </Col>
+            <Col xs={24} sm={8} lg={6} xl={4}>
+              <StatusMiniCard
+                data={{
+                  id: 2,
+                  label: "Unrealized Gain",
+                  value: totalUnrealizedGain.toFixed(2),
+                  icon: <AiOutlineFund size={25} color="green" />,
+                }}
+              />
+            </Col>
+            <Col xs={24} sm={8} lg={6} xl={4}>
+              <StatusMiniCard
+                data={{
+                  id: 3,
+                  label: "Realized Gain",
+                  value: totalRealizedGain.toFixed(2),
+                  icon: <AiOutlineRise size={25} color="green" />,
+                }}
+              />
+            </Col>
+            <InvestmentAllocationChart investorId={selectedInvestor?.id ?? 0} />
+            <div className="w-full flex gap-4 p-4">
               <OverAllPortfolio />
               <SystemGiven />
             </div>
 
-            
-              <ProgressBarPage />
-            
+            <ProgressBarPage />
           </AppRowContainer>
         </AppAnimate>
       )}
+
       <WatchListAddPage />
       <MyHolding />
       <ScriptHistory />
     </>
   );
 };
+
 export default PortfolioPage;

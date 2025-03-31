@@ -1,23 +1,27 @@
 import { Typography } from "antd";
-import { Fonts } from "@crema/constants/AppEnums";
+
 import AppCard from "@crema/components/AppCard";
+import { Fonts } from "@crema/constants/AppEnums";
+import { getAssetsUrl } from "@crema/helpers/UrlHelper";
+import { PortfolioDataType } from "@crema/types/models/dashboards/CRM";
+
 import {
   StyledDurationWrapper,
   StyledFlexContainer,
-  StyledFlexWrapper,
   StyledFlexSuccessContainer,
-  StyledToggleContainer,
-  StyledTitleWrapper,
+  StyledFlexWrapper,
   StyledIconWrapper,
+  StyledTitleWrapper,
+  StyledToggleContainer,
 } from "../index.styled";
-import { PortfolioDataType } from "@crema/types/models/dashboards/CRM";
-import { getAssetsUrl } from "@crema/helpers/UrlHelper";
+
 type Props = {
   data: PortfolioDataType;
 };
+
 const StatusMiniCard = ({ data }: Props) => {
   return (
-    <AppCard className="card-hover no-card-space ">
+    <AppCard className="card-hover no-card-space">
       <StyledFlexWrapper>
         <StyledFlexContainer>
           <StyledIconWrapper
@@ -28,9 +32,9 @@ const StatusMiniCard = ({ data }: Props) => {
           >
             {data?.icon ? (
               data.icon
-            ) : (
-              <img src={getAssetsUrl(data.iconImg)} alt="" />
-            )}
+            ) : data?.iconImg ? (
+              <img src={getAssetsUrl(data.iconImg)} alt="icon" />
+            ) : null}
           </StyledIconWrapper>
           <div style={{ marginRight: 2, overflow: "hidden" }}>
             <Typography.Title level={5}>{data?.value}</Typography.Title>
@@ -39,11 +43,11 @@ const StatusMiniCard = ({ data }: Props) => {
         </StyledFlexContainer>
         <StyledToggleContainer>
           <StyledFlexSuccessContainer>
-            {!data?.hidePercent && (
+            {!data?.hidePercent && data?.percentageChange && (
               <span style={{ marginRight: 4 }}>
                 <img
                   src={
-                    data.percentageChange > 0
+                    data?.percentageChange > 0
                       ? "/assets/images/dashboard/up-arrow.svg"
                       : "/assets/images/dashboard/down-arrow.svg"
                   }
@@ -51,20 +55,24 @@ const StatusMiniCard = ({ data }: Props) => {
                 />
               </span>
             )}
-            <span
-              style={{
-                marginLeft: 1,
-                fontSize: 14,
-                fontWeight: Fonts.BOLD,
-                color: data.percentageChange > 0 ? "#11C15B" : "#F04F47",
-              }}
-            >
-              {data.percentageChange > 0 ? "+" : ""}
-              {data.percentageChange}%
-            </span>
+            {data?.percentageChange && (
+              <span
+                style={{
+                  marginLeft: 1,
+                  fontSize: 14,
+                  fontWeight: Fonts.BOLD,
+                  color: data.percentageChange > 0 ? "#11C15B" : "#F04F47",
+                }}
+              >
+                <>
+                  {data.percentageChange > 0 ? "+" : ""}
+                  {data.percentageChange}%
+                </>
+              </span>
+            )}
           </StyledFlexSuccessContainer>
           <StyledDurationWrapper>
-            <span>{data.duration}</span>
+            <span>{data?.duration}</span>
           </StyledDurationWrapper>
         </StyledToggleContainer>
       </StyledFlexWrapper>

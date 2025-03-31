@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { Button, Col, Form, message, Select, Tooltip } from "antd";
 import TableCompo from "@components/TableCompo";
 import Modal from "@components/Modal/JayModel";
@@ -19,23 +19,24 @@ const WatchListAddPage: React.FC = () => {
   const [selectedStocks, setSelectedStocks] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const pageSize = 10;
 
-  useEffect(() => {
-    const fetchStocks = async () => {
-      try {
-        const response = await jwtAxios.get("/api/stock/?limit=880", {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        });
-        setStockList(response?.data?.results);
-      } catch (error) {
-        console.error("Error fetching stock data:", error);
-      }
-    };
-    fetchStocks();
-  }, []);
+  const fetchStocks = useCallback(async () => {
+    try {
+      const response = await jwtAxios.get("/api/stock/?limit=880", {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      setStockList(
+        response.data.results.filter(
+          (stock: Stock) => stock.is_tradeable && stock.sector,
+        ),
+      );
+    } catch (error) {
+      console.error("Error fetching stock data:", error);
+    }
+  }, [accessToken]);
 
-  const fetchWatchlist = async () => {
+  const fetchWatchlist = useCallback(async () => {
     setLoading(true);
     try {
       const response = await jwtAxios.get("/api/portfolio/watchlist/", {
@@ -47,14 +48,15 @@ const WatchListAddPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [accessToken]);
 
   useEffect(() => {
+    fetchStocks();
     fetchWatchlist();
-  }, [stockList]);
-  
+  }, [fetchWatchlist, fetchStocks]);
+
   const filteredStockList = stockList.filter(
-    (stock) => !watchlist.some((w) => w.name === stock.name)
+    (stock) => !watchlist.some((w) => w.name === stock.name),
   );
 
   const handleSelectStock = (values: number[]) => {
@@ -68,17 +70,17 @@ const WatchListAddPage: React.FC = () => {
           jwtAxios.post(
             "/api/portfolio/watchlist/",
             { stock: stockId },
-            { headers: { Authorization: `Bearer ${accessToken}` } }
-          )
-        )
+            { headers: { Authorization: `Bearer ${accessToken}` } },
+          ),
+        ),
       );
       message.success("Stocks added successfully!");
       setSelectedStocks([]);
       setModalOpen(false);
       await fetchWatchlist();
-    } catch (error:any) {
+    } catch (error) {
       console.error("Error adding stocks:", error);
-      message.error(error.response?.data?.error?.[0] || "Failed to add stocks");
+      message.error("Failed to add stocks");
     }
   };
   const handleDelete = async (id: number) => {
@@ -111,9 +113,9 @@ const WatchListAddPage: React.FC = () => {
       ),
       dataIndex: "symbol",
       key: "symbol",
-      render: (text: string, record: Stock ) => (
-        <Tooltip title={record.name} >
-          <div className="font-bold text-sm cursor-pointer">
+      render: (text: string, record: Stock) => (
+        <Tooltip placement="top" title={record.name}>
+          <div className="font-bold text-sm cursor-pointer inline-block">
             {text}
           </div>
         </Tooltip>
@@ -174,102 +176,107 @@ const WatchListAddPage: React.FC = () => {
 
   return (
     <AppCard className="mt-4">
-      <div>
-      {loading ? (
-        <div className="flex justify-center items-center mb-2 w-full h-24">
-          <p>Loading watchlist...</p>
-        </div>
-      ) : watchlist.length === 0 ? (
-        <div className="flex justify-center items-center mb-2 w-full h-24">
-          <Button
-            type="primary"
-            onClick={() => setModalOpen(true)}
-            className="text-lg py-7 px-7"
-          >
-            <FaPlus /> Add Watchlist
-          </Button>
-        </div>
-      ) : (
-        <>
-          <div className="font-semibold flex justify-start items-center mb-2">
+      <div className="py-2">
+        {loading ? (
+          <div className="flex justify-center items-center mb-2 w-full h-24">
+            <p>Loading watchlist...</p>
+          </div>
+        ) : watchlist.length === 0 ? (
+          <div className="flex justify-center items-center mb-2 w-full h-24">
             <Button
               type="primary"
-              className="items-center gap-1"
               onClick={() => setModalOpen(true)}
+              className="text-lg py-7 px-7"
             >
-              <FaPlus />
-              <span>Add Stock</span>
+              <FaPlus /> Add Watchlist
             </Button>
           </div>
-          <TableCompo
-            data={watchlist}
-            columns={columns}
-            loading={loading}
-            pagination={{
-              current: currentPage,
-              pageSize: pageSize,
-              onChange: (page) => {
-                setCurrentPage(page);
-              },
-            }}
-            className="bg-white shadow-md rounded-lg thin-rows"
-          />
-        </>
-      )}
-
-      <Modal
-        open={modalOpen}
-        titleContent={
-          <span style={{ color: "blue", font: "bold" }}> WatchList</span>
-        }
-        content={
-          <Col xs={24} md={24}>
-            <Form.Item name="stock">
-              <Select
-                showSearch
-                mode="multiple"
-                placeholder="Select a stock"
-                optionFilterProp="children"
-                filterOption={(input, option) => {
-                  if (!option || !option.children || !option.value)
-                    return false;
-                  return (
-                    option.children
-                      .toString()
-                      .toLowerCase()
-                      .includes(input.toLowerCase()) ||
-                    option.value
-                      .toString()
-                      .toLowerCase()
-                      .includes(input.toLowerCase())
-                  );
-                }}
-                value={selectedStocks}
-                onChange={handleSelectStock}
-                style={{ border: "2px solid black", borderRadius: "4px" }}
+        ) : (
+          <>
+            <div className="font-semibold flex justify-start items-center mb-2">
+              <Button
+                type="primary"
+                className="items-center gap-1"
+                onClick={() => setModalOpen(true)}
               >
-                {filteredStockList?.map((stock) => (
-                  <Option key={stock.id} value={stock.id}>
-                    {stock.name} ({stock.symbol})
-                  </Option>
-                ))}
-              </Select>
-            </Form.Item>
-          </Col>
-        }
-        cancelFn={() => setModalOpen(false)}
-        buttons={[
-          {
-            label: "Add Watchlist",
-            onClick: handleAddStocks,
-            type: "primary",
-            disabled: selectedStocks.length === 0,
-          },
-        ]}
-        width="40%"
-        height="auto"
-      />
-    </div>
+                <FaPlus />
+                <span>Add Stock</span>
+              </Button>
+            </div>
+            <TableCompo
+              data={watchlist}
+              columns={columns}
+              loading={loading}
+              pagination={{
+                current: currentPage,
+                pageSize: pageSize,
+                onChange: (page) => {
+                  setCurrentPage(page);
+                },
+              }}
+              className="bg-white shadow-md rounded-lg thin-rows"
+            />
+          </>
+        )}
+
+        <Modal
+          open={modalOpen}
+          titleContent={
+            <span style={{ color: "blue", font: "bold" }}> WatchList</span>
+          }
+          content={
+            <Col xs={24} md={24}>
+              <Form.Item name="stock">
+                <Select
+                  showSearch
+                  mode="multiple"
+                  placeholder="Select a stock"
+                  optionFilterProp="children"
+                  filterOption={(input, option) => {
+                    if (!option || !option.children || !option.value)
+                      return false;
+                    return (
+                      option.children
+                        .toString()
+                        .toLowerCase()
+                        .includes(input.toLowerCase()) ||
+                      option.value
+                        .toString()
+                        .toLowerCase()
+                        .includes(input.toLowerCase())
+                    );
+                  }}
+                  value={selectedStocks}
+                  onChange={handleSelectStock}
+                  style={{ border: "2px solid black", borderRadius: "4px" }}
+                  optionLabelProp="label"
+                >
+                  {filteredStockList?.map((stock) => (
+                    <Option
+                      label={stock.symbol}
+                      key={stock.id}
+                      value={stock.id}
+                    >
+                      {stock.name} ({stock.symbol})
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            </Col>
+          }
+          cancelFn={() => setModalOpen(false)}
+          buttons={[
+            {
+              label: "Add Watchlist",
+              onClick: handleAddStocks,
+              type: "primary",
+              disabled: selectedStocks.length === 0,
+            },
+          ]}
+          width="40%"
+          height="auto"
+        />
+      </div>
     </AppCard>
   );
 };

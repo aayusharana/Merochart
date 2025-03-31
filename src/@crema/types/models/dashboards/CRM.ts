@@ -63,23 +63,18 @@ export type PortfolioDataType = {
   color?: string;
   hidePercent?: boolean;
   icon?: any;
-  label?: string
+  label?: string;
 };
 
 export type InvestmentDataType = {
   series: number;
   labels: string;
-}
+};
 
 export type MarketValueDataType = {
   series: number;
   labels: string;
-}
-
-
-
-
-
+};
 
 export type VisitorPageViewType = {
   name: string;

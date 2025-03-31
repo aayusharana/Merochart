@@ -28,6 +28,7 @@ export type InvestorType = {
   id: number;
   first_name: string;
   investor_type: string;
+  is_primary: boolean;
 };
 export type PortfolioDataType = {
   investment: number;
@@ -42,4 +43,6 @@ export interface Stock {
   percent_change?: number;
   volume?: number;
   difference?: number;
+  is_tradeable?: boolean;
+  sector?: string;
 }
