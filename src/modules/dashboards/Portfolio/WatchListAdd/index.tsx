@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { Button, Col, Form, message, Select, Tooltip } from "antd";
 import TableCompo from "@components/TableCompo";
-import Modal from "@components/Modal/JayModel";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { useSelector } from "react-redux";
 import { MdDelete } from "react-icons/md";
@@ -9,6 +8,7 @@ import { FaPlus } from "react-icons/fa";
 import { Stock } from "src/utils/type";
 import { RootState } from "@store/store";
 import AppCard from "@crema/components/AppCard";
+import { Modal } from "@components/Modal/ModelSize";
 
 const WatchListAddPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -28,8 +28,8 @@ const WatchListAddPage: React.FC = () => {
       });
       setStockList(
         response.data.results.filter(
-          (stock: Stock) => stock.is_tradeable && stock.sector,
-        ),
+          (stock: Stock) => stock.is_tradeable && stock.sector
+        )
       );
     } catch (error) {
       console.error("Error fetching stock data:", error);
@@ -56,7 +56,7 @@ const WatchListAddPage: React.FC = () => {
   }, [fetchWatchlist, fetchStocks]);
 
   const filteredStockList = stockList.filter(
-    (stock) => !watchlist.some((w) => w.name === stock.name),
+    (stock) => !watchlist.some((w) => w.name === stock.name)
   );
 
   const handleSelectStock = (values: number[]) => {
@@ -70,9 +70,9 @@ const WatchListAddPage: React.FC = () => {
           jwtAxios.post(
             "/api/portfolio/watchlist/",
             { stock: stockId },
-            { headers: { Authorization: `Bearer ${accessToken}` } },
-          ),
-        ),
+            { headers: { Authorization: `Bearer ${accessToken}` } }
+          )
+        )
       );
       message.success("Stocks added successfully!");
       setSelectedStocks([]);
@@ -218,13 +218,14 @@ const WatchListAddPage: React.FC = () => {
             />
           </>
         )}
-
         <Modal
-          open={modalOpen}
-          titleContent={
-            <span style={{ color: "blue", font: "bold" }}> WatchList</span>
-          }
-          content={
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          size="medium"
+        >
+          <div className="p-4">
+            <h2 className="text-blue-500 font-bold mb-4 ">WatchList</h2>
+
             <Col xs={24} md={24}>
               <Form.Item name="stock">
                 <Select
@@ -248,7 +249,7 @@ const WatchListAddPage: React.FC = () => {
                   }}
                   value={selectedStocks}
                   onChange={handleSelectStock}
-                  style={{ border: "2px solid black", borderRadius: "4px" }}
+                  className="border-2 border-black rounded"
                   optionLabelProp="label"
                 >
                   {filteredStockList?.map((stock) => (
@@ -263,19 +264,18 @@ const WatchListAddPage: React.FC = () => {
                 </Select>
               </Form.Item>
             </Col>
-          }
-          cancelFn={() => setModalOpen(false)}
-          buttons={[
-            {
-              label: "Add Watchlist",
-              onClick: handleAddStocks,
-              type: "primary",
-              disabled: selectedStocks.length === 0,
-            },
-          ]}
-          width="40%"
-          height="auto"
-        />
+
+            <div className="mt-6 text-right">
+              <button
+                onClick={handleAddStocks}
+                disabled={selectedStocks.length === 0}
+                className={`px-4 py-2 rounded font-semibold text-white transition ${selectedStocks.length === 0 ? "bg-gray-300 cursor-not-allowed" : "bg-blue-500 hover:bg-blue-600 cursor-pointer"}`}
+              >
+                Add Watchlist
+              </button>
+            </div>
+          </div>
+        </Modal>
       </div>
     </AppCard>
   );

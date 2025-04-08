@@ -5,8 +5,7 @@ import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
 
-
-interface DataType {
+interface Investor {
   id: number;
   first_name: string;
   last_name: string;
@@ -16,20 +15,23 @@ interface DataType {
 }
 
 interface EditInvestorTableProps {
-  record: DataType;
-  onSubmit: (updatedRecord: DataType) => void;
+  investor: Investor;
+  onSubmit: (updatedRecord: Investor) => void;
 }
 
-const EditInvestorTable: React.FC<EditInvestorTableProps> = ({ record, onSubmit }) => {
-  const [formData, setFormData] = useState<DataType>({ ...record });
+const EditInvestorTable: React.FC<EditInvestorTableProps> = ({
+  investor,
+  onSubmit,
+}) => {
+  const [formData, setFormData] = useState<Investor>({ ...investor });
 
   const [investorType, setInvestorType] = useState([
-      { value: "individual", label: "individual" },
-      { value: "corporate", label: "corporate" },
-      { value: "institutional", label: "institutional" },
-      { value: "institutional", label: "institutional" },
-    ]);
-  
+    { value: "individual", label: "individual" },
+    { value: "corporate", label: "corporate" },
+    { value: "institutional", label: "institutional" },
+    { value: "institutional", label: "institutional" },
+  ]);
+
   const handleAddNewOption = (newOption: string) => {
     setInvestorType((prev) => [
       ...prev,
@@ -55,17 +57,22 @@ const EditInvestorTable: React.FC<EditInvestorTableProps> = ({ record, onSubmit 
   };
 
   return (
-    <Form layout="vertical" onFinish={handleFormSubmit} initialValues={formData} requiredMark={false}>
+    <Form
+      layout="vertical"
+      onFinish={handleFormSubmit}
+      initialValues={formData}
+      requiredMark={false}
+    >
       <div className="grid grid-cols-3 gap-x-4">
         <InputField
           label="first name"
           name="first_name"
-          onChange={(value) => handleInputChange("first_name", value)}
+          onChange={(value: string) => handleInputChange("first_name", value)}
           placeholder=""
           required
         />
         <InputField
-          label="fast name"
+          label="last name"
           name="last_name"
           onChange={(value) => handleInputChange("last_name", value)}
           placeholder=""
@@ -81,21 +88,20 @@ const EditInvestorTable: React.FC<EditInvestorTableProps> = ({ record, onSubmit 
           showSearch={true}
           required
         />
-         <CustomCheckbox
-        label="primary_investor?"
-        checked={formData.is_primary}
-        onChange={(checked) => handleInputChange("is_primary", checked)}
-        className={""}
-      />
+        <CustomCheckbox
+          label="primary_investor?"
+          checked={formData.is_primary}
+          onChange={(checked) => handleInputChange("is_primary", checked)}
+          className="mb-3"
+        />
       </div>
 
-     
       <InputField
         label="remarks"
         name="remarks"
+        type="textarea"
         value={formData.remarks}
         onChange={(value) => handleInputChange("remarks", value)}
-        
       />
 
       <div className="flex justify-end">

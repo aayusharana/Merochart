@@ -10,10 +10,8 @@ import TitleWithButtons from "@components/TitleWithButtons";
 import Buttons from "@components/Button";
 import { FaPlus } from "react-icons/fa";
 import Heading from "@components/Heading";
-import JayModal from "@components/Modal/JayModel";
 import axios from "@crema/services/axios";
-import { FourthModel } from "@components/Modal/ModelSize";
-import EditIncomeRemainderForm from "../../IncomeRemainder/Form/EditIncomeRemainder";
+import { Modal } from "@components/Modal/ModelSize";
 
 interface FormValues {
   incomeTitle: string;
@@ -122,14 +120,12 @@ const IncomeDashboard: React.FC = () => {
     setEditData(record);
     setIsEditMode(true);
     setIsViewMode(false);
-    setModalOpen(true);
   };
 
   const handleViewClick = (record: any) => {
     setViewData(record);
     setIsViewMode(true);
     setIsEditMode(false);
-    setModalOpen(true);
   };
 
   const handleDeleteClick = (id: number) => {
@@ -186,75 +182,87 @@ const IncomeDashboard: React.FC = () => {
           />
         )}
 
-        {/* </div> */}
+        <Modal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          size="extra-large"
+        >
+          <div className="flex flex-col">
+            <h3 className="text-xl">Add Income</h3>
+            <AddIncomeForm
+              onSubmit={handleAddIncome}
+              formValues={formValues}
+              setFormValues={setFormValues}
+            />
+          </div>
+        </Modal>
 
-        {modalOpen && (
-          <JayModal
-            open={modalOpen}
-            cancelFn={() => {
-              setModalOpen(false);
-              setIsEditMode(false);
-              setIsViewMode(false);
-            }}
-            titleContent={
-              isEditMode
-                ? "Edit Income"
-                : isViewMode
-                  ? "View Income"
-                  : "Add Income"
-            }
-            content={
-              <>
-                {isEditMode ? (
-                  <EditIncomeForm
-                    initialValues={editData}
-                    onCancel={() => setModalOpen(false)}
-                    onSubmit={handleEditIncome}
-                    editValue={editData}
-                    setEditValue={setEditData}
-                  />
-                ) : isViewMode ? (
-                  <IncomeViewPage incomeData={viewData} />
-                ) : (
-                  <AddIncomeForm
-                    onCancel={() => setModalOpen(false)}
-                    onSubmit={handleAddIncome}
-                    formValues={formValues}
-                    setFormValues={setFormValues}
-                  />
-                )}
-              </>
-            }
-            buttons={
-              isViewMode
-                ? [
-                    {
-                      label: "Close",
-                      onClick: () => setModalOpen(false),
-                      type: "secondary",
-                    },
-                  ]
-                : isEditMode
-                  ? [
-                      {
-                        label: "Cancel",
-                        onClick: () => setModalOpen(false),
-                        type: "secondary",
-                      },
-                      {
-                        label: "Update",
-                        onClick: () => {
-                          handleEditIncome(editData);
-                        },
-                        type: "primary",
-                      },
-                    ]
-                  : []
-            }
-            width="50%"
-            height="auto"
-          />
-        )}
+        <Modal
+          isOpen={isViewMode}
+          size="large"
+          onClose={() => {
+            setIsViewMode(false);
+            setModalOpen(false)
+      }}
+        >
+          <div className="flex flex-col">
+            <h3 className="text-xl">View Income</h3>
+            <IncomeViewPage incomeData={viewData} />
+          </div>
+          <div className="flex justify-end mt-auto">
+            <Buttons
+              color="danger"
+              label="Close"
+              variant=""
+              type="submit"
+              onClick={() => {
+                setIsViewMode(false);
+              }}
+            />
+          </div>
+        </Modal>
+
+        <Modal
+          isOpen={isEditMode}
+          size="extra-large"
+          onClose={() => {
+            setIsEditMode(false)
+            setModalOpen(false)
+          }}
+        >
+          <div className="flex flex-col">
+            <h3 className="text-xl">Edit Income</h3>
+            <EditIncomeForm
+              initialValues={editData}
+              onCancel={() => {
+                setModalOpen(false);
+                setIsEditMode(false);
+              }}
+              onSubmit={handleEditIncome}
+              editValue={editData}
+              setEditValue={setEditData}
+            />
+            <div className="flex justify-end gap-2 mt-6">
+              <Buttons
+                color="danger"
+                label="Cancel"
+                variant=""
+                type="submit"
+                onClick={() => {
+                  setIsEditMode(false);
+                }}
+              />
+              <Buttons
+                color="primary"
+                label="Update"
+                variant=""
+                type="submit"
+                onClick={() => handleEditIncome(editData)}
+              />
+            </div>
+          </div>
+        </Modal>
+
         <AppConfirmationModal
           modalTitle="Confirm Deletion"
           open={isDeleteModalOpen}

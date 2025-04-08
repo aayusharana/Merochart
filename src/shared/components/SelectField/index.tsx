@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Select, Modal, Input, Button} from "antd";
-// import { validationRules } from "@components/ReusableInputs/ValidationRules";
 
 interface SelectFieldProps {
   label?: string;
@@ -14,7 +13,6 @@ interface SelectFieldProps {
   onAddNewOption?: (newOption: string) => void;
   required?: boolean;
   className?: string;
-  // rules?: Array<any>;
 }
 
 const { Option } = Select;
@@ -38,8 +36,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
       {required && <span className="text-red-500 ml-1 text-lg">*</span>}
     </span>
   );
-  //const baseRules = required ? [validationRules.required(label)] : [];
-  const [localOptions, setLocalOptions] = useState(options); // Local state for options
+  const [localOptions, setLocalOptions] = useState(options); 
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [newOption, setNewOption] = useState("");
 
@@ -75,7 +72,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
         dropdownRender={(menu) => (
           <>
             {menu}
-            {onAddNewOption && ( // Conditionally show Add New option if onAddNewOption is provided
+            {onAddNewOption && ( 
               <div
                 className="px-2 py-1 text-blue-500 cursor-pointer bg-blue-100"
                 onClick={() => setIsModalVisible(true)}
@@ -115,5 +112,4 @@ const SelectField: React.FC<SelectFieldProps> = ({
     </div>
   );
 };
-
 export default SelectField;

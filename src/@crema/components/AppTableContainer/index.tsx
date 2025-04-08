@@ -1,11 +1,12 @@
 import React from 'react';
 import clsx from 'clsx';
 import {StyledQueueAnim} from './index.styled';
+import { TablePaginationConfig } from 'antd/lib';
 
 type AppTableContainerProps = {
   columns: any;
   data: Array<any>;
-  pagination?: false;
+  pagination?: false | TablePaginationConfig;
   hoverColor?: boolean;
   className?: string;
   [x: string]: any;

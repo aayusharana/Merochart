@@ -1,10 +1,13 @@
 import React, { useState } from "react";
+import { AiOutlineEye } from "react-icons/ai";
+import { FaPencil } from "react-icons/fa6";
+import { FaTrash } from "react-icons/fa";
 import TableCompo from "@components/TableCompo";
 import Buttons from "@components/Button";
-import { SecondModel, ThirdModel } from "@components/Modal/ModelSize";
+import { Modal } from "@components/Modal/ModelSize";
 import EditInvestorTable from "./EditInvestorTable";
 
-interface DataType {
+interface Investor {
   id: number;
   first_name: string;
   last_name: string;
@@ -14,42 +17,43 @@ interface DataType {
 }
 
 interface CustomTableProps {
-  data: any[];
-  onView: (record: DataType) => void;
-  onEdit: (record: any) => void;
+  data: Investor[];
+  onView: (investor: Investor) => void;
+  onEdit: (investor: Investor) => void;
   onDelete: (id: number) => void;
 }
 
 const Investortable: React.FC<CustomTableProps> = ({
   data,
+  onView,
   onEdit,
   onDelete,
 }) => {
-  const [isSecondModelOpen, setIsSecondModelOpen] = useState(false);
+  const [isSecondModelOpen, setIsSecondModelOpen] = useState<boolean>(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
-  const [viewRecord, setViewRecord] = useState<DataType | null>(null);
-  const [isViewModalOpen, setIsViewModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [editRecord, setEditRecord] = useState<DataType | null>(null);
+  const [viewRecord, setViewRecord] = useState<Investor | null>(null);
+  const [isViewModalOpen, setIsViewModalOpen] = useState<boolean>(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState<boolean>(false);
+  const [editRecord, setEditRecord] = useState<Investor | null>(null);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const pageSize = 10;
 
-  const handleEditClick = (record: DataType) => {
-    setEditRecord(record);
+  const handleEditClick = (investor: Investor) => {
+    setEditRecord(investor);
     setIsEditModalOpen(true);
   };
 
-  const handleEditSubmit = (updatedRecord: DataType) => {
+  const handleEditSubmit = (updatedRecord: Investor) => {
     onEdit(updatedRecord);
     setIsEditModalOpen(false);
   };
 
   const handleDeleteClick = (id: number) => {
-    console.log("id isss",{id})
     setDeleteId(id);
     setIsSecondModelOpen(true);
   };
 
   const confirmDelete = () => {
-    console.log({deleteId})
     if (deleteId !== null) {
       onDelete(deleteId);
       setDeleteId(null);
@@ -62,13 +66,19 @@ const Investortable: React.FC<CustomTableProps> = ({
     setIsSecondModelOpen(false);
   };
 
-  const handleViewClick = (record: DataType) => {
-    setViewRecord(record);
+  const handleViewClick = (investor: Investor) => {
+    setViewRecord(investor);
     setIsViewModalOpen(true);
   };
 
   const columns = [
-    { title: "id", dataIndex: "id", key: "id" },
+    {
+      title: "SN",
+      key: "id",
+      render: (_text: string, _record: Investor, index: number) => {
+        return <div>{(currentPage - 1) * pageSize + index + 1}</div>;
+      },
+    },
     { title: "First Name", dataIndex: "first_name", key: "firstNname" },
     { title: "Last Name", dataIndex: "last_name", key: "lastName" },
     { title: "Investor Type", dataIndex: "investor_type", key: "investorType" },
@@ -77,62 +87,73 @@ const Investortable: React.FC<CustomTableProps> = ({
       title: "Primary Investor",
       key: "is_primary",
       dataIndex: "is_primary",
-      render: (is_primary: boolean) =>
-        is_primary ? "Yes" : "No",
+      render: (is_primary: boolean) => (is_primary ? "Yes" : "No"),
     },
     {
       title: "Actions",
       key: "actions",
-      render: (record: DataType) => (
+      render: (investor: Investor) => (
         <div className="flex gap-2">
-          {/* <div>{record.id}</div> */}
-          
           <Buttons
             color="success"
-            label="View"
-            onClick={() => handleViewClick(record)}
+            icon={<AiOutlineEye />}
+            onClick={() => handleViewClick(investor)}
           />
           <Buttons
-            color="default"
-            label="Edit"
-            onClick={() => handleEditClick(record)}
+            color="success"
+            icon={<FaPencil />}
+            onClick={() => handleEditClick(investor)}
           />
           <Buttons
             color="danger"
-            label="Delete"
-            onClick={() => handleDeleteClick(record?.id)}
+            icon={<FaTrash />}
+            onClick={() => handleDeleteClick(investor?.id)}
           />
         </div>
       ),
     },
   ];
 
-  console.log({data})
-
-  return (
+return (
     <>
       <TableCompo
         columns={columns}
         data={data}
-        pagination={{ pageSize: 2 }}
+        pagination={{
+          current: currentPage,
+          pageSize: pageSize,
+          onChange: (page) => {
+            setCurrentPage(page);
+          },
+        }}
         hoverColor
-        size="large"
       />
 
-      <SecondModel isOpen={isSecondModelOpen} onClose={cancelDelete}>
+      <Modal isOpen={isSecondModelOpen} onClose={cancelDelete}>
         <div>
           <p>Are you sure you want to delete?</p>
           <div className="flex gap-2 mt-2 justify-end ">
-            <Buttons color="danger" label="Confirm" onClick={confirmDelete} className="h-6 w-15" />
-            <Buttons color="primary" label="Cancel" onClick={cancelDelete} className="h-6 w-15"/>
+            <Buttons
+              color="danger"
+              label="Confirm"
+              onClick={confirmDelete}
+              className="h-6 w-15"
+            />
+            <Buttons
+              color="primary"
+              label="Cancel"
+              onClick={cancelDelete}
+              className="h-6 w-15"
+            />
           </div>
         </div>
-      </SecondModel>
+      </Modal>
 
       {viewRecord && (
-        <SecondModel
+        <Modal
           isOpen={isViewModalOpen}
           onClose={() => setIsViewModalOpen(false)}
+          size="small"
         >
           <div>
             <h3 className="text-xl font-bold space-x-6 mb-2 ">
@@ -162,12 +183,19 @@ const Investortable: React.FC<CustomTableProps> = ({
               />
             </div>
           </div>
-        </SecondModel>
+        </Modal>
       )}
-       {isEditModalOpen && editRecord && (
-        <ThirdModel isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
-          <EditInvestorTable record={editRecord} onSubmit={handleEditSubmit} />
-        </ThirdModel>
+      {isEditModalOpen && editRecord && (
+        <Modal
+          isOpen={isEditModalOpen}
+          onClose={() => setIsEditModalOpen(false)}
+          size="large"
+        >
+          <EditInvestorTable
+            investor={editRecord}
+            onSubmit={handleEditSubmit}
+          />
+        </Modal>
       )}
     </>
   );

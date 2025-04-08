@@ -34,10 +34,10 @@ const PortfolioPage = () => {
   const [investorData, setInvestorData] = useState<InvestorType[]>([]);
   const [portfolioData, setPortfolioData] = useState<PortfolioDataType[]>([]);
   const [filteredInvestors, setFilteredInvestors] = useState<InvestorType[]>(
-    [],
+    []
   );
   const [selectedInvestor, setSelectedInvestor] = useState<InvestorType | null>(
-    null,
+    null
   );
   const [selectedInvestorName, setSelectedInvestorName] = useState<string>("");
   const [selectedInvestorType, setSelectedInvestorType] = useState<string>("");
@@ -57,7 +57,7 @@ const PortfolioPage = () => {
 
   const fetchInvestors = useCallback(async () => {
     try {
-      const response = await jwtAxios.get("/api/investor/", {
+      const response = await jwtAxios.get("/api/investor/investor-details/?limit=100", {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
       const investors = response.data.results;
@@ -66,7 +66,7 @@ const PortfolioPage = () => {
       setFilteredInvestors(investors);
 
       const primaryInvestor = investors.find(
-        (investor: InvestorType) => investor.is_primary === true,
+        (investor: InvestorType) => investor.is_primary === true
       );
 
       if (primaryInvestor) {
@@ -87,7 +87,7 @@ const PortfolioPage = () => {
           `/api/portfolio/stats/${investorId}/`,
           {
             headers: { Authorization: `Bearer ${accessToken}` },
-          },
+          }
         );
         setPortfolioData(response?.data);
       } catch (error) {
@@ -95,7 +95,7 @@ const PortfolioPage = () => {
         setPortfolioData(defaultPortfolioData);
       }
     },
-    [accessToken],
+    [accessToken]
   );
 
   useEffect(() => {
@@ -113,7 +113,7 @@ const PortfolioPage = () => {
 
   const handleInvestorSelection = (investorName: string) => {
     const investor = investorData.find(
-      (investor) => investor.first_name === investorName,
+      (investor) => investor.first_name === investorName
     );
 
     if (investor) {
@@ -128,7 +128,7 @@ const PortfolioPage = () => {
 
     const filteredByType = investorType
       ? investorData.filter(
-          (investor) => investor.investor_type === investorType,
+          (investor) => investor.investor_type === investorType
         )
       : investorData;
 
@@ -136,7 +136,7 @@ const PortfolioPage = () => {
 
     if (filteredByType.length > 0) {
       const isCurrentInvestorValid = filteredByType.some(
-        (investor) => investor.first_name === selectedInvestorName,
+        (investor) => investor.first_name === selectedInvestorName
       );
 
       if (!isCurrentInvestorValid) {
@@ -150,10 +150,10 @@ const PortfolioPage = () => {
   };
 
   const investorTypes = [
-    ...new Set(investorData.map((investor) => investor.investor_type)),
+    ...new Set(investorData?.map((investor) => investor.investor_type)),
   ];
-  const investorNames = filteredInvestors.map(
-    (investor) => investor.first_name,
+  const investorNames = filteredInvestors?.map(
+    (investor) => investor.first_name
   );
 
   const totalInvestment =
@@ -212,7 +212,7 @@ const PortfolioPage = () => {
           </div>
 
           <AppRowContainer delay={150}>
-            <Col xs={24} sm={8} lg={6} xl={4}>
+            <Col xs={24} sm={12} lg={5}>
               <StatusMiniCard
                 data={{
                   id: 1,
@@ -222,7 +222,7 @@ const PortfolioPage = () => {
                 }}
               />
             </Col>
-            <Col xs={24} sm={8} lg={6} xl={4}>
+            <Col xs={24} sm={12} lg={5}>
               <StatusMiniCard
                 data={{
                   id: 2,
@@ -232,7 +232,7 @@ const PortfolioPage = () => {
                 }}
               />
             </Col>
-            <Col xs={24} sm={8} lg={6} xl={4}>
+            <Col xs={24} sm={12} lg={5}>
               <StatusMiniCard
                 data={{
                   id: 3,

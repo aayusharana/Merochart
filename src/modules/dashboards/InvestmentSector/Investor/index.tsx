@@ -1,91 +1,69 @@
-import React, { useState } from 'react';
-import Buttons from '@components/Button';
-import { ThirdModel } from '@components/Modal/ModelSize';
-import { FaPlus} from 'react-icons/fa';
-import InvestorForm from '../../Investor/InvestorPage/Investorform';
-import Investortable from '../../Investor/InvestorPage/Table/Investortable';
-
-
+import { useCallback, useState } from "react";
+import Buttons from "@components/Button";
+import { Modal } from "@components/Modal/ModelSize";
+import { FaPlus } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import InvestorForm from "./InvestorAddForm";
 
 interface NewInvestor {
-    firstName: string;
-    lastName: string;
-    investorType: string;
-    remark: string;
-    isPrimaryInvestor: boolean;
-  }
-  
-  interface Investor extends NewInvestor {
-    key: string;
-    tags: string[];
-  }
+  id: number;
+  first_name: string;
+  last_name: string;
+  investor_type: string;
+  remarks: string;
+  is_primary: boolean;
+}
+interface Investor extends NewInvestor {
+  key: string;
+  tags: string[];
+}
 
 const Investor = () => {
-    const [isAddCurrentInvestorModelOpen, setIsAddCurrentInvestorModelOpen] = useState(false);
-    const [isManageCurrentInvestorModelOpen, setIsManageCurrentInvestorModelOpen] = useState(false);
-    const [investorData, setInvestorData] = useState<Investor[]>([]);
+  const [isAddCurrentInvestorModelOpen, setIsAddCurrentInvestorModelOpen] =
+    useState(false);
+  const [investorData, setInvestorData] = useState<Investor[]>([]);
+  const navigate = useNavigate();
 
-    const addInvestor = (newInvestor: NewInvestor) => {
-        setInvestorData([
-          ...investorData,
-          {
-            ...newInvestor,
-            key: (investorData.length + 1).toString(),
-            tags: newInvestor.isPrimaryInvestor ? ["primary"] : [],
-          },
-        ]);
-        setIsAddCurrentInvestorModelOpen(false);
-    };
+  const addInvestor = useCallback((newInvestor: NewInvestor) => {
+    setInvestorData((prevData) => [
+      ...prevData,
+      {
+        ...newInvestor,
+        key: (prevData.length + 1).toString(),
+        tags: newInvestor.is_primary ? ["primary"] : [],
+      },
+    ]);
+  
+    setIsAddCurrentInvestorModelOpen(false);
+    navigate("/investor/dashboards");
+  }, [setInvestorData, setIsAddCurrentInvestorModelOpen, navigate]);
 
-    return (
-        <div>
-        <div className="flex flex-row space-x-4 justify-center">
-                <Buttons
-                    color="primary"
-                    label="Add Current Investor"
-                    icon={<FaPlus />}
-                    onClick={() => setIsAddCurrentInvestorModelOpen(true)}
-                />
-                <Buttons
-                    color="primary"
-                    label="Manage Current Investor"
-                    onClick={() => setIsManageCurrentInvestorModelOpen(true)}
-                    />
-               
-        </div>
-            
-            <div className="flex flex-col justify-center items-center mb-6">
-                {/* Add Investor Modal */}
-                <ThirdModel
-                    isOpen={isAddCurrentInvestorModelOpen}
-                    onClose={() => setIsAddCurrentInvestorModelOpen(false)}
-                >
-                    <div className="p-4">
-                        {/* <h3 className="text-lg font-bold mb-4">Add Current Investor</h3>
-                        <p>Provide the details for adding a new investor here.</p> */}
-                        <InvestorForm onSubmit={addInvestor} />
-                    </div>
-                </ThirdModel>
+  return (
+    <div>
+      <div className="flex flex-row space-x-4 justify-center">
+        <Buttons
+          color="primary"
+          label="Add Current Investor"
+          icon={<FaPlus />}
+          onClick={() => setIsAddCurrentInvestorModelOpen(true)}
+        />
 
-                {/* Manage Investor Modal */}
-                <ThirdModel
-                    isOpen={isManageCurrentInvestorModelOpen}
-                    onClose={() => setIsManageCurrentInvestorModelOpen(false)}
-                >
-                    <div className="p-4">
-                        <h3 className="text-lg font-bold mb-4">Manage Current Investor</h3>
-                        <p>View, edit, or remove existing investors.</p>
-                        {/* Add table or list for managing investors here */}
-                        <div className='w-full overflow-x-auto '>
-                        {investorData.length > 0 && <Investortable data={investorData} />}
-                        </div>
-                       
-                    </div>
-                </ThirdModel>
-             
-            </div>
-        </div>
-    );
+        <Link to="/investor/dashboards">
+          <Buttons color="primary" label="Manage Current Investor" />
+        </Link>
+      </div>
+
+      <Modal
+        isOpen={isAddCurrentInvestorModelOpen}
+        onClose={() => setIsAddCurrentInvestorModelOpen(false)}
+        size="large"
+      >
+        <InvestorForm addInvestorModal={setIsAddCurrentInvestorModelOpen} 
+        addInvestor={addInvestor}
+        />
+      </Modal>
+    </div>
+  );
 };
 
 export default Investor;

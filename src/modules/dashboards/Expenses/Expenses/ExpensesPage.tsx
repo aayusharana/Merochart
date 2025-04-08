@@ -3,7 +3,7 @@ import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import Buttons from "@components/Button";
 import TitleWithButtons from "@components/TitleWithButtons";
-import { FourthModel } from "@components/Modal/ModelSize";
+import { Modal } from "@components/Modal/ModelSize";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import ExpenseTable from "./Table/Table";
 import ExpenseForm from "./ExpensesForm";
@@ -125,9 +125,10 @@ const ExpensePage = () => {
             onView={handleViewClick}
           />
         )}
-        <FourthModel
+        <Modal
           isOpen={isAddExpenseModelOpen}
           onClose={() => setIsAddExpenseModelOpen(false)}
+          size="extra-large"
         >
           <div className="flex flex-col">
             <h3 className="text-xl">Add Expenses</h3>
@@ -137,9 +138,9 @@ const ExpensePage = () => {
               expenseData={expenseData}
             />
           </div>
-        </FourthModel>
+        </Modal>
 
-        <FourthModel
+        <Modal
           isOpen={isViewModalOpen}
           onClose={() => setIsViewModalOpen(false)}
         >
@@ -156,9 +157,9 @@ const ExpensePage = () => {
               onClick={() => setIsViewModalOpen(false)}
             />
           </div>
-        </FourthModel>
+        </Modal>
 
-        <FourthModel
+        <Modal
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
         >
@@ -186,7 +187,7 @@ const ExpensePage = () => {
               />
             </div>
           </div>
-        </FourthModel>
+        </Modal>
 
         <AppConfirmationModal
           modalTitle="Confirm Deletion"
