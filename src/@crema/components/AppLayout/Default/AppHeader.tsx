@@ -35,7 +35,7 @@ const AppHeader: React.FC<Props> = ({ isCollapsed, onToggleSidebar }) => {
       <a className="trigger" onClick={() => onToggleSidebar(!isCollapsed)}>
         <AiOutlineMenu />
       </a>
-      <Link to="/">
+      <Link to="/portfolio/dashboards">
         <AppLogo />
       </Link>
       <StyledHeaderSearch

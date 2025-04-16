@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Buttons from "@components/Button";
-import { ThirdModel } from "@components/Modal/ModelSize";
+import { Modal } from "@components/Modal/ModelSize";
 import AddCapitalForm from "./AddCapitalForm";
 import AddInvestmentSectorForm from "./AddInvestmentSectorForm";
 import { FaPlus } from "react-icons/fa";
@@ -23,13 +23,11 @@ interface FormData {
   interestRate: string;
   withInterest: boolean;
 }
+type ModalType = "capital" | "investmentSector";
 
 const CapitalPage: React.FC = () => {
-  const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
-
-  const [selectedModalType, setSelectedModalType] = useState<
-    "capital" | "investmentSector" | null
-  >(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedModalType, setSelectedModalType] = useState<ModalType | null>(null);
   const [tableData, setTableData] = useState<any[]>([]);
   const [investmentSectorData, setInvestmentSectorData] = useState<any[]>([]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -50,7 +48,7 @@ const CapitalPage: React.FC = () => {
         );
       }
     } else {
-      const newData = { ...data, key: Date.now() }; // Add unique key
+      const newData = { ...data, key: Date.now() }; 
       if (selectedModalType === "capital") {
         setTableData((prevData) => [...prevData, newData]);
       } else if (selectedModalType === "investmentSector") {
@@ -58,12 +56,11 @@ const CapitalPage: React.FC = () => {
       }
     }
 
-    setIsThirdModelOpen(false);
+    setIsModalOpen(false);
     setIsEditModalOpen(false);
     setSelectedModalType(null);
   };
 
-  
   const handleDeleteConfirm = () => {
     if (deleteKey !== null) {
       if (selectedModalType === "capital") {
@@ -97,7 +94,6 @@ const CapitalPage: React.FC = () => {
     record: any,
     type: "capital" | "investmentSector"
   ) => {
-    
     setViewData(record);
     setSelectedModalType(type);
     setIsViewModalOpen(true);
@@ -119,7 +115,7 @@ const CapitalPage: React.FC = () => {
                   icon={<FaPlus />}
                   variant=""
                   onClick={() => {
-                    setIsThirdModelOpen(true);
+                    setIsModalOpen(true);
                     setSelectedModalType("capital");
                   }}
                 />,
@@ -135,7 +131,7 @@ const CapitalPage: React.FC = () => {
               icon={<FaPlus />}
               variant=""
               onClick={() => {
-                setIsThirdModelOpen(true);
+                setIsModalOpen(true);
                 setSelectedModalType("capital");
               }}
             />
@@ -167,7 +163,7 @@ const CapitalPage: React.FC = () => {
                   icon={<FaPlus />}
                   variant=""
                   onClick={() => {
-                    setIsThirdModelOpen(true);
+                    setIsModalOpen(true);
                     setSelectedModalType("investmentSector");
                   }}
                 />,
@@ -183,7 +179,7 @@ const CapitalPage: React.FC = () => {
               icon={<FaPlus />}
               variant=""
               onClick={() => {
-                setIsThirdModelOpen(true);
+                setIsModalOpen(true);
                 setSelectedModalType("investmentSector");
               }}
             />
@@ -203,9 +199,9 @@ const CapitalPage: React.FC = () => {
         )}
       </AppCard>
 
-      <ThirdModel
-        isOpen={isThirdModelOpen}
-        onClose={() => setIsThirdModelOpen(false)}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
       >
         {selectedModalType === "capital" && (
           <AddCapitalForm onSubmit={handleFormSubmit} />
@@ -213,12 +209,9 @@ const CapitalPage: React.FC = () => {
         {selectedModalType === "investmentSector" && (
           <AddInvestmentSectorForm onSubmit={handleFormSubmit} />
         )}
-      </ThirdModel>
+      </Modal>
 
-      <ThirdModel
-        isOpen={isEditModalOpen}
-        onClose={() => setIsEditModalOpen(false)}
-      >
+      <Modal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
         {selectedModalType === "capital" && (
           <EditCapitalForm initialData={viewData} onSubmit={handleFormSubmit} />
         )}
@@ -229,12 +222,9 @@ const CapitalPage: React.FC = () => {
             onSubmit={handleFormSubmit}
           />
         )}
-      </ThirdModel>
+      </Modal>
 
-      <ThirdModel
-        isOpen={isViewModalOpen}
-        onClose={() => setIsViewModalOpen(false)}
-      >
+      <Modal isOpen={isViewModalOpen} onClose={() => setIsViewModalOpen(false)}>
         <div className="flex flex-col">
           {selectedModalType === "capital" && (
             <>
@@ -259,7 +249,7 @@ const CapitalPage: React.FC = () => {
             onClick={() => setIsViewModalOpen(false)}
           />
         </div>
-      </ThirdModel>
+      </Modal>
 
       <AppConfirmationModal
         modalTitle="Confirm Deletion"

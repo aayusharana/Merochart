@@ -2,12 +2,8 @@ import React, { useState } from "react";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import Buttons from "@components/Button";
-import TitleWithButtons from "@components/TitleWithButtons";
-import { FourthModel } from "@components/Modal/ModelSize";
+import { Modal } from "@components/Modal/ModelSize";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
-
-
-
 import ExpenseRemainderForm from "./ReminderForm";
 import ExpenseRemainderTable from "./ReminderTable";
 import EditExpenseRemainderForm from "./EditExpenseReminder";
@@ -138,9 +134,10 @@ const ExpenseRemainderPage = () => {
           />
         )}
 
-        <FourthModel
+        <Modal
           isOpen={isAddExpenseRemainderModelOpen}
           onClose={() => setIsAddExpenseRemainderModelOpen(false)}
+          size="extra-large"
         >
           <div className="flex flex-col">
             <h3 className="text-xl">Add Expense Remainder</h3>
@@ -150,9 +147,9 @@ const ExpenseRemainderPage = () => {
               expenseRemainderData={expenseRemainderData}
             />
           </div>
-        </FourthModel>
+        </Modal>
 
-        <FourthModel
+        <Modal
           isOpen={isViewModalOpen}
           onClose={() => setIsViewModalOpen(false)}
         >
@@ -170,9 +167,9 @@ const ExpenseRemainderPage = () => {
               onClick={() => setIsViewModalOpen(false)}
             />
           </div>
-        </FourthModel>
+        </Modal>
 
-        <FourthModel
+        <Modal
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
         >
@@ -202,7 +199,7 @@ const ExpenseRemainderPage = () => {
               />
             </div>
           </div>
-        </FourthModel>
+        </Modal>
 
         <AppConfirmationModal
           modalTitle="Confirm Deletion"

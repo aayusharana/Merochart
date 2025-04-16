@@ -1,12 +1,10 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Form, message } from "antd";
-import { MdDone } from "react-icons/md";
 import Buttons from "@components/Button";
 import InputField from "@components/ReusableInputs/InputFieldProps";
 import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
 import Selects from "@components/SelectField";
 import jwtAxios from "@crema/services/auth/jwt-auth";
-
 
 interface FormData {
   id: number;
@@ -16,8 +14,11 @@ interface FormData {
   is_primary: boolean;
   remarks: string;
 }
+interface InvestorFormProps {
+  addInvestorModal: (value: boolean) => void;
+}
 
-const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
+const InvestorForm: React.FC<InvestorFormProps> = ({ addInvestorModal }) => {
   const [formData, setFormData] = useState<FormData>({
     id: 0,
     first_name: "",
@@ -33,58 +34,47 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
     { value: "Individual", label: "Individual" },
     { value: "Institutional", label: "Institutional" },
     { value: "Others", label: "Others" },
-    { value: "Others", label: "Others" },
   ]);
 
-  const handleAddNewOption = (newOption: string) => {
-    setInvestorType((prev) => [
-      ...prev,
-      { value: newOption, label: newOption },
-    ]);
-  };
-
-  const handleSelectChange = (field: string, value: string) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      [field]: value,
-    }));
-  };
-
-  const handleChange = (checked: boolean) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      is_primary: checked,
-    }));
-  };
-
-  const handleInputChange = (field: string, value: string | number) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      [field]: value,
-    }));
-  };
+ const handleSelectChange = useCallback((field: string, value: string) => {
+   setFormData((prevData) => ({
+     ...prevData,
+     [field]: value,
+   }));
+ }, []);
+ 
+ const handleChange = useCallback((checked: boolean) => {
+   setFormData((prevData) => ({
+     ...prevData,
+     is_primary: checked,
+   }));
+ }, []);
+ 
+ const handleInputChange = useCallback((field: string, value: string | number) => {
+   setFormData((prevData) => ({
+     ...prevData,
+     [field]: value,
+   }));
+ }, []);
 
   const handleSubmit = async () => {
-    console.log({ formData });
-    try {
-      const res = await jwtAxios.post(
-        "/api/investor/",
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          withCredentials: true,
-        }
-      );
   
-      console.log("API Response:", res.data);
-      message.success("Successfully added!"); 
-      setIsThirdModelOpen(false);
-    } catch (error:any) {
+    try {
+      const res = await jwtAxios.post("/api/investor/investor-details/", formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        withCredentials: true,
+      });
+      addInvestorModal(false);
+      message.success("Successfully added!");
+
+    } catch (error: any) {
       if (error.response) {
         console.error("API Error Response:", error.response.data);
-       message.error(`Error: ${error.response.data.detail || "Something went wrong"}`);
+        message.error(
+          `Error: ${error.response.data.detail || "Something went wrong"}`
+        );
       } else if (error.request) {
         console.error("API Error Request:", error.request);
         message.error("Error: No response received from the server.");
@@ -96,7 +86,7 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
   };
 
   return (
-    <div>
+    <div className="flex flex-col">
       <div className="flex items-center justify-between mb-2">
         <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2 ">
           Add Investor
@@ -111,10 +101,10 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
         <div className="grid grid-cols-3 gap-x-4">
           <InputField
             label="First Name"
-            name="firs_name"
+            name="first_name"
             required
             onChange={(value) => handleInputChange("first_name", value)}
-            placeholder="Enter First Name"
+            placeholder="Enter first name"
           />
 
           <InputField
@@ -122,7 +112,7 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
             name="last_name"
             required
             onChange={(value) => handleInputChange("last_name", value)}
-            placeholder="Enter the last name"
+            placeholder="Enter last name"
           />
 
           <Form.Item
@@ -132,18 +122,17 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
             ]}
           >
             <Selects
-              label="investor type"
+              label="Investor Type"
               value={formData.investor_type}
               onChange={(value) => handleSelectChange("investor_type", value)}
               options={investorType}
-              placeholder={"select Investor Type"} 
-              onAddNewOption={handleAddNewOption}
+              placeholder={"select Investor Type"}
               showSearch={true}
               required
             />
           </Form.Item>
         </div>
-        <Form.Item className=" ">
+        <Form.Item className="">
           <CustomCheckbox
             label="Primary Investor?"
             checked={formData.is_primary}
@@ -153,7 +142,7 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
         </Form.Item>
 
         <InputField
-          label="remarks"
+          label="Remarks"
           name="remarks"
           type="textarea"
           placeholder="Enter Remarks"
@@ -163,10 +152,10 @@ const InvestorForm: React.FC<any> = ({setIsThirdModelOpen}: any) => {
         <div className="flex justify-end items-center">
           <Buttons
             color="primary"
-            label="Add"
+            label="Submit"
             variant=""
             htmlType="submit"
-            icon={<MdDone size={15} />}
+            
           />
         </div>
       </Form>

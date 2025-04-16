@@ -6,9 +6,6 @@ const Investor: React.FC = () => {
     <h2>Investor Setup</h2>
     <InvestorPage/>
     </>
-
-  
-  )
+ )
 }
-
 export default Investor

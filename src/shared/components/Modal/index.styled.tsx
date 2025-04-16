@@ -1,4 +1,7 @@
 import styled, { css } from 'styled-components';
+interface ModalStyleProps {
+  size?: "small" | "medium" | "large" | "extra-large";
+}
 
 export const StyledModalHeader = styled.div`
   display: flex;
@@ -23,11 +26,11 @@ export const StyledOverlay = styled.div`
   overflow: auto; /* Allow scrolling if the content overflows */
 `;
 
-export const StyledModal = styled.div<{ size: string }>`
+export const StyledModal = styled.div<ModalStyleProps>`
   background: white;
   border-radius: 8px;
   padding: 20px;
-  position: relative;  /* Normal positioning for modal */
+  position: relative;  
   max-width: 90%;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.3s ease-in-out;

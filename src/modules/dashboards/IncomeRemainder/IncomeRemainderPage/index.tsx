@@ -2,10 +2,9 @@ import React, { useEffect, useState } from "react";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
 import Buttons from "@components/Button";
-import TitleWithButtons from "@components/TitleWithButtons";
 import IncomeRemainderForm from "../Form/AddIncomeRemainder";
 import IncomeRemainderTable from "../Table";
-import { FourthModel } from "@components/Modal/ModelSize";
+import { Modal } from "@components/Modal/ModelSize";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import EditIncomeRemainderForm from "../Form/EditIncomeRemainder";
 import ViewincomeRemainderPage from "../Form/ViewIncomeRemainder";
@@ -135,9 +134,10 @@ const IncomeRemainderPage = () => {
           />
         )}
 
-        <FourthModel
+        <Modal
           isOpen={isAddIncomeRemainderModelOpen}
           onClose={() => setIsAddIncomeRemainderModelOpen(false)}
+          size="extra-large"
         >
           <div className="flex flex-col">
             <h3 className="text-xl">Add Income Remainder</h3>
@@ -147,9 +147,9 @@ const IncomeRemainderPage = () => {
               incomeRemainderData={incomeRemainderData}
             />
           </div>
-        </FourthModel>
+        </Modal>
 
-        <FourthModel
+        <Modal
           isOpen={isViewModalOpen}
           onClose={() => setIsViewModalOpen(false)}
         >
@@ -166,9 +166,9 @@ const IncomeRemainderPage = () => {
               onClick={() => setIsViewModalOpen(false)}
             />
           </div>
-        </FourthModel>
+        </Modal>
 
-        <FourthModel
+        <Modal
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
         >
@@ -180,7 +180,7 @@ const IncomeRemainderPage = () => {
               incomeRemainderData={incomeRemainderData}
             />
           </div>
-        </FourthModel>
+        </Modal>
 
         <AppConfirmationModal
           modalTitle="Confirm Deletion"
