@@ -1,5 +1,5 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
-import Account from "../../../modules/account/MyProfile";
+import Account from "@/modules/account/MyProfile";
 
 export const accountPagesConfigs = [
   {

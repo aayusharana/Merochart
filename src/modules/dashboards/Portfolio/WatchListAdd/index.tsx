@@ -1,14 +1,15 @@
-import React, { useEffect, useState, useCallback } from "react";
 import { Button, Col, Form, message, Select, Tooltip } from "antd";
-import TableCompo from "@components/TableCompo";
-import jwtAxios from "@crema/services/auth/jwt-auth";
-import { useSelector } from "react-redux";
-import { MdDelete } from "react-icons/md";
+import React, { useCallback, useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa";
-import { Stock } from "src/utils/type";
-import { RootState } from "@store/store";
+import { MdDelete } from "react-icons/md";
+import { useSelector } from "react-redux";
+
+import { Modal } from "@/shared/components/Modal/ModelSize";
+import TableCompo from "@/shared/components/TableCompo";
+import { RootState } from "@/store/store";
 import AppCard from "@crema/components/AppCard";
-import { Modal } from "@components/Modal/ModelSize";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import { Stock } from "src/utils/type";
 
 const WatchListAddPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -28,8 +29,8 @@ const WatchListAddPage: React.FC = () => {
       });
       setStockList(
         response.data.results.filter(
-          (stock: Stock) => stock.is_tradeable && stock.sector
-        )
+          (stock: Stock) => stock.is_tradeable && stock.sector,
+        ),
       );
     } catch (error) {
       console.error("Error fetching stock data:", error);
@@ -56,7 +57,7 @@ const WatchListAddPage: React.FC = () => {
   }, [fetchWatchlist, fetchStocks]);
 
   const filteredStockList = stockList.filter(
-    (stock) => !watchlist.some((w) => w.name === stock.name)
+    (stock) => !watchlist.some((w) => w.name === stock.name),
   );
 
   const handleSelectStock = (values: number[]) => {
@@ -70,9 +71,9 @@ const WatchListAddPage: React.FC = () => {
           jwtAxios.post(
             "/api/portfolio/watchlist/",
             { stock: stockId },
-            { headers: { Authorization: `Bearer ${accessToken}` } }
-          )
-        )
+            { headers: { Authorization: `Bearer ${accessToken}` } },
+          ),
+        ),
       );
       message.success("Stocks added successfully!");
       setSelectedStocks([]);
@@ -178,15 +179,15 @@ const WatchListAddPage: React.FC = () => {
     <AppCard className="mt-4">
       <div className="py-2">
         {loading ? (
-          <div className="flex justify-center items-center mb-2 w-full h-24">
+          <div className="flex justify-center items-center mb-2 w-full ">
             <p>Loading watchlist...</p>
           </div>
         ) : watchlist.length === 0 ? (
-          <div className="flex justify-center items-center mb-2 w-full h-24">
+          <div className="flex justify-center items-center w-full h-16">
             <Button
               type="primary"
               onClick={() => setModalOpen(true)}
-              className="text-lg py-7 px-7"
+              className="text-sm py-3 px-4"
             >
               <FaPlus /> Add Watchlist
             </Button>

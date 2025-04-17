@@ -13,17 +13,17 @@ import { useEffect, useState } from "react";
 import { useIntl } from "react-intl";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
 import type { CustomersDataType } from "@crema/types/models/ecommerce/EcommerceApp";
-import CustomerComponent from "@components/Table";
+import CustomerComponent from "@/shared/components/Table";
 import { Input } from "antd";
-import Toaster from "@components/Toaster";
-import ServerSideTable from "@components/ServerSideTable";
-import Card from "@components/Card";
+import Toaster from "@/shared/components/Toaster";
+import ServerSideTable from "@/shared/components/ServerSideTable";
+import Card from "@/shared/components/Card";
 import TabsPage from "../TabsPage";
 import ModelPage from "../ModelPage";
 import DropdownPage from "../DropdownPage";
-import FormInput from "@components/Form";
-import Selector from "@components/SearchableSelector";
-import { ModalView } from "@components/Modal/ModelType";
+import FormInput from "@/shared/components/Form";
+import Selector from "@/shared/components/SearchableSelector";
+import { ModalView } from "@/shared/components/Modal/ModelType";
 import ResuableTablePage from "./ReusableTablePage";
 
 

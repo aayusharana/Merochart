@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
 import { Form, Input } from "antd";
-import Buttons from "@components/Button";
+import React, { useEffect, useState } from "react";
 import { MdDone } from "react-icons/md";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import Selects from "@components/SelectField";
+
+import Buttons from "@/shared/components/Button";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
 
 interface AddInvestmentSectorFormProps {
   onSubmit: (data: any) => void;
@@ -56,7 +57,6 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
 
   const handleFinish = () => {
     onSubmit(formData);
-    
   };
 
   return (
@@ -106,7 +106,6 @@ const AddInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
             <Input
               type="number"
               value={formData.interestPercentage}
-              
               readOnly
               style={{ height: "35px" }}
             />

@@ -1,9 +1,11 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import { validationRules } from "@components/ReusableInputs/ValidationRules";
 import { Form, message } from "antd";
-import Buttons from "@components/Button";
+import { useState } from "react";
+import { useParams } from "react-router-dom";
+
+import Buttons from "@/shared/components/Button";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import { validationRules } from "@/shared/components/ReusableInputs/ValidationRules";
+
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
 const ResetPassword = () => {
@@ -36,7 +38,7 @@ const ResetPassword = () => {
         {
           password,
           confirmPassword,
-        }
+        },
       );
       message.success("Password reset successfully!");
     } catch (error) {

@@ -1,7 +1,7 @@
-import {  FaTrash } from "react-icons/fa";
+import { FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
-import Buttons from "@components/Button";
-import TableCompo from "@components/TableCompo";
+import Buttons from "@/shared/components/Button";
+import TableCompo from "@/shared/components/TableCompo";
 import dayjs from "dayjs";
 import { AiOutlineEye } from "react-icons/ai";
 
@@ -39,7 +39,7 @@ const ExpenseRemainderTable: React.FC<CustomTableProps> = ({
   const truncateFileName = (name: string, maxLength: number = 10) => {
     if (name.length <= maxLength) return name;
     const extension = name.split(".").pop(); // Get the file extension
-    const baseName = name.substring(0, maxLength - 3); 
+    const baseName = name.substring(0, maxLength - 3);
     return `${baseName}...${extension}`;
   };
   const columns = [
@@ -60,7 +60,11 @@ const ExpenseRemainderTable: React.FC<CustomTableProps> = ({
       dataIndex: "expenseCategory",
       key: "expenseCategory",
     },
-    { title: "Expense Amount", dataIndex: "expenseAmount", key: "expenseAmount" },
+    {
+      title: "Expense Amount",
+      dataIndex: "expenseAmount",
+      key: "expenseAmount",
+    },
     {
       title: "Date Received (AD)",
       dataIndex: "dateReceivedAD",
@@ -149,7 +153,6 @@ const ExpenseRemainderTable: React.FC<CustomTableProps> = ({
         data={dataSource}
         rowKey="key"
         pagination={{ pageSize: 4 }}
-        
         size="large"
         tableColor="white"
       />
@@ -158,4 +161,3 @@ const ExpenseRemainderTable: React.FC<CustomTableProps> = ({
 };
 
 export default ExpenseRemainderTable;
-

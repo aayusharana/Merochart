@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
-import Buttons from "@components/Button";
+import Buttons from "@/shared/components/Button";
 import IncomeRemainderForm from "../Form/AddIncomeRemainder";
 import IncomeRemainderTable from "../Table";
-import { Modal } from "@components/Modal/ModelSize";
+import { Modal } from "@/shared/components/Modal/ModelSize";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import EditIncomeRemainderForm from "../Form/EditIncomeRemainder";
 import ViewincomeRemainderPage from "../Form/ViewIncomeRemainder";
-import Heading from "@components/Heading";
+import Heading from "@/shared/components/Heading";
 
 interface IncomeFormProps {
   key?: number;
@@ -101,17 +101,16 @@ const IncomeRemainderPage = () => {
       <AppCard>
         {tableData.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-[300px]">
-          <h2 className="text-lg font-semibold mb-4">
-            Add your income remainders to track your cash flow
-          </h2>
-          <Buttons
-            color="primary"
-            label="Add Income Remainder"
-            icon={<FaPlus />}
-            onClick={() => setIsAddIncomeRemainderModelOpen(true)}
-          />
-        </div>
-        
+            <h2 className="text-lg font-semibold mb-4">
+              Add your income remainders to track your cash flow
+            </h2>
+            <Buttons
+              color="primary"
+              label="Add Income Remainder"
+              icon={<FaPlus />}
+              onClick={() => setIsAddIncomeRemainderModelOpen(true)}
+            />
+          </div>
         ) : (
           <div className="flex items-end justify-end mb-4">
             <Buttons

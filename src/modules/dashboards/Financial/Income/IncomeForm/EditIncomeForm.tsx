@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { Form } from "antd";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import FileUploader from "@components/FileUploader";
-import SelectField from "@components/SelectField";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import FileUploader from "@/shared/components/FileUploader";
+import SelectField from "@/shared/components/SelectField";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 import dayjs from "dayjs";
 import { convertNepaliToEnglishDigits } from "../../../../../../src/utils/dateConversion";
-import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
-import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
+import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
 interface EditIncomeFormProps {
   onCancel: () => void;
   onSubmit: (values: any) => void;
@@ -80,7 +80,6 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
     ]);
   };
   const handleSelectChange = (field: any, value: any) => {
-    
     setEditValue((prevData: any) => ({
       ...prevData,
       [field]: value,
@@ -142,7 +141,7 @@ const EditIncomeForm: React.FC<EditIncomeFormProps> = ({
       { required: true, message: "Please enter income remainder date (AD)!" },
     ],
   };
-  
+
   return (
     <div className="w-full flex flex-col my-2">
       <Form

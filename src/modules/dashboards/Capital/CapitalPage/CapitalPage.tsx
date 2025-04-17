@@ -1,18 +1,19 @@
 import React, { useState } from "react";
-import Buttons from "@components/Button";
-import { Modal } from "@components/Modal/ModelSize";
+import { FaPlus } from "react-icons/fa";
+
+import Buttons from "@/shared/components/Button";
+import Heading from "@/shared/components/Heading";
+import { Modal } from "@/shared/components/Modal/ModelSize";
+import TitleWithButtons from "@/shared/components/TitleWithButtons";
+import AppCard from "@crema/components/AppCard";
+import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import AddCapitalForm from "./AddCapitalForm";
 import AddInvestmentSectorForm from "./AddInvestmentSectorForm";
-import { FaPlus } from "react-icons/fa";
-import AppCard from "@crema/components/AppCard";
-import TitleWithButtons from "@components/TitleWithButtons";
-import DataTables from "./Table/Tables";
-import Heading from "@components/Heading";
-import AppConfirmationModal from "@crema/components/AppConfirmationModal";
-import ViewCapital from "./ViewCapital";
-import ViewInvestment from "./ViewInvestment";
 import EditCapitalForm from "./EditCapital";
 import EditInvestmentSectorForm from "./EditInvestment";
+import DataTables from "./Table/Tables";
+import ViewCapital from "./ViewCapital";
+import ViewInvestment from "./ViewInvestment";
 
 interface FormData {
   capitalType: string;
@@ -27,7 +28,9 @@ type ModalType = "capital" | "investmentSector";
 
 const CapitalPage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedModalType, setSelectedModalType] = useState<ModalType | null>(null);
+  const [selectedModalType, setSelectedModalType] = useState<ModalType | null>(
+    null,
+  );
   const [tableData, setTableData] = useState<any[]>([]);
   const [investmentSectorData, setInvestmentSectorData] = useState<any[]>([]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -40,15 +43,15 @@ const CapitalPage: React.FC = () => {
     if (data.key) {
       if (selectedModalType === "capital") {
         setTableData((prevData) =>
-          prevData.map((item) => (item.key === data.key ? data : item))
+          prevData.map((item) => (item.key === data.key ? data : item)),
         );
       } else if (selectedModalType === "investmentSector") {
         setInvestmentSectorData((prevData) =>
-          prevData.map((item) => (item.key === data.key ? data : item))
+          prevData.map((item) => (item.key === data.key ? data : item)),
         );
       }
     } else {
-      const newData = { ...data, key: Date.now() }; 
+      const newData = { ...data, key: Date.now() };
       if (selectedModalType === "capital") {
         setTableData((prevData) => [...prevData, newData]);
       } else if (selectedModalType === "investmentSector") {
@@ -67,7 +70,7 @@ const CapitalPage: React.FC = () => {
         setTableData((prev) => prev.filter((item) => item.key !== deleteKey));
       } else if (selectedModalType === "investmentSector") {
         setInvestmentSectorData((prev) =>
-          prev.filter((item) => item.key !== deleteKey)
+          prev.filter((item) => item.key !== deleteKey),
         );
       }
       setDeleteKey(null);
@@ -77,7 +80,7 @@ const CapitalPage: React.FC = () => {
 
   const handleDeleteClick = (
     key: number,
-    type: "capital" | "investmentSector"
+    type: "capital" | "investmentSector",
   ) => {
     setDeleteKey(key);
     setSelectedModalType(type);
@@ -92,7 +95,7 @@ const CapitalPage: React.FC = () => {
 
   const handleViewClick = (
     record: any,
-    type: "capital" | "investmentSector"
+    type: "capital" | "investmentSector",
   ) => {
     setViewData(record);
     setSelectedModalType(type);
@@ -199,10 +202,7 @@ const CapitalPage: React.FC = () => {
         )}
       </AppCard>
 
-      <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      >
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         {selectedModalType === "capital" && (
           <AddCapitalForm onSubmit={handleFormSubmit} />
         )}

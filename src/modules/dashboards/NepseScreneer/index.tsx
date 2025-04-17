@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import Buttons from "@components/Button";
+import Buttons from "@/shared/components/Button";
 import AppCard from "@crema/components/AppCard";
 import { FaRegSave, FaSearch } from "react-icons/fa";
 import { IoSaveOutline } from "react-icons/io5";
-import Selects from "@components/SelectField";
+import Selects from "@/shared/components/SelectField";
 import { RxReset } from "react-icons/rx";
 import ScreneerAdvanced from "./advancedScreneer";
 import ScreenerTable from "./ScreenerTable";
@@ -20,7 +20,7 @@ const NepseScreneer = () => {
 
     if (value) {
       const filteredData = ScreenerData.filter(
-        (item) => item.sector.toLowerCase() === value.toLowerCase()
+        (item) => item.sector.toLowerCase() === value.toLowerCase(),
       );
       console.log("Selected Sector:", value);
       console.log("Filtered Data:", filteredData);
@@ -75,8 +75,8 @@ const NepseScreneer = () => {
           </div>
         </div>
         <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
-  Trend And Moving Averages
-</h3>
+          Trend And Moving Averages
+        </h3>
         <ScreneerAdvanced />
       </AppCard>
       <ScreenerTable data={tableData} />

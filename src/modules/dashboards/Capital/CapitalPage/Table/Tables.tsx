@@ -1,9 +1,9 @@
-import {  FaTrash } from "react-icons/fa";
-import { FaPencil } from "react-icons/fa6";
-import Buttons from "@components/Button";
-import TableCompo from "@components/TableCompo";
-import dayjs from "dayjs";
 import { AiOutlineEye } from "react-icons/ai";
+import { FaTrash } from "react-icons/fa";
+import { FaPencil } from "react-icons/fa6";
+
+import Buttons from "@/shared/components/Button";
+import TableCompo from "@/shared/components/TableCompo";
 
 interface FormData {
   key?: number;
@@ -12,19 +12,18 @@ interface FormData {
   amount: string;
   remarks: string;
   hasInterestRate: boolean;
-  investorSectorType:string;
-  interestRate:number;
-  withInterest:boolean;
-
+  investorSectorType: string;
+  interestRate: number;
+  withInterest: boolean;
 }
 
-  interface CustomTableProps {
-    data: any[];
-    columnsType: "capital" | "investmentSector";
-    onDelete: (id: number) => void;
-    onEdit: (data: any) => void;
-    onView: (data: any) => void;
-  }
+interface CustomTableProps {
+  data: any[];
+  columnsType: "capital" | "investmentSector";
+  onDelete: (id: number) => void;
+  onEdit: (data: any) => void;
+  onView: (data: any) => void;
+}
 
 const DataTables: React.FC<CustomTableProps> = ({
   data,
@@ -33,7 +32,6 @@ const DataTables: React.FC<CustomTableProps> = ({
   onEdit,
   onView,
 }) => {
- 
   const columnsForCapital = [
     {
       title: "S.No",
@@ -134,5 +132,3 @@ const DataTables: React.FC<CustomTableProps> = ({
 };
 
 export default DataTables;
-
-

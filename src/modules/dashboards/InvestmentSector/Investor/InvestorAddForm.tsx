@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from "react";
 import { Form, message } from "antd";
-import Buttons from "@components/Button";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
-import Selects from "@components/SelectField";
+import Buttons from "@/shared/components/Button";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import CustomCheckbox from "@/shared/components/ReusableCheckbox/CustomCheckbox";
+import Selects from "@/shared/components/SelectField";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface FormData {
@@ -19,7 +19,10 @@ interface InvestorFormProps {
   addInvestor: (newInvestor: FormData) => void;
 }
 
-const InvestorForm: React.FC<InvestorFormProps> = ({ addInvestorModal,addInvestor }) => {
+const InvestorForm: React.FC<InvestorFormProps> = ({
+  addInvestorModal,
+  addInvestor,
+}) => {
   const [formData, setFormData] = useState<FormData>({
     id: 0,
     first_name: "",
@@ -37,26 +40,29 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ addInvestorModal,addInvesto
     { value: "Others", label: "Others" },
   ]);
 
-const handleSelectChange = useCallback((field: string, value: string) => {
-  setFormData((prevData) => ({
-    ...prevData,
-    [field]: value,
-  }));
-}, []);
+  const handleSelectChange = useCallback((field: string, value: string) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      [field]: value,
+    }));
+  }, []);
 
-const handleChange = useCallback((checked: boolean) => {
-  setFormData((prevData) => ({
-    ...prevData,
-    is_primary: checked,
-  }));
-}, []);
+  const handleChange = useCallback((checked: boolean) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      is_primary: checked,
+    }));
+  }, []);
 
-const handleInputChange = useCallback((field: string, value: string | number) => {
-  setFormData((prevData) => ({
-    ...prevData,
-    [field]: value,
-  }));
-}, []);
+  const handleInputChange = useCallback(
+    (field: string, value: string | number) => {
+      setFormData((prevData) => ({
+        ...prevData,
+        [field]: value,
+      }));
+    },
+    []
+  );
 
   const handleSubmit = async () => {
     try {
@@ -73,7 +79,6 @@ const handleInputChange = useCallback((field: string, value: string | number) =>
       addInvestor(formData);
       addInvestorModal(false);
       message.success("Successfully added!");
-
     } catch (error: any) {
       if (error.response) {
         console.error("API Error Response:", error.response.data);

@@ -1,15 +1,15 @@
-import Buttons from "@components/Button";
+import Buttons from "@/shared/components/Button";
 import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
 import { Form } from "antd";
 import { useState } from "react";
 import dayjs from "dayjs";
 import { Rules } from "./Rules";
 
-import Selects from "@components/SelectField";
+import Selects from "@/shared/components/SelectField";
 import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
-import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
-import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
-import InputField from "@components/ReusableInputs/InputFieldProps";
+import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 
 const BuyForm = () => {
@@ -111,7 +111,7 @@ const BuyForm = () => {
   const handleNepaliDateChange = (index: number, bsDate: string) => {
     const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
     const adDate = BSToAD(convertedBSDate);
-  
+
     setBuyDataList((prevData) => {
       const newData = [...prevData];
       newData[index] = {
@@ -123,8 +123,7 @@ const BuyForm = () => {
       return newData;
     });
   };
-  
-  
+
   return (
     <div>
       <Form
@@ -176,11 +175,7 @@ const BuyForm = () => {
             <div key={index} className="flex flex-row py-4 relative w-full">
               <div className="flex flex-col">
                 <div className="grid grid-cols-6 gap-6 h-[70px]">
-                  <Form.Item
-                    name={`company_${index}`}
-                  
-                    rules={Rules.company}
-                  >
+                  <Form.Item name={`company_${index}`} rules={Rules.company}>
                     <Selects
                       label="Company"
                       placeholder="Select Company"
@@ -200,12 +195,11 @@ const BuyForm = () => {
                     label="quantity"
                     type="number"
                     name="quantity"
-
                     onChange={(value) => handleBuyDataChange(index, value)}
                     placeholder="Enter quality"
                     required
                   />
-              
+
                   <InputField
                     label="Rate"
                     type="number"
@@ -214,7 +208,7 @@ const BuyForm = () => {
                     placeholder="Enter rate"
                     required
                   />
-               
+
                   <InputField
                     label="dpCharge"
                     type="number"
@@ -225,7 +219,7 @@ const BuyForm = () => {
                     placeholder="Enter DP Charge"
                     required
                   />
-            
+
                   <InputField
                     label="costPerShare"
                     type="number"
@@ -233,7 +227,7 @@ const BuyForm = () => {
                     onChange={(value) => handleBuyDataChange(index, value)}
                     placeholder="Enter Cost Per Share"
                   />
-                
+
                   <InputField
                     label="totalAmount"
                     type="number"

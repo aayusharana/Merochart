@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaPencil } from "react-icons/fa6";
 import { FaTrash } from "react-icons/fa";
-import TableCompo from "@components/TableCompo";
-import Buttons from "@components/Button";
-import { Modal } from "@components/Modal/ModelSize";
+import TableCompo from "@/shared/components/TableCompo";
+import Buttons from "@/shared/components/Button";
+import { Modal } from "@/shared/components/Modal/ModelSize";
 import EditInvestorTable from "./EditInvestorTable";
 
 interface Investor {
@@ -114,7 +114,7 @@ const Investortable: React.FC<CustomTableProps> = ({
     },
   ];
 
-return (
+  return (
     <>
       <TableCompo
         columns={columns}

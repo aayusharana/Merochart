@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from "react";
 import { Form } from "antd";
-import Buttons from "@components/Button";
-
-import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
-import Selects from "@components/SelectField";
-import InputField from "@components/ReusableInputs/InputFieldProps";
+import React, { useEffect, useState } from "react";
 import { FiSave } from "react-icons/fi";
+
+import Buttons from "@/shared/components/Button";
+import CustomCheckbox from "@/shared/components/ReusableCheckbox/CustomCheckbox";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
 
 interface EditCapitalFormProps {
   initialData: any;
-  
+
   onSubmit: (data: any) => void;
 }
 
@@ -22,15 +22,20 @@ interface FormData {
   hasInterestRate: boolean;
 }
 
-const EditCapitalForm: React.FC<EditCapitalFormProps> = ({ onSubmit, initialData }) => {
-  const [formData, setFormData] = useState<FormData>(initialData || {
-    key: Date.now(),
-    capitalType: "",
-    source: "",
-    amount: "",
-    remark: "",
-    hasInterestRate: false,
-  });
+const EditCapitalForm: React.FC<EditCapitalFormProps> = ({
+  onSubmit,
+  initialData,
+}) => {
+  const [formData, setFormData] = useState<FormData>(
+    initialData || {
+      key: Date.now(),
+      capitalType: "",
+      source: "",
+      amount: "",
+      remark: "",
+      hasInterestRate: false,
+    },
+  );
 
   const [selectCapitalType, setSelectCapitalType] = useState([
     { value: "Individual", label: "Individual" },
@@ -45,17 +50,25 @@ const EditCapitalForm: React.FC<EditCapitalFormProps> = ({ onSubmit, initialData
   ]);
 
   useEffect(() => {
-    
     if (initialData) {
       setFormData(initialData);
     }
   }, [initialData]);
 
-  const handleAddNewOption = (field: "capitalType" | "source", newOption: string) => {
+  const handleAddNewOption = (
+    field: "capitalType" | "source",
+    newOption: string,
+  ) => {
     if (field === "capitalType") {
-      setSelectCapitalType((prev) => [...prev, { value: newOption, label: newOption }]);
+      setSelectCapitalType((prev) => [
+        ...prev,
+        { value: newOption, label: newOption },
+      ]);
     } else if (field === "source") {
-      setSelectSource((prev) => [...prev, { value: newOption, label: newOption }]);
+      setSelectSource((prev) => [
+        ...prev,
+        { value: newOption, label: newOption },
+      ]);
     }
   };
 
@@ -89,26 +102,38 @@ const EditCapitalForm: React.FC<EditCapitalFormProps> = ({ onSubmit, initialData
         initialValues={formData}
       >
         <div className="grid grid-cols-3 gap-x-4">
-          <Form.Item name="capitalType" rules={[{ required: true, message: "Please select a capital type!" }]}>
+          <Form.Item
+            name="capitalType"
+            rules={[
+              { required: true, message: "Please select a capital type!" },
+            ]}
+          >
             <Selects
               label="Capital Type"
               placeholder="Select Capital Type"
               value={formData.capitalType}
               onChange={(value) => handleSelectChange("capitalType", value)}
               options={selectCapitalType}
-              onAddNewOption={(newOption) => handleAddNewOption("capitalType", newOption)}
+              onAddNewOption={(newOption) =>
+                handleAddNewOption("capitalType", newOption)
+              }
               showSearch={true}
               required
             />
           </Form.Item>
-          <Form.Item name="source" rules={[{ required: true, message: "Please select a source!" }]}>
+          <Form.Item
+            name="source"
+            rules={[{ required: true, message: "Please select a source!" }]}
+          >
             <Selects
               label="Source"
               placeholder="Select Source"
               value={formData.source}
               onChange={(value) => handleSelectChange("source", value)}
               options={selectSource}
-              onAddNewOption={(newOption) => handleAddNewOption("source", newOption)}
+              onAddNewOption={(newOption) =>
+                handleAddNewOption("source", newOption)
+              }
               required
               showSearch={true}
             />
@@ -147,7 +172,6 @@ const EditCapitalForm: React.FC<EditCapitalFormProps> = ({ onSubmit, initialData
             variant=""
             htmlType="submit"
             icon={<FiSave />}
-            
           />
         </div>
       </Form>

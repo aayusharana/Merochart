@@ -61,7 +61,7 @@
 //                             <td className="border border-gray-300 px-4 py-2 text-center">
 //                                 <DatePickers
 //                                     pickerType="date"
-//                                     value={dayjs(item.date)} 
+//                                     value={dayjs(item.date)}
 //                                     onChange={(date) => onEdit(item.id, 'date', date?.toString() || '')}
 //                                 />
 //                             </td>
@@ -103,7 +103,7 @@
 //                     color="success"
 //                     label="Save Data"
 //                     icon={<FaSave />}
-//                     onClick={() => onSave(dataSource)} 
+//                     onClick={() => onSave(dataSource)}
 //                 />
 //             </div>
 //         </div>
@@ -112,148 +112,146 @@
 
 // export default DataTable;
 
-
-
-
-import React from 'react';
-import { Table, Input, Button } from 'antd';
-import { FaSave, FaTrash } from 'react-icons/fa';
-import DatePickers from '@components/DatePicker/DateRange';
-import dayjs from 'dayjs';
-import Buttons from '@components/Button';
+import React from "react";
+import { Table, Input, Button } from "antd";
+import { FaSave, FaTrash } from "react-icons/fa";
+import DatePickers from "@/shared/components/DatePicker/DateRange";
+import dayjs from "dayjs";
+import Buttons from "@/shared/components/Button";
 
 interface TableRow {
-    id: number;
-    symbol: string;
-    buy_sell: string;
-    date: string;
-    quantity: number;
-    rate: number;
-    total_amount: number;
+  id: number;
+  symbol: string;
+  buy_sell: string;
+  date: string;
+  quantity: number;
+  rate: number;
+  total_amount: number;
 }
 
 interface DataTableProps {
-    scroll?: any;
-    dataSource: TableRow[];
-    onEdit: (id: number, field: string, value: string | number) => void;
-    onDelete: (id: number) => void;
-    onSave: (data: TableRow[]) => void;
+  scroll?: any;
+  dataSource: TableRow[];
+  onEdit: (id: number, field: string, value: string | number) => void;
+  onDelete: (id: number) => void;
+  onSave: (data: TableRow[]) => void;
 }
 
-const DataTable: React.FC<DataTableProps> = ({ scroll, dataSource, onEdit, onDelete, onSave }) => {
-  
-    const columns = [
-        {
-            title: 'S.No',
-            dataIndex: 'id',
-            key: 'id',
-            render: (_: any, __: any, index: number) => index + 1,
-        },
-        {
-            title: 'Symbol',
-            dataIndex: 'symbol',
-            key: 'symbol',
-            render: (text: string, record: TableRow) => (
-                <Input
-                    value={text}
-                    onChange={(e) => onEdit(record.id, 'symbol', e.target.value)}
-                />
-            ),
-        },
-        {
-            title: 'BUY/SELL',
-            dataIndex: 'buy_sell',
-            key: 'buy_sell',
-            render: (text: string, record: TableRow) => (
-                <Input
-                    value={text}
-                    onChange={(e) => onEdit(record.id, 'buy_sell', e.target.value)}
-                />
-            ),
-        },
-        {
-            title: 'Date',
-            dataIndex: 'date',
-            key: 'date',
-            render: (text: string, record: TableRow) => (
-                <DatePickers
-                    pickerType="date"
-                    value={dayjs(text)}
-                    onChange={(date) => onEdit(record.id, 'date', date?.toString() || '')}
-                />
-            ),
-        },
-        {
-            title: 'Quantity',
-            dataIndex: 'quantity',
-            key: 'quantity',
-            render: (text: number, record: TableRow) => (
-                <Input
-                    type="number"
-                    value={text}
-                    onChange={(e) => onEdit(record.id, 'quantity', Number(e.target.value))}
-                />
-            ),
-        },
-        {
-            title: 'Rate',
-            dataIndex: 'rate',
-            key: 'rate',
-            render: (text: number, record: TableRow) => (
-                <Input
-                    type="number"
-                    value={text}
-                    onChange={(e) => onEdit(record.id, 'rate', Number(e.target.value))}
-                />
-            ),
-        },
-        {
-            title: 'Total Amount',
-            dataIndex: 'total_amount',
-            key: 'total_amount',
-            render: (text: number) => text.toFixed(2),
-        },
-        {
-            title: 'Actions',
-            key: 'actions',
-            render: (_: any, record: TableRow) => (
-                <Buttons
-                    color="danger"
-                    label='Delete'
-                    icon={<FaTrash />}
-                    onClick={() => onDelete(record.id)}
-                />
-              
-               
-            ),
-        },
-    ];
+const DataTable: React.FC<DataTableProps> = ({
+  scroll,
+  dataSource,
+  onEdit,
+  onDelete,
+  onSave,
+}) => {
+  const columns = [
+    {
+      title: "S.No",
+      dataIndex: "id",
+      key: "id",
+      render: (_: any, __: any, index: number) => index + 1,
+    },
+    {
+      title: "Symbol",
+      dataIndex: "symbol",
+      key: "symbol",
+      render: (text: string, record: TableRow) => (
+        <Input
+          value={text}
+          onChange={(e) => onEdit(record.id, "symbol", e.target.value)}
+        />
+      ),
+    },
+    {
+      title: "BUY/SELL",
+      dataIndex: "buy_sell",
+      key: "buy_sell",
+      render: (text: string, record: TableRow) => (
+        <Input
+          value={text}
+          onChange={(e) => onEdit(record.id, "buy_sell", e.target.value)}
+        />
+      ),
+    },
+    {
+      title: "Date",
+      dataIndex: "date",
+      key: "date",
+      render: (text: string, record: TableRow) => (
+        <DatePickers
+          pickerType="date"
+          value={dayjs(text)}
+          onChange={(date) => onEdit(record.id, "date", date?.toString() || "")}
+        />
+      ),
+    },
+    {
+      title: "Quantity",
+      dataIndex: "quantity",
+      key: "quantity",
+      render: (text: number, record: TableRow) => (
+        <Input
+          type="number"
+          value={text}
+          onChange={(e) =>
+            onEdit(record.id, "quantity", Number(e.target.value))
+          }
+        />
+      ),
+    },
+    {
+      title: "Rate",
+      dataIndex: "rate",
+      key: "rate",
+      render: (text: number, record: TableRow) => (
+        <Input
+          type="number"
+          value={text}
+          onChange={(e) => onEdit(record.id, "rate", Number(e.target.value))}
+        />
+      ),
+    },
+    {
+      title: "Total Amount",
+      dataIndex: "total_amount",
+      key: "total_amount",
+      render: (text: number) => text.toFixed(2),
+    },
+    {
+      title: "Actions",
+      key: "actions",
+      render: (_: any, record: TableRow) => (
+        <Buttons
+          color="danger"
+          label="Delete"
+          icon={<FaTrash />}
+          onClick={() => onDelete(record.id)}
+        />
+      ),
+    },
+  ];
 
-    return (
-        <div>
-            <Table
-                dataSource={dataSource}
-                columns={columns}
-                rowKey="id"
-                pagination={false as const} // Explicitly typed as false
-                bordered
-            />
+  return (
+    <div>
+      <Table
+        dataSource={dataSource}
+        columns={columns}
+        rowKey="id"
+        pagination={false as const} // Explicitly typed as false
+        bordered
+      />
 
-            <div className="flex justify-end items-center my-4">
-                <Buttons
-                    color='success'
-                    label="Save Data"
-                    icon={<FaSave />}
-                    onClick={() => onSave(dataSource)}
-                //className="bg-green-600 text-white p-2 rounded"
-
-
-                />
-
-
-            </div>
-        </div>
-    );
+      <div className="flex justify-end items-center my-4">
+        <Buttons
+          color="success"
+          label="Save Data"
+          icon={<FaSave />}
+          onClick={() => onSave(dataSource)}
+          //className="bg-green-600 text-white p-2 rounded"
+        />
+      </div>
+    </div>
+  );
 };
 
 export default DataTable;

@@ -15,9 +15,9 @@ import {
 import { SignUpProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
 import { useDispatch } from "react-redux";
 import jwtAxios, { setAuthToken } from "@crema/services/auth/jwt-auth";
-import { SignupCheck, SignupRequest, SignupSet } from "@store/authSlice";
+import { SignupCheck, SignupRequest, SignupSet } from "@/store/authSlice";
 import { setToken } from "@crema/localStorage/tokenUtils";
-import Spinner from "@components/Spin/spin";
+import Spinner from "@/shared/components/Spin/spin";
 import { useState } from "react";
 
 const SignupJwtAuth = () => {
@@ -37,7 +37,8 @@ const SignupJwtAuth = () => {
     password1,
     password2,
   }: any) => {
-    const emailPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    const emailPattern =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     if (!emailPattern.test(email)) {
       message.error("Must be a valid email address!");
       return;
@@ -94,13 +95,12 @@ const SignupJwtAuth = () => {
         message.error("Network error. Please check your connection.");
       }
 
-    dispatch(SignupSet({ user: null, access: null }));
-  }
-  finally {
-    dispatch(SignupCheck());
-    setLoading(false);
-  }
-};
+      dispatch(SignupSet({ user: null, access: null }));
+    } finally {
+      dispatch(SignupCheck());
+      setLoading(false);
+    }
+  };
 
   return (
     <StyledSignUp>
@@ -114,14 +114,18 @@ const SignupJwtAuth = () => {
           <Form.Item
             name="first_name"
             className="form-field"
-            rules={[{ required: true, message: "Please enter your first name!" }]}
+            rules={[
+              { required: true, message: "Please enter your first name!" },
+            ]}
           >
             <Input placeholder={"First Name" as string} />
           </Form.Item>
           <Form.Item
             name="last_name"
             className="form-field"
-            rules={[{ required: true, message: "Please enter your last name!" }]}
+            rules={[
+              { required: true, message: "Please enter your last name!" },
+            ]}
           >
             <Input placeholder={"Last Name" as string} />
           </Form.Item>

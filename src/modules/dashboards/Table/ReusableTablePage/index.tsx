@@ -1,6 +1,5 @@
 import { useState } from "react";
-import TableCompo from "@components/TableCompo";
-
+import TableCompo from "@/shared/components/TableCompo";
 
 type ColumnsType = {
   key: string;
@@ -26,16 +25,16 @@ type paymentProps = {
 };
 
 const statusTypeColor: paymentProps = {
-  Sell: '#F84E4E',
-  Buy: '#43C888',
-  default: '#E2A72E',
+  Sell: "#F84E4E",
+  Buy: "#43C888",
+  default: "#E2A72E",
 };
 
 const paymentStatusColor: paymentProps = {
-  Paid: '#F84E4E',
-  Pennding: '#43C888',
-  Processing: '#E2A72E',
-  default: '#FFFF00',
+  Paid: "#F84E4E",
+  Pennding: "#43C888",
+  Processing: "#E2A72E",
+  default: "#FFFF00",
 };
 
 const TableComponentPage = () => {
@@ -53,7 +52,6 @@ const TableComponentPage = () => {
       joinDate: "2023-01-01",
       status: "Buy",
       paymentStatus: "Paid",
-
     },
     {
       id: 2,
@@ -90,7 +88,6 @@ const TableComponentPage = () => {
       joinDate: "2023-01-01",
       status: "Buy",
       paymentStatus: "Paid",
-
     },
     {
       id: 5,
@@ -116,7 +113,6 @@ const TableComponentPage = () => {
       status: "Buy",
       paymentStatus: "Processing",
     },
-
   ];
 
   const columns: ColumnsType<CustomerType> = [
@@ -133,18 +129,21 @@ const TableComponentPage = () => {
       key: "paymentStatus",
       render: (paymentStatus: string) => (
         <span
-
           style={{
-            padding: "3px 10px", borderRadius: "10px", display: "inline-block",
-            color: paymentStatusColor[paymentStatus] || paymentStatusColor['default'],
+            padding: "3px 10px",
+            borderRadius: "10px",
+            display: "inline-block",
+            color:
+              paymentStatusColor[paymentStatus] ||
+              paymentStatusColor["default"],
             backgroundColor: paymentStatusColor[paymentStatus]
-              ? paymentStatusColor[paymentStatus] + '44'
-              : paymentStatusColor['default'] + '44',
+              ? paymentStatusColor[paymentStatus] + "44"
+              : paymentStatusColor["default"] + "44",
           }}
         >
           {paymentStatus}
         </span>
-      )
+      ),
     },
     {
       title: "Status",
@@ -153,7 +152,7 @@ const TableComponentPage = () => {
       render: (statusType: string) => (
         <span
           style={{
-            color: statusTypeColor[statusType] || statusTypeColor['default'],
+            color: statusTypeColor[statusType] || statusTypeColor["default"],
           }}
         >
           {statusType}
@@ -178,7 +177,6 @@ const TableComponentPage = () => {
 
   return (
     <div className="p-6">
-
       <TableCompo<CustomerType>
         columns={columns}
         data={customers}
@@ -187,7 +185,6 @@ const TableComponentPage = () => {
         tablecolor="green-500"
         hoverColor="blue-500"
         tableColor="white"
-
         expandableContent={expandableContent}
         rowKey="id"
         size="middle"

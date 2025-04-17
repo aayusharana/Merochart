@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Modal, Input } from 'antd';
-import { StyledAppSelect, StyledOption } from './index.styled';
-import JayModal from 'shared/components/Modal/JayModel';
+import React, { useState } from "react";
+import { Modal, Input } from "antd";
+
+import { StyledAppSelect, StyledOption } from "./index.styled";
 
 type AddNewSelectProps = {
   menus: any[];
@@ -14,14 +14,14 @@ type AddNewSelectProps = {
 const AddNewSelect: React.FC<AddNewSelectProps> = ({
   menus = [],
   onChange,
-  defaultValue = '',
-  selectionKey = '',
+  defaultValue = "",
+  selectionKey = "",
   fieldName,
 }) => {
   const [selectionType, setSelectionType] = useState(defaultValue);
   const [menuOptions, setMenuOptions] = useState(menus);
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [newMenuValue, setNewMenuValue] = useState('');
+  const [newMenuValue, setNewMenuValue] = useState("");
 
   const handleSelectionChange = (value: any) => {
     if (value === `add-${fieldName.toLowerCase()}`) {
@@ -38,7 +38,7 @@ const AddNewSelect: React.FC<AddNewSelectProps> = ({
       setMenuOptions(updatedMenus);
       setSelectionType(newMenuValue);
       onChange(newMenuValue);
-      setNewMenuValue('');
+      setNewMenuValue("");
       setIsModalVisible(false);
     }
   };

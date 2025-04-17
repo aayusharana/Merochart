@@ -1,22 +1,22 @@
+import { DatePicker, DatePickerProps, Space } from "antd";
 import React, { useState } from "react";
-import { DatePickerProps, Space } from "antd";
-import { DatePicker } from "antd";
-import DatePickers from "../../../shared/components/DatePicker/DateRange";
-import SwitchableCalendar from "../../../shared/components/DatePicker/SwitchablePicker";
-import DateFormateY from "../../../shared/components/DatePicker/DateFormateY";
-import DateFormateL from "../../../shared/components/DatePicker/DateFormateL";
-import MaskFormate from "../../../shared/components/DatePicker/MaskFormate";
-import Disable from "../../../shared/components/DatePicker/Disable";
-import RedDisable from "../../../shared/components/DatePicker/RedDisable";
-import RangeDate from "../../../shared/components/DatePicker/RangeDate";
-import AllowEmptyDate from "../../../shared/components/DatePicker/AllowEmpty";
-import PresetRangeDate from "../../../shared/components/DatePicker/PresetRangeDate";
-import PersetRange from "../../../shared/components/DatePicker/PersetRange";
-import CustomizePanel from "../../../shared/components/DatePicker/CustomizePanel";
-import Status from "../../../shared/components/DatePicker/Status";
-import CustomDatePickers from "../../../shared/components/DatePicker/Variants";
-import SearchInput from "@components/InputSearch";
-import ToggleSwitch from "@components/toogleSwitch";
+
+import SearchInput from "@/shared/components/InputSearch";
+import ToggleSwitch from "@/shared/components/toogleSwitch";
+import AllowEmptyDate from "@/shared/components/DatePicker/AllowEmpty";
+import CustomizePanel from "@/shared/components/DatePicker/CustomizePanel";
+import DateFormateL from "@/shared/components/DatePicker/DateFormateL";
+import DateFormateY from "@/shared/components/DatePicker/DateFormateY";
+import DatePickers from "@/shared/components/DatePicker/DateRange";
+import Disable from "@/shared/components/DatePicker/Disable";
+import MaskFormate from "@/shared/components/DatePicker/MaskFormate";
+import PersetRange from "@/shared/components/DatePicker/PersetRange";
+import PresetRangeDate from "@/shared/components/DatePicker/PresetRangeDate";
+import RangeDate from "@/shared/components/DatePicker/RangeDate";
+import RedDisable from "@/shared/components/DatePicker/RedDisable";
+import Status from "@/shared/components/DatePicker/Status";
+import SwitchableCalendar from "@/shared/components/DatePicker/SwitchablePicker";
+import CustomDatePickers from "@/shared/components/DatePicker/Variants";
 
 const { RangePicker } = DatePicker;
 
@@ -154,17 +154,17 @@ const App: React.FC = () => {
           />
         </div> */}
 
-<div style={{ padding: "50px" }}>
-      <h1>Search with Inline Dropdown</h1>
-      <SearchInput
-        placeholder="Search fruits..."
-        data={data}
-        renderItem={(item) => <div>{item}</div>} // Render dropdown items
-        onSearchComplete={(results) =>
-          console.log("Filtered Results:", results)
-        }
-      />
-    </div>
+        <div style={{ padding: "50px" }}>
+          <h1>Search with Inline Dropdown</h1>
+          <SearchInput
+            placeholder="Search fruits..."
+            data={data}
+            renderItem={(item) => <div>{item}</div>} // Render dropdown items
+            onSearchComplete={(results) =>
+              console.log("Filtered Results:", results)
+            }
+          />
+        </div>
 
         <div>
           <ToggleSwitch

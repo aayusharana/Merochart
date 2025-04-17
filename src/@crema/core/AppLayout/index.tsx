@@ -25,7 +25,7 @@ const AppLayout = () => {
   const token = localStorage.getItem("token");
 
   // const { user, isAuthenticated } = useAuthUser()
-const {user}= useSelector((state: any) => state.auth);
+  const { user } = useSelector((state: any) => state.auth);
   const { updateNavStyle } = useLayoutActionsContext();
   const { updateMenuStyle, setSidebarBgImage } = useSidebarActionsContext();
   const AppLayout = Layouts[navStyle];

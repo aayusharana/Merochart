@@ -1,64 +1,54 @@
 import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
-const InvestmentSector = React.lazy(() => import("../../../modules/dashboards/InvestmentSector"));
-const IncomeRemainder = React.lazy(() => import("../../../modules/dashboards/IncomeRemainder"));
-const IncomeDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Income'));
-const NewDashboard = React.lazy(() => import('../../../modules/dashboards/New'));
-const BudgetDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Budget'));
-const ExpensesDashboard = React.lazy(() => import('../../../modules/dashboards/Financial/Expenses'));
-const FinancialDashboard = React.lazy(() => import('../../../modules/dashboards/Financial'));
-const PortfolioPage = React.lazy(() => import('../../../modules/dashboards/Portfolio'));
-const CRM = React.lazy(() => import("../../../modules/dashboards/CRM"));
-const Button = React.lazy(() => import("../../../modules/dashboards/Button"));
-const CheckBox = React.lazy(
-  () => import("../../../modules/dashboards/CheckBox")
+
+const NepseScreneer = React.lazy(
+  () => import("@/modules/dashboards/NepseScreneer"),
 );
-const DatePicker = React.lazy(
-  () => import("../../../modules/dashboards/DatePicker")
+const BudgetDashboard = React.lazy(
+  () => import("@/modules/dashboards/Financial/Budget"),
 );
-const RadioButton = React.lazy(
-  () => import("../../../modules/dashboards/RadioButton")
+const InvestmentSector = React.lazy(
+  () => import("@/modules/dashboards/InvestmentSector"),
 );
-const Table = React.lazy(() => import("../../../modules/dashboards/Table"));
-const Form = React.lazy(() => import('../../../modules/dashboards/Form'));
-const InputField = React.lazy(() => import('../../../modules/dashboards/NormalInput'));
-const FormWizard = React.lazy(() => import('../../../modules/dashboards/FormWizard'));
-const Navbar = React.lazy(() => import('../../../modules/dashboards/Navbar'));
-const Investor = React.lazy(() => import('../../../modules/dashboards/Investor'));
-const Capital = React.lazy(() => import('../../../modules/dashboards/Capital'));
-const Expenses = React.lazy(() => import('../../../modules/dashboards/Expenses'));
-const ExpensesReminder = React.lazy(() => import('../../../modules/dashboards/ExpensesReminder'));
-const Inputs = React.lazy(() => import('../../../shared/components/ReusableInputs/Inputs'));
-const AdvancedScreener = React.lazy(() => import('../../../modules/dashboards/AdvancedScreener/screener'));
-const NepseScreneer = React.lazy(() => import('../../../modules/dashboards/NepseScreneer'));
-const ReusableDropDown = React.lazy(() => import('../../../shared/components/ReusableDropDown'));
+const IncomeRemainder = React.lazy(
+  () => import("@/modules/dashboards/IncomeRemainder"),
+);
+const IncomeDashboard = React.lazy(
+  () => import("@/modules/dashboards/Financial/Income"),
+);
+const FinancialDashboard = React.lazy(
+  () => import("@/modules/dashboards/Financial"),
+);
+const PortfolioPage = React.lazy(
+  () => import("@/modules/dashboards/Portfolio"),
+);
+const Investor = React.lazy(() => import("@/modules/dashboards/Investor"));
+const Capital = React.lazy(() => import("@/modules/dashboards/Capital"));
+const Expenses = React.lazy(() => import("@/modules/dashboards/Expenses"));
+const ExpensesReminder = React.lazy(
+  () => import("@/modules/dashboards/ExpensesReminder"),
+);
+
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/financial/investment-sector",
-    element: <InvestmentSector />,
-  },
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/financial/income-remainder",
-    element: <IncomeRemainder />,
-  },
-  {
     path: "portfolio/dashboards",
     element: <PortfolioPage />,
   },
   {
-    path: 'advancedscreener/dashboards',
-    element: <AdvancedScreener/>,
-  },
-  {
-    path: '/financial/nepsescreener',
-    element: <NepseScreneer/>,
+    permittedRole: RoutePermittedRole.User,
+    path: "/portfolio/capital",
+    element: <Capital />,
   },
   {
     permittedRole: RoutePermittedRole.User,
     path: "financial/dashboards",
     element: <FinancialDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/financial/investment-sector",
+    element: <InvestmentSector />,
   },
   {
     permittedRole: RoutePermittedRole.User,
@@ -67,98 +57,37 @@ export const dashboardConfig = [
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "investor/budget",
-    element: <BudgetDashboard />,
-  },
-
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/technical/dashboards/expenses",
-    element: <Expenses />,
+    path: "/financial/income-remainder",
+    element: <IncomeRemainder />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/technical/expenses-remainder",
-    element: <ExpensesReminder />,
-  },
-
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/Normalinputfield",
-    element: <InputField />,
-  },
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/normalinput",
-    element: <InputField />,
-  },
-
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/Navbar",
-    element: <Navbar />,
-  },
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/Investor/dashboards",
+    path: "/investor/dashboards",
     element: <Investor />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/Portfolio/Capital",
-    element: <Capital />,
-  },
-
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/FormWizard",
-    element: <FormWizard />,
-  },
-
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/button",
-    element: <Button />,
-  },
-
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/checkbox",
-    element: <CheckBox />,
+    path: "/investor/expenses",
+    element: <Expenses />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/radiobutton",
-    element: <RadioButton />,
+    path: "investor/expenses-remainder",
+    element: <ExpensesReminder />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/datepicker",
-    element: <DatePicker />,
+    path: "/screener/dashboards",
+    element: <NepseScreneer />,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/table",
-    element: <Table />,
-  },
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/Form",
-    element: <Form />,
-  },
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/ReusableInputs",
-    element: <Inputs />,
+    path: "/screener/budget",
+    element: <BudgetDashboard />,
   },
   {
     permittedRole: RoutePermittedRole.User,
     path: "financial/dashboards",
-    element: <FinancialDashboard />,
-  },
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "financial/nepase",
     element: <FinancialDashboard />,
   },
 ];

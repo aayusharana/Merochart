@@ -1,7 +1,7 @@
 import AppCard from "@crema/components/AppCard";
 import React, { useState, useEffect } from "react";
 import { Input } from "antd";
-import TableCompo from "@components/TableCompo";
+import TableCompo from "@/shared/components/TableCompo";
 
 interface ScreenerTableProps {
   key: number;
@@ -66,7 +66,7 @@ const ScreenerTable: React.FC<{ data: any[] }> = ({ data }) => {
           style={{ width: "100%", maxWidth: "250px" }}
         />
         <div className="mt-4">
-        <TableCompo
+          <TableCompo
             columns={columns}
             data={filteredData}
             rowKey="key"
@@ -79,6 +79,5 @@ const ScreenerTable: React.FC<{ data: any[] }> = ({ data }) => {
     </div>
   );
 };
-
 
 export default ScreenerTable;
