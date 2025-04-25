@@ -93,7 +93,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ hasColor }) => {
                       light: themeMode === "light",
                     })}
                   >
-                    {user?.first_name ? user?.first_name : "admin user "}
+                    {user?.first_name ? user?.first_name : "Anonymous"}
                   </StyledUsername>
                   <StyledUserArrow className="cr-user-arrow">
                     <FaChevronDown />
@@ -134,7 +134,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ hasColor }) => {
                       light: themeMode === "light",
                     })}
                   >
-                    {user?.first_name ? user?.first_name : "admin user "}
+                    {user?.first_name ? user?.first_name : "Anonymous"}
                   </StyledUsername>
                   <StyledUserArrow className="cr-user-arrow">
                     <FaChevronDown />

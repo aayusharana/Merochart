@@ -4,6 +4,7 @@ import { RoutePermittedRole } from "@crema/constants/AppEnums";
 const NepseScreneer = React.lazy(
   () => import("@/modules/dashboards/NepseScreneer")
 );
+const NepseLineChart = React.lazy(()=>import("@/modules/dashboards/Market"));
 const BudgetDashboard = React.lazy(
   () => import("@/modules/dashboards/Financial/Budget")
 );
@@ -79,6 +80,11 @@ export const dashboardConfig = [
     permittedRole: RoutePermittedRole.User,
     path: "/screener/dashboards",
     element: <NepseScreneer />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/dashboards/market",
+    element: <NepseLineChart />,
   },
   {
     permittedRole: RoutePermittedRole.User,

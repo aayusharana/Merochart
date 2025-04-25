@@ -54,7 +54,7 @@ const SignInJwtAuth = () => {
     }
     try {
       setLoading(true);
-      loginWithJwt(email, password);
+      const res = await loginWithJwt(email, password);
       dispatch(setLogin({ rememberMe }));
       navigate("/portfolio/dashboards");
       message.success("Welcome to Nepsetrends!");
@@ -66,8 +66,8 @@ const SignInJwtAuth = () => {
         return;
       }
       message.error("Something went wrong. Please try again later.");
-    } finally {
-      setLoading(false);
+      // } finally {
+      //   setLoading(false);
       dispatch(setLogout());
     }
   };

@@ -6,7 +6,6 @@ import {
   AiOutlineRise,
 } from "react-icons/ai";
 import { useSelector } from "react-redux";
-
 import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppRowContainer from "@crema/components/AppRowContainer";
@@ -22,7 +21,6 @@ import ProgressBarPage from "./ProgressBarPage";
 import ScriptHistory from "./ScriptHistory";
 import SystemGiven from "./SystemGiven";
 import WatchListAddPage from "./WatchListAdd";
-
 import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
 import { RootState } from "@/store/store";
 
@@ -248,12 +246,10 @@ const PortfolioPage = () => {
               <OverAllPortfolio />
               <SystemGiven />
             </div>
-
             <ProgressBarPage />
           </AppRowContainer>
         </AppAnimate>
       )}
-
       <WatchListAddPage />
       <MyHolding />
       <ScriptHistory />
