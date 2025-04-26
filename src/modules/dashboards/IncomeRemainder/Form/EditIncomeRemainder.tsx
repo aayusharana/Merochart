@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Form, Checkbox } from "antd";
-import Buttons from "@components/Button";
+import Buttons from "@/shared/components/Button";
 import dayjs from "dayjs";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 import { FiSave } from "react-icons/fi";
-import Selects from "@components/SelectField";
-import FileUploader from "@components/FileUploader";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
-import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
+import Selects from "@/shared/components/SelectField";
+import FileUploader from "@/shared/components/FileUploader";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
 import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 

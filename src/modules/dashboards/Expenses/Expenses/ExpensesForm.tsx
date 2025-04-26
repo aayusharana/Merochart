@@ -1,15 +1,16 @@
-import { useState } from "react";
-import { Form} from "antd";
-import Buttons from "@components/Button";
+import { Form } from "antd";
 import dayjs from "dayjs";
+import { useState } from "react";
 import { FiSave } from "react-icons/fi";
-import Selects from "@components/SelectField";
-import FileUploader from "@components/FileUploader";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
-import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
-import { convertNepaliToEnglishDigits } from "../../../../utils/dateConversion";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
+
+import Buttons from "@/shared/components/Button";
+import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
+import FileUploader from "@/shared/components/FileUploader";
+import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
+import { convertNepaliToEnglishDigits } from "@/utils/dateConversion";
 
 interface ExpenseFormProps {
   expenseTitle: string;
@@ -23,7 +24,6 @@ interface ExpenseFormProps {
   file: File | null;
   remarks: string;
   dateRemainderAD: string;
-  
 }
 
 interface ExpenseFormProps {
@@ -35,8 +35,7 @@ interface ExpenseFormProps {
 const ExpenseForm: React.FC<ExpenseFormProps> = ({
   onSubmit,
   expenseData,
-  setExpenseData
-  
+  setExpenseData,
 }) => {
   const [form] = Form.useForm();
 
@@ -63,7 +62,6 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
     { value: "XYZ", label: "XYZ" },
     { value: "DEF", label: "DEF" },
   ]);
-  
 
   const handleAddNewOption = (newOption: string) => {
     setPaymentMethods((prev) => [
@@ -79,7 +77,6 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
       ...prev,
       { value: newOption, label: newOption },
     ]);
-   
   };
 
   const handleDateChange = (date: any) => {
@@ -96,8 +93,6 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
     }));
   };
 
-  
-
   const handleSelectChange = (key: string, value: any) => {
     setExpenseData((prevData: any) => ({
       ...prevData,
@@ -111,7 +106,6 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
         ...prevData,
         file,
       }));
-      
     }
   };
 
@@ -171,8 +165,6 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
     dateRemainderAD: [
       { required: true, message: "Please enter expense remainder date (AD)!" },
     ],
-    
-    
   };
   return (
     <>
@@ -276,8 +268,6 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
           />
         </div>
 
-        
-
         {/* File Upload and Remarks */}
         <div className="w-full mt-6 space-y-6">
           <FileUploader
@@ -318,4 +308,3 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
 };
 
 export default ExpenseForm;
-

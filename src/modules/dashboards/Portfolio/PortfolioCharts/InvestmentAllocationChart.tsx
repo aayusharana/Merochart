@@ -1,15 +1,15 @@
 import AppCard from "@crema/components/AppCard";
 import crmData from "@crema/mockapi/fakedb/dashboard/crm";
-import InvestmentChart from "@components/PortfilioComponent/InvestmentChart.tsx";
-import MarketValueChart from "@components/PortfilioComponent/MarketValueChart";
+import InvestmentChart from "@/shared/components/PortfilioComponent/InvestmentChart.tsx";
+import MarketValueChart from "@/shared/components/PortfilioComponent/MarketValueChart";
 import { useEffect, useState } from "react";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { useSelector } from "react-redux";
 import { Select } from "antd";
 import { useDispatch } from "react-redux";
-import { companySet, sectorSet } from "@store/portfolioSlice";
-import { RootState } from "@store/store";
+import { companySet, sectorSet } from "@/store/portfolioSlice";
 import { CompanyType, CompositionDataType, SectorType } from "src/utils/type";
+import { RootState } from "@/store/store";
 
 interface InvestmentAllocationChartProps {
   investorId: number;
@@ -163,7 +163,9 @@ const InvestmentAllocationChart: React.FC<InvestmentAllocationChartProps> = ({
             Market Value
             <MarketValueChart
               series={crmData.MarketValueData.map((data) => data.series)}
-              labels={crmData.MarketValueData.map((data) => data.series.toString())}
+              labels={crmData.MarketValueData.map((data) =>
+                data.series.toString()
+              )}
               width={300}
               height={200}
               responsiveBreakpoint={400}

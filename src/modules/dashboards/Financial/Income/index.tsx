@@ -6,12 +6,12 @@ import EditIncomeForm from "./IncomeForm/EditIncomeForm";
 import IncomeTable from "./IncomeTable";
 import IncomeViewPage from "./IncomeForm/ViewDetail";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
-import TitleWithButtons from "@components/TitleWithButtons";
-import Buttons from "@components/Button";
+import TitleWithButtons from "@/shared/components/TitleWithButtons";
+import Buttons from "@/shared/components/Button";
 import { FaPlus } from "react-icons/fa";
-import Heading from "@components/Heading";
+import Heading from "@/shared/components/Heading";
 import axios from "@crema/services/axios";
-import { Modal } from "@components/Modal/ModelSize";
+import { Modal } from "@/shared/components/Modal/ModelSize";
 
 interface FormValues {
   incomeTitle: string;
@@ -202,8 +202,8 @@ const IncomeDashboard: React.FC = () => {
           size="large"
           onClose={() => {
             setIsViewMode(false);
-            setModalOpen(false)
-      }}
+            setModalOpen(false);
+          }}
         >
           <div className="flex flex-col">
             <h3 className="text-xl">View Income</h3>
@@ -226,8 +226,8 @@ const IncomeDashboard: React.FC = () => {
           isOpen={isEditMode}
           size="extra-large"
           onClose={() => {
-            setIsEditMode(false)
-            setModalOpen(false)
+            setIsEditMode(false);
+            setModalOpen(false);
           }}
         >
           <div className="flex flex-col">

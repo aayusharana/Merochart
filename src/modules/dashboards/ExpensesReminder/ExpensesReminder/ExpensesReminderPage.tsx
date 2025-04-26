@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
-import Buttons from "@components/Button";
-import { Modal } from "@components/Modal/ModelSize";
+import Buttons from "@/shared/components/Button";
+import { Modal } from "@/shared/components/Modal/ModelSize";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
 import ExpenseRemainderForm from "./ReminderForm";
 import ExpenseRemainderTable from "./ReminderTable";
 import EditExpenseRemainderForm from "./EditExpenseReminder";
 import ViewExpenseRemainderPage from "./ViewExpenseReminder";
-import Heading from "@components/Heading";
+import Heading from "@/shared/components/Heading";
 
 interface ExpenseFormProps {
   key?: number;
@@ -67,7 +67,6 @@ const ExpenseRemainderPage = () => {
     );
     setTableData(updatedData);
     setIsEditModalOpen(false);
-    
   };
 
   const handleDeleteClick = (key: number) => {
@@ -101,17 +100,16 @@ const ExpenseRemainderPage = () => {
       <AppCard>
         {tableData.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-[300px]">
-          <h2 className="text-lg font-semibold mb-4">
-            Please Add Expenses Reminder to get started
-          </h2>
-          <Buttons
-            color="primary"
-            label="Add Expense Remainder"
-            icon={<FaPlus />}
-            onClick={() => setIsAddExpenseRemainderModelOpen(true)}
-          />
-        </div>
-        
+            <h2 className="text-lg font-semibold mb-4">
+              Please Add Expenses Reminder to get started
+            </h2>
+            <Buttons
+              color="primary"
+              label="Add Expense Remainder"
+              icon={<FaPlus />}
+              onClick={() => setIsAddExpenseRemainderModelOpen(true)}
+            />
+          </div>
         ) : (
           <div className="flex items-end justify-end mb-4">
             <Buttons
@@ -155,8 +153,7 @@ const ExpenseRemainderPage = () => {
         >
           <div className="flex flex-col">
             <h3 className="text-xl">View Expense Remainder</h3>
-            <ViewExpenseRemainderPage
-             expenseRemainderData={viewData} />
+            <ViewExpenseRemainderPage expenseRemainderData={viewData} />
           </div>
           <div className="flex justify-end mt-auto">
             <Buttons

@@ -1,8 +1,8 @@
 import { Table } from "antd";
 import { FaEdit, FaPen, FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
-import Buttons from "@components/Button";
-import TableCompo from "@components/TableCompo";
+import Buttons from "@/shared/components/Button";
+import TableCompo from "@/shared/components/TableCompo";
 import dayjs from "dayjs";
 import { AiOutlineEye } from "react-icons/ai";
 

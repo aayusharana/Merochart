@@ -1,14 +1,14 @@
-// import Buttons from '@components/Button';
+// import Buttons from '@/shared/components/Button';
 // import { FaPlus, FaSave, FaTrash } from 'react-icons/fa';
 // import { Form } from 'antd';
 // import { useEffect, useState } from 'react';
 // import dayjs from 'dayjs';
 // import { Rules } from './Rules';
-// import Selects from '@components/SelectField';
+// import Selects from '@/shared/components/SelectField';
 // import { convertNepaliToEnglishDigits } from '../../../../../src/utils/dateConversion';
-// import EnglishDatePicker from '@components/EnglishDatePicker/EnglishDatePicker';
-// import NepaliDatePicker from '@components/NepaliDatePicker/NepaliDatePicker';
-// import InputField from '@components/ReusableInputs/InputFieldProps';
+// import EnglishDatePicker from '@/shared/components/EnglishDatePicker/EnglishDatePicker';
+// import NepaliDatePicker from '@/shared/components/NepaliDatePicker/NepaliDatePicker';
+// import InputField from '@/shared/components/ReusableInputs/InputFieldProps';
 // import { ADToBS, BSToAD } from 'ad-bs-date-conversion';
 
 // const SellForm = () => {
@@ -255,16 +255,16 @@
 
 // export default SellForm;
 
-import Buttons from "@components/Button";
+import Buttons from "@/shared/components/Button";
 import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
 import { Form } from "antd";
 import { useState } from "react";
 import dayjs from "dayjs";
-import Selects from "@components/SelectField";
-import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
-import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
-import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
-import InputField from "@components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
+import { convertNepaliToEnglishDigits } from "@/utils/dateConversion";
+import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 import { Rules } from "./Rules";
 
@@ -414,8 +414,7 @@ const SellForm = () => {
               />
             </Form.Item>
 
-            <Form.Item 
-            rules={Rules.sellDataBS}>
+            <Form.Item rules={Rules.sellDataBS}>
               <NepaliDatePicker
                 label="Received Date (BS)"
                 value={sellDataList[0]?.sellDataBS}

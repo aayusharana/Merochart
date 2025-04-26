@@ -1,6 +1,6 @@
 import React from "react";
-import TableCompo from "@components/TableCompo";
-import Buttons from "@components/Button";
+import TableCompo from "@/shared/components/TableCompo";
+import Buttons from "@/shared/components/Button";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
@@ -81,7 +81,7 @@ const IncomeTable: React.FC<IncomeTableProps> = ({
           />
           <Buttons
             color="danger"
-            icon={<FaTrash/>}
+            icon={<FaTrash />}
             onClick={() => onDelete(record.key!)}
           />
         </div>

@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
-import Buttons from "@components/Button";
-import { Modal } from "@components/Modal/ModelSize";
+import Buttons from "@/shared/components/Button";
+import { Modal } from "@/shared/components/Modal/ModelSize";
 import { FaPlus } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import InvestorForm from "./InvestorAddForm";
@@ -24,19 +24,22 @@ const Investor = () => {
   const [investorData, setInvestorData] = useState<Investor[]>([]);
   const navigate = useNavigate();
 
-  const addInvestor = useCallback((newInvestor: NewInvestor) => {
-    setInvestorData((prevData) => [
-      ...prevData,
-      {
-        ...newInvestor,
-        key: (prevData.length + 1).toString(),
-        tags: newInvestor.is_primary ? ["primary"] : [],
-      },
-    ]);
-  
-    setIsAddCurrentInvestorModelOpen(false);
-    navigate("/investor/dashboards");
-  }, [setInvestorData, setIsAddCurrentInvestorModelOpen, navigate]);
+  const addInvestor = useCallback(
+    (newInvestor: NewInvestor) => {
+      setInvestorData((prevData) => [
+        ...prevData,
+        {
+          ...newInvestor,
+          key: (prevData.length + 1).toString(),
+          tags: newInvestor.is_primary ? ["primary"] : [],
+        },
+      ]);
+
+      setIsAddCurrentInvestorModelOpen(false);
+      navigate("/investor/dashboards");
+    },
+    [setInvestorData, setIsAddCurrentInvestorModelOpen, navigate]
+  );
 
   return (
     <div>
@@ -58,8 +61,9 @@ const Investor = () => {
         onClose={() => setIsAddCurrentInvestorModelOpen(false)}
         size="large"
       >
-        <InvestorForm addInvestorModal={setIsAddCurrentInvestorModelOpen} 
-        addInvestor={addInvestor}
+        <InvestorForm
+          addInvestorModal={setIsAddCurrentInvestorModelOpen}
+          addInvestor={addInvestor}
         />
       </Modal>
     </div>

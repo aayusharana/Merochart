@@ -5,7 +5,7 @@ import { Col } from "antd";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
 import PortfolioMiniCard from "../CommonComponents/PortfolioMiniCard";
 import AppCard from "@crema/components/AppCard";
-import SimpleLineChart from "@components/charts/SimpleLineChart";
+import SimpleLineChart from "@/shared/components/charts/SimpleLineChart";
 import { FinancialType } from "@crema/types/models/dashboards/Financial";
 import useIntl from "react-intl/lib/src/components/useIntl";
 

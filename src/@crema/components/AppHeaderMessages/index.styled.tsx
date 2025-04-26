@@ -1,9 +1,6 @@
 import { darken, lighten } from "polished";
 import styled from "styled-components";
 
-
-
-
 export const StyledHeaderAppLink = styled.a`
   width: 100%;
   font-size: ${({ theme }) => theme.font.size.lg};
@@ -33,7 +30,7 @@ export const StyledHeaderAppLink = styled.a`
     background-color: ${({ theme }) =>
       theme.palette.background.default} !important;
     color: ${({ theme }) => theme.palette.text.secondary} !important;
-    padding: 9px;
+    padding: 19px;
     border-radius: ${({ theme }) => theme.sizes.borderRadius.circle};
     border: 1px solid transparent;
     margin-left: 7.4px;

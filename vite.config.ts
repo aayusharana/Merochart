@@ -5,11 +5,11 @@ import { fileURLToPath, URL } from "url";
 export default defineConfig({
   plugins: [react()],
   define: {
-    "process.env": {}, 
+    "process.env": {},
   },
   server: {
     hmr: {
-      overlay: false, 
+      overlay: false,
     },
   },
   resolve: {
@@ -19,16 +19,8 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./src/@crema", import.meta.url)),
       },
       {
-        find: "@components",
-        replacement: fileURLToPath(
-          new URL("./src/shared/components", import.meta.url)
-        ),
-      },
-      {
-        find: "@store",
-        replacement: fileURLToPath(
-          new URL("./src/store", import.meta.url)
-        ),
+        find: "@",
+        replacement: fileURLToPath(new URL("./src", import.meta.url)),
       },
     ],
   },

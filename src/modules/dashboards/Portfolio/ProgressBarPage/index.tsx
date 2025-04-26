@@ -1,5 +1,5 @@
 import React from "react";
-import ProgressBar from "@components/ProgressBar/Index";
+import ProgressBar from "@/shared/components/ProgressBar/Index";
 import AppCard from "@crema/components/AppCard";
 
 const ProgressBarPage: React.FC = () => {

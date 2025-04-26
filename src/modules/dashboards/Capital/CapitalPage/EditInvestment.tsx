@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
 import { Form, Input } from "antd";
-import Buttons from "@components/Button";
+import React, { useEffect, useState } from "react";
 import { MdDone } from "react-icons/md";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import Selects from "@components/SelectField";
+
+import Buttons from "@/shared/components/Button";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
 
 interface AddInvestmentSectorFormProps {
   onSubmit: (data: any) => void;
@@ -54,32 +55,20 @@ const EditInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
     }));
   };
 
-  
-
-  // const handleInputChange = (value: any) => {
-  //   const amount = parseFloat(value) || 0;
-  //   const interestPercentage = parseFloat((amount * 0.01).toFixed(2));
-
-  //   setFormData((prevData) => ({
-  //     ...prevData,
-  //     amount,
-  //     interestPercentage,
-  //   }));
-  // };
   const handleInputChange = (value: any) => {
     const amount = parseFloat(value) || 0;
     const interestPercentage = parseFloat((amount * 0.01).toFixed(2));
-  
+
     const updatedData = {
       ...formData,
       amount,
       interestPercentage,
     };
-  
+
     setFormData(updatedData);
     form.setFieldsValue({ ...updatedData }); // Update form values
   };
-  
+
   const handleFinish = () => {
     onSubmit({ ...formData, key: initialData?.key });
   };
@@ -150,4 +139,3 @@ const EditInvestmentSectorForm: React.FC<AddInvestmentSectorFormProps> = ({
 };
 
 export default EditInvestmentSectorForm;
-

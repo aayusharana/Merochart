@@ -16,11 +16,10 @@ import {
 import { SignInProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
 import { setToken } from "@crema/localStorage/tokenUtils";
 import jwtAxios, { setAuthToken } from "@crema/services/auth/jwt-auth";
-import { validationRules } from "@components/ReusableInputs/ValidationRules";
+import { validationRules } from "@/shared/components/ReusableInputs/ValidationRules";
 import { useEffect, useState } from "react";
-import { loginCheck, loginRequest, loginSet } from "@store/authSlice";
-import Spinner from "@components/Spin/spin";
-
+import { loginCheck, loginRequest, loginSet } from "@/store/authSlice";
+import Spinner from "@/shared/components/Spin/spin";
 
 const SignInJwtAuth = () => {
   const navigate = useNavigate();
@@ -31,7 +30,7 @@ const SignInJwtAuth = () => {
   const [rememberMe, setRememberMe] = useState<boolean>(false);
   const [form] = Form.useForm();
   const { messages } = useIntl();
- 
+
   const onFinishFailed = (errorInfo: any) => {
     console.log("Failed:", errorInfo);
   };
@@ -57,12 +56,12 @@ const SignInJwtAuth = () => {
     try {
       setLoading(true);
       dispatch(loginRequest());
-  
+
       const { data } = await jwtAxios.post("/api/auth/login/", {
         email,
         password,
       });
-  
+
       if (data?.user !== null) {
         setLoading(false);
         dispatch(loginSet({ data, rememberMe })); // Pass password to loginSet
@@ -72,20 +71,19 @@ const SignInJwtAuth = () => {
         navigate("/dashboards/portfolio");
         message.success("Welcome to Nepsetrends!");
       }
-    }catch (error: any) {
+    } catch (error: any) {
       setLoading(false);
       console.error("Login error:", error);
-  
+
       if (error.response && error.response.status === 401) {
         message.error("No active account found with the given credentials.");
       } else {
         message.error("Something went wrong. Please try again later.");
       }
-  
+
       dispatch(loginSet({ user: null, access: null }));
-    }
-    finally{
-      dispatch(loginCheck())
+    } finally {
+      dispatch(loginCheck());
       setLoading(false);
     }
   };
@@ -98,7 +96,7 @@ const SignInJwtAuth = () => {
           initialValues={{
             rememberMe: rememberMe,
             email: isRememberMe === true ? user?.email : "",
-            password:"",
+            password: "",
           }}
           onFinish={(values) => clickbtn(values as SignInProps)}
           onFinishFailed={onFinishFailed}
@@ -111,10 +109,7 @@ const SignInJwtAuth = () => {
             <Input placeholder={messages["common.email"] as string} />
           </Form.Item>
 
-          <Form.Item
-            name="password"
-            className="form-field"
-          >
+          <Form.Item name="password" className="form-field">
             <Input.Password
               placeholder={messages["common.password"] as string}
             />
@@ -132,7 +127,7 @@ const SignInJwtAuth = () => {
 
           <div className="form-btn-field">
             <SignInButton type="primary" htmlType="submit">
-              {loading ?  <Spinner/>  : <IntlMessages id="common.login" />}
+              {loading ? <Spinner /> : <IntlMessages id="common.login" />}
               {/* <IntlMessages id="common.login" /> */}
             </SignInButton>
           </div>

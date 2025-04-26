@@ -24,7 +24,7 @@ import SystemGiven from "./SystemGiven";
 import WatchListAddPage from "./WatchListAdd";
 
 import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
-import { RootState } from "@store/store";
+import { RootState } from "@/store/store";
 
 const PortfolioPage = () => {
   const [{ loading }] = useGetDataApi<CRMType>("/dashboard/crm");
@@ -57,9 +57,12 @@ const PortfolioPage = () => {
 
   const fetchInvestors = useCallback(async () => {
     try {
-      const response = await jwtAxios.get("/api/investor/investor-details/?limit=100", {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
+      const response = await jwtAxios.get(
+        "/api/investor/investor-details/?limit=100",
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      );
       const investors = response.data.results;
 
       setInvestorData(investors);

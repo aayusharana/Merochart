@@ -2,10 +2,10 @@ import { useCallback, useState } from "react";
 import { Row, Col, Select } from "antd";
 import { ColumnsType } from "antd/es/table";
 import AppCard from "@crema/components/AppCard";
-import TableCompo from "@components/TableCompo";
+import TableCompo from "@/shared/components/TableCompo";
 import { useSelector } from "react-redux";
-import { CompanyType} from "src/utils/type";
-import { RootState } from "@store/store";
+import { CompanyType } from "src/utils/type";
+import { RootState } from "@/store/store";
 
 type HoldingStocksType = {
   SN: string;

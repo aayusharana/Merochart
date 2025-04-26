@@ -1,15 +1,15 @@
-import React, { useState } from "react";
-import AppCard from "@crema/components/AppCard";
+import { useState } from "react";
 import { FaPlus } from "react-icons/fa";
-import Buttons from "@components/Button";
-import TitleWithButtons from "@components/TitleWithButtons";
-import { Modal } from "@components/Modal/ModelSize";
+
+import AppCard from "@crema/components/AppCard";
 import AppConfirmationModal from "@crema/components/AppConfirmationModal";
-import ExpenseTable from "./Table/Table";
-import ExpenseForm from "./ExpensesForm";
+import Buttons from "@/shared/components/Button";
+import Heading from "@/shared/components/Heading";
+import { Modal } from "@/shared/components/Modal/ModelSize";
 import EditExpenseForm from "./EditExpense";
+import ExpenseForm from "./ExpensesForm";
+import ExpenseTable from "./Table/Table";
 import ViewExpensePage from "./ViewExpense";
-import Heading from "@components/Heading";
 
 interface ExpenseFormProps {
   key?: number;
@@ -54,7 +54,7 @@ const ExpensePage = () => {
   };
   const submitEditedExpenseData = (formData: any) => {
     const updatedData = tableData.map((expense) =>
-      expense.key === formData.key ? formData : expense
+      expense.key === formData.key ? formData : expense,
     );
     setTableData(updatedData);
     setIsEditModalOpen(false);
@@ -92,18 +92,17 @@ const ExpensePage = () => {
       <Heading title="Expenses" />
       <AppCard>
         {tableData.length === 0 ? (
-         <div className="flex flex-col items-center justify-center h-[300px]">
-         <h2 className="text-lg font-semibold mb-4">
-           Please Add Expenses to get started
-         </h2>
-         <Buttons
-           color="primary"
-           label="Add Expenses"
-           icon={<FaPlus />}
-           onClick={() => setIsAddExpenseModelOpen(true)}
-         />
-       </div>
-       
+          <div className="flex flex-col items-center justify-center h-[300px]">
+            <h2 className="text-lg font-semibold mb-4">
+              Please Add Expenses to get started
+            </h2>
+            <Buttons
+              color="primary"
+              label="Add Expenses"
+              icon={<FaPlus />}
+              onClick={() => setIsAddExpenseModelOpen(true)}
+            />
+          </div>
         ) : (
           <div className="flex items-end justify-end mb-4">
             <Buttons

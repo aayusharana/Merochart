@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import Buttons from "@components/Button";
-import { Modal } from "@components/Modal/ModelSize";
+import Buttons from "@/shared/components/Button";
+import { Modal } from "@/shared/components/Modal/ModelSize";
 import InvestorForm from "./Investorform";
 import AppCard from "@crema/components/AppCard";
 import { FaPlus } from "react-icons/fa";
@@ -8,7 +8,7 @@ import Investortable from "./Table/Investortable";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { message } from "antd";
 import { useSelector } from "react-redux";
-import { RootState } from "@store/store";
+import { RootState } from "@/store/store";
 
 interface Investor {
   id: number;
@@ -132,7 +132,7 @@ const InvestorPage: React.FC = () => {
             isOpen={isThirdModelOpen}
             onClose={() => setIsThirdModelOpen(false)}
             size="large"
-           >
+          >
             <InvestorForm addInvestorModal={setIsThirdModelOpen} />
           </Modal>
 

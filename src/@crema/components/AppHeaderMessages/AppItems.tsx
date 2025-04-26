@@ -1,34 +1,32 @@
 import { Link } from "react-router-dom";
-import AppCard from "../AppCard";
-import { useEffect } from "react";
 
-const AppItems = ({ item }: any) => {
-  const changeState = (name: string) => {
-    if (name === "Portfolio") {
-      localStorage.setItem("activeRoute", "Portfolio");
-    } else if (name === "Financial") {
-      localStorage.setItem("activeRoute", "Financial");
-    } else if (name === "Investor") {
-      localStorage.setItem("activeRoute", "Investor");
-    } else if (name === "Technical") {
-      localStorage.setItem("activeRoute", "Technical");
-    }
-  };
+import AppCard from "../AppCard";
+
+interface AppItem {
+  id: number;
+  image: string;
+  name: string;
+  link: string;
+}
+
+const AppItems = ({ item }: { item: AppItem }) => {
   return (
     <Link
       to={item.link}
-      className="flex items-center p-2 rounded-md"
-      onClick={() => changeState(item.name)}
+      target="_blank"
+      className="flex flex-col items-center rounded-md m-1 "
     >
-      <AppCard className="item-hover p-2 gap-2 ">
-        <div className="flex justify-center items-center">
+      <AppCard className=" w-full flex flex-col items-center py-2">
+        <div className="flex justify-center items-center mb-2">
           <img
             src={item.image}
             alt={item.name}
             className="w-10 h-10 rounded-full object-cover"
           />
         </div>
-        <h3 className="text-sm font-medium">{item.name}</h3>
+        <h3 className="text-sm font-medium text-center truncate text-ellipsis">
+          {item.name}
+        </h3>
       </AppCard>
     </Link>
   );

@@ -1,16 +1,15 @@
+import { Form } from "antd";
 import React, { useState } from "react";
-import {Form} from "antd";
-import Buttons from "@components/Button";
-import { MdDone } from "react-icons/md";
-import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
-import Selects from "@components/SelectField";
-import InputField from "@components/ReusableInputs/InputFieldProps";
 import { FiSave } from "react-icons/fi";
+
+import CustomCheckbox from "@/shared/components/ReusableCheckbox/CustomCheckbox";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
 
 interface AddCapitalFormProps {
   onSubmit: (data: FormData) => void;
-  
 }
+
 interface FormData {
   capitalType: string;
   source: string;
@@ -42,7 +41,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
 
   const handleAddNewOption = (
     field: "capitalType" | "source",
-    newOption: string
+    newOption: string,
   ) => {
     if (field === "capitalType") {
       setSelectCapitalType((prev) => [
@@ -93,7 +92,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
       >
         <div className="grid grid-cols-3 gap-x-4">
           <Form.Item
-          name="selectCapital"
+            name="selectCapital"
             rules={[
               { required: true, message: "Please select a capital type!" },
             ]}
@@ -104,25 +103,28 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
               value={formData.capitalType}
               onChange={(value) => handleSelectChange("capitalType", value)}
               options={selectCapitalType}
-              onAddNewOption={(newOption) => handleAddNewOption("capitalType", newOption)}
+              onAddNewOption={(newOption) =>
+                handleAddNewOption("capitalType", newOption)
+              }
               showSearch={true}
               required
             />
           </Form.Item>
           <Form.Item
-           name="selectsource"
+            name="selectsource"
             rules={[{ required: true, message: "Please select a source!" }]}
-          > 
+          >
             <Selects
               label="Select Source"
               placeholder="Select Source"
               value={formData.source}
               onChange={(value) => handleSelectChange("source", value)}
               options={selectSource}
-              onAddNewOption={(newOption) => handleAddNewOption("source", newOption)}
+              onAddNewOption={(newOption) =>
+                handleAddNewOption("source", newOption)
+              }
               required
               showSearch={true}
-              
             />
           </Form.Item>
           <InputField
@@ -151,7 +153,7 @@ const AddCapitalForm: React.FC<AddCapitalFormProps> = ({ onSubmit }) => {
         />
 
         <div className="flex justify-end items-center">
-        <Buttons
+          <Buttons
             color="primary"
             label="Submit Capital"
             variant=""

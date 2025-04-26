@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Selects from "@components/SelectField";
+import Selects from "@/shared/components/SelectField";
 
 const TrendAndMovingAverages = () => {
   const [selectedValue, setSelectedValue] = useState<
@@ -46,61 +46,61 @@ const TrendAndMovingAverages = () => {
   return (
     <div>
       <div className="flex gap-3">
-     <div className="flex items-center gap-x-2 gap-y-2 mt-5 font-semibold">
-        <span>Price</span>
-        <Selects
-          className="w-[150px]"
-          options={newOptions}
-          placeholder="Any"
-          onChange={(value) => handleSelectChanges("price1", value)}
-        />
-        {selectedValue["price2"]?.value === "User defined" ? (
-          <input
-            type="number"
-            className="w-48 focus:outline-blue-300 focus:outline-[0.5px] border border-gray-200 py-[9px] mt-2 px-3 rounded-md"
-            placeholder="Enter Value"
-            value={customValue["price2"] || ""}
-            onChange={(e) => handleInputChange("price2", e)}
-          />
-        ) : (
+        <div className="flex items-center gap-x-2 gap-y-2 mt-5 font-semibold">
+          <span>Price</span>
           <Selects
             className="w-[150px]"
-            label=""
-            options={newOptions2}
+            options={newOptions}
             placeholder="Any"
-            onChange={(value) => handleSelectChanges("price2", value)}
+            onChange={(value) => handleSelectChanges("price1", value)}
           />
-        )}
-        <span>SMA</span>
-      </div>
+          {selectedValue["price2"]?.value === "User defined" ? (
+            <input
+              type="number"
+              className="w-48 focus:outline-blue-300 focus:outline-[0.5px] border border-gray-200 py-[9px] mt-2 px-3 rounded-md"
+              placeholder="Enter Value"
+              value={customValue["price2"] || ""}
+              onChange={(e) => handleInputChange("price2", e)}
+            />
+          ) : (
+            <Selects
+              className="w-[150px]"
+              label=""
+              options={newOptions2}
+              placeholder="Any"
+              onChange={(value) => handleSelectChanges("price2", value)}
+            />
+          )}
+          <span>SMA</span>
+        </div>
 
-       <div className="flex items-center gap-x-2 gap-y-2 mt-5 font-semibold">
-        <span>Price</span>
-        <Selects
-          className="w-[150px]"
-          options={newOptions}
-          placeholder="Any"
-          onChange={(value) => handleSelectChanges("price3", value)}
-        />
-        {selectedValue["price3"]?.value === "User defined" ? (
-          <input
-            type="number"
-            className="w-48 focus:outline-blue-300 focus:outline-[0.5px] border border-gray-200 py-3 px-3 rounded-md"
-            placeholder="Enter Value"
-            value={customValue["price3"] || ""}
-            onChange={(e) => handleInputChange("price3", e)}
-          />
-        ) : (
+        <div className="flex items-center gap-x-2 gap-y-2 mt-5 font-semibold">
+          <span>Price</span>
           <Selects
             className="w-[150px]"
-            label=""
-            options={newOptions2}
+            options={newOptions}
             placeholder="Any"
             onChange={(value) => handleSelectChanges("price3", value)}
           />
-        )}
-        <span>VWAP</span>
-      </div>
+          {selectedValue["price3"]?.value === "User defined" ? (
+            <input
+              type="number"
+              className="w-48 focus:outline-blue-300 focus:outline-[0.5px] border border-gray-200 py-3 px-3 rounded-md"
+              placeholder="Enter Value"
+              value={customValue["price3"] || ""}
+              onChange={(e) => handleInputChange("price3", e)}
+            />
+          ) : (
+            <Selects
+              className="w-[150px]"
+              label=""
+              options={newOptions2}
+              placeholder="Any"
+              onChange={(value) => handleSelectChanges("price3", value)}
+            />
+          )}
+          <span>VWAP</span>
+        </div>
       </div>
 
       <div className="flex items-center gap-x-2 mt-5 font-semibold">
@@ -257,7 +257,3 @@ const TrendAndMovingAverages = () => {
 };
 
 export default TrendAndMovingAverages;
-
-
-
-

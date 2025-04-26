@@ -1,8 +1,7 @@
-import EnglishDatePicker from "@components/EnglishDatePicker/EnglishDatePicker";
-import NepaliDatePicker from "@components/NepaliDatePicker/NepaliDatePicker";
-import CalendarPicker from "@components/CalendarPicker/CalendarPicker";
+import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
+import CalendarPicker from "@/shared/components/CalendarPicker/CalendarPicker";
 import NepaliCalendar from "../Calender";
-
 
 const TextAnimation = () => {
   const handleEnglishDateChange = (adDate: string) => {
@@ -18,13 +17,14 @@ const TextAnimation = () => {
     console.log("Selected Date (BS):", bsDate);
   };
 
-
   return (
     <>
       <h1>Dynamic Calendar </h1>
       {/* single date picker matrai use garnu pare ma , yo calender use gara  */}
       <div className="flex flex-col ">
-        <h1 className="text-2xl font-bold mb-6 text-gray-800">Single Calendar Picker</h1>
+        <h1 className="text-2xl font-bold mb-6 text-gray-800">
+          Single Calendar Picker
+        </h1>
         <div className="flex flex-col rounded-lg">
           {/* <div className="flex flex-col items-center gap-4">
             <EnglishDatePicker
@@ -47,8 +47,6 @@ const TextAnimation = () => {
         </div>
       </div>
 
-
-
       {/* tala converted logic wala calender  and mathi ko seprate calender  */}
       <div>
         <h1>Combined Calendar Picker</h1>
@@ -68,21 +66,6 @@ const TextAnimation = () => {
 };
 
 export default TextAnimation;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // import { useState, useEffect } from 'react';
 
@@ -113,8 +96,6 @@ export default TextAnimation;
 //     }; fatchUsers()
 //   }, [])
 
-
-
 //   return (
 //     <div className="p-4">
 //       <h1 className="text-xl font-bold mb-4">User List</h1>
@@ -140,13 +121,7 @@ export default TextAnimation;
 
 // export default TextAnimation;
 
-
-
-
-
-
 // import { useState } from "react"
-
 
 // const TextAnimation = () => {
 
@@ -158,7 +133,6 @@ export default TextAnimation;
 //    const handleResetClick = () =>{
 //      setCount(0)
 //    }
-
 
 //   return (
 //     <div className="flex flex-col items-center justify-center gap-4 ">
@@ -180,12 +154,6 @@ export default TextAnimation;
 // }
 
 // export default TextAnimation
-
-
-
-
-
-
 
 // import React from "react";
 // import styled from "styled-components";
@@ -289,10 +257,3 @@ export default TextAnimation;
 //     }
 //   }
 // `;
-
-
-
-
-
-
-

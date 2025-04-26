@@ -1,22 +1,24 @@
 import { useState } from "react";
-import Heading from "@components/Heading";
+import Heading from "@/shared/components/Heading";
 import Investor from "../Investor";
-import Selects from "@components/SelectField";
+import Selects from "@/shared/components/SelectField";
 
-interface InvestmentSectorForm  {
+interface InvestmentSectorForm {
   currentInvestmentSectors: string;
-};
-interface Option  {
+}
+interface Option {
   label: string;
   value: string;
-};
+}
 
 const InvestmentSectorCard = () => {
   const [data, setData] = useState<InvestmentSectorForm>({
     currentInvestmentSectors: "",
   });
 
-  const [currentInvestmentSectors, setCurrentInvestmentSectors] = useState<Option[]>([
+  const [currentInvestmentSectors, setCurrentInvestmentSectors] = useState<
+    Option[]
+  >([
     { label: "Hedge Funds", value: "Hedge Funds" },
     { label: "Crowdfunding Investments", value: "Crowdfunding Investments" },
     { label: "Private Equity", value: "Private Equity" },
@@ -33,7 +35,7 @@ const InvestmentSectorCard = () => {
   const handleSubmit = () => {
     if (data.currentInvestmentSectors) {
       setSubmittedData((prev) => [...prev, data.currentInvestmentSectors]);
-      setData({ currentInvestmentSectors: "" }); 
+      setData({ currentInvestmentSectors: "" });
     }
   };
 
@@ -57,4 +59,3 @@ const InvestmentSectorCard = () => {
 };
 
 export default InvestmentSectorCard;
-

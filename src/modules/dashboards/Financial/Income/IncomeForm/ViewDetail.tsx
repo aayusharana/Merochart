@@ -1,4 +1,4 @@
-import InputField from "@components/ReusableInputs/InputFieldProps";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
 import React, { useState, useEffect } from "react";
 
 interface ViewincomeDataPageProps {

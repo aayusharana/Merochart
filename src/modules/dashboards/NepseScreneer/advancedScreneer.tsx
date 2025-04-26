@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import FundamentalMetrics from "./FundamentalMetrics";
 import { IoMdArrowDropup } from "react-icons/io";
-import Selects from "@components/SelectField";
+import Selects from "@/shared/components/SelectField";
 import TrendAndMovingAverages from "./TrendAndMovingAverages";
-
-
 
 const ScreneerAdvanced = () => {
   const [showRangeInputs, setShowRangeInputs] = useState({});
@@ -107,11 +105,10 @@ const ScreneerAdvanced = () => {
   return (
     <div>
       <TrendAndMovingAverages />
-     
-     
+
       <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
-      Momentum & Technical Indicators
-</h3>
+        Momentum & Technical Indicators
+      </h3>
 
       <div className="grid grid-cols-4 gap-x-4 gap-y-4 mt-5">
         <Selects
@@ -184,10 +181,9 @@ const ScreneerAdvanced = () => {
         )}
       </div>
 
-
-<h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
-Volatility And Strength 
-</h3>
+      <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
+        Volatility And Strength
+      </h3>
       <div>
         <div className="grid grid-cols-4 gap-x-4 gap-y-4 mt-5">
           {showRangeInputs["ATR"] ? (
@@ -237,12 +233,10 @@ Volatility And Strength
           />
         </div>
       </div>
-    
 
-<h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
-Volume And Market Activity
-</h3>
-
+      <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
+        Volume And Market Activity
+      </h3>
 
       <div className="grid items-center grid-cols-4 gap-x-4 gap-y-4 mt-5">
         {showRangeInputs["LTP"] ? (
@@ -271,29 +265,25 @@ Volume And Market Activity
           />
         )}
 
-      
         <Selects
           label="On-Balance Volume (OBV) Trend"
           placeholder="Any"
           onChange={(value) => handleSelectChange("OBV", value)}
           options={OBV}
         />
-         <div >
-         <Selects
-         
-         label="Volume Surge(Today's Volume > 1.5x 10-day Avg Volume)"
-         placeholder="Any"
-         onChange={(value) => handleSelectChange("Volume Surge", value)}
-         options={volume}
-       />
-
-         </div>
+        <div>
+          <Selects
+            label="Volume Surge(Today's Volume > 1.5x 10-day Avg Volume)"
+            placeholder="Any"
+            onChange={(value) => handleSelectChange("Volume Surge", value)}
+            options={volume}
+          />
+        </div>
       </div>
-     
-      <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
-      Support, Resistance And Price Levels
-</h3>
 
+      <h3 className="relative inline-block text-black font-bold mt-20 after:block after:h-[1px] after:w-full after:bg-black after:mt-1">
+        Support, Resistance And Price Levels
+      </h3>
 
       <div className="grid grid-cols-4 gap-x-4 gap-y-4 mt-5">
         <Selects
@@ -309,15 +299,9 @@ Volume And Market Activity
           options={week}
         />
       </div>
-      <FundamentalMetrics/>
+      <FundamentalMetrics />
     </div>
   );
 };
 
 export default ScreneerAdvanced;
-
-
-
-
-
-

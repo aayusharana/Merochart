@@ -1,34 +1,22 @@
-import { Dropdown, Menu } from "antd";
+import { Dropdown } from "antd";
 import { IoApps } from "react-icons/io5";
+
 import AppItems from "./AppItems";
 import { StyledHeaderAppIcon, StyledHeaderAppLink } from "./index.styled";
-// import { DropDownWrapper } from "@crema/core/theme/GlobalStyle";
 
 const AppHeaderItems = () => {
   const items = [
     {
-      id: 201,
-      image: "/assets/images/avatar/A19.jpg",
-      name: "Portfolio",
-      link: "/portfolio/dashboards",
+      id: 1,
+      image: "/assets/logo512.png",
+      name: "Screener",
+      link: "https://nepsetrends.com/",
     },
     {
-      id: 202,
-      image: "/assets/images/avatar/A15.jpg",
-      name: "Financial",
-      link: "/Financial/dashboards",
-    },
-    {
-      id: 203,
-      image: "/assets/images/avatar/A21.jpg",
-      name: "Investor",
-      link: "/Investor/dashboards",
-    },
-    {
-      id: 204,
-      image: "/assets/images/avatar/A25.jpg",
-      name: "Technical",
-      link: "/Technical/dashboards/expenses",
+      id: 2,
+      image: "/assets/logo512.png",
+      name: "Technical Chart",
+      link: "https://nepsetrends.com/technical/charts/",
     },
   ];
 
@@ -39,18 +27,18 @@ const AppHeaderItems = () => {
 
   return (
     <div>
-      {/* <Dropdown
+      <Dropdown
         menu={{ items: dropdownItems }}
         trigger={["click"]}
         overlayStyle={{ zIndex: 1052 }}
         overlayClassName={"appHeader-icondropdown"}
-      > */}
+      >
         <StyledHeaderAppLink className="cursor-pointer">
           <StyledHeaderAppIcon>
             <IoApps />
           </StyledHeaderAppIcon>
         </StyledHeaderAppLink>
-      {/* </Dropdown> */}
+      </Dropdown>
     </div>
   );
 };

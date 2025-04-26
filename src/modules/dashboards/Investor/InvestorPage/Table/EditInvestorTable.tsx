@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Form } from "antd";
-import Buttons from "@components/Button";
-import InputField from "@components/ReusableInputs/InputFieldProps";
-import CustomCheckbox from "@components/ReusableCheckbox/CustomCheckbox";
-import Selects from "@components/SelectField";
+import Buttons from "@/shared/components/Button";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import CustomCheckbox from "@/shared/components/ReusableCheckbox/CustomCheckbox";
+import Selects from "@/shared/components/SelectField";
 
 interface Investor {
   id: number;

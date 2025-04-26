@@ -1,7 +1,7 @@
-import {  FaTrash } from "react-icons/fa";
+import { FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
-import Buttons from "@components/Button";
-import TableCompo from "@components/TableCompo";
+import Buttons from "@/shared/components/Button";
+import TableCompo from "@/shared/components/TableCompo";
 import dayjs from "dayjs";
 import { AiOutlineEye } from "react-icons/ai";
 
@@ -18,7 +18,6 @@ interface ExpenseFormProps {
   file: File | null;
   remarks: string;
   dateRemainderAD: string;
- 
 }
 interface CustomTableProps {
   dataSource: ExpenseFormProps[];
@@ -57,7 +56,11 @@ const ExpenseTable: React.FC<CustomTableProps> = ({
       dataIndex: "expenseCategory",
       key: "expenseCategory",
     },
-    { title: "Expense Amount", dataIndex: "expenseAmount", key: "expenseAmount" },
+    {
+      title: "Expense Amount",
+      dataIndex: "expenseAmount",
+      key: "expenseAmount",
+    },
     {
       title: "Date Received (AD)",
       dataIndex: "dateReceivedAD",
@@ -84,10 +87,6 @@ const ExpenseTable: React.FC<CustomTableProps> = ({
       render: (date: string) =>
         date ? dayjs(date).format("YYYY-MM-DD") : "N/A",
     },
-
-   
-
-    
 
     {
       title: "Attachments",
@@ -138,7 +137,6 @@ const ExpenseTable: React.FC<CustomTableProps> = ({
         data={dataSource}
         rowKey="key"
         pagination={{ pageSize: 4 }}
-        
         size="large"
         tableColor="white"
       />
@@ -147,5 +145,3 @@ const ExpenseTable: React.FC<CustomTableProps> = ({
 };
 
 export default ExpenseTable;
-
-

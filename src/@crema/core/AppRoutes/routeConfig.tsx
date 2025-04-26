@@ -4,7 +4,6 @@ import { GiCapitol, GiCash } from "react-icons/gi";
 import {
   RiBankCardFill,
   RiBankFill,
-  RiCustomerService2Line,
   RiDashboardFill,
   RiMoneyDollarBoxLine,
   RiMoneyDollarCircleFill,
@@ -29,9 +28,6 @@ const routesConfig = [
       },
     ],
   },
-
-
-
   {
     id: "financial-dashboards",
     title: "Financial",
@@ -61,13 +57,6 @@ const routesConfig = [
         icon: <AiFillMoneyCollect />,
         url: "/financial/income-remainder",
       },
-      {
-        id: "nepsescreener",
-        title: "Nepse Screener",
-        messageId: "sidebar.app.dashboard.nepsescreneer",
-        icon: <AiFillMoneyCollect />,
-        url: "/financial/nepsescreener",
-      },
     ],
   },
 
@@ -80,38 +69,37 @@ const routesConfig = [
     type: "collapse",
     children: [
       {
-        id: "budget",
-        title: "Budget",
-        messageId: "sidebar.app.dashboard.Budget",
-        icon: <GiCash />,
-        url: "/investor/budget",
+        id: "Expenses",
+        title: "Expenses",
+        messageId: "sidebar.app.dashboard.Expenses",
+        icon: <FaSortAmountUpAlt />,
+        url: "/investor/expenses",
       },
-    ],
-  },
-
-  {
-    id: "technical-dashboards",
-    title: "Technical",
-    messageId: "sidebar.technical",
-    icon: <FaSortAmountUpAlt />,
-    url: "/technical/dashboards/expenses",
-    type: "collapse",
-    children: [
       {
         id: "ExpensesReminder",
         title: "Expenses Reminder",
         messageId: "sidebar.app.dashboard.ExpensesReminder",
         icon: <MdOutlineMoney />,
-        url: "/technical/expenses-remainder",
-      },
-      {
-        id: "ReusableDropDown",
-        title: "ReusableDropDown",
-        messageId: "sidebar.app.dashboard.ReusableDropDown",
-        icon: <RiCustomerService2Line />,
-        url: "/dashboards/ReusableDropDown",
+        url: "/investor/expenses-remainder",
       },
     ],
+  },
+  {
+    id: "screener-dashboards",
+    title: "Advanced Screener",
+    messageId: "sidebar.app.dashboard.advancedscreener",
+    icon: <FaSortAmountUpAlt />,
+    url: "/screener/dashboards",
+    type: "collapse",
+    // children: [
+    //   {
+    //     id: "Budget",
+    //     title: "Budget",
+    //     messageId: "sidebar.app.dashboard.Budget",
+    //     icon: <GiCash />,
+    //     url: "/screener/budget",
+    //   },
+    // ],
   },
 ];
 export default routesConfig;
