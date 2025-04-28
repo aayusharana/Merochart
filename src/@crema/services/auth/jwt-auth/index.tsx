@@ -1,47 +1,87 @@
-import axios from '@crema/services/axios';
-import type { AxiosResponse } from 'axios';
+import axios from "@crema/services/axios";
 
+import {
+  setLogout,
+  setRefreshToken,
+  setToken,
+  setUser,
+} from "@/store/authSlice";
+import { store } from "@/store/store";
+
+const dispatch = store.dispatch;
+
+const URL = import.meta.env.VITE_API_URL;
 const jwtAxios = axios.create({
-  baseURL: 'https://dev.nepsetrends.com', // YOUR_API_URL HERE
+  baseURL: `${import.meta.env.VITE_API_BASE_URL}`,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
-  withCredentials: true,
 });
+jwtAxios.interceptors.request.use(
+  (config: any) => {
+    const token = store.getState().auth.token;
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error: any) => {
+    return Promise.reject(error);
+  },
+);
+
+jwtAxios.interceptors.request.use(
+  (config: any) => {
+    const {
+      auth: { token },
+    } = store.getState();
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error: any) => {
+    return Promise.reject(error);
+  },
+);
 
 jwtAxios.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response && err.response.data?.msg === 'Token is not valid') {
-      console.log('Token is invalid or expired. Redirecting to login.');
-      // Implement a logout action or token refresh if applicable
+    if (err.response && err.response.data?.messages === "Token is not valid") {
+      console.warn("Token is invalid or expired. Redirecting to login.");
+      dispatch(setLogout());
+      window.location.href = "/signin";
     }
+
     return Promise.reject(err);
-  }
+  },
 );
+
 export const setAuthToken = (token?: string) => {
-  console.log({token})
   if (token) {
     jwtAxios.defaults.headers.common.Authorization = `Bearer ${token}`;
-    localStorage.setItem('token', token);
   } else {
     delete jwtAxios.defaults.headers.common.Authorization;
-    localStorage.removeItem('token');
   }
 };
 
-// export const loginWithJwt = async (email: string, password: string) => {
-//   try {
-//     const response = await jwtAxios.post('/auth/login', { email, password });
-//     const { token } = response.data;
-//     setAuthToken(token); // Store token
-//     return response.data; // Return data for further use
-//   } catch (error) {
-//     console.error('Login failed:', error);
-//     throw error; // Re-throw error for caller to handle
-//   }
-// };
+export const loginWithJwt = async (email: string, password: string) => {
+  try {
+    const response = await jwtAxios.post("api/auth/login/", {
+      email,
+      password,
+    });
+    const { user, access, refresh } = response.data;
+    dispatch(setUser(user));
+    dispatch(setToken(access));
+    dispatch(setRefreshToken(refresh));
+    setAuthToken(access);
+    return response.data;
+  } catch (error) {
+    console.error("Login failed:", error);
+    throw error; // Re-throw error for caller to handle
+  }
+};
 
 export default jwtAxios;
-
-

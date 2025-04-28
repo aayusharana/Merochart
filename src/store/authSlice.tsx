@@ -1,75 +1,43 @@
 import { createSlice } from "@reduxjs/toolkit";
-const initialState = {
+
+interface AuthState {
+  isAuthenticated: boolean;
+  user: object;
+  token: string | null;
+  refreshToken: string | null;
+  isRememberMe: boolean;
+}
+
+const initialState: AuthState = {
   isAuthenticated: false,
-  accessToken: null,
-  user: null,
-  isLoading: false,
+  user: {},
+  token: null,
+  refreshToken: null,
   isRememberMe: false,
-  sector: null,
-  company: null
 };
 
 export const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    loginRequest: (state) => {
-      state.isLoading = true;
-    },
-    loginCheck: (state) => {
-      state.isLoading = false;
-    },
-    SignupRequest: (state) => {
-      state.isLoading = true;
-    },
-    SignupCheck: (state) => {
-      state.isLoading = false;
-    },
-    
-
-    loginSet: (state, action) => {
-      if (action.payload.rememberMe === true) {
-        state.isRememberMe = true;
-      }
-      state.user = action.payload.data.user;
+    setLogin: (state, { payload }) => {
+      state.isRememberMe = payload.isRememberMe;
       state.isAuthenticated = true;
-      state.isLoading = true;
-      state.accessToken = action.payload.data.access;
     },
-
-    setUserData: (state, action) => {
-      state.user = action.payload;
+    setUser: (state, { payload }) => {
+      state.user = payload.user;
     },
-    logoutSet: (state) => {
-   
-      state.isAuthenticated = false;
-      state.isLoading = false;
-      localStorage.removeItem("token");
-      // state.accessToken = null;
+    setToken: (state, { payload }) => {
+      state.token = payload;
     },
-    SignupSet: (state, action) => {
-      state.user = null;
-      state.isAuthenticated = true;
-      state.isLoading = true;
-      localStorage.removeItem("token");
+    setRefreshToken: (state, { payload }) => {
+      state.refreshToken = payload;
     },
-    ForgetPasswordRedux: () => {},
+    setLogout: () => initialState,
   },
 });
 
-export const {
-  loginSet,
-  logoutSet,
-  SignupSet,
-  ForgetPasswordRedux,
-  loginRequest,
-  setUserData,
-  loginCheck,
-  SignupCheck,
-  SignupRequest
-} = authSlice.actions;
+export const { setLogin, setUser, setToken, setRefreshToken, setLogout } =
+  authSlice.actions;
 
 export default authSlice.reducer;
-
-
-

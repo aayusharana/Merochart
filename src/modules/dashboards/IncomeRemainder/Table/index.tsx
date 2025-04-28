@@ -2,9 +2,10 @@ import { Table } from "antd";
 import { FaEdit, FaPen, FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
 import Buttons from "@/shared/components/Button";
-import TableCompo from "@/shared/components/TableCompo";
+// import ReusableTable from "@components/ReusableTable";
 import dayjs from "dayjs";
 import { AiOutlineEye } from "react-icons/ai";
+import ReusableTable from "@/shared/components/TableCompo";
 
 interface IncomeFormProps {
   key?: number;
@@ -145,7 +146,7 @@ const IncomeRemainderTable: React.FC<CustomTableProps> = ({
   ];
   return (
     <div>
-      <TableCompo
+      <ReusableTable
         columns={columns}
         data={dataSource}
         rowKey="key"

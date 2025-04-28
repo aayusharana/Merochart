@@ -3,7 +3,7 @@ import { useUrlSearchParams } from "use-url-search-params";
 import AppContentView from "@crema/components/AppContentView";
 import generateRoutes from "@crema/helpers/RouteGenerator";
 import { Layouts } from "@crema/components/AppLayout";
-import { useAuthUser } from "@crema/hooks/AuthHooks";
+// import { useAuthUser } from "@crema/hooks/AuthHooks";
 import {
   useLayoutActionsContext,
   useLayoutContext,
@@ -22,10 +22,9 @@ import { useSelector } from "react-redux";
 const AppLayout = () => {
   const { navStyle } = useLayoutContext();
 
-  const token = localStorage.getItem("token");
-
+  // TODO: use useAuthUser hooks to get user and token information
   // const { user, isAuthenticated } = useAuthUser()
-  const { user } = useSelector((state: any) => state.auth);
+  const { user, token } = useSelector((state: any) => state.auth);
   const { updateNavStyle } = useLayoutActionsContext();
   const { updateMenuStyle, setSidebarBgImage } = useSidebarActionsContext();
   const AppLayout = Layouts[navStyle];
@@ -38,6 +37,7 @@ const AppLayout = () => {
     anonymousStructure,
   });
   const routes = useRoutes(generatedRoutes);
+
   useEffect(() => {
     if (params.layout) updateNavStyle(params.layout as string);
     if (params.menuStyle) updateMenuStyle(params.menuStyle as string);

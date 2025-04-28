@@ -7,8 +7,6 @@ import { FaPlus } from "react-icons/fa";
 import Investortable from "./Table/Investortable";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { message } from "antd";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
 
 interface Investor {
   id: number;
@@ -23,17 +21,11 @@ const InvestorPage: React.FC = () => {
   const [isThirdModelOpen, setIsThirdModelOpen] = useState(false);
   const [investorData, setInvestorData] = useState<Investor[]>([]);
   const [tableKey, setTableKey] = useState(0);
-  const { accessToken } = useSelector((state: RootState) => state.auth);
 
   const getAllInvestors = async () => {
     try {
       const res = await jwtAxios.get(
-        "/api/investor/investor-details/?limit=100",
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+        "/api/investor/investor-details/?limit=100"
       );
       setInvestorData(res?.data?.results);
     } catch (error) {
@@ -59,13 +51,7 @@ const InvestorPage: React.FC = () => {
     try {
       const res = await jwtAxios.patch(
         `/api/investor/investor-details/${updatedRecord.id}/`,
-        updatedRecord,
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-          withCredentials: true,
-        }
+        updatedRecord
       );
       message.success("Successfully updated!");
       setIsThirdModelOpen(false);
@@ -88,11 +74,7 @@ const InvestorPage: React.FC = () => {
 
   const handleDelete = async (id: number) => {
     try {
-      await jwtAxios.delete(`/api/investor/investor-details/${id}/`, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
+      await jwtAxios.delete(`/api/investor/investor-details/${id}/`);
       setInvestorData((prevData) =>
         prevData.filter((investor) => investor.id !== id)
       );

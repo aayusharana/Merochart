@@ -1,8 +1,9 @@
-import { useNavigate } from "react-router-dom";
+import { Checkbox, Form, Input, message } from "antd";
+import { useState } from "react";
 import { useIntl } from "react-intl";
 import { useDispatch, useSelector } from "react-redux";
-import { Checkbox, Form, Input, message, Spin } from "antd";
-import IntlMessages from "@crema/helpers/IntlMessages";
+import { useNavigate } from "react-router-dom";
+
 import {
   SignInButton,
   StyledRememberMe,
@@ -13,26 +14,29 @@ import {
   StyledSignLinkTag,
   StyledSignTextGrey,
 } from "./index.styled";
-import { SignInProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
-import { setToken } from "@crema/localStorage/tokenUtils";
-import jwtAxios, { setAuthToken } from "@crema/services/auth/jwt-auth";
-import { validationRules } from "@/shared/components/ReusableInputs/ValidationRules";
-import { useEffect, useState } from "react";
-import { loginCheck, loginRequest, loginSet } from "@/store/authSlice";
 import Spinner from "@/shared/components/Spin/spin";
+// import { validationRules } from "@components/ReusableInputs/ValidationRules";
+// import { setToken } from "@crema/localStorage/tokenUtils";
+
+import IntlMessages from "@crema/helpers/IntlMessages";
+// import { SignInProps } from "@crema/services/auth/firebase/FirebaseAuthProvider";
+import { loginWithJwt } from "@crema/services/auth/jwt-auth";
+import { setLogin, setLogout } from "@/store/authSlice";
 
 const SignInJwtAuth = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
   const { isRememberMe, user } = useSelector((state: any) => state.auth);
-  const { isLoading } = useSelector((state: any) => state.auth);
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState<boolean>(false);
-  const [form] = Form.useForm();
+
+  // TODO: use antd form to dispaly validation error from server
+  // const [form] = Form.useForm();
   const { messages } = useIntl();
 
   const onFinishFailed = (errorInfo: any) => {
-    console.log("Failed:", errorInfo);
+    console.warn("Failed:", errorInfo);
   };
 
   const onGoToForgetPassword = () => {
@@ -41,50 +45,30 @@ const SignInJwtAuth = () => {
   const onRememberMe = (e: any) => {
     const checked = e.target.checked;
     setRememberMe(checked);
-    localStorage.setItem("rememberMe", checked.toString());
   };
 
-  const clickbtn = async ({ email, password }: any) => {
-    if (!email) {
-      message.error("Please enter email");
-      return;
-    }
-    if (!password) {
-      message.error("Please enter password");
+  const onFinish = async ({ email, password }: any) => {
+    if (!email && !password) {
+      message.error("Please enter email/password");
       return;
     }
     try {
       setLoading(true);
-      dispatch(loginRequest());
-
-      const { data } = await jwtAxios.post("/api/auth/login/", {
-        email,
-        password,
-      });
-
-      if (data?.user !== null) {
-        setLoading(false);
-        dispatch(loginSet({ data, rememberMe })); // Pass password to loginSet
-        localStorage.setItem("token", data?.access);
-        setAuthToken(data?.access);
-        setToken(data?.access);
-        navigate("/dashboards/portfolio");
-        message.success("Welcome to Nepsetrends!");
-      }
+      loginWithJwt(email, password);
+      dispatch(setLogin({ rememberMe }));
+      navigate("/portfolio/dashboards");
+      message.success("Welcome to Nepsetrends!");
     } catch (error: any) {
       setLoading(false);
       console.error("Login error:", error);
-
-      if (error.response && error.response.status === 401) {
+      if (error.status === 401) {
         message.error("No active account found with the given credentials.");
-      } else {
-        message.error("Something went wrong. Please try again later.");
+        return;
       }
-
-      dispatch(loginSet({ user: null, access: null }));
+      message.error("Something went wrong. Please try again later.");
     } finally {
-      dispatch(loginCheck());
       setLoading(false);
+      dispatch(setLogout());
     }
   };
 
@@ -98,7 +82,7 @@ const SignInJwtAuth = () => {
             email: isRememberMe === true ? user?.email : "",
             password: "",
           }}
-          onFinish={(values) => clickbtn(values as SignInProps)}
+          onFinish={onFinish}
           onFinishFailed={onFinishFailed}
         >
           <Form.Item

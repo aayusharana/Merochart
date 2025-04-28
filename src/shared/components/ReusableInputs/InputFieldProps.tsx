@@ -1,17 +1,19 @@
 import React from "react";
 import { Form, Input } from "antd";
 import { validationRules } from "./ValidationRules";
-import { Rule } from "antd/es/form";
+
 type InputFieldProps = {
   label: string;
   name?: string;
   required?: boolean;
   type?: "text" | "textarea" | "number" | "password" | "email" | "phonenumber";
   placeholder?: string;
-  onChange: (value: string) => void;
-  rules?: Rule[];
+  onChange?: (value: string | number) => void;
+  rules?: Array<any>;
   className?: string;
-  value?: string;
+  value?: string | number;
+  readOnly?: boolean;
+  min?: number;
 };
 const InputField: React.FC<InputFieldProps> = ({
   label,
@@ -23,6 +25,8 @@ const InputField: React.FC<InputFieldProps> = ({
   rules = [],
   className = "",
   value,
+  readOnly = false,
+  min,
   ...props
 }) => {
   const displayLabel = (
@@ -37,16 +41,22 @@ const InputField: React.FC<InputFieldProps> = ({
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     let inputValue = e.target.value;
+
     if (type === "text") {
       inputValue = inputValue.replace(/[^a-zA-Z\s]/g, "");
-    } else {
+    } else if (type === "number") {
+      inputValue = inputValue.replace(/[^0-9.]/g, "");
+    }
+
+    if (onChange) {
       onChange(inputValue);
     }
   };
+
   return (
     <Form.Item
       label={displayLabel}
-      name={name}
+      // name={name}
       rules={[...baseRules, ...rules]}
     >
       {type === "textarea" ? (
@@ -54,6 +64,8 @@ const InputField: React.FC<InputFieldProps> = ({
           placeholder={placeholder}
           rows={4}
           name={name}
+          // type={type}
+          readOnly={readOnly}
           value={value}
           {...props}
           className={`${className} bg-gray-500 text-gray-200 border transition duration-300 focus:border-blue-500 hover:border-blue-500`}
@@ -65,7 +77,9 @@ const InputField: React.FC<InputFieldProps> = ({
           placeholder={placeholder}
           {...props}
           value={value}
+          min={0}
           name={name}
+          readOnly={readOnly}
           className={`${className} text-gray-200 h-9 px-3 rounded-md transition duration-300 focus:border-blue-500 hover:border-blue-500`}
           onChange={handleInputChange}
         />

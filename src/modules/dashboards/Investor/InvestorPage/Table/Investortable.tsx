@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaPencil } from "react-icons/fa6";
 import { FaTrash } from "react-icons/fa";
-import TableCompo from "@/shared/components/TableCompo";
+// import ReusableTable from "@components/ReusableTable";
 import Buttons from "@/shared/components/Button";
 import { Modal } from "@/shared/components/Modal/ModelSize";
 import EditInvestorTable from "./EditInvestorTable";
+import ReusableTable from "@/shared/components/TableCompo";
 
 interface Investor {
   id: number;
@@ -116,7 +117,7 @@ const Investortable: React.FC<CustomTableProps> = ({
 
   return (
     <>
-      <TableCompo
+      <ReusableTable
         columns={columns}
         data={data}
         pagination={{

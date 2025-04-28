@@ -5,7 +5,7 @@ import { MdDelete } from "react-icons/md";
 import { useSelector } from "react-redux";
 
 import { Modal } from "@/shared/components/Modal/ModelSize";
-import TableCompo from "@/shared/components/TableCompo";
+import ReusableTable from "@/shared/components/TableCompo";
 import { RootState } from "@/store/store";
 import AppCard from "@crema/components/AppCard";
 import jwtAxios from "@crema/services/auth/jwt-auth";
@@ -29,8 +29,8 @@ const WatchListAddPage: React.FC = () => {
       });
       setStockList(
         response.data.results.filter(
-          (stock: Stock) => stock.is_tradeable && stock.sector,
-        ),
+          (stock: Stock) => stock.is_tradeable && stock.sector
+        )
       );
     } catch (error) {
       console.error("Error fetching stock data:", error);
@@ -40,16 +40,14 @@ const WatchListAddPage: React.FC = () => {
   const fetchWatchlist = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await jwtAxios.get("/api/portfolio/watchlist/", {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
+      const response = await jwtAxios.get("/api/portfolio/watchlist/");
       setWatchlist(response?.data?.stocks || []);
     } catch (error) {
       console.error("Error fetching watchlist:", error);
     } finally {
       setLoading(false);
     }
-  }, [accessToken]);
+  }, []);
 
   useEffect(() => {
     fetchStocks();
@@ -57,7 +55,7 @@ const WatchListAddPage: React.FC = () => {
   }, [fetchWatchlist, fetchStocks]);
 
   const filteredStockList = stockList.filter(
-    (stock) => !watchlist.some((w) => w.name === stock.name),
+    (stock) => !watchlist.some((w) => w.name === stock.name)
   );
 
   const handleSelectStock = (values: number[]) => {
@@ -68,12 +66,8 @@ const WatchListAddPage: React.FC = () => {
     try {
       await Promise.all(
         selectedStocks.map((stockId) =>
-          jwtAxios.post(
-            "/api/portfolio/watchlist/",
-            { stock: stockId },
-            { headers: { Authorization: `Bearer ${accessToken}` } },
-          ),
-        ),
+          jwtAxios.post("/api/portfolio/watchlist/", { stock: stockId })
+        )
       );
       message.success("Stocks added successfully!");
       setSelectedStocks([]);
@@ -86,11 +80,7 @@ const WatchListAddPage: React.FC = () => {
   };
   const handleDelete = async (id: number) => {
     try {
-      await jwtAxios.delete(`/api/portfolio/watchlist/${id}/`, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
+      await jwtAxios.delete(`/api/portfolio/watchlist/${id}/`);
       setWatchlist((prevList) => prevList.filter((stock) => stock.id !== id));
       message.success("Stock removed from watchlist");
     } catch (error) {
@@ -204,7 +194,7 @@ const WatchListAddPage: React.FC = () => {
                 <span>Add Stock</span>
               </Button>
             </div>
-            <TableCompo
+            <ReusableTable
               data={watchlist}
               columns={columns}
               loading={loading}

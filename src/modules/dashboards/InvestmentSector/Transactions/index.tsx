@@ -26,7 +26,6 @@ const Transaction = () => {
 
     setLoading(true);
     try {
-      // Simulate API call or handle file submission
       console.log("Submitting file:", file);
     } catch (error) {
       console.error("File submission failed", error);
@@ -59,7 +58,7 @@ const Transaction = () => {
       />
 
       <TransactionModel
-        title="Portfolio-Add Transaction"
+        title="Add Transaction"
         subTitle="Add Transaction to your portfolio"
         isOpen={isAddTransactionModelOpen}
         onClose={() => setIsAddTransactionModelOpen(false)}
@@ -82,10 +81,10 @@ const Transaction = () => {
             <FileUploader
               label="Upload your recommended CSV file"
               onFileSubmit={(file) => {
-                setFile(file); // Save file for later use
+                setFile(file);
                 return Promise.resolve();
               }}
-              onFileValidate={(file) => file?.type === "text/csv"} // Validate CSV files
+              onFileValidate={(file) => file?.type === "text/csv"}
               supportedFormats="CSV"
               width="740px"
             />

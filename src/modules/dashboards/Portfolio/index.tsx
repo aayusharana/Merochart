@@ -27,6 +27,7 @@ import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
 import { RootState } from "@/store/store";
 
 const PortfolioPage = () => {
+  // return <div>Portfolio Page</div>;
   const [{ loading }] = useGetDataApi<CRMType>("/dashboard/crm");
   const { accessToken } = useSelector((state: RootState) => state.auth);
 
@@ -82,24 +83,21 @@ const PortfolioPage = () => {
     }
   }, [accessToken]);
 
-  const fetchPortfolioData = useCallback(
-    async (investorId: number) => {
-      try {
-        setPortfolioData([]);
-        const response = await jwtAxios.get(
-          `/api/portfolio/stats/${investorId}/`,
-          {
-            headers: { Authorization: `Bearer ${accessToken}` },
-          }
-        );
-        setPortfolioData(response?.data);
-      } catch (error) {
-        console.error("Error fetching portfolio data:", error);
-        setPortfolioData(defaultPortfolioData);
-      }
-    },
-    [accessToken]
-  );
+  const fetchPortfolioData = useCallback(async (investorId: number) => {
+    try {
+      setPortfolioData([]);
+      const response = await jwtAxios.get(
+        `/api/portfolio/stats/${investorId}/`,
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      );
+      setPortfolioData(response?.data);
+    } catch (error) {
+      console.error("Error fetching portfolio data:", error);
+      setPortfolioData(defaultPortfolioData);
+    }
+  }, []);
 
   useEffect(() => {
     fetchNepseData();

@@ -1,14 +1,14 @@
-import React, { useState } from "react";
-import { Select, Modal, Input, Button} from "antd";
+import React, { useEffect, useState } from "react";
+import { Select, Modal, Input, Button } from "antd";
 
 interface SelectFieldProps {
   label?: string;
   name?: string;
   placeholder: string;
-  value?: string;
+  value?: string | number | null;
   defaultValue?: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
+  onChange: (value: string | number) => void;
+  options: { value: string | number; label: string }[];
   showSearch?: boolean;
   onAddNewOption?: (newOption: string) => void;
   required?: boolean;
@@ -21,13 +21,13 @@ const SelectField: React.FC<SelectFieldProps> = ({
   label,
   placeholder,
   required = false,
-  showSearch=true,
+  showSearch = true,
   value,
   defaultValue,
   onChange,
   options,
   onAddNewOption,
- className
+  className,
   //rules = [],
 }) => {
   const displayLabel = (
@@ -36,9 +36,13 @@ const SelectField: React.FC<SelectFieldProps> = ({
       {required && <span className="text-red-500 ml-1 text-lg">*</span>}
     </span>
   );
-  const [localOptions, setLocalOptions] = useState(options); 
+  const [localOptions, setLocalOptions] = useState(options);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [newOption, setNewOption] = useState("");
+
+  useEffect(() => {
+    setLocalOptions(options);
+  }, [options]);
 
   const handleAddNewOption = () => {
     console.log("cccc");
@@ -49,7 +53,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
         label: newOption,
       };
       setLocalOptions((prevOptions) => [...prevOptions, newOptionObj]);
-      onAddNewOption?.(newOption); 
+      onAddNewOption?.(newOption);
       setNewOption("");
       setIsModalVisible(false);
     }
@@ -59,7 +63,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
     <div className="flex flex-col">
       <div className="mb-2">{displayLabel}</div>
       <Select
-      showSearch={showSearch}
+        showSearch={showSearch}
         placeholder={placeholder}
         value={value}
         defaultValue={defaultValue}
@@ -72,7 +76,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
         dropdownRender={(menu) => (
           <>
             {menu}
-            {onAddNewOption && ( 
+            {onAddNewOption && (
               <div
                 className="px-2 py-1 text-blue-500 cursor-pointer bg-blue-100"
                 onClick={() => setIsModalVisible(true)}

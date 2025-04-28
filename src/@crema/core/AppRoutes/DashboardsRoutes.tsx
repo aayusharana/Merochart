@@ -2,37 +2,37 @@ import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 
 const NepseScreneer = React.lazy(
-  () => import("@/modules/dashboards/NepseScreneer"),
+  () => import("@/modules/dashboards/NepseScreneer")
 );
 const BudgetDashboard = React.lazy(
-  () => import("@/modules/dashboards/Financial/Budget"),
+  () => import("@/modules/dashboards/Financial/Budget")
 );
 const InvestmentSector = React.lazy(
-  () => import("@/modules/dashboards/InvestmentSector"),
+  () => import("@/modules/dashboards/InvestmentSector")
 );
 const IncomeRemainder = React.lazy(
-  () => import("@/modules/dashboards/IncomeRemainder"),
+  () => import("@/modules/dashboards/IncomeRemainder")
 );
 const IncomeDashboard = React.lazy(
-  () => import("@/modules/dashboards/Financial/Income"),
+  () => import("@/modules/dashboards/Financial/Income")
 );
 const FinancialDashboard = React.lazy(
-  () => import("@/modules/dashboards/Financial"),
+  () => import("@/modules/dashboards/Financial")
 );
 const PortfolioPage = React.lazy(
-  () => import("@/modules/dashboards/Portfolio"),
+  () => import("@/modules/dashboards/Portfolio")
 );
 const Investor = React.lazy(() => import("@/modules/dashboards/Investor"));
 const Capital = React.lazy(() => import("@/modules/dashboards/Capital"));
 const Expenses = React.lazy(() => import("@/modules/dashboards/Expenses"));
 const ExpensesReminder = React.lazy(
-  () => import("@/modules/dashboards/ExpensesReminder"),
+  () => import("@/modules/dashboards/ExpensesReminder")
 );
 
 export const dashboardConfig = [
   {
     permittedRole: RoutePermittedRole.User,
-    path: "portfolio/dashboards",
+    path: "/portfolio/dashboards",
     element: <PortfolioPage />,
   },
   {

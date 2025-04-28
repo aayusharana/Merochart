@@ -1,91 +1,145 @@
 import Buttons from "@/shared/components/Button";
-import { Form, Select } from "antd";
-import DatePickers from "@/shared/components/DatePicker/DateRange";
-import { useState } from "react";
-import dayjs, { Dayjs } from "dayjs";
+import { Form, message } from "antd";
+import { useEffect, useState } from "react";
+import dayjs from "dayjs";
 import { FaSave } from "react-icons/fa";
-import { Rules } from "./Rules";
 import Selects from "@/shared/components/SelectField";
 import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
 import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
 import { ADToBS } from "ad-bs-date-conversion";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import { Stock } from "@/utils/type";
+import { Rules } from "./Rules";
 
-interface BonusDividendData {
-  shareholder: string;
+interface BonusItems {
+  shareholder: number | null;
   receivedDate: string;
-  company: string;
-  bonusShareQuantity: string;
+  stock: string;
+  price: string;
+  quantity: string;
+  remarks?: string;
 }
-
+interface Investor {
+  first_name: string;
+  id: number;
+}
 const BonusDividendForm = () => {
   const [form] = Form.useForm();
-  const [bonusDividendData, setBonusDividendData] = useState<BonusDividendData>(
+  const [investorData, setInvestorData] = useState<Investor[]>([]);
+  const [bonusDividendData, setBonusDividendData] = useState<BonusItems[]>([
     {
-      shareholder: "",
+      shareholder: null,
       receivedDate: "",
-      company: "",
-      bonusShareQuantity: "",
-    }
-  );
-
-  const [shareholder, setShareholder] = useState([
-    { value: "1", label: "Shareholder A" },
-    { value: "2", label: "Shareholder B" },
+      stock: "",
+      quantity: "",
+      price: "",
+    },
   ]);
 
-  const [company, setCompany] = useState([
-    { value: "1", label: "JBBL" },
-    { value: "2", label: "NEFRA" },
-    { value: "3", label: "HRL" },
-    { value: "4", label: "UBSL" },
-    { value: "5", label: "NFS" },
-    { value: "6", label: "NIBLSF" },
-    { value: "7", label: "NICADF" },
-    { value: "8", label: "NMBSBFE" },
-    { value: "9", label: "NIBLSF" },
-    { value: "10", label: "NICADF" },
-  ]);
+  const [stockList, setStockList] = useState<Stock[]>([]);
+  const [loading, setLoading] = useState(false);
 
-  const handleAddNewOption = (newOption: any) => {
-    setShareholder((prev) => [...prev, { value: newOption, label: newOption }]);
-    setCompany((prev) => [...prev, { value: newOption, label: newOption }]);
+  const handleSelectChange = (
+    index: number,
+    e: { target: { name: string; value: string | number } }
+  ) => {
+    const { name, value } = e.target;
+    setBonusDividendData((prevData) => {
+      const updatedData = [...prevData];
+      updatedData[index] = { ...updatedData[index], [name]: value };
+      return updatedData;
+    });
   };
 
-  const handleSelectChange = (field: string, value: string) => {
-    const selectedField = field === "shareholder" ? shareholder : company;
-    const selectedOption = selectedField.find(
-      (option) => option.value === value
-    );
-    setBonusDividendData((prevData) => ({
-      ...prevData,
-      [field]: selectedOption ? selectedOption.label : value,
-    }));
+  const handleInputChange = (
+    index: number,
+    field: string,
+    value: string | number
+  ) => {
+    setBonusDividendData((prevData) => {
+      const updatedData = [...prevData];
+      updatedData[index] = { ...updatedData[index], [field]: value };
+      return updatedData;
+    });
   };
 
-  const handleInputChange = (field: string, value: string | number) => {
-    setBonusDividendData((prevData) => ({
-      ...prevData,
-      [field]: value,
-    }));
-  };
-
-  const handleDateChange = (adDate: string) => {
+  const handleDateChange = (index: number, adDate: string) => {
     const dayjsDate = dayjs(adDate);
     const formattedDate = dayjsDate.format("YYYY-MM-DD");
 
     const bsDate = ADToBS(formattedDate);
 
-    setBonusDividendData((prevData) => ({
-      ...prevData,
-      dateReceivedAD: adDate, // Update BS date
-    }));
+    setBonusDividendData((prevData) => {
+      const updatedData = [...prevData];
+      updatedData[index] = { ...updatedData[index], receivedDate: adDate };
+      return updatedData;
+    });
+
     console.log("BS Date:", bsDate);
   };
 
-  const handleSubmit = () => {
-    console.log("Form Data:", bonusDividendData);
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      const payload = {
+        investor: bonusDividendData[0].shareholder,
+        transaction_date: bonusDividendData[0].receivedDate,
+        stock: bonusDividendData[0].stock,
+        quantity: bonusDividendData[0].quantity,
+        price: bonusDividendData[0].price,
+        remarks: "",
+      };
+
+      const response = await jwtAxios.post("/api/portfolio/bonus/", payload);
+      console.log("Bonus Dividend saved successfully", response.data);
+      message.success("Bonus Dividend saved successfully!");
+
+      form.resetFields();
+      setBonusDividendData([
+        {
+          shareholder: 0,
+          receivedDate: "",
+          stock: "",
+          quantity: "",
+          price: "",
+          remarks: "",
+        },
+      ]);
+    } catch (error) {
+      console.error("Error submitting Bonus Dividend:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
+  useEffect(() => {
+    const fetchStocks = async () => {
+      try {
+        const response = await jwtAxios.get("/api/stock/?limit=880");
+        setStockList(response?.data?.results);
+      } catch (error) {
+        console.error("Error fetching stock data:", error);
+      }
+    };
+    fetchStocks();
+  }, []);
+
+  useEffect(() => {
+    const fetchInvestors = async () => {
+      try {
+        const response = await jwtAxios.get("/api/investor/investor-details/");
+        setInvestorData(response.data.results);
+      } catch (error) {
+        console.error("Error fetching investors:", error);
+      }
+    };
+    fetchInvestors();
+  }, []);
+
+  const chooseInvestor = investorData?.map((investor) => ({
+    label: investor.first_name,
+    value: investor.id,
+  }));
   return (
     <div>
       <Form
@@ -95,84 +149,86 @@ const BonusDividendForm = () => {
         onFinish={handleSubmit}
         requiredMark={false}
       >
-        <div className="h-[400px]">
-          <div className="grid grid-cols-2 gap-6 ">
+        <div className="h-[400px] overflow-y-scroll scrollbar-none">
+          <div className="grid grid-cols-3 gap-6 ">
             <Form.Item
               name="shareholder"
-              // label='Shareholder'
-              className="h-[30px]"
               rules={Rules.shareholder}
+              className=" h-[35px]"
             >
               <Selects
                 name="shareholder"
                 label="Shareholder"
                 placeholder="select shareholder"
-                value={bonusDividendData.shareholder}
-                onChange={(value) => handleSelectChange("shareholder", value)}
-                options={shareholder}
-                onAddNewOption={handleAddNewOption}
+                value={bonusDividendData[0]?.shareholder}
+                onChange={(value) =>
+                  handleSelectChange(0, {
+                    target: { name: "shareholder", value },
+                  })
+                }
+                options={chooseInvestor}
                 showSearch={true}
                 required
               />
             </Form.Item>
 
-            <Form.Item
-              className="h-[40px]"
-              name="company"
-              // label="Company"
-              rules={Rules.company}
-            >
+            <Form.Item className="h-[30px]">
               <Selects
-                name="company"
-                label="Company"
-                placeholder="Select Company"
-                //value={bonusDividendData.company}
-                onChange={(value) => handleSelectChange("company", value)}
-                options={company}
-                onAddNewOption={handleAddNewOption}
+                label="Stock"
+                placeholder="Select Stock "
+                value={bonusDividendData[0]?.stock}
+                onChange={(value) =>
+                  handleSelectChange(0, {
+                    target: { name: "stock", value },
+                  })
+                }
+                options={stockList.map((stock) => ({
+                  label: stock.symbol,
+                  value: stock.id,
+                }))}
                 showSearch={true}
                 required
               />
             </Form.Item>
-
-            <Form.Item
-              name="receivedDate"
-              label="Received Date"
-              rules={Rules.receivedDate}
-            >
+            <Form.Item className="h-[30px]">
               <EnglishDatePicker
+                className="mt-[-4px]"
                 label="Received Date (AD)"
-                value={bonusDividendData.receivedDate}
-                onChange={handleDateChange}
+                value={bonusDividendData[0]?.receivedDate}
+                onChange={(value) => handleDateChange(0, value)}
                 required
               />
             </Form.Item>
-
-            {/* <Form.Item
-              name="bonusShareQuantity"
-              label="Bonus Share Quantity (Units)"
-              rules={Rules.bonusShareQuantity}
-            > */}
-            <InputField
-              label="Bonus Share Quantity (Units)"
-              name="bonusShareQuantity"
-              type="number"
-              onChange={(value) =>
-                handleInputChange("bonusShareQuantity", value)
-              }
-              placeholder="Enter Quantity"
-              required
-            />
-            {/* </Form.Item> */}
+            <Form.Item className="h-[30px]">
+              <InputField
+                label="Quantity"
+                name="quantity"
+                type="number"
+                onChange={(value) => handleInputChange(0, "quantity", value)}
+                placeholder="Enter Quantity"
+                required
+              />
+            </Form.Item>
+            <Form.Item>
+              <InputField
+                label="Price"
+                name="price"
+                type="number"
+                onChange={(value) => handleInputChange(0, "price", value)}
+                placeholder="Enter Price"
+                required
+              />
+            </Form.Item>
           </div>
         </div>
 
         <div className="flex justify-end ">
           <Buttons
-            color="success"
+            color="primary"
             label="Save Bonus Dividend"
             variant=""
             htmlType="submit"
+            loading={loading}
             icon={<FaSave />}
           />
         </div>
@@ -180,5 +236,4 @@ const BonusDividendForm = () => {
     </div>
   );
 };
-
 export default BonusDividendForm;

@@ -2,10 +2,11 @@ import { useCallback, useState } from "react";
 import { Row, Col, Select } from "antd";
 import { ColumnsType } from "antd/es/table";
 import AppCard from "@crema/components/AppCard";
-import TableCompo from "@/shared/components/TableCompo";
+// import ReusableTable from "@components/ReusableTable";
 import { useSelector } from "react-redux";
 import { CompanyType } from "src/utils/type";
 import { RootState } from "@/store/store";
+import ReusableTable from "@/shared/components/TableCompo";
 
 type HoldingStocksType = {
   SN: string;
@@ -164,7 +165,7 @@ const MyHolding: React.FC = () => {
           </Row>
         </Col>
       </Row>
-      <TableCompo<HoldingStocksType>
+      <ReusableTable<HoldingStocksType>
         columns={columns}
         data={HoldingStocks}
         pagination={{ pageSize: 5 }}

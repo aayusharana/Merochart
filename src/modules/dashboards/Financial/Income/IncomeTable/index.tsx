@@ -1,9 +1,10 @@
 import React from "react";
-import TableCompo from "@/shared/components/TableCompo";
+// import ReusableTable from "@components/ReusableTable";
 import Buttons from "@/shared/components/Button";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
+import ReusableTable from "@/shared/components/TableCompo";
 
 interface IncomeTableProps {
   data: any[];
@@ -90,7 +91,7 @@ const IncomeTable: React.FC<IncomeTableProps> = ({
   ];
 
   return (
-    <TableCompo
+    <ReusableTable
       columns={columns}
       data={data}
       pagination={{ pageSize: 5 }}
