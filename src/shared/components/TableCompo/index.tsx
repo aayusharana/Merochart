@@ -17,7 +17,7 @@ type ReusableTableProps<T> = {
   className?: string;
 };
 
-const TableCompo = <T extends object>({
+const ReusableTable = <T extends object>({
   columns,
   data,
   className,
@@ -54,4 +54,4 @@ const TableCompo = <T extends object>({
   );
 };
 
-export default TableCompo;
+export default ReusableTable;

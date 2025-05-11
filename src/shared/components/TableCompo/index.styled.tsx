@@ -1,6 +1,6 @@
-import styled from 'styled-components';
-import AppsPagination from '@crema/components/AppsPagination';
-import AppTableContainer from '@crema/components/AppTableContainer';
+import styled from "styled-components";
+import AppsPagination from "@crema/components/AppsPagination";
+import AppTableContainer from "@crema/components/AppTableContainer";
 
 export const StyledCustomerHeader = styled.div`
   display: flex;
@@ -24,7 +24,7 @@ export const StyledCustomerHeaderRight = styled.div`
   align-items: center;
   margin-left: 10px;
 
-  [dir='rtl'] & {
+  [dir="rtl"] & {
     padding-left: 0;
     padding-right: 10px;
   }
@@ -39,7 +39,7 @@ export const StyledCustomerHeaderPagination = styled(AppsPagination)`
     display: block;
   }
 
-  [dir='rtl'] & {
+  [dir="rtl"] & {
     padding-left: 2px;
     padding-right: 12px;
   }
@@ -119,4 +119,5 @@ export const StyledTable = styled(AppTableContainer)`
       margin-left: 8px;
     }
   }
+   
 `;

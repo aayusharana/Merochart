@@ -12,6 +12,7 @@ import { FaPlus } from "react-icons/fa";
 import Heading from "@/shared/components/Heading";
 import axios from "@crema/services/axios";
 import { Modal } from "@/shared/components/Modal/ModelSize";
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface FormValues {
   incomeTitle: string;
@@ -44,29 +45,14 @@ const IncomeDashboard: React.FC = () => {
     remarks: "",
   });
 
-  const token =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2MzI5MjI2LCJpYXQiOjE3MzYzMjg5MjYsImp0aSI6IjM1MTZmZGY2MWQwYTQ1NmU4ZDgwMDhlOWMwNmMwZmM4IiwidXNlcl9pZCI6M30.8tvfAwBLQsL51O-Z0yqrma4cAjZSYe7dv4Rz3nCSbZc";
   const getdata = async () => {
     try {
-      const res = await axios.get(
-        "https://nepse-trends.arjun.name.np/api/investor/",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          Credential: true,
-        }
-      );
-
-      console.log("API Response:", res.data);
-      message.success("Successfully added!");
+      const res = await jwtAxios.get("/api/investor/");
     } catch (error: any) {
       if (error.response) {
         console.error("API Error Response:", error.response.data);
         message.error(
-          `Error: ${error.response.data.detail || "Something went wrong"}`
+          `Error: ${error.response.data.detail || "Something went wrong"}`,
         );
       } else if (error.request) {
         console.error("API Error Request:", error.request);
@@ -107,7 +93,7 @@ const IncomeDashboard: React.FC = () => {
 
   const handleEditIncome = (updatedIncome: any) => {
     const updatedData = incomeData.map((income) =>
-      income.id === updatedIncome.id ? updatedIncome : income
+      income.id === updatedIncome.id ? updatedIncome : income,
     );
     setIncomeData(updatedData);
 

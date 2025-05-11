@@ -1,7 +1,8 @@
 import AppCard from "@crema/components/AppCard";
 import React, { useState, useEffect } from "react";
 import { Input } from "antd";
-import TableCompo from "@/shared/components/TableCompo";
+import ReusableTable from "@/shared/components/TableCompo";
+// import ReusableTable from "@components/ReusableTable";
 
 interface ScreenerTableProps {
   key: number;
@@ -66,7 +67,7 @@ const ScreenerTable: React.FC<{ data: any[] }> = ({ data }) => {
           style={{ width: "100%", maxWidth: "250px" }}
         />
         <div className="mt-4">
-          <TableCompo
+          <ReusableTable
             columns={columns}
             data={filteredData}
             rowKey="key"

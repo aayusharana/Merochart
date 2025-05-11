@@ -11,14 +11,11 @@ import {
 import { StyledUserProfileGroupBtn } from "../index.styled";
 import { useDispatch, useSelector } from "react-redux";
 import jwtAxios from "@crema/services/auth/jwt-auth";
-import { setUserData } from "../../../../store/authSlice";
-// import { setUserData } from "../../../../Redux/authSlice";
+import { setUser } from "@/store/authSlice";
 
 const PersonalInfo = () => {
-  // const { user } = useAuthUser();
   const dispatch = useDispatch();
   const { user } = useSelector((state: any) => state.auth);
-  const { accessToken } = useSelector((state: any) => state.auth);
 
   const [userImage, setUserImage] = useState("/assets/images/placeholder.jpg");
 
@@ -39,27 +36,18 @@ const PersonalInfo = () => {
   const onFinish = async (value: any) => {
     const { first_name, last_name, email, gender, phone } = value;
     try {
-      const data = await jwtAxios.put(
-        "api/auth/user/",
-        {
-          first_name,
-          last_name,
-          email,
-          phone,
-          gender,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-          withCredentials: true,
-        }
-      );
+      const data = await jwtAxios.put("api/auth/user/", {
+        first_name,
+        last_name,
+        email,
+        phone,
+        gender,
+      });
 
       const user = data.data;
 
       if (data.status === 200) {
-        dispatch(setUserData(user));
+        dispatch(setUser(user));
         message.success("Profile updated successfully!");
       } else {
         message.error("Failed to update profile.");

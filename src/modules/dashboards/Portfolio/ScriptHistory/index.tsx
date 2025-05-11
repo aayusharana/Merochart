@@ -1,6 +1,8 @@
 import CustomTabs from "@/shared/components/Tabs";
 import AppCard from "@crema/components/AppCard";
-import MyHolding from "../Holding";
+import Buy from "./Buy";
+import Sell from "./Sell";
+import Bonus from "./Bonus";
 
 type ScriptHistoryType = {
   key: string;
@@ -14,15 +16,18 @@ const scriptHistoryData: ScriptHistoryType[] = [
     label: "Total quantity bought",
     content: (
       <div>
-        <MyHolding />
+        <Buy />
       </div>
     ),
   },
   {
     key: "2",
     label: "Quantity Sold",
-
-    content: <div>2nd tabs</div>,
+    content: (
+      <div>
+        <Sell />
+      </div>
+    ),
   },
   {
     key: "3",
@@ -52,7 +57,11 @@ const scriptHistoryData: ScriptHistoryType[] = [
   {
     key: "8",
     label: "Bonus Share",
-    content: <div>Third tabs</div>,
+    content: (
+      <div>
+        <Bonus />
+      </div>
+    ),
   },
   {
     key: "9",
@@ -63,7 +72,7 @@ const scriptHistoryData: ScriptHistoryType[] = [
 
 const ScriptHistory = () => {
   return (
-    <AppCard className=" my-6">
+    <AppCard className=" my-8">
       <CustomTabs<ScriptHistoryType> items={scriptHistoryData} />
     </AppCard>
   );

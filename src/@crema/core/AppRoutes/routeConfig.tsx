@@ -1,6 +1,6 @@
 import { AiFillMoneyCollect } from "react-icons/ai";
 import { MdOutlineMoney } from "react-icons/md";
-import { GiCapitol, GiCash } from "react-icons/gi";
+import { GiCapitol } from "react-icons/gi";
 import {
   RiBankCardFill,
   RiBankFill,

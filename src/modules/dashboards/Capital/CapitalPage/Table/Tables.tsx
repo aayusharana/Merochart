@@ -3,7 +3,7 @@ import { FaTrash } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
 
 import Buttons from "@/shared/components/Button";
-import TableCompo from "@/shared/components/TableCompo";
+import ReusableTable from "@/shared/components/TableCompo";
 
 interface FormData {
   key?: number;
@@ -120,7 +120,7 @@ const DataTables: React.FC<CustomTableProps> = ({
     columnsType === "capital" ? columnsForCapital : columnsForInvestmentSector;
 
   return (
-    <TableCompo
+    <ReusableTable
       columns={selectedColumns}
       data={data}
       rowKey="key"

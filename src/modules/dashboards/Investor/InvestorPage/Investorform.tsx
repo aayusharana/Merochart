@@ -28,8 +28,6 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ addInvestorModal }) => {
     remarks: "",
   });
 
-  const token = localStorage.getItem("token");
-
   const [investorType, setInvestorType] = useState([
     { value: "Individual", label: "Individual" },
     { value: "Institutional", label: "Institutional" },
@@ -64,13 +62,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ addInvestorModal }) => {
     try {
       const res = await jwtAxios.post(
         "/api/investor/investor-details/",
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          withCredentials: true,
-        }
+        formData
       );
       addInvestorModal(false);
       message.success("Successfully added!");

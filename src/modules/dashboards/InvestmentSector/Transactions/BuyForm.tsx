@@ -1,65 +1,81 @@
 import Buttons from "@/shared/components/Button";
 import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
-import { Form } from "antd";
-import { useState } from "react";
+import { Form, message } from "antd";
+import { useEffect, useState } from "react";
 import dayjs from "dayjs";
-import { Rules } from "./Rules";
-
 import Selects from "@/shared/components/SelectField";
-import { convertNepaliToEnglishDigits } from "../../../../../src/utils/dateConversion";
 import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
 import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
+import { Rules } from "./Rules";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import calculateTotal from "@/utils/calculateTotal";
+import { convertNepaliToEnglishDigits } from "@/utils/dateConversion";
+import { Stock } from "@/utils/type";
+
+interface BuyDataItem {
+  shareholder: number | null;
+  buyDataAD: string;
+  buyDataBS: string;
+  stock: string;
+  quantity: string;
+  price: string;
+  totalAmount: string;
+  remarks?: string;
+}
+interface Investor {
+  first_name: string;
+  id: number;
+}
 
 const BuyForm = () => {
   const [form] = Form.useForm();
-  const [buyDataList, setBuyDataList] = useState([
+  const [investorData, setInvestorData] = useState<Investor[]>([]);
+  const [buyDataList, setBuyDataList] = useState<BuyDataItem[]>([
     {
-      shareholder: "",
-      purchaseDateAD: "",
-      purchaseDateBS: "",
-      company: "",
+      shareholder: 0,
+      buyDataAD: "",
+      buyDataBS: "",
+      stock: "",
       quantity: "",
-      rate: "",
-      dpCharge: "",
-      costPerShare: "",
+      price: "",
       totalAmount: "",
     },
   ]);
-  const [shareholder, setShareholder] = useState([
-    { value: "1", label: "Shareholder A" },
-    { value: "2", label: "Shareholder B" },
-  ]);
 
-  const [company, setCompany] = useState([
-    { value: "1", label: "JBBL" },
-    { value: "2", label: "NEFRA" },
-    { value: "3", label: "HRL" },
-    { value: "4", label: "UBSL" },
-    { value: "5", label: "NFS" },
-    { value: "6", label: "NIBLSF" },
-    { value: "7", label: "NICADF" },
-    { value: "8", label: "NMBSBFE" },
-    { value: "9", label: "NIBLSF" },
-    { value: "10", label: "NICADF" },
-  ]);
+  const [stockList, setStockList] = useState<Stock[]>([]);
+  const [loading, setLoading] = useState(false);
 
-  const handleAddNewOption = (newOption: any) => {
-    setShareholder((prev) => [...prev, { value: newOption, label: newOption }]);
-    setCompany((prev) => [...prev, { value: newOption, label: newOption }]);
-  };
-
-  const handleBuyDataChange = (index: number, e: any) => {
-    const { name, value } = e.target;
+  const handleBuyDataChange = (
+    index: number,
+    name: string,
+    value: string | number
+  ) => {
     setBuyDataList((prevData) => {
       const newData = [...prevData];
-      newData[index] = { ...newData[index], [name]: value };
+
+      let sanitizedValue = value;
+      if ((name === "quantity" || name === "price") && Number(value) < 0) {
+        sanitizedValue = 0;
+      }
+
+      newData[index] = { ...newData[index], [name]: sanitizedValue };
+
+      const quantity = name === "quantity" ? value : newData[index].quantity;
+      const price = name === "price" ? value : newData[index].price;
+      const total = calculateTotal(quantity.toString(), price.toString());
+
+      newData[index].totalAmount = total.toString();
+
       return newData;
     });
   };
 
-  const handleSelectChange = (index: number, e: any) => {
+  const handleSelectChange = (
+    index: number,
+    e: { target: { name: string; value: string | number } }
+  ) => {
     const { name, value } = e.target;
     setBuyDataList((prevData) => {
       const newData = [...prevData];
@@ -72,14 +88,12 @@ const BuyForm = () => {
     setBuyDataList([
       ...buyDataList,
       {
-        shareholder: "",
-        purchaseDateAD: "",
-        purchaseDateBS: "",
-        company: "",
+        shareholder: buyDataList[0]?.shareholder ?? 0,
+        buyDataAD: buyDataList[0]?.buyDataAD,
+        buyDataBS: "",
+        stock: "",
         quantity: "",
-        rate: "",
-        dpCharge: "",
-        costPerShare: "",
+        price: "",
         totalAmount: "",
       },
     ]);
@@ -89,25 +103,65 @@ const BuyForm = () => {
     setBuyDataList(buyDataList.filter((_, i) => i !== index));
   };
 
-  const handleBuyDataSubmit = () => {
-    console.log(buyDataList);
+  const handleSellDataSubmit = async () => {
+    setLoading(true);
+    try {
+      buyDataList.map((item) => {
+        const payload = {
+          transaction_type: "BUY",
+          stock: item.stock,
+          quantity: parseInt(item.quantity),
+          price: parseFloat(item.price),
+          remarks: "",
+          investor: item.shareholder,
+          transaction_date: item.buyDataAD,
+        };
+
+        const response = jwtAxios.post("/api/portfolio/buy/", payload, {});
+        setBuyDataList(response.data);
+        console.log("Sell transaction submitted:", response);
+      });
+
+      message.success("All sell transactions saved successfully!");
+
+      form.resetFields();
+      setBuyDataList([
+        {
+          shareholder: 0,
+          buyDataAD: "",
+          buyDataBS: "",
+          stock: "",
+          quantity: "",
+          price: "",
+          totalAmount: "",
+        },
+      ]);
+    } catch (error) {
+      console.error("Error saving one or more sell transactions:", error);
+      message.error(
+        "Failed to save sell transactions. Please check your input."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
+
   const handleEnglishDateChange = (index: number, adDate: string) => {
     const dayjsDate = dayjs(adDate);
     const formattedDate = dayjsDate.format("YYYY-MM-DD");
-
     const bsDate = ADToBS(formattedDate);
+
     setBuyDataList((prevData) => {
       const newData = [...prevData];
       newData[index] = {
         ...newData[index],
-        purchaseDateAD: formattedDate,
-        purchaseDateBS: bsDate,
+        buyDataAD: formattedDate,
+        buyDataBS: bsDate,
       };
       return newData;
     });
-    console.log("Nepali Date:", bsDate);
   };
+
   const handleNepaliDateChange = (index: number, bsDate: string) => {
     const convertedBSDate = convertNepaliToEnglishDigits(bsDate);
     const adDate = BSToAD(convertedBSDate);
@@ -116,55 +170,83 @@ const BuyForm = () => {
       const newData = [...prevData];
       newData[index] = {
         ...newData[index],
-        purchaseDateAD: adDate,
-        purchaseDateBS: convertedBSDate,
+        buyDataAD: adDate,
+        buyDataBS: convertedBSDate,
       };
-      console.log("Updated State:", newData);
       return newData;
     });
   };
+
+  useEffect(() => {
+    const fetchStocks = async () => {
+      try {
+        const response = await jwtAxios.get("/api/stock/?limit=880");
+        setStockList(response?.data?.results);
+      } catch (error) {
+        console.error("Error fetching stock data:", error);
+      }
+    };
+    fetchStocks();
+  }, []);
+
+  useEffect(() => {
+    const fetchInvestors = async () => {
+      try {
+        const response = await jwtAxios.get("/api/investor/investor-details/");
+        setInvestorData(response.data.results);
+      } catch (error) {
+        console.error("Error fetching investors:", error);
+      }
+    };
+    fetchInvestors();
+  }, []);
+
+  const chooseInvestor = investorData?.map((investor) => ({
+    label: investor.first_name,
+    value: investor.id,
+  }));
 
   return (
     <div>
       <Form
         form={form}
-        name="buy_form"
+        name="sell_form"
         layout="vertical"
-        onFinish={handleBuyDataSubmit}
+        onFinish={handleSellDataSubmit}
         requiredMark={false}
       >
-        <div className="h-[400px] overflow-y-scroll scrollbar-none ">
-          <div className="grid grid-cols-3 gap-6 h-[70px] ">
+        <div className="h-[400px] overflow-y-scroll scrollbar-none">
+          <div className="grid grid-cols-3 gap-6 h-[70px]">
             <Form.Item name="shareholder" rules={Rules.shareholder}>
               <Selects
                 label="Shareholder"
+                className="mt-1"
                 placeholder="select shareholder"
-                value={buyDataList[0].shareholder}
+                value={buyDataList[0]?.shareholder}
                 onChange={(value) =>
                   handleSelectChange(0, {
                     target: { name: "shareholder", value },
                   })
                 }
-                options={shareholder}
-                onAddNewOption={handleAddNewOption}
+                options={chooseInvestor}
                 showSearch={true}
                 required
               />
             </Form.Item>
 
-            <Form.Item rules={Rules.purchaseDateAD}>
+            <Form.Item rules={Rules.sellDateAD}>
               <EnglishDatePicker
                 label="Received Date (AD)"
-                value={buyDataList[0]?.purchaseDateAD}
+                value={buyDataList[0]?.buyDataAD}
                 onChange={(adDate) => handleEnglishDateChange(0, adDate)}
                 required
               />
             </Form.Item>
 
-            <Form.Item>
+            <Form.Item rules={Rules.sellDataBS}>
               <NepaliDatePicker
                 label="Received Date (BS)"
-                value={buyDataList[0]?.purchaseDateBS}
+                value={buyDataList[0]?.buyDataBS}
                 onChange={(bsDate) => handleNepaliDateChange(0, bsDate)}
                 required
               />
@@ -173,85 +255,80 @@ const BuyForm = () => {
 
           {buyDataList.map((buyData, index) => (
             <div key={index} className="flex flex-row py-4 relative w-full">
-              <div className="flex flex-col">
-                <div className="grid grid-cols-6 gap-6 h-[70px]">
-                  <Form.Item name={`company_${index}`} rules={Rules.company}>
+              <div className="flex flex-col w-full">
+                <div className="grid grid-cols-4 gap-6 h-[70px]">
+                  <Form.Item>
                     <Selects
-                      label="Company"
-                      placeholder="Select Company"
-                      value={buyData.company}
+                      label="Stock"
+                      placeholder="Select Stock"
+                      value={buyData.stock}
                       onChange={(value) =>
                         handleSelectChange(index, {
-                          target: { name: "company", value },
+                          target: { name: "stock", value },
                         })
                       }
-                      options={company}
-                      onAddNewOption={handleAddNewOption}
+                      options={stockList.map((stock) => ({
+                        label: stock.symbol,
+                        value: stock.id,
+                      }))}
                       showSearch={true}
                       required
                     />
                   </Form.Item>
-                  <InputField
-                    label="quantity"
-                    type="number"
-                    name="quantity"
-                    onChange={(value) => handleBuyDataChange(index, value)}
-                    placeholder="Enter quality"
-                    required
-                  />
-
-                  <InputField
-                    label="Rate"
-                    type="number"
-                    name="rate"
-                    onChange={(value) => handleBuyDataChange(index, value)}
-                    placeholder="Enter rate"
-                    required
-                  />
-
-                  <InputField
-                    label="dpCharge"
-                    type="number"
-                    name="dpCharge"
-                    onChange={() =>
-                      handleBuyDataChange(index, buyData.dpCharge)
-                    }
-                    placeholder="Enter DP Charge"
-                    required
-                  />
-
-                  <InputField
-                    label="costPerShare"
-                    type="number"
-                    name="costPerShare"
-                    onChange={(value) => handleBuyDataChange(index, value)}
-                    placeholder="Enter Cost Per Share"
-                  />
-
-                  <InputField
-                    label="totalAmount"
-                    type="number"
-                    name="totalAmount"
-                    onChange={(value) => handleBuyDataChange(index, value)}
-                    placeholder="Enter Total Amount"
-                  />
+                  <Form.Item>
+                    <InputField
+                      label="Quantity"
+                      type="number"
+                      name="quantity"
+                      min={0}
+                      value={buyData.quantity}
+                      onChange={(value) =>
+                        handleBuyDataChange(index, "quantity", value)
+                      }
+                      placeholder="Enter quantity"
+                    />
+                  </Form.Item>
+                  <Form.Item>
+                    <InputField
+                      label="Price"
+                      type="number"
+                      name="price"
+                      min={0}
+                      value={buyData.price}
+                      onChange={(value) =>
+                        handleBuyDataChange(index, "price", value)
+                      }
+                      placeholder="Enter price"
+                      required
+                    />
+                  </Form.Item>
+                  <div className="mt-1.5 space-y-2">
+                    <label className="font-semibold">Total Amount</label>
+                    <input
+                      className="h-9 border rounded-md border-gray-450 pl-2 focus:outline focus:outline-blue-500 focus:outline-1"
+                      name="totalAmount"
+                      value={buyData.totalAmount}
+                      placeholder="Total Amount"
+                      readOnly
+                    />
+                  </div>
                 </div>
                 {index > 0 && (
                   <Buttons
                     icon={<FaTrash />}
                     onClick={() => handleDelete(index)}
                     className="absolute top-4 right-0 bg-transparent border-none cursor-pointer"
-                  ></Buttons>
+                  />
                 )}
               </div>
             </div>
           ))}
         </div>
-        <div className="flex justify-between items-center ">
+        <div className="flex justify-between items-center">
           <div className="mr-3">
             <Buttons
               color="primary"
-              type=""
+              type="button"
               label="Add more"
               variant=""
               icon={<FaPlus />}
@@ -262,10 +339,11 @@ const BuyForm = () => {
           <div>
             <Buttons
               color="primary"
-              label="Save Buy Transaction"
+              label="Save Sell Transaction"
               variant=""
               icon={<FaSave />}
               htmlType="submit"
+              loading={loading}
             />
           </div>
         </div>
@@ -273,4 +351,5 @@ const BuyForm = () => {
     </div>
   );
 };
+
 export default BuyForm;

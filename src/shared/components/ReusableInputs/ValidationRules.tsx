@@ -46,4 +46,11 @@ export const validationRules = {
       pattern: /^[a-zA-Z0-9]{4,16}$/,
       message: "Username must be 4-16 characters long and contain only letters and numbers!",
     },
+    
+  };
+  export const Rules = {
+    stock: [{ required: true, message: 'Please select a stock' }],
+    quantity: [{ required: true, message: 'Please enter quantity' }],
+    price: [{ required: true, message: 'Please enter rate' }],
+    // ... other rules
   };

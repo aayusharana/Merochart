@@ -4,6 +4,7 @@ import Buttons from "@/shared/components/Button";
 import TableCompo from "@/shared/components/TableCompo";
 import dayjs from "dayjs";
 import { AiOutlineEye } from "react-icons/ai";
+import ReusableTable from "@/shared/components/TableCompo";
 
 interface ExpenseFormProps {
   key?: number;
@@ -132,7 +133,7 @@ const ExpenseTable: React.FC<CustomTableProps> = ({
   ];
   return (
     <div>
-      <TableCompo
+      <ReusableTable
         columns={columns}
         data={dataSource}
         rowKey="key"

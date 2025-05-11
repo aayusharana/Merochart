@@ -1,5 +1,6 @@
+import ReusableTable from "@/shared/components/TableCompo";
 import { useState } from "react";
-import TableCompo from "@/shared/components/TableCompo";
+// import TableCompo from "@/shared/components/TableCompo";
 
 type ColumnsType = {
   key: string;
@@ -37,7 +38,7 @@ const paymentStatusColor: paymentProps = {
   default: "#FFFF00",
 };
 
-const TableComponentPage = () => {
+const ReusableTablenentPage = () => {
   const [loading, setLoading] = useState(false);
 
   const customers: CustomerType[] = [
@@ -177,7 +178,7 @@ const TableComponentPage = () => {
 
   return (
     <div className="p-6">
-      <TableCompo<CustomerType>
+      <ReusableTable<CustomerType>
         columns={columns}
         data={customers}
         loading={loading}
@@ -194,4 +195,4 @@ const TableComponentPage = () => {
   );
 };
 
-export default TableComponentPage;
+export default ReusableTablenentPage;
