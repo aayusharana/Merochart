@@ -24,8 +24,8 @@ export const authSlice = createSlice({
       state.isRememberMe = payload.isRememberMe;
       state.isAuthenticated = true;
     },
-    setUser: (state, { payload }) => {
-      state.user = payload.user;
+    setUser: (state, action) => {
+      state.user = action.payload;
     },
     setToken: (state, { payload }) => {
       state.token = payload;

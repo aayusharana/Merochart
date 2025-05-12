@@ -1,6 +1,6 @@
 import { AiFillMoneyCollect } from "react-icons/ai";
 import { MdOutlineMoney } from "react-icons/md";
-import { GiCapitol } from "react-icons/gi";
+import { GiCapitol, GiCash } from "react-icons/gi";
 import {
   RiBankCardFill,
   RiBankFill,
@@ -11,6 +11,13 @@ import {
 import { FaSortAmountUpAlt } from "react-icons/fa";
 
 const routesConfig = [
+  {
+    id: "NepseChart",
+    title: "Market",
+    messageId: "sidebar.NepseChart",
+    icon: <GiCash />,
+    url: "/dashboards/market",
+  },
   {
     id: "portfolio-dashboards",
     title: "Portfolio",
@@ -91,15 +98,7 @@ const routesConfig = [
     icon: <FaSortAmountUpAlt />,
     url: "/screener/dashboards",
     type: "collapse",
-    // children: [
-    //   {
-    //     id: "Budget",
-    //     title: "Budget",
-    //     messageId: "sidebar.app.dashboard.Budget",
-    //     icon: <GiCash />,
-    //     url: "/screener/budget",
-    //   },
-    // ],
+    children: [],
   },
 ];
 export default routesConfig;
