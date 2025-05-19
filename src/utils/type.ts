@@ -23,6 +23,11 @@ export type NepseDataType = {
   close: number;
   difference: number;
   percent_change: number;
+  turnover: number;
+  symbol: string;
+  stock: CompanyType;
+  timestamp: string;
+
 };
 export type InvestorType = {
   id: number;

@@ -25,7 +25,6 @@ import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
 import { RootState } from "@/store/store";
 
 const PortfolioPage = () => {
-  // return <div>Portfolio Page</div>;
   const [{ loading }] = useGetDataApi<CRMType>("/dashboard/crm");
   const { accessToken } = useSelector((state: RootState) => state.auth);
 
@@ -57,10 +56,7 @@ const PortfolioPage = () => {
   const fetchInvestors = useCallback(async () => {
     try {
       const response = await jwtAxios.get(
-        "/api/investor/investor-details/?limit=100",
-        {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        }
+        "/api/investor/investor-details/?limit=100"
       );
       const investors = response.data.results;
 
@@ -79,16 +75,13 @@ const PortfolioPage = () => {
     } catch (error) {
       console.error("Error fetching investors:", error);
     }
-  }, [accessToken]);
+  }, []);
 
   const fetchPortfolioData = useCallback(async (investorId: number) => {
     try {
       setPortfolioData([]);
       const response = await jwtAxios.get(
-        `/api/portfolio/stats/${investorId}/`,
-        {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        }
+        `/api/portfolio/stats/${investorId}/`
       );
       setPortfolioData(response?.data);
     } catch (error) {

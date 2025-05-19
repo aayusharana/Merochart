@@ -8,4 +8,5 @@ const calculateTotal = (quantity: string, price: string): number => {
   }
   return 0;
 };
+
 export default calculateTotal;

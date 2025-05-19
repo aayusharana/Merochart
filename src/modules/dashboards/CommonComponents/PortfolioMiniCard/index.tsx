@@ -1,5 +1,5 @@
 import { Typography } from "antd";
-import { Fonts } from "@crema/constants/AppEnums";
+
 import AppCard from "@crema/components/AppCard";
 import {
   StyledDurationWrapper,
@@ -10,6 +10,7 @@ import {
   StyledTitleWrapper,
   StyledIconWrapper,
 } from "../index.styled";
+import { Fonts } from "@crema/constants/AppEnums";
 import { getAssetsUrl } from "@crema/helpers/UrlHelper";
 import { FinanceStatusDataType } from "@crema/types/models/dashboards/Financial";
 
@@ -18,13 +19,11 @@ type Props = {
 };
 
 const PortfolioMiniCard = ({ data }: Props) => {
-  console.log("data#############", data);
   return (
-    
-    <AppCard className="card-hover no-card-space "  >
+    <AppCard className="card-hover no-card-space ">
       <StyledFlexWrapper>
         <StyledFlexContainer>
-        <StyledIconWrapper
+          <StyledIconWrapper
             style={{
               color: data.color,
               backgroundColor: data.color + "22",
@@ -37,14 +36,9 @@ const PortfolioMiniCard = ({ data }: Props) => {
             )}
           </StyledIconWrapper>
 
-
           <div style={{ marginRight: 2, overflow: "hidden" }}>
-            <Typography.Title level={5}>
-              {data.value}
-            </Typography.Title>
-            <StyledTitleWrapper>
-              {data.name}
-            </StyledTitleWrapper>
+            <Typography.Title level={5}>{data.value}</Typography.Title>
+            <StyledTitleWrapper>{data.name}</StyledTitleWrapper>
           </div>
         </StyledFlexContainer>
         <StyledToggleContainer>
@@ -74,9 +68,7 @@ const PortfolioMiniCard = ({ data }: Props) => {
             </span>
           </StyledFlexSuccessContainer>
           <StyledDurationWrapper>
-            <span>
-              {data.duration}
-            </span>
+            <span>{data.duration}</span>
           </StyledDurationWrapper>
         </StyledToggleContainer>
       </StyledFlexWrapper>
