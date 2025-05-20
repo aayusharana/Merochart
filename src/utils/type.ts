@@ -27,6 +27,7 @@ export type NepseDataType = {
   symbol: string;
   stock: CompanyType;
   timestamp: string;
+  volume: number;
 
 };
 export type InvestorType = {

@@ -5,6 +5,8 @@ import AppCard from "@crema/components/AppCard";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import Card from "./card/Card";
 import MarketTable from "./markettable/MarketTable";
+import TopGainers from "./markettable/TopGainers";
+import TopLoser from "./markettable/TopLoser";
 
 type ResolutionOption = "D" | "W" | "M" | "3M" | "12M";
 
@@ -24,7 +26,7 @@ const NepseLineChart = () => {
   const [resolution, setResolution] = useState<string>("D");
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [dataFetch, setDataFetch] = useState<{ [key: string]: ChartData[] }>(
-    {},
+    {}
   );
 
   const fetchNepseChartData = async (res: string) => {
@@ -34,7 +36,7 @@ const NepseLineChart = () => {
     }
     try {
       const response = await jwtAxios.get(
-        `/api/market/line-chart?stock=Nepse&resolution=${res}`,
+        `/api/market/line-chart?stock=Nepse&resolution=${res}`
       );
       if (!response?.data?.epoch) return;
 
@@ -50,7 +52,7 @@ const NepseLineChart = () => {
         const count = resolutionOptions[res as ResolutionOption].value;
         const total = Data.length;
         formatted = Data.filter(
-          (_: ChartData, index: number) => index >= total - count,
+          (_: ChartData, index: number) => index >= total - count
         );
       }
       setChartData(formatted);
@@ -88,7 +90,7 @@ const NepseLineChart = () => {
                     <div key={res} className="relative group mt-8">
                       <button
                         onClick={() => handleResolution(res)}
-                        className={`px-3 py-1.5 text-sm font-medium rounded-full ${
+                        className={`px-3 py-1.5 text-sm font-medium rounded-full${
                           resolution === res
                             ? "bg-blue-600 text-white shadow-sm"
                             : "bg-gray-100 text-gray-800 hover:bg-gray-200"
@@ -101,7 +103,7 @@ const NepseLineChart = () => {
                       </span>
                     </div>
                   );
-                },
+                }
               )}
             </div>
           </div>
@@ -122,12 +124,19 @@ const NepseLineChart = () => {
           </div>
         </AppCard>
 
-        <div className="flex-1 md:max-w-xs">
+        <AppCard className="flex-1 md:max-w-xs min-h-[560px]">
           <MarketTable />
+        </AppCard>
+      </div>
+      <div className="flex flex-row gap-4 mt-6 w-full">
+        <div className="flex-1">
+          <TopGainers />
+        </div>
+        <div className="flex-1">
+          <TopLoser />
         </div>
       </div>
     </div>
   );
 };
-
 export default NepseLineChart;
