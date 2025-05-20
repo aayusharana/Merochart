@@ -1,14 +1,12 @@
-import ReusableTable from "@/shared/components/TableCompo";
+import { useEffect, useState } from "react";
 import jwtAxios from "@crema/services/auth/jwt-auth";
-import React, { useEffect, useState } from "react";
 import { ColumnsType } from "antd/es/table";
-
+import ReusableTable from "@/shared/components/TableCompo";
 interface BrokerData {
   broker: number;
   bought_quantity: number;
   bought_amount: number;
 }
-
 const formatNumber = (number: number) => {
   return new Intl.NumberFormat("en-IN", {
     style: "decimal",
@@ -17,7 +15,6 @@ const formatNumber = (number: number) => {
     maximumFractionDigits: 2,
   }).format(number);
 };
-
 const MarketTable: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<BrokerData[]>([]);
@@ -66,6 +63,7 @@ const MarketTable: React.FC = () => {
 
   return (
     <div>
+      <div className="font-semibold text-base mr-4">Top Buyer</div>
       <ReusableTable<BrokerData>
         columns={columns}
         data={data}

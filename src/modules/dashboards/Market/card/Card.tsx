@@ -1,12 +1,11 @@
-import { Col, Spin } from "antd";
 import { useEffect, useState } from "react";
+import { Col, Spin } from "antd";
 import dayjs from "dayjs";
-
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import AppCard from "@crema/components/AppCard";
 import AppRowContainer from "@crema/components/AppRowContainer";
 import { NepseDataType } from "@/utils/type";
-import AppCard from "@crema/components/AppCard";
 
-import jwtAxios from "@crema/services/auth/jwt-auth";
 import {
   CaretDownOutlined,
   CaretUpOutlined,
@@ -47,7 +46,7 @@ const Card = () => {
   return (
     <div className="">
       <AppRowContainer delay={150}>
-        <Col xs={24} sm={12} lg={9}>
+        <Col xs={24} sm={12} lg={7}>
           {loading ? (
             <AppCard className="p-2" style={{ minHeight: 120 }}>
               <div className="flex justify-center items-center h-24">
@@ -74,35 +73,41 @@ const Card = () => {
                 }
               >
                 <div>
-                  <div className="flex justify-between mt-2">
-                    <span className="font-bold text-2xl">{data.close}</span>
-                    <span className="flex flex-row items-start space-x-1">
-                      <span className="text-base text-gray-800">Turnover</span>
-                      <span className="text-xs font-bold text-gray-800 mt-0.5">
-                        {formatNumber(data.turnover)}
-                      </span>
-                    </span>
+                  <div className="flex items-center space-x-3 mt-2">
+                    <div className="flex">
+                      <span className="font-bold text-2xl">{data.close}</span>
+                    </div>
 
-                    <span
-                      className={`flex items-center ${
-                        Number(data.percent_change) > 0
-                          ? "text-green-600"
-                          : Number(data.percent_change) < 0
-                            ? "text-red-500"
-                            : ""
-                      }`}
-                    >
-                      {Number(data.percent_change) !== 0 && (
-                        <span className="mr-1">
-                          {Number(data.percent_change) > 0 ? (
-                            <CaretUpOutlined />
-                          ) : (
-                            <CaretDownOutlined />
-                          )}
+                    <div className="flex flex-col items-start justify-between">
+                      <div className="flex justify-between items-center space-x-1">
+                        <span className="text-base text-gray-800">
+                          Turnover
                         </span>
-                      )}
-                      {data.difference} ({data.percent_change}%)
-                    </span>
+                        <span className="text-xs font-bold text-gray-800 mt-0.5">
+                          {formatNumber(data.turnover)}
+                        </span>
+                      </div>
+                      <span
+                        className={`flex items-center ${
+                          Number(data.percent_change) > 0
+                            ? "text-green-600"
+                            : Number(data.percent_change) < 0
+                              ? "text-red-500"
+                              : ""
+                        }`}
+                      >
+                        {Number(data.percent_change) !== 0 && (
+                          <span className="mr-1">
+                            {Number(data.percent_change) > 0 ? (
+                              <CaretUpOutlined />
+                            ) : (
+                              <CaretDownOutlined />
+                            )}
+                          </span>
+                        )}
+                        {data.difference} ({data.percent_change}%)
+                      </span>
+                    </div>
                   </div>
                   <div className="flex justify-center mt-4 text-xs text-gray-500">
                     {`${dayjs(data.timestamp).format("YYYY MMMM DD")} at ${dayjs().format("hh:mm A")}`}
