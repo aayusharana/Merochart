@@ -7,6 +7,7 @@ import Card from "./card/Card";
 import MarketTable from "./markettable/MarketTable";
 import TopGainers from "./markettable/TopGainers";
 import TopLoser from "./markettable/TopLoser";
+import MarketBarChart from "./MarketBarChart";
 
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
@@ -138,6 +139,9 @@ const NepseLineChart = () => {
         <div className="flex-1">
           <TopLoser />
         </div>
+      </div>
+      <div>
+        <MarketBarChart />
       </div>
     </div>
   );

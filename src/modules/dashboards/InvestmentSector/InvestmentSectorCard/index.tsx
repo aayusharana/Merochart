@@ -1,7 +1,8 @@
 import { useState } from "react";
+
 import Heading from "@/shared/components/Heading";
-import Investor from "../Investor";
 import Selects from "@/shared/components/SelectField";
+import Investor from "../Investor";
 
 interface InvestmentSectorForm {
   currentInvestmentSectors: string;
