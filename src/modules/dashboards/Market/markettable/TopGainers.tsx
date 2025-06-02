@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import { ColumnsType } from "antd/es/table";
 import ReusableTable from "@/shared/components/TableCompo";
 import { NepseDataType } from "@/utils/type";
 import AppCard from "@crema/components/AppCard";
 import jwtAxios from "@crema/services/auth/jwt-auth";
+import { ColumnsType } from "antd/es/table";
+import { useEffect, useState } from "react";
 
 interface TopGainerData {
   stock: string;
@@ -75,7 +75,9 @@ const TopGainers: React.FC = () => {
   }, []);
   return (
     <AppCard>
-      <div className="font-semibold text-base mr-4">Top Gainers</div>
+      <div className="font-semibold text-xl mr-4 my-2 text-green-600">
+        Top Gainers
+      </div>
       <div>
         <ReusableTable<TopGainerData>
           columns={columns}

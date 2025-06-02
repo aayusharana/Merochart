@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import { ColumnsType } from "antd/es/table";
-import AppCard from "@crema/components/AppCard";
-import jwtAxios from "@crema/services/auth/jwt-auth";
 import ReusableTable from "@/shared/components/TableCompo";
 import { NepseDataType } from "@/utils/type";
+import AppCard from "@crema/components/AppCard";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import { ColumnsType } from "antd/es/table";
+import { useEffect, useState } from "react";
 interface TopLoserData {
   stock: string;
   close: number;
@@ -75,7 +75,7 @@ const TopLoser: React.FC = () => {
 
   return (
     <AppCard>
-      <div className="font-semibold text-base mr-4 ">Top-Losers</div>
+      <div className="font-semibold text-xl mr-4 my-2 text-red-600">Top Losers</div>
       <div>
         <ReusableTable<TopLoserData>
           columns={columns}

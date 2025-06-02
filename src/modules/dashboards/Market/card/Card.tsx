@@ -110,7 +110,7 @@ const Card = () => {
                     </div>
                   </div>
                   <div className="flex justify-center mt-4 text-xs text-gray-500">
-                    {`${dayjs(data.timestamp).format("YYYY MMMM DD")} at ${dayjs().format("hh:mm A")}`}
+                    {`${new Date(data.timestamp).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "2-digit" })} at ${new Date(data.timestamp).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true })}`}
                   </div>
                 </div>
               </AppCard>

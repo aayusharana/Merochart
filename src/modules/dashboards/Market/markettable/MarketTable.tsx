@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import ReusableTable from "@/shared/components/TableCompo";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { ColumnsType } from "antd/es/table";
-import ReusableTable from "@/shared/components/TableCompo";
+import { useEffect, useState } from "react";
 interface BrokerData {
   broker: number;
   bought_quantity: number;
@@ -63,7 +63,7 @@ const MarketTable: React.FC = () => {
 
   return (
     <div>
-      <div className="font-semibold text-base mr-4">Top Buyer</div>
+      <div className="font-semibold text-xl mr-4 my-2 text-blue-600">Top Buyer</div>
       <ReusableTable<BrokerData>
         columns={columns}
         data={data}

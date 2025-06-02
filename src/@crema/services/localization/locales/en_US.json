@@ -524,6 +524,7 @@
   "sidebar.investor": "Investor",
   "sidebar.technical": "Technical",
   "sidebar.NepseChart": "Market",
+  "sidebar.NepseFloorSheets":"FloorSheets",
   "sidebar.components": "Components",
   "sidebar.components.general": "General",
   "sidebar.general.button": "Button",

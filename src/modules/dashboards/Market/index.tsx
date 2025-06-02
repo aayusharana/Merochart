@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
 import { Time } from "lightweight-charts";
+import { useCallback, useEffect, useState } from "react";
+
 import NepseChart from "@/shared/components/charts/PriceLineChart";
 import AppCard from "@crema/components/AppCard";
-import jwtAxios from "@crema/services/auth/jwt-auth";
 import Card from "./card/Card";
 import MarketTable from "./markettable/MarketTable";
 import TopGainers from "./markettable/TopGainers";
 import TopLoser from "./markettable/TopLoser";
+
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 type ResolutionOption = "D" | "W" | "M" | "3M" | "12M";
 
@@ -20,6 +22,7 @@ const resolutionOptions: Record<
   "3M": { label: "3M", value: 90, title: "3Months" },
   "12M": { label: "12M", value: 365, title: "12Months" },
 };
+
 type ChartData = { time: Time; value: number };
 
 const NepseLineChart = () => {

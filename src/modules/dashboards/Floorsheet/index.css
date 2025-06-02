@@ -1,0 +1,4 @@
+.ant-select-dropdown {
+	/*HACK: displays pagechanger in table*/
+	position: fixed !important;
+}
