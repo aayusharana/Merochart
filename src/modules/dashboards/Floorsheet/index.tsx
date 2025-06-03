@@ -1,16 +1,18 @@
+import { Button, DatePicker, Pagination } from "antd";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
+import { FiRefreshCcw } from "react-icons/fi";
 
+import Selects from "@/shared/components/SelectField";
 import ReusableTable from "@/shared/components/TableCompo";
 import AppCard from "@crema/components/AppCard";
 
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
 import { Stock } from "@/utils/type";
-import { DatePicker, Pagination } from "antd";
 import { ColumnsType } from "antd/es/table";
 
-import './index.css'
+import "./index.css";
 
 interface FloorSheetData {
   stock: string;
@@ -19,7 +21,7 @@ interface FloorSheetData {
   rate: number;
   quantity: number;
   amount: number;
-  date: string;
+  timestamp: string;
 }
 
 const FloorSheets: React.FC = () => {
@@ -28,6 +30,7 @@ const FloorSheets: React.FC = () => {
   const [pageSize, setPageSize] = useState(20);
   const [stockList, setStockList] = useState<Stock[]>([]);
   const [brokerList, setBrokerList] = useState<any[]>([]);
+
   const [report, setReport] = useState<{
     data: FloorSheetData[];
     stats: { total_amount: number; total_quantity: number };
@@ -37,6 +40,7 @@ const FloorSheets: React.FC = () => {
     stats: { total_amount: 0, total_quantity: 0 },
     totalItems: 0,
   });
+
   const [search, setSearch] = useState({
     buyer: "",
     seller: "",
@@ -44,6 +48,24 @@ const FloorSheets: React.FC = () => {
     quantity: "",
     dateTimeRange: null as null | [dayjs.Dayjs, dayjs.Dayjs],
   });
+
+  const handleSearchChange = (name: string, value: any) => {
+    setSearch((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleReset = () => {
+    setSearch({
+      buyer: "",
+      seller: "",
+      stockList: "",
+      quantity: "",
+      dateTimeRange: null,
+    });
+    setCurrentPage(1);
+  };
 
   const columns: ColumnsType<FloorSheetData> = [
     {
@@ -103,23 +125,27 @@ const FloorSheets: React.FC = () => {
           ...(search?.seller && { seller: search.seller }),
           ...(search?.quantity && { quantity_gte: search.quantity }),
           ...(search?.dateTimeRange?.[0] && {
-            start_datetime: dayjs(search.dateTimeRange[0]).format("YYYY-MM-DD HH:mm:ss"),
+            start_datetime: dayjs(search.dateTimeRange[0]).format(
+              "YYYY-MM-DD HH:mm:ss"
+            ),
           }),
           ...(search?.dateTimeRange?.[1] && {
-            end_datetime: dayjs(search.dateTimeRange[1]).format("YYYY-MM-DD HH:mm:ss"),
+            end_datetime: dayjs(search.dateTimeRange[1]).format(
+              "YYYY-MM-DD HH:mm:ss"
+            ),
           }),
         };
-        const res = await jwtAxios.get("/api/market/floorsheets", {
+        const response = await jwtAxios.get("/api/market/floorsheets", {
           params,
         });
 
         setReport({
-          data: res.data.results,
+          data: response.data.results,
           stats: {
-            total_amount: res.data.stats.total_amount,
-            total_quantity: res.data.stats.total_quantity,
+            total_amount: response.data.stats.total_amount,
+            total_quantity: response.data.stats.total_quantity,
           },
-          totalItems: res.data.pagination.count,
+          totalItems: response?.data?.pagination?.count,
         });
       } catch (error) {
         console.error("Failed to fetch floor sheets:", error);
@@ -135,7 +161,7 @@ const FloorSheets: React.FC = () => {
     const fetchStocks = async () => {
       try {
         const response = await jwtAxios.get("/api/stock/?limit=880");
-        setStockList(response?.data?.results);
+        setStockList(response?.data?.results.filter((stock: Stock) => stock.is_tradeable));
       } catch (error) {
         console.error("Error fetching stock data:", error);
       }
@@ -160,70 +186,88 @@ const FloorSheets: React.FC = () => {
     setPageSize(pageSize);
   };
 
-
   return (
     <div className="mb-32">
-      <div className="mb-4 grid grid-cols-6 gap-4 items-end">
-        <div>
-          <select
-            value={search.stockList}
-            onChange={(e) =>
-              setSearch({ ...search, stockList: e.target.value })
-            }
-            className="border rounded-md px-3 py-2 w-full h-[42px] text-sm focus:outline-none  focus:ring-blue-400 focus:border-blue-400 transition"
-          >
-            <option value="">Select Stock</option>
-            {stockList.map((stock) => (
-              <option key={stock.symbol} value={stock.symbol}>
-                {stock.symbol}
-              </option>
-            ))}
-          </select>
+      {report.data.length > 0 && (
+        <div className="text-left text-base font-semibold text-green-700 mb-4">
+          Last Updated:{" "}
+          <div className="font-bold text-gray-500">
+            {dayjs(report.data[0].timestamp).format("YYYY-MM-DD HH:mm:ss")}
+          </div>
         </div>
-
-        <div>
-          <select
-            value={search.buyer}
-            onChange={(e) => setSearch({ ...search, buyer: e.target.value })}
-            className="border rounded-md px-3 py-2 w-full h-[42px] text-sm focus:outline-none  focus:ring-blue-400 focus:border-blue-400 transition"
-          >
-            <option value="">Select Buyer</option>
-            {brokerList.map((broker) => (
-              <option key={broker.id} value={broker.id}>
-                {broker.name}
-              </option>
-            ))}
-          </select>
+      )}
+      {report.stats && (
+        <div className="mb-4 grid grid-cols-2 gap-4">
+          {/* ... rest of your stats display ... */}
         </div>
-
-        <div>
-          <select
-            value={search.seller}
-            onChange={(e) => setSearch({ ...search, seller: e.target.value })}
-            className="border rounded-md px-3 py-2 w-full h-[42px] text-sm focus:outline-none  focus:ring-blue-400 focus:border-blue-400 transition"
-          >
-            <option value="">Select Seller</option>
-            {brokerList.map((broker) => (
-              <option key={broker.id} value={broker.id}>
-                {broker.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <input
-            type="number"
-            value={search.quantity}
-            placeholder="Quantity >="
-            onChange={(e) => setSearch({ ...search, quantity: e.target.value })}
-            className="border rounded-md px-3 py-2 w-full h-[42px] text-sm placeholder-black focus:outline-none  focus:ring-blue-400 focus:border-blue-400 transition"
+      )}
+      <div className="mb-4 flex flex-col sm:flex-row gap-4 items-end justify-between">
+        <div className="w-full">
+          <Selects
+            label="Stock"
+            placeholder="Select Stock"
+            value={search.stockList || undefined}
+            onChange={(value) => handleSearchChange("stockList", value)}
+            options={stockList.map((stock) => ({
+              label: stock.symbol,
+              value: stock.symbol,
+            }))}
+            showSearch={true}
           />
         </div>
 
-        <div className="col-span-2">
+        <div className="w-full">
+          <Selects
+            label="Buyer"
+            placeholder="Select Buyer"
+            value={search.buyer || undefined}
+            onChange={(value) => handleSearchChange("buyer", value)}
+            options={brokerList.map((broker) => ({
+              label: broker.name,
+              value: broker.id,
+            }))}
+            showSearch={true}
+          />
+        </div>
+
+        <div className="w-full">
+          <Selects
+            label="Seller"
+            placeholder="Select Seller"
+            value={search.seller || undefined}
+            onChange={(value) => handleSearchChange("seller", value)}
+            options={brokerList.map((broker) => ({
+              label: broker.name,
+              value: broker.id,
+            }))}
+            showSearch={true}
+          />
+        </div>
+
+        <div className="w-full">
+          <label className="block text-sm font-medium text-black mb-1">
+            Quantity {">"}=
+          </label>
+          <input
+            type="number"
+            min={0}
+            value={search.quantity}
+            placeholder="Enter Quantity"
+            onChange={(e) => {
+              const value = e.target.value;
+              if (Number(value) < 0) return;
+              setSearch({ ...search, quantity: value });
+            }}
+            className="border rounded-md px-3 py-2 w-full h-[36.5px] text-sm placeholder-gray-300 text-black focus:outline-none focus:ring-blue-400 focus:border-blue-400 transition"
+          />
+        </div>
+
+        <div className="w-full">
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Date & Time Range
+          </label>
           <DatePicker.RangePicker
-            className="w-full h-[42px]"
+            className="border rounded-md px-3 py-2 w-full h-[35px] text-sm placeholder-black focus:outline-none  focus:ring-blue-400 focus:border-blue-400 transition"
             showTime
             format="YYYY-MM-DD HH:mm"
             value={search.dateTimeRange as [dayjs.Dayjs, dayjs.Dayjs] | null}
@@ -237,6 +281,16 @@ const FloorSheets: React.FC = () => {
             }
           />
         </div>
+
+        <div className="w-full">
+          <Button
+            onClick={handleReset}
+            className="bg-red-500 text-white text-sm px-4 py-2 rounded hover:bg-red-600 transition flex items-center gap-2"
+          >
+            <FiRefreshCcw className="text-base" />
+            Reset
+          </Button>
+        </div>
       </div>
 
       <AppCard>
@@ -248,7 +302,7 @@ const FloorSheets: React.FC = () => {
             <div className="mb-4 grid grid-cols-2 gap-4">
               <div className="bg-gray-100 p-4 rounded shadow text-center">
                 <div className="text-gray-600 font-medium">Total Amount</div>
-                <div className="text-xl font-bold text-blue-700">
+                <div className="text-base md:text-xl font-bold text-blue-700 break-words">
                   Rs.{" "}
                   {report.stats.total_amount.toLocaleString(undefined, {
                     minimumFractionDigits: 2,
@@ -257,7 +311,7 @@ const FloorSheets: React.FC = () => {
               </div>
               <div className="bg-gray-100 p-4 rounded shadow text-center">
                 <div className="text-gray-600 font-medium">Total Quantity</div>
-                <div className="text-xl font-bold text-green-600">
+                <div className="text-base md:text-xl font-bold text-green-600 break-words">
                   {report.stats.total_quantity.toLocaleString()}
                 </div>
               </div>
