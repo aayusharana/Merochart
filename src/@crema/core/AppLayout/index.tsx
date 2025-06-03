@@ -1,23 +1,24 @@
 import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { useRoutes } from "react-router-dom";
 import { useUrlSearchParams } from "use-url-search-params";
+
 import AppContentView from "@crema/components/AppContentView";
-import generateRoutes from "@crema/helpers/RouteGenerator";
 import { Layouts } from "@crema/components/AppLayout";
 // import { useAuthUser } from "@crema/hooks/AuthHooks";
 import {
   useLayoutActionsContext,
   useLayoutContext,
 } from "@crema/context/AppContextProvider/LayoutContextProvider";
+import { useSidebarActionsContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
+import generateRoutes from "@crema/helpers/RouteGenerator";
 import {
   anonymousStructure,
   authorizedStructure,
   publicStructure,
 } from "../AppRoutes";
-import { useRoutes } from "react-router-dom";
 import routesConfig from "../AppRoutes/routeConfig";
 import AuthWrapper from "./AuthWrapper";
-import { useSidebarActionsContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
-import { useSelector } from "react-redux";
 
 const AppLayout = () => {
   const { navStyle } = useLayoutContext();
