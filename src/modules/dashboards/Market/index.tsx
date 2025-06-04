@@ -1,4 +1,4 @@
-import { Time } from "lightweight-charts";
+import { Button } from "antd";
 import { useCallback, useEffect, useState } from "react";
 
 import NepseChart from "@/shared/components/charts/PriceLineChart";
@@ -10,6 +10,7 @@ import TopLoser from "./markettable/TopLoser";
 import MarketBarChart from "./MarketBarChart";
 
 import jwtAxios from "@crema/services/auth/jwt-auth";
+import { Time } from "lightweight-charts";
 
 type ResolutionOption = "D" | "W" | "M" | "3M" | "12M";
 
@@ -50,6 +51,7 @@ const NepseLineChart = () => {
       }));
 
       let formatted;
+
       if (res === "D") {
         formatted = Data;
       } else {
@@ -92,16 +94,14 @@ const NepseLineChart = () => {
                   const option = resolutionOptions[res];
                   return (
                     <div key={res} className="relative group mt-8">
-                      <button
+                      <Button
+                        key={res}
+                        type={resolution === res ? "primary" : "default"}
+                        size="small"
                         onClick={() => handleResolution(res)}
-                        className={`px-3 py-1.5 text-sm font-medium rounded-full${
-                          resolution === res
-                            ? "bg-blue-600 text-white shadow-sm"
-                            : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                        }`}
                       >
                         {option.label}
-                      </button>
+                      </Button>
                       <span className="absolute -top-6 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition px-2 py-1 text-xs bg-black text-white rounded">
                         {option.title}
                       </span>
