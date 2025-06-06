@@ -42,6 +42,26 @@ export type PortfolioDataType = {
   investment: number;
   unrealized_gain: number;
   realized_gain: number;
+  transaction_date: string;   
+  id: number;
+  stock: string;
+  quantity: number;
+   price: number;
+   remarks?: string | null;
+   wacc: number;
+   sebon_commission: number;
+   dp_charge: number;
+   total: number; 
+   investor: number;
+   stockId: number;
+   shareholder: number | null;
+   buyDataAD: string;
+   buyDataBS: string;
+   date: string;
+   transaction_type: string;
+
+
+
 };
 export interface Stock {
   id: number;
@@ -54,3 +74,4 @@ export interface Stock {
   is_tradeable?: boolean;
   sector?: string;
 }
+

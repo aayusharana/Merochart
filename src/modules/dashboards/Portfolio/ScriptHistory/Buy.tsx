@@ -2,28 +2,51 @@ import { useEffect, useState } from "react";
 import { ColumnsType } from "antd/es/table";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import ReusableTable from "@/shared/components/TableCompo";
-// import ReusableTable from "@components/TableCompo";
+import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { Drawer, message, Popconfirm } from "antd";
+import BuyForm from "../../InvestmentSector/Transactions/BuyForm";
+import { PortfolioDataType, SectorType } from "@/utils/type";
 
 interface BuyStocksType {
+  id: number;
   transaction_type: string;
   stock: string;
   quantity: number;
   price: number;
   remarks: string;
-}
-interface ApiSellStockItem {
-  transaction_type: string;
-  stock: string;
-  quantity: number;
-  price: number;
-  remarks?: string | null;
+  date: string;
+  wacc: number;
+  sebon_commission: number;
+  dp_charge: number;
+  total: number;
 }
 
 const Buy: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<BuyStocksType[]>([]);
+  const [editRecord, setEditRecord] = useState<BuyStocksType | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+
   const pageSize = 10;
+
+  const handleDelete = async (id: number) => {
+    try {
+      await jwtAxios.delete(`/api/portfolio/buy/${id}/`);
+      message.success("Deleted successfully");
+      setData((prev) => prev.filter((item) => item.id !== id));
+    } catch (error) {
+      message.error("Failed to delete");
+      console.error("Delete error:", error);
+    }
+  };
+  const handleEdit = (record: BuyStocksType) => {
+    setEditRecord(record);
+  };
+  const closeDrawer = () => setEditRecord(null);
+  const handleEditSuccess = () => {
+    closeDrawer();
+    fetchData();
+  };
 
   const columns: ColumnsType<BuyStocksType> = [
     {
@@ -38,56 +61,120 @@ const Buy: React.FC = () => {
       dataIndex: "transaction_type",
       key: "transaction_type",
     },
+    { title: "Date", dataIndex: "date", key: "date" },
     { title: "Stock", dataIndex: "stock", key: "stock" },
     { title: "Quantity", dataIndex: "quantity", key: "quantity" },
     { title: "Price", dataIndex: "price", key: "price" },
+    { title: "DP Charge ", dataIndex: "dp_charge", key: "dp_charge" },
+    { title: "WACC", dataIndex: "wacc", key: "wacc" },
+    {
+      title: "Sebon_Commission",
+      dataIndex: "sebon_commission",
+      key: "sebon_commission",
+    },
+
+    { title: "Total", dataIndex: "total", key: "total" },
     { title: "Remarks", dataIndex: "remarks", key: "remarks" },
+    {
+      title: "Actions",
+      key: "actions",
+      render: (_, record) => (
+        <div className="flex gap-3">
+          <EditOutlined
+            className="text-blue-600 cursor-pointer"
+            onClick={() => handleEdit(record)}
+            onPointerEnterCapture={() => {}}
+            onPointerLeaveCapture={() => {}}
+          />
+          <Popconfirm
+            title="Are you sure to delete this item?"
+            onConfirm={() => handleDelete(record.id)}
+            okText="Yes"
+            cancelText="No"
+          >
+            <DeleteOutlined
+              className="text-red-600 cursor-pointer"
+              onPointerEnterCapture={() => {}}
+              onPointerLeaveCapture={() => {}}
+            />
+          </Popconfirm>
+        </div>
+      ),
+    },
   ];
 
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const response = await jwtAxios.get("/api/portfolio/buy/?limit=100");
+
+      const res = await jwtAxios.get("/api/stock/?limit=880");
+
+      const stockData = res?.data?.results || [];
+
+      const idToSymbolMap = new Map(
+        stockData.map((item: SectorType) => [item.id, item.symbol])
+      );
+      console.log("idToSymbolMap", response);
+
+      const requiredData: PortfolioDataType[] = response?.data?.results || [];
+      const filteredData = requiredData
+        .filter((item) => item.transaction_type === "BUY")
+        .map((item) => ({
+          id: item.id,
+          transaction_type: item.transaction_type,
+          stock: idToSymbolMap.get(item.stock),
+          stockId: item.stock,
+          quantity: item.quantity,
+          price: item.price,
+          remarks: item.remarks || "-",
+          date: item.transaction_date,
+          wacc: item.wacc,
+          sebon_commission: item.sebon_commission,
+          dp_charge: item.dp_charge,
+          total: item.total,
+          shareholder: item.investor,
+        }));
+      setData(filteredData);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const response = await jwtAxios.get("/api/portfolio/buy/?limit=100");
-        console.log("Response:", response);
-
-        const requiredData: ApiSellStockItem[] = response?.data?.results || [];
-        const filteredData = requiredData
-          .filter((item) => item.transaction_type === "BUY")
-          .map((item) => ({
-            transaction_type: item.transaction_type,
-            stock: item.stock,
-            quantity: item.quantity,
-            price: item.price,
-            remarks: item.remarks || "-",
-          }));
-
-        setData(filteredData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchData();
   }, []);
 
   return (
-    <ReusableTable<BuyStocksType>
-      columns={columns}
-      data={data}
-      loading={loading}
-      tableColor="pink-50"
-      hoverColor
-      pagination={{
-        current: currentPage,
-        pageSize: pageSize,
-        onChange: (page) => {
-          setCurrentPage(page);
-        },
-      }}
-    />
+    <>
+      <ReusableTable<BuyStocksType>
+        columns={columns}
+        data={data}
+        loading={loading}
+        tableColor="pink-50"
+        hoverColor
+        pagination={{
+          current: currentPage,
+          pageSize: pageSize,
+          onChange: (page) => {
+            setCurrentPage(page);
+          },
+        }}
+      />
+      <Drawer
+        title="Edit Buy Record"
+        open={!!editRecord}
+        onClose={closeDrawer}
+        width={720}
+        destroyOnClose
+      >
+        {editRecord && (
+          <BuyForm editData={editRecord} onCloseDrawer={handleEditSuccess} />
+        )}
+      </Drawer>
+    </>
   );
 };
 

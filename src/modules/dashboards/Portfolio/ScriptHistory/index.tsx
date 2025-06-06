@@ -13,7 +13,7 @@ type ScriptHistoryType = {
 const scriptHistoryData: ScriptHistoryType[] = [
   {
     key: "1",
-    label: "Total quantity bought",
+    label: "Total Quantity Bought",
     content: (
       <div>
         <Buy />
@@ -22,7 +22,7 @@ const scriptHistoryData: ScriptHistoryType[] = [
   },
   {
     key: "2",
-    label: "Quantity Sold",
+    label: " Total Quantity Sold",
     content: (
       <div>
         <Sell />

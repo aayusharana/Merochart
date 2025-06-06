@@ -5,7 +5,7 @@ import {
   AiOutlineMoneyCollect,
   AiOutlineRise,
 } from "react-icons/ai";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppRowContainer from "@crema/components/AppRowContainer";
@@ -23,6 +23,7 @@ import SystemGiven from "./SystemGiven";
 import WatchListAddPage from "./WatchListAdd";
 import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
 import { RootState } from "@/store/store";
+import { investorSet } from "@/store/portfolioSlice";
 
 const PortfolioPage = () => {
   const [{ loading }] = useGetDataApi<CRMType>("/dashboard/crm");
@@ -43,7 +44,7 @@ const PortfolioPage = () => {
   const defaultPortfolioData = [
     { investment: 0, unrealized_gain: 0, realized_gain: 0 },
   ];
-
+  const dispatch = useDispatch();
   const fetchNepseData = useCallback(async () => {
     try {
       const response = await jwtAxios.get("/api/market/index/?symbol=nepse");
@@ -107,7 +108,7 @@ const PortfolioPage = () => {
     const investor = investorData.find(
       (investor) => investor.first_name === investorName
     );
-
+    dispatch(investorSet({ investor: investor?.id }));
     if (investor) {
       setSelectedInvestorName(investorName);
       setSelectedInvestorType(investor.investor_type);
@@ -235,6 +236,7 @@ const PortfolioPage = () => {
               />
             </Col>
             <InvestmentAllocationChart investorId={selectedInvestor?.id ?? 0} />
+
             <div className="w-full flex gap-4 p-4">
               <OverAllPortfolio />
               <SystemGiven />
@@ -245,7 +247,7 @@ const PortfolioPage = () => {
       )}
       <WatchListAddPage />
       <MyHolding />
-      <ScriptHistory />
+      <ScriptHistory investorId={selectedInvestor?.id ?? 0} />
     </>
   );
 };
