@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Col, Spin } from "antd";
-import dayjs from "dayjs";
-import jwtAxios from "@crema/services/auth/jwt-auth";
+
 import AppCard from "@crema/components/AppCard";
 import AppRowContainer from "@crema/components/AppRowContainer";
+
+import jwtAxios from "@crema/services/auth/jwt-auth";
 import { NepseDataType } from "@/utils/type";
 
 import {
@@ -54,7 +55,7 @@ const Card = () => {
               </div>
             </AppCard>
           ) : (
-            nepseData &&
+            nepseData ?
             nepseData.map((data: NepseDataType) => (
               <AppCard
                 className="p-2 transition-transform duration-200 hover:shadow-lg hover:scale-105"
@@ -115,7 +116,7 @@ const Card = () => {
                 </div>
               </AppCard>
             ))
-          )}
+          : null)}
         </Col>
       </AppRowContainer>
     </div>
