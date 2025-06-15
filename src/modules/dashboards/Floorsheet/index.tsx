@@ -138,7 +138,7 @@ const FloorSheets: React.FC = () => {
         const response = await jwtAxios.get("/api/market/floorsheets", {
           params,
         });
-
+        console.log({ response });
         setReport({
           data: response.data.results,
           stats: {
@@ -162,7 +162,7 @@ const FloorSheets: React.FC = () => {
       try {
         const response = await jwtAxios.get("/api/stock/?limit=880");
         setStockList(
-          response?.data?.results.filter((stock: Stock) => stock.is_tradeable),
+          response?.data?.results.filter((stock: Stock) => stock?.is_tradeable),
         );
       } catch (error) {
         console.error("Error fetching stock data:", error);

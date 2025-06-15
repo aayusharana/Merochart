@@ -2,8 +2,10 @@ import ReusableTable from "@/shared/components/TableCompo";
 import { NepseDataType } from "@/utils/type";
 import AppCard from "@crema/components/AppCard";
 import jwtAxios from "@crema/services/auth/jwt-auth";
+import { Pagination } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { useEffect, useState } from "react";
+import "../../Floorsheet/index.css";
 interface TopLoserData {
   stock: string;
   close: number;
@@ -14,8 +16,10 @@ interface TopLoserData {
 const TopLoser: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<TopLoserData[]>([]);
+  const [pageSize, setPageSize] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 10;
+  const [count, setCount] = useState(0);
+
   const columns: ColumnsType<TopLoserData> = [
     {
       title: "Stock",
@@ -49,9 +53,15 @@ const TopLoser: React.FC = () => {
     const fetchData = async () => {
       setLoading(true);
       try {
+        const params = {
+          page: currentPage,
+          limit: pageSize,
+        };
         const response = await jwtAxios.get(
-          `/api/market/prices/top-losers/?limit=500`
+          "/api/market/prices/top-losers/?limit=500",
+          { params }
         );
+        setCount(response.data.pagination.count);
         const apiData = response.data;
         const transformedData = apiData.results.map((item: NepseDataType) => ({
           stock: item.stock.symbol,
@@ -71,11 +81,17 @@ const TopLoser: React.FC = () => {
       }
     };
     fetchData();
-  }, []);
+  }, [currentPage, pageSize]);
 
+  const handlePageChange = (current: number, pageSize: number) => {
+    setCurrentPage(current);
+    setPageSize(pageSize);
+  };
   return (
     <AppCard>
-      <div className="font-semibold text-xl mr-4 my-2 text-red-600">Top Losers</div>
+      <div className="font-semibold text-xl mr-4 my-2 text-red-600">
+        Top Losers
+      </div>
       <div>
         <ReusableTable<TopLoserData>
           columns={columns}
@@ -83,15 +99,17 @@ const TopLoser: React.FC = () => {
           loading={loading}
           tableColor="pink-50"
           hoverColor
-          pagination={{
-            current: currentPage,
-            pageSize: pageSize,
-            onChange: (page) => {
-              setCurrentPage(page);
-            },
-            showSizeChanger: false,
-          }}
         />
+        <div className="mt-4 flex justify-end">
+          <Pagination
+            current={currentPage}
+            pageSize={pageSize}
+            pageSizeOptions={["10", "20", "30"]}
+            total={count}
+            showSizeChanger={true}
+            onChange={handlePageChange}
+          />
+        </div>
       </div>
     </AppCard>
   );
