@@ -96,7 +96,12 @@ const NepseLineChart = () => {
                     <div key={res} className="relative group mt-8">
                       <Button
                         key={res}
-                        type={resolution === res ? "primary" : "default"}
+                        type="default"
+                        className={`!px-3 !py-1.5 !text-sm ${
+                          resolution === res
+                            ? "bg-green-600 border-green-500 text-white"
+                            : "bg-white text-black"
+                        }`}
                         size="small"
                         onClick={() => handleResolution(res)}
                       >
@@ -121,7 +126,7 @@ const NepseLineChart = () => {
               href="https://chart.nepsetrends.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-4 py-2 text-lg font-medium text-blue-600 bg-gray-200 hover:bg-gray-300 rounded-md shadow-sm"
+              className="inline-block px-4 py-2 text-lg font-base text-white bg-green-600 hover:bg-gray-300 rounded-md shadow-sm"
             >
               View full chart →
             </a>
