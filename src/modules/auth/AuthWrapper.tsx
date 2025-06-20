@@ -1,6 +1,6 @@
-import React from 'react';
-import AppAnimateGroup from '@crema/components/AppAnimateGroup';
-import AppInfoView from '@crema/components/AppInfoView';
+import React from "react";
+import AppAnimateGroup from "@crema/components/AppAnimateGroup";
+import AppInfoView from "@crema/components/AppInfoView";
 import {
   StyledAuthCard,
   StyledAuthCardHeader,
@@ -8,22 +8,22 @@ import {
   StyledAuthWelContent,
   StyledAuthWellAction,
   StyledAuthWrap,
-} from './AuthWrapper.styled';
-import AppLogo from '@crema/components/AppLayout/components/AppLogo';
+} from "./AuthWrapper.styled";
+import AppLogo from "@crema/components/AppLayout/components/AppLogo";
 
 type Props = {
   children: React.ReactNode;
 };
-const AuthWrapper: React.FC<Props> = ({children}) => {
+const AuthWrapper: React.FC<Props> = ({ children }) => {
   return (
     <AppAnimateGroup
-      type='scale'
-      animateStyle={{flex: 1}}
+      type="scale"
+      animateStyle={{ flex: 1 }}
       delay={0}
       interval={10}
       duration={200}
     >
-      <StyledAuthWrap key={'wrap'}>
+      <StyledAuthWrap key={"wrap"}>
         <StyledAuthCard>
           <StyledAuthMainContent>
             <StyledAuthCardHeader>
@@ -33,10 +33,8 @@ const AuthWrapper: React.FC<Props> = ({children}) => {
           </StyledAuthMainContent>
           <StyledAuthWellAction>
             <StyledAuthWelContent>
-              <h2>Welcome to NepseTrends!</h2>
-              <p>
-              Revolutionizing Your Financial Experience.
-              </p>
+              <h2>Welcome to MeroCharts!</h2>
+              <p>Revolutionizing Your Financial Experience.</p>
             </StyledAuthWelContent>
           </StyledAuthWellAction>
         </StyledAuthCard>

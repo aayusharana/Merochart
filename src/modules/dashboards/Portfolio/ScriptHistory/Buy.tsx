@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
-import { ColumnsType } from "antd/es/table";
-import jwtAxios from "@crema/services/auth/jwt-auth";
-import ReusableTable from "@/shared/components/TableCompo";
-import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { Drawer, message, Popconfirm } from "antd";
+import { ColumnsType } from "antd/es/table";
+import { useEffect, useState } from "react";
+
+import ReusableTable from "@/shared/components/TableCompo";
 import BuyForm from "../../InvestmentSector/Transactions/BuyForm";
+
 import { PortfolioDataType, SectorType } from "@/utils/type";
+
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface BuyStocksType {
   id: number;
@@ -113,9 +116,8 @@ const Buy: React.FC = () => {
       const stockData = res?.data?.results || [];
 
       const idToSymbolMap = new Map(
-        stockData.map((item: SectorType) => [item.id, item.symbol])
+        stockData.map((item: SectorType) => [item.id, item.symbol]),
       );
-      console.log("idToSymbolMap", response);
 
       const requiredData: PortfolioDataType[] = response?.data?.results || [];
       const filteredData = requiredData

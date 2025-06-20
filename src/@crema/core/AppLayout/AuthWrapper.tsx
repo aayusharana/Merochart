@@ -38,10 +38,10 @@ const AuthWrapper: React.FC<Props> = ({ children }) => {
                 {children}
               </StyledAuthMainContent>
               <StyledAuthWellAction>
-                  <StyledAuthWelContent>
-                    <h2 className="">Welcome to NepseTrends!</h2>
-                    <p>Revolutionizing Your Financial Experience.</p>
-                  </StyledAuthWelContent>
+                <StyledAuthWelContent>
+                  <h2 className="">Welcome to MeroChart!</h2>
+                  <p>Revolutionizing Your Financial Experience.</p>
+                </StyledAuthWelContent>
               </StyledAuthWellAction>
             </StyledAuthCard>
           </StyledAuthWrap>

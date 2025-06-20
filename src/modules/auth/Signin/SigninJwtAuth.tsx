@@ -57,7 +57,7 @@ const SignInJwtAuth = () => {
       const res = await loginWithJwt(email, password);
       dispatch(setLogin({ rememberMe }));
       navigate("/dashboards/market");
-      message.success("Welcome to Nepsetrends!");
+      message.success("Welcome to MeroChart!");
     } catch (error: any) {
       setLoading(false);
       console.error("Login error:", error);

@@ -1,10 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { CompanyType, SectorType } from "src/utils/type";
+
 const initialState = {
   sector: [] as SectorType[],
   company: [] as CompanyType[],
   investor: "",
 };
+
 export const dataSlice = createSlice({
   name: "data",
   initialState,
@@ -17,9 +19,9 @@ export const dataSlice = createSlice({
     },
     investorSet: (state, action) => {
       state.investor = action.payload.investor;
-      console.log("Investor set:", action.payload.investor);
     },
   },
 });
+
 export const { sectorSet, companySet, investorSet } = dataSlice.actions;
 export default dataSlice.reducer;

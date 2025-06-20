@@ -10,11 +10,17 @@ const AppLogo: React.FC<AppLogoProps> = ({ hasSidebarColor }) => {
     <StyledAppLogo>
       {hasSidebarColor && sidebarColorSet.mode === "dark" ? (
         <div>
-          <img src="/assets/images/logo.png" alt="nepse-trends-logo" />
+          <img
+            src="/assets/images/mero-chart-logo.png"
+            alt="nepse-trends-logo"
+          />
         </div>
       ) : (
         <div>
-          <img src="/assets/images/logo.png" alt="nepse-trends-logo" />
+          <img
+            src="/assets/images/mero-chart-logo.png"
+            alt="nepse-trends-logo"
+          />
         </div>
       )}
     </StyledAppLogo>

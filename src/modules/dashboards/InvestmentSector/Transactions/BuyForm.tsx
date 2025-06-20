@@ -1,18 +1,21 @@
-import React, { useEffect, useState } from "react";
 import Buttons from "@/shared/components/Button";
-import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
-import { Form, message } from "antd";
-import dayjs from "dayjs";
-import Selects from "@/shared/components/SelectField";
 import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
 import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
-import { Rules } from "./Rules";
-import jwtAxios from "@crema/services/auth/jwt-auth";
+import { Form, message } from "antd";
+import dayjs from "dayjs";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
+
 import calculateTotal from "@/utils/calculateTotal";
 import { convertNepaliToEnglishDigits } from "@/utils/dateConversion";
-import { InvestorType, PortfolioDataType, Stock } from "@/utils/type";
+import type { InvestorType, PortfolioDataType, Stock } from "@/utils/type";
+import { Rules } from "./Rules";
+
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface BuyDataItem {
   shareholder: string | number | null;
@@ -65,10 +68,10 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
   useEffect(() => {
     if (editData && chooseInvestor.length > 0 && investorData.length > 0) {
       const matchedInvestor = chooseInvestor.find(
-        (item) => item.value === editData.shareholder
+        (item) => item.value === editData.shareholder,
       );
       const matchedStock = stockList.find(
-        (item) => item.id === editData?.stockId
+        (item) => item.id === editData?.stockId,
       );
 
       console.log({ matchedStock }, editData.stockId);
@@ -99,7 +102,7 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
   const handleBuyDataChange = (
     index: number,
     name: string,
-    value: string | number
+    value: string | number,
   ) => {
     setBuyDataList((prevData) => {
       const newData = [...prevData];
@@ -122,7 +125,7 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
 
   const handleSelectChange = (
     index: number,
-    e: { target: { name: string; value: string | number } }
+    e: { target: { name: string; value: string | number } },
   ) => {
     const { name, value } = e.target;
     setBuyDataList((prevData) => {
@@ -179,7 +182,7 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
             investor: item.shareholder,
             transaction_date: item.buyDataAD,
             remarks: item.remarks || "",
-          })
+          }),
         );
 
         await Promise.all(requests);
