@@ -1,11 +1,13 @@
 import { ColumnsType } from "antd/es/table";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import ReusableTable from "@/shared/components/TableCompo";
 import { PortfolioDataType, SectorType } from "@/utils/type";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { Drawer, message, Popconfirm } from "antd";
 import BonusDividendForm from "../../InvestmentSector/Transactions/BonusDividendForm";
+import { RootState } from "@/store/store";
 
 interface BonusStocksType {
   id: number;
@@ -24,6 +26,8 @@ const Bouns: React.FC = () => {
   const [data, setData] = useState<BonusStocksType[]>([]);
   const [editRecord, setEditRecord] = useState<BonusStocksType | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [tableData, setTableData] = useState<BonusStocksType[]>([]);
+  const investorId = useSelector((state: RootState) => state.data.investor);
   const pageSize = 10;
 
   const handleDelete = async (id: number) => {
@@ -101,7 +105,7 @@ const Bouns: React.FC = () => {
       const stockData = res?.data?.results || [];
 
       const idToSymbolMap = new Map(
-        stockData.map((item: SectorType) => [item.id, item.symbol])
+        stockData.map((item: SectorType) => [item.id, item.symbol]),
       );
       const requiredData: PortfolioDataType[] = response?.data?.results || [];
       const filteredData = requiredData
@@ -126,15 +130,58 @@ const Bouns: React.FC = () => {
       setLoading(false);
     }
   };
+
   useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+
+      try {
+        const response = await jwtAxios.get("/api/portfolio/bonus/?limit=100");
+
+        const requiredData: BonusStocksType[] = response?.data?.results || [];
+        const filteredData = requiredData
+          .filter((item) => item.transaction_type === "BONUS")
+          .map((item) => ({
+            transaction_type: item.transaction_type,
+            stock: item.stock,
+            quantity: item.quantity,
+            price: item.price,
+            remarks: item.remarks || "-",
+          }));
+
+        setData(filteredData);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
     fetchData();
   }, []);
+
+  useEffect(() => {
+    if (!investorId) return;
+
+    const fetchData = async () => {
+      try {
+        const response = await jwtAxios.get(
+          `/api/portfolio/bonus/histories/?investor=${investorId}`,
+        );
+        console.log({ response });
+        setTableData(response?.data);
+      } catch (error) {
+        console.error("Error fetching buy histories:", error);
+      }
+    };
+
+    fetchData();
+  }, [investorId]);
 
   return (
     <>
       <ReusableTable<BonusStocksType>
         columns={columns}
-        data={data}
+        data={tableData}
         loading={loading}
         tableColor="pink-50"
         hoverColor

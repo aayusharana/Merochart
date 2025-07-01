@@ -1,12 +1,13 @@
+import ReusableTable from "@/shared/components/TableCompo";
+import { RootState } from "@/store/store";
+import { PortfolioDataType, SectorType } from "@/utils/type";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import jwtAxios from "@crema/services/auth/jwt-auth";
 import { Drawer, message, Popconfirm } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { useEffect, useState } from "react";
-
-import ReusableTable from "@/shared/components/TableCompo";
+import { useSelector } from "react-redux";
 import BuyForm from "../../InvestmentSector/Transactions/BuyForm";
-
-import { PortfolioDataType, SectorType } from "@/utils/type";
 
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
@@ -29,6 +30,8 @@ const Buy: React.FC = () => {
   const [data, setData] = useState<BuyStocksType[]>([]);
   const [editRecord, setEditRecord] = useState<BuyStocksType | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [tableData, setTableData] = useState<BuyStocksType[]>([]);
+  const investorId = useSelector((state: RootState) => state.data.investor);
 
   const pageSize = 10;
 
@@ -125,7 +128,7 @@ const Buy: React.FC = () => {
         .map((item) => ({
           id: item.id,
           transaction_type: item.transaction_type,
-          stock: idToSymbolMap.get(item.stock),
+          stock: idToSymbolMap.get(item.stock) as string,
           stockId: item.stock,
           quantity: item.quantity,
           price: item.price,
@@ -146,14 +149,28 @@ const Buy: React.FC = () => {
   };
 
   useEffect(() => {
+    if (!investorId) return;
+
+    const fetchData = async () => {
+      try {
+        const response = await jwtAxios.get(
+          `/api/portfolio/buy/histories/?investor=${investorId}`,
+        );
+        console.log({ response });
+        setTableData(response?.data);
+      } catch (error) {
+        console.error("Error fetching buy histories:", error);
+      }
+    };
+
     fetchData();
-  }, []);
+  }, [investorId]);
 
   return (
     <>
       <ReusableTable<BuyStocksType>
         columns={columns}
-        data={data}
+        data={tableData}
         loading={loading}
         tableColor="pink-50"
         hoverColor

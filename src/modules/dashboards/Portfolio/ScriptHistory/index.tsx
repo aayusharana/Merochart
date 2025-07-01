@@ -70,10 +70,10 @@ const scriptHistoryData: ScriptHistoryType[] = [
   // },
 ];
 
-const ScriptHistory = () => {
+const ScriptHistory: React.FC = () => {
   return (
     <AppCard className=" my-8">
-      <CustomTabs<ScriptHistoryType> items={scriptHistoryData} />
+      <CustomTabs items={scriptHistoryData} />
     </AppCard>
   );
 };
