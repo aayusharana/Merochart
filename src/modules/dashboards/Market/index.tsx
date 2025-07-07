@@ -11,6 +11,7 @@ import MarketBarChart from "./MarketBarChart";
 
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { Time } from "lightweight-charts";
+import StockScrollBanner from "./StockScrollBanner";
 
 type ResolutionOption = "D" | "W" | "M" | "3M" | "12M";
 
@@ -81,6 +82,9 @@ const NepseLineChart = () => {
 
   return (
     <div>
+      <div>
+        <StockScrollBanner />
+      </div>
       <Card />
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mt-2">
         <AppCard className="flex-1">
