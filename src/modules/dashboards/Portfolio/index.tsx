@@ -44,9 +44,7 @@ const PortfolioPage = () => {
   const [selectedInvestorName, setSelectedInvestorName] = useState<string>("");
   const [selectedInvestorType, setSelectedInvestorType] = useState<string>("");
 
-  const defaultPortfolioData = [
-    { investment: 0, unrealized_gain: 0, realized_gain: 0 },
-  ];
+  const defaultPortfolioData: PortfolioDataType[] = [];
   const dispatch = useDispatch();
   const fetchNepseData = useCallback(async () => {
     try {
@@ -75,6 +73,7 @@ const PortfolioPage = () => {
         setSelectedInvestor(primaryInvestor);
         setSelectedInvestorName(primaryInvestor.first_name);
         setSelectedInvestorType(primaryInvestor.investor_type);
+        dispatch(investorSet({ investor: primaryInvestor.id }));
       }
     } catch (error) {
       console.error("Error fetching investors:", error);

@@ -1,6 +1,7 @@
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { Drawer, message, Popconfirm } from "antd";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 import ReusableTable from "@/shared/components/TableCompo";
 import SellForm from "../../InvestmentSector/Transactions/SellForm";
@@ -9,6 +10,7 @@ import jwtAxios from "@crema/services/auth/jwt-auth";
 
 import { PortfolioDataType, SectorType } from "@/utils/type";
 import { ColumnsType } from "antd/es/table";
+import { RootState } from "@/store/store";
 
 interface SellStocksType {
   id: number;
@@ -31,7 +33,9 @@ const Sell: React.FC = () => {
   const [data, setData] = useState<SellStocksType[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [editDrawerVisible, setEditDrawerVisible] = useState(false);
+  const [tableData, setTableData] = useState<SellStocksType[]>([]);
   const [editRecord, setEditRecord] = useState<SellStocksType | null>(null);
+  const investorId = useSelector((state: RootState) => state.data.investor);
   const pageSize = 10;
 
   const fetchData = async () => {
@@ -75,6 +79,24 @@ const Sell: React.FC = () => {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useEffect(() => {
+    if (!investorId) return;
+
+    const fetchData = async () => {
+      try {
+        const response = await jwtAxios.get(
+          `/api/portfolio/sell/histories/?investor=${investorId}`,
+        );
+        console.log({ response });
+        setTableData(response?.data);
+      } catch (error) {
+        console.error("Error fetching buy histories:", error);
+      }
+    };
+
+    fetchData();
+  }, [investorId]);
 
   const handleDelete = async (record: SellStocksType) => {
     try {
@@ -148,7 +170,7 @@ const Sell: React.FC = () => {
     <>
       <ReusableTable<SellStocksType>
         columns={columns}
-        data={data}
+        data={tableData}
         loading={loading}
         tableColor="pink-50"
         hoverColor
