@@ -4,10 +4,8 @@ import {
   IChartApi,
   ISeriesApi,
   Time,
-  LineSeries,
+  AreaSeries,
   ColorType,
-  LineStyle,
-  LineWidth,
 } from "lightweight-charts";
 
 interface ChartProps {
@@ -18,9 +16,9 @@ interface ChartProps {
 const NepseChart = ({ data, resolution }: ChartProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
-  const seriesRef = useRef<ISeriesApi<"Line"> | null>(null);
+  const seriesRef = useRef<ISeriesApi<"Area"> | null>(null);
 
-useEffect(() => {
+  useEffect(() => {
     if (!containerRef.current || data.length === 0) return;
 
     if (chartRef.current) {
@@ -30,11 +28,19 @@ useEffect(() => {
     }
 
     const isDay = resolution === "D";
-
+    const isMarketUp = data[data.length - 1].value >= data[0].value;
     const chart = createChart(containerRef.current, {
       layout: {
         textColor: "black",
         background: { type: ColorType.Solid, color: "#ffffff" },
+      },
+      grid: {
+        vertLines: {
+          visible: false,
+        },
+        horzLines: {
+          visible: false,
+        },
       },
       width: containerRef.current.clientWidth,
       height: 400,
@@ -54,8 +60,8 @@ useEffect(() => {
       localization: {
         timeFormatter: (timestamp: number) => {
           const date = new Date(timestamp * 1000);
-          const day = String(date.getDate()).padStart(2, '0');
-          const month = date.toLocaleString('default', { month: 'short' });
+          const day = String(date.getDate()).padStart(2, "0");
+          const month = date.toLocaleString("default", { month: "short" });
           const year = String(date.getFullYear()).slice(-2);
           return `${day} ${month} ${year}`;
         },
@@ -64,45 +70,20 @@ useEffect(() => {
       leftPriceScale: { visible: true },
     });
 
-    const series = chart.addSeries(LineSeries, {
-      color: "#2962FF",
+    const series = chart.addSeries(AreaSeries, {
+      topColor: isMarketUp
+        ? "rgba(0, 200, 83, 0.05)"
+        : "rgba(239, 83, 80, 0.05)",
+      bottomColor: isMarketUp
+        ? "rgba(0, 200, 83, 0.3)"
+        : "rgba(239, 83, 80, 0.3)",
+      lineColor: isMarketUp ? "rgba(0, 200, 83, 1)" : "rgba(239, 83, 80, 1)",
       lineWidth: 2,
-      lastValueVisible: false,
       priceLineVisible: false,
+      lastValueVisible: true,
     });
 
     series.setData(data);
-
-    const values = data.map((d) => d.value);
-    const min = Math.min(...values);
-    const max = Math.max(...values);
-    const avg = (min + max) / 2;
-
-    const lineOptions = { lineWidth: 2 as LineWidth, axisLabelVisible: true };
-
-    series.createPriceLine({
-      price: min,
-      color: "#ef5350",
-      lineStyle: LineStyle.Dashed,
-      title: "Min Price",
-      ...lineOptions,
-    });
-
-    series.createPriceLine({
-      price: avg,
-      color: "black",
-      lineStyle: LineStyle.Dotted,
-      title: "Avg Price",
-      ...lineOptions,
-    });
-
-    series.createPriceLine({
-      price: max,
-      color: "#26a69a",
-      lineStyle: LineStyle.Dashed,
-      title: "Max Price",
-      ...lineOptions,
-    });
 
     chart.timeScale().fitContent();
 
