@@ -29,31 +29,31 @@ const scriptHistoryData: ScriptHistoryType[] = [
       </div>
     ),
   },
-  {
-    key: "3",
-    label: "Current Investment",
-    content: <div>Third tabs</div>,
-  },
-  {
-    key: "4",
-    label: "Total Holding",
-    content: <div>Third tabs</div>,
-  },
-  {
-    key: "5",
-    label: "Current Holding",
-    content: <div>Third tabs</div>,
-  },
-  {
-    key: "6",
-    label: "Realised G/L",
-    content: <div>Third tabs</div>,
-  },
-  {
-    key: "7",
-    label: "Unrealised G/L",
-    content: <div>Third tabs</div>,
-  },
+  // {
+  //   key: "3",
+  //   label: "Current Investment",
+  //   content: <div>Third tabs</div>,
+  // },
+  // {
+  //   key: "4",
+  //   label: "Total Holding",
+  //   content: <div>Third tabs</div>,
+  // },
+  // {
+  //   key: "5",
+  //   label: "Current Holding",
+  //   content: <div>Third tabs</div>,
+  // },
+  // {
+  //   key: "6",
+  //   label: "Realised G/L",
+  //   content: <div>Third tabs</div>,
+  // },
+  // {
+  //   key: "7",
+  //   label: "Unrealised G/L",
+  //   content: <div>Third tabs</div>,
+  // },
   {
     key: "8",
     label: "Bonus Share",
@@ -63,11 +63,11 @@ const scriptHistoryData: ScriptHistoryType[] = [
       </div>
     ),
   },
-  {
-    key: "9",
-    label: "WACC",
-    content: <div>Third tabs</div>,
-  },
+  // {
+  //   key: "9",
+  //   label: "WACC",
+  //   content: <div>Third tabs</div>,
+  // },
 ];
 
 const ScriptHistory = () => {

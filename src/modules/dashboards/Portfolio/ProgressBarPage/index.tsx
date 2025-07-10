@@ -4,7 +4,8 @@ import AppCard from "@crema/components/AppCard";
 
 const ProgressBarPage: React.FC = () => {
   return (
-    <AppCard title=" Status " className="mx-4 p-2 w-full">
+    <div>
+      {/* <AppCard title=" Status " className="mx-4 p-2 w-full">
       <div className="  w-full grid grid-cols-2 gap-4 ">
         <div className=" w-1/2">
           Total Realized Gain/Loss :
@@ -61,7 +62,8 @@ const ProgressBarPage: React.FC = () => {
         </div>
       </div>
       <div></div>
-    </AppCard>
+    </AppCard> */}
+    </div>
   );
 };
 

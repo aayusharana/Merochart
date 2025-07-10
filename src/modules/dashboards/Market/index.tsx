@@ -128,15 +128,17 @@ const NepseLineChart = () => {
           </div>
         </AppCard>
 
-        <AppCard className="flex-1 md:max-w-xs min-h-[560px]">
-          <MarketTable />
-        </AppCard>
+        <div className="flex flex-col md:flex-row gap-2">
+          <AppCard className="flex-1 md:max-w-xs min-h-[560px]">
+            <MarketTable />
+          </AppCard>
+        </div>
       </div>
-      <div className="flex flex-row gap-4 mt-6 w-full">
-        <div className="flex-1">
+      <div className="flex flex-col md:flex-row gap-2 w-full">
+        <div className="flex-1 mt-2">
           <TopGainers />
         </div>
-        <div className="flex-1">
+        <div className="flex-1 mt-2">
           <TopLoser />
         </div>
       </div>

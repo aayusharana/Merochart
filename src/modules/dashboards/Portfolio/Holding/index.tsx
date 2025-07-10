@@ -22,54 +22,54 @@ type HoldingStocksType = {
 };
 
 const HoldingStocks: HoldingStocksType[] = [
-  {
-    SN: "1",
-    symbol: "NFS",
-    quantity: 10,
-    Investment: "NPR 12,000.00",
-    marketValue: "NPR 14,260.00",
-    dailyGainLoss: "-0.28%",
-    PoV: "NPR 1258",
-    LTP: "NPR 1258",
-    Unrealised: "NPR 1258",
-    Realised: "NPR 1258",
-  },
-  {
-    SN: "2",
-    symbol: "Hathy",
-    quantity: 10,
-    Investment: "NPR 12,000.00",
-    marketValue: "NPR 14,260.00",
-    dailyGainLoss: "-0.28%",
-    PoV: "NPR 1258",
-    LTP: "NPR 1258",
-    Unrealised: "NPR 1258",
-    Realised: "NPR 1258",
-  },
-  {
-    SN: "3",
-    symbol: "Sona",
-    quantity: 10,
-    Investment: "NPR 12,000.00",
-    marketValue: "NPR 14,260.00",
-    dailyGainLoss: "-0.28%",
-    PoV: "NPR 1258",
-    LTP: "NPR 1258",
-    Unrealised: "NPR 1258",
-    Realised: "NPR 1258",
-  },
-  {
-    SN: "4",
-    symbol: "Uniliver",
-    quantity: 10,
-    Investment: "NPR 12,000.00",
-    marketValue: "NPR 14,260.00",
-    dailyGainLoss: "-0.28%",
-    PoV: "NPR 1258",
-    LTP: "NPR 1258",
-    Unrealised: "NPR 1258",
-    Realised: "NPR 1258",
-  },
+  // {
+  //   SN: "1",
+  //   symbol: "NFS",
+  //   quantity: 10,
+  //   Investment: "NPR 12,000.00",
+  //   marketValue: "NPR 14,260.00",
+  //   dailyGainLoss: "-0.28%",
+  //   PoV: "NPR 1258",
+  //   LTP: "NPR 1258",
+  //   Unrealised: "NPR 1258",
+  //   Realised: "NPR 1258",
+  // },
+  // {
+  //   SN: "2",
+  //   symbol: "Hathy",
+  //   quantity: 10,
+  //   Investment: "NPR 12,000.00",
+  //   marketValue: "NPR 14,260.00",
+  //   dailyGainLoss: "-0.28%",
+  //   PoV: "NPR 1258",
+  //   LTP: "NPR 1258",
+  //   Unrealised: "NPR 1258",
+  //   Realised: "NPR 1258",
+  // },
+  // {
+  //   SN: "3",
+  //   symbol: "Sona",
+  //   quantity: 10,
+  //   Investment: "NPR 12,000.00",
+  //   marketValue: "NPR 14,260.00",
+  //   dailyGainLoss: "-0.28%",
+  //   PoV: "NPR 1258",
+  //   LTP: "NPR 1258",
+  //   Unrealised: "NPR 1258",
+  //   Realised: "NPR 1258",
+  // },
+  // {
+  //   SN: "4",
+  //   symbol: "Uniliver",
+  //   quantity: 10,
+  //   Investment: "NPR 12,000.00",
+  //   marketValue: "NPR 14,260.00",
+  //   dailyGainLoss: "-0.28%",
+  //   PoV: "NPR 1258",
+  //   LTP: "NPR 1258",
+  //   Unrealised: "NPR 1258",
+  //   Realised: "NPR 1258",
+  // },
 ];
 const columns: ColumnsType<HoldingStocksType> = [
   {
@@ -165,13 +165,13 @@ const MyHolding: React.FC = () => {
           </Row>
         </Col>
       </Row>
-      <ReusableTable<HoldingStocksType>
+      {/* <ReusableTable<HoldingStocksType>
         columns={columns}
         data={HoldingStocks}
         pagination={{ pageSize: 5 }}
         tableColor="pink-50"
         hoverColor
-      />
+      /> */}
     </AppCard>
   );
 };
