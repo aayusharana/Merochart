@@ -128,6 +128,7 @@
     "babel-jest": "^29.6.1",
     "babel-plugin-styled-components": "^2.1.4",
     "babel-preset-react-app": "^10.0.1",
+    "biome": "^0.3.3",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^8.8.0",
     "eslint-plugin-cypress": "^2.13.3",

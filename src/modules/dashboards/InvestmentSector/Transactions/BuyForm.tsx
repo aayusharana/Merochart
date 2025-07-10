@@ -1,40 +1,48 @@
 import Buttons from "@/shared/components/Button";
-import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
-import { Form, message } from "antd";
-import { useEffect, useState } from "react";
-import dayjs from "dayjs";
-import Selects from "@/shared/components/SelectField";
 import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
 import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
 import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
-import { Rules } from "./Rules";
-import jwtAxios from "@crema/services/auth/jwt-auth";
+import { Form, message } from "antd";
+import dayjs from "dayjs";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
+
 import calculateTotal from "@/utils/calculateTotal";
 import { convertNepaliToEnglishDigits } from "@/utils/dateConversion";
-import { Stock } from "@/utils/type";
+import type { InvestorType, PortfolioDataType, Stock } from "@/utils/type";
+import { Rules } from "./Rules";
+
+import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface BuyDataItem {
-  shareholder: number | null;
+  shareholder: string | number | null;
   buyDataAD: string;
   buyDataBS: string;
-  stock: string;
+  stock: string | number | null;
   quantity: string;
   price: string;
   totalAmount: string;
   remarks?: string;
 }
-interface Investor {
-  first_name: string;
-  id: number;
+
+interface BuyFormProps {
+  editData?: PortfolioDataType;
+  onCloseDrawer?: () => void;
 }
 
-const BuyForm = () => {
+const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
   const [form] = Form.useForm();
-  const [investorData, setInvestorData] = useState<Investor[]>([]);
+  const [investorData, setInvestorData] = useState<InvestorType[]>([]);
+  const [chooseInvestor, setChooseInvestor] = useState<
+    { label: string; value: number }[]
+  >([]);
+  console.log({ editData });
   const [buyDataList, setBuyDataList] = useState<BuyDataItem[]>([
     {
-      shareholder: 0,
+      shareholder: "",
       buyDataAD: "",
       buyDataBS: "",
       stock: "",
@@ -47,14 +55,57 @@ const BuyForm = () => {
   const [stockList, setStockList] = useState<Stock[]>([]);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (investorData) {
+      const chooseInvestors = investorData.map((investor) => ({
+        label: investor.first_name,
+        value: investor.id,
+      }));
+      setChooseInvestor(chooseInvestors);
+    }
+  }, [investorData]);
+
+  useEffect(() => {
+    if (editData && chooseInvestor.length > 0 && investorData.length > 0) {
+      const matchedInvestor = chooseInvestor.find(
+        (item) => item.value === editData.shareholder,
+      );
+      const matchedStock = stockList.find(
+        (item) => item.id === editData?.stockId,
+      );
+
+      console.log({ matchedStock }, editData.stockId);
+
+      const initialData: BuyDataItem = {
+        shareholder: matchedInvestor ? matchedInvestor.value : "",
+        buyDataAD: editData.date || "",
+        buyDataBS: editData.date ? ADToBS(editData.date) : "",
+        stock: matchedStock?.id ?? "",
+        quantity: editData.quantity?.toString() || "0",
+        price: editData.price?.toString() || "0",
+        totalAmount: editData.total?.toString() || "0",
+        remarks: editData.remarks || "",
+      };
+
+      setBuyDataList([initialData]);
+
+      form.setFieldsValue({
+        shareholder: matchedInvestor,
+        stock: matchedStock?.symbol,
+        quantity: initialData.quantity,
+        price: initialData.price,
+        remarks: initialData.remarks,
+      });
+    }
+  }, [editData, chooseInvestor, investorData, form, stockList]);
+
   const handleBuyDataChange = (
     index: number,
     name: string,
-    value: string | number
+    value: string | number,
   ) => {
     setBuyDataList((prevData) => {
       const newData = [...prevData];
-
       let sanitizedValue = value;
       if ((name === "quantity" || name === "price") && Number(value) < 0) {
         sanitizedValue = 0;
@@ -74,7 +125,7 @@ const BuyForm = () => {
 
   const handleSelectChange = (
     index: number,
-    e: { target: { name: string; value: string | number } }
+    e: { target: { name: string; value: string | number } },
   ) => {
     const { name, value } = e.target;
     setBuyDataList((prevData) => {
@@ -103,44 +154,56 @@ const BuyForm = () => {
     setBuyDataList(buyDataList.filter((_, i) => i !== index));
   };
 
-  const handleSellDataSubmit = async () => {
+  const handleBuyDataSubmit = async () => {
     setLoading(true);
     try {
-      buyDataList.map((item) => {
+      if (editData) {
+        const updatedItem = buyDataList[0];
         const payload = {
           transaction_type: "BUY",
-          stock: item.stock,
-          quantity: parseInt(item.quantity),
-          price: parseFloat(item.price),
-          remarks: "",
-          investor: item.shareholder,
-          transaction_date: item.buyDataAD,
+          stock: updatedItem.stock,
+          quantity: parseInt(updatedItem.quantity),
+          price: parseFloat(updatedItem.price),
+          investor: updatedItem.shareholder?.value ?? updatedItem.shareholder,
+          transaction_date: updatedItem.buyDataAD,
+          remarks: updatedItem.remarks || "",
         };
 
-        const response = jwtAxios.post("/api/portfolio/buy/", payload, {});
-        setBuyDataList(response.data);
-        console.log("Sell transaction submitted:", response);
-      });
+        await jwtAxios.patch(`/api/portfolio/buy/${editData.id}/`, payload);
+        message.success("Sell transaction updated successfully!");
+        onCloseDrawer?.();
+      } else {
+        const requests = buyDataList.map((item) =>
+          jwtAxios.post("/api/portfolio/buy/", {
+            transaction_type: "BUY",
+            stock: item.stock,
+            quantity: parseInt(item.quantity),
+            price: parseFloat(item.price),
+            investor: item.shareholder,
+            transaction_date: item.buyDataAD,
+            remarks: item.remarks || "",
+          }),
+        );
 
-      message.success("All sell transactions saved successfully!");
+        await Promise.all(requests);
+        message.success("All sell transactions saved successfully!");
 
-      form.resetFields();
-      setBuyDataList([
-        {
-          shareholder: 0,
-          buyDataAD: "",
-          buyDataBS: "",
-          stock: "",
-          quantity: "",
-          price: "",
-          totalAmount: "",
-        },
-      ]);
+        form.resetFields();
+        setBuyDataList([
+          {
+            shareholder: 0,
+            buyDataAD: "",
+            buyDataBS: "",
+            stock: "",
+            quantity: "",
+            price: "",
+            totalAmount: "",
+          },
+        ]);
+      }
     } catch (error) {
-      console.error("Error saving one or more sell transactions:", error);
-      message.error(
-        "Failed to save sell transactions. Please check your input."
-      );
+      console.error("Error submitting sell data:", error);
+      message.error("Failed to save or update sell transaction(s).");
     } finally {
       setLoading(false);
     }
@@ -200,19 +263,13 @@ const BuyForm = () => {
     };
     fetchInvestors();
   }, []);
-
-  const chooseInvestor = investorData?.map((investor) => ({
-    label: investor.first_name,
-    value: investor.id,
-  }));
-
   return (
     <div>
       <Form
         form={form}
         name="sell_form"
         layout="vertical"
-        onFinish={handleSellDataSubmit}
+        onFinish={handleBuyDataSubmit}
         requiredMark={false}
       >
         <div className="h-[400px] overflow-y-scroll scrollbar-none">
@@ -224,9 +281,7 @@ const BuyForm = () => {
                 placeholder="select shareholder"
                 value={buyDataList[0]?.shareholder}
                 onChange={(value) =>
-                  handleSelectChange(0, {
-                    target: { name: "shareholder", value },
-                  })
+                  handleBuyDataChange(0, "shareholder", value)
                 }
                 options={chooseInvestor}
                 showSearch={true}
@@ -261,7 +316,7 @@ const BuyForm = () => {
                     <Selects
                       label="Stock"
                       placeholder="Select Stock"
-                      value={buyData.stock}
+                      value={buyData.stock || undefined}
                       onChange={(value) =>
                         handleSelectChange(index, {
                           target: { name: "stock", value },
@@ -280,12 +335,12 @@ const BuyForm = () => {
                       label="Quantity"
                       type="number"
                       name="quantity"
-                      min={0}
                       value={buyData.quantity}
                       onChange={(value) =>
                         handleBuyDataChange(index, "quantity", value)
                       }
                       placeholder="Enter quantity"
+                      required
                     />
                   </Form.Item>
                   <Form.Item>

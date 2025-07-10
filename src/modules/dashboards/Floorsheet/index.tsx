@@ -126,12 +126,12 @@ const FloorSheets: React.FC = () => {
           ...(search?.quantity && { quantity_gte: search.quantity }),
           ...(search?.dateTimeRange?.[0] && {
             start_datetime: dayjs(search.dateTimeRange[0]).format(
-              "YYYY-MM-DD HH:mm:ss"
+              "YYYY-MM-DD HH:mm:ss",
             ),
           }),
           ...(search?.dateTimeRange?.[1] && {
             end_datetime: dayjs(search.dateTimeRange[1]).format(
-              "YYYY-MM-DD HH:mm:ss"
+              "YYYY-MM-DD HH:mm:ss",
             ),
           }),
         };
@@ -161,7 +161,9 @@ const FloorSheets: React.FC = () => {
     const fetchStocks = async () => {
       try {
         const response = await jwtAxios.get("/api/stock/?limit=880");
-        setStockList(response?.data?.results.filter((stock: Stock) => stock.is_tradeable));
+        setStockList(
+          response?.data?.results.filter((stock: Stock) => stock.is_tradeable),
+        );
       } catch (error) {
         console.error("Error fetching stock data:", error);
       }

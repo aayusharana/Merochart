@@ -14,6 +14,7 @@ export type CompanyType = {
   listed_shares: number;
   logo: string;
 };
+
 export type CompositionDataType = {
   label: string;
   value: number;
@@ -30,19 +31,38 @@ export type NepseDataType = {
   volume: number;
   buyer: number;
   seller: number;
-
 };
+
 export type InvestorType = {
   id: number;
   first_name: string;
   investor_type: string;
   is_primary: boolean;
 };
+
 export type PortfolioDataType = {
   investment: number;
   unrealized_gain: number;
   realized_gain: number;
+  transaction_date: string;
+  id: number;
+  stock: string;
+  quantity: number;
+  price: number;
+  remarks?: string | null;
+  wacc: number;
+  sebon_commission: number;
+  dp_charge: number;
+  total: number;
+  investor: number;
+  stockId: number;
+  shareholder: number | null;
+  buyDataAD: string;
+  buyDataBS: string;
+  date: string;
+  transaction_type: string;
 };
+
 export interface Stock {
   id: number;
   name: string;

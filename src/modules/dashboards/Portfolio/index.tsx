@@ -5,14 +5,12 @@ import {
   AiOutlineMoneyCollect,
   AiOutlineRise,
 } from "react-icons/ai";
-import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+
 import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppRowContainer from "@crema/components/AppRowContainer";
 import AppSelect from "@crema/components/AppSelect";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
-import jwtAxios from "@crema/services/auth/jwt-auth";
-import type { CRMType } from "@crema/types/models/dashboards/CRM";
 import StatusMiniCard from "../CommonComponents/StatusMiniCard";
 import MyHolding from "./Holding";
 import OverAllPortfolio from "./OverAllPortfolio";
@@ -21,21 +19,27 @@ import ProgressBarPage from "./ProgressBarPage";
 import ScriptHistory from "./ScriptHistory";
 import SystemGiven from "./SystemGiven";
 import WatchListAddPage from "./WatchListAdd";
-import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
+
+import { investorSet } from "@/store/portfolioSlice";
 import { RootState } from "@/store/store";
+import { useGetDataApi } from "@crema/hooks/APIHooks";
+
+import jwtAxios from "@crema/services/auth/jwt-auth";
+
+import type { CRMType } from "@crema/types/models/dashboards/CRM";
+import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
 
 const PortfolioPage = () => {
   const [{ loading }] = useGetDataApi<CRMType>("/dashboard/crm");
-  const { accessToken } = useSelector((state: RootState) => state.auth);
 
   const [nepseData, setNepseData] = useState<NepseDataType[]>([]);
   const [investorData, setInvestorData] = useState<InvestorType[]>([]);
   const [portfolioData, setPortfolioData] = useState<PortfolioDataType[]>([]);
   const [filteredInvestors, setFilteredInvestors] = useState<InvestorType[]>(
-    []
+    [],
   );
   const [selectedInvestor, setSelectedInvestor] = useState<InvestorType | null>(
-    null
+    null,
   );
   const [selectedInvestorName, setSelectedInvestorName] = useState<string>("");
   const [selectedInvestorType, setSelectedInvestorType] = useState<string>("");
@@ -43,7 +47,7 @@ const PortfolioPage = () => {
   const defaultPortfolioData = [
     { investment: 0, unrealized_gain: 0, realized_gain: 0 },
   ];
-
+  const dispatch = useDispatch();
   const fetchNepseData = useCallback(async () => {
     try {
       const response = await jwtAxios.get("/api/market/index/?symbol=nepse");
@@ -56,7 +60,7 @@ const PortfolioPage = () => {
   const fetchInvestors = useCallback(async () => {
     try {
       const response = await jwtAxios.get(
-        "/api/investor/investor-details/?limit=100"
+        "/api/investor/investor-details/?limit=100",
       );
       const investors = response.data.results;
 
@@ -64,7 +68,7 @@ const PortfolioPage = () => {
       setFilteredInvestors(investors);
 
       const primaryInvestor = investors.find(
-        (investor: InvestorType) => investor.is_primary === true
+        (investor: InvestorType) => investor.is_primary === true,
       );
 
       if (primaryInvestor) {
@@ -81,7 +85,7 @@ const PortfolioPage = () => {
     try {
       setPortfolioData([]);
       const response = await jwtAxios.get(
-        `/api/portfolio/stats/${investorId}/`
+        `/api/portfolio/stats/${investorId}/`,
       );
       setPortfolioData(response?.data);
     } catch (error) {
@@ -105,9 +109,9 @@ const PortfolioPage = () => {
 
   const handleInvestorSelection = (investorName: string) => {
     const investor = investorData.find(
-      (investor) => investor.first_name === investorName
+      (investor) => investor.first_name === investorName,
     );
-
+    dispatch(investorSet({ investor: investor?.id }));
     if (investor) {
       setSelectedInvestorName(investorName);
       setSelectedInvestorType(investor.investor_type);
@@ -120,7 +124,7 @@ const PortfolioPage = () => {
 
     const filteredByType = investorType
       ? investorData.filter(
-          (investor) => investor.investor_type === investorType
+          (investor) => investor.investor_type === investorType,
         )
       : investorData;
 
@@ -128,7 +132,7 @@ const PortfolioPage = () => {
 
     if (filteredByType.length > 0) {
       const isCurrentInvestorValid = filteredByType.some(
-        (investor) => investor.first_name === selectedInvestorName
+        (investor) => investor.first_name === selectedInvestorName,
       );
 
       if (!isCurrentInvestorValid) {
@@ -145,7 +149,7 @@ const PortfolioPage = () => {
     ...new Set(investorData?.map((investor) => investor.investor_type)),
   ];
   const investorNames = filteredInvestors?.map(
-    (investor) => investor.first_name
+    (investor) => investor.first_name,
   );
 
   const totalInvestment =
@@ -235,6 +239,7 @@ const PortfolioPage = () => {
               />
             </Col>
             <InvestmentAllocationChart investorId={selectedInvestor?.id ?? 0} />
+
             <div className="w-full flex gap-4 p-4">
               <OverAllPortfolio />
               <SystemGiven />
@@ -245,7 +250,7 @@ const PortfolioPage = () => {
       )}
       <WatchListAddPage />
       <MyHolding />
-      <ScriptHistory />
+      <ScriptHistory investorId={selectedInvestor?.id ?? 0} />
     </>
   );
 };

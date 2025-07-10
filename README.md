@@ -1,8 +1,10 @@
-# NepseTrends App
+# MeroChart App
+
 Version 1.0.0
 
-- React JS 
+- React JS
 - TypeScript
 - Vite
-- Crema Template 
-- Develop 
+- Crema Template
+- Develop
+
