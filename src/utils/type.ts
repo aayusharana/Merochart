@@ -68,9 +68,19 @@ export interface Stock {
   name: string;
   symbol: string;
   close?: number;
+  open?: number;
+  high?: number;
+  low?: number;
   percent_change?: number;
   volume?: number;
   difference?: number;
   is_tradeable?: boolean;
   sector?: string;
+  stock?: {
+    id: number;
+    name: string;
+    symbol: string;
+    logo?: string;
+   
+  };
 }

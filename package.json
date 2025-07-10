@@ -72,6 +72,7 @@
     "react-dnd-html5-backend": "^16.0.1",
     "react-dom": "^18.2.0",
     "react-dropzone": "^14.2.3",
+    "react-fast-marquee": "^1.6.5",
     "react-froala-wysiwyg": "^4.1.0",
     "react-helmet": "^6.1.0",
     "react-icons": "^4.10.1",

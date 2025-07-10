@@ -198,11 +198,7 @@ const FloorSheets: React.FC = () => {
           </div>
         </div>
       )}
-      {report.stats && (
-        <div className="mb-4 grid grid-cols-2 gap-4">
-          {/* ... rest of your stats display ... */}
-        </div>
-      )}
+      {report.stats && <div className="mb-4 grid grid-cols-2 gap-4"></div>}
       <div className="mb-4 flex flex-col sm:flex-row gap-4 items-end justify-between">
         <div className="w-full">
           <Selects
