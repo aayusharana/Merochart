@@ -1,14 +1,15 @@
-import Buttons from "@/shared/components/Button";
-import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
-import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
-import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
-import Selects from "@/shared/components/SelectField";
 import { ADToBS, BSToAD } from "ad-bs-date-conversion";
 import { Form, message } from "antd";
 import dayjs from "dayjs";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
+
+import Buttons from "@/shared/components/Button";
+import EnglishDatePicker from "@/shared/components/EnglishDatePicker/EnglishDatePicker";
+import NepaliDatePicker from "@/shared/components/NepaliDatePicker/NepaliDatePicker";
+import InputField from "@/shared/components/ReusableInputs/InputFieldProps";
+import Selects from "@/shared/components/SelectField";
 
 import calculateTotal from "@/utils/calculateTotal";
 import { convertNepaliToEnglishDigits } from "@/utils/dateConversion";
@@ -39,7 +40,7 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
   const [chooseInvestor, setChooseInvestor] = useState<
     { label: string; value: number }[]
   >([]);
-  console.log({ editData });
+
   const [buyDataList, setBuyDataList] = useState<BuyDataItem[]>([
     {
       shareholder: "",
@@ -73,8 +74,6 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
       const matchedStock = stockList.find(
         (item) => item.id === editData?.stockId,
       );
-
-      console.log({ matchedStock }, editData.stockId);
 
       const initialData: BuyDataItem = {
         shareholder: matchedInvestor ? matchedInvestor.value : "",
