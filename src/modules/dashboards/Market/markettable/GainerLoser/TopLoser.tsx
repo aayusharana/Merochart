@@ -1,27 +1,25 @@
-import ReusableTable from "@/shared/components/TableCompo";
-import { NepseDataType } from "@/utils/type";
-import AppCard from "@crema/components/AppCard";
-import jwtAxios from "@crema/services/auth/jwt-auth";
-import { ColumnsType } from "antd/es/table";
 import { useEffect, useState } from "react";
-import "../../Floorsheet/index.css";
 import { Pagination } from "antd";
+import { ColumnsType } from "antd/es/table";
+import { NepseDataType } from "@/utils/type";
+import jwtAxios from "@crema/services/auth/jwt-auth";
+import ReusableTable from "@/shared/components/TableCompo";
 
-interface TopGainerData {
+interface TopLoserData {
   stock: string;
   close: number;
   difference: number;
   volume: number;
   percent_change: number;
 }
-const TopGainers: React.FC = () => {
-  const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<TopGainerData[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
+const TopLoser: React.FC = () => {
+  const [data, setData] = useState<TopLoserData[]>([]);
   const [pageSize, setPageSize] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
   const [count, setCount] = useState(0);
+  const [loading, setLoading] = useState(false);
 
-  const columns: ColumnsType<TopGainerData> = [
+  const columns: ColumnsType<TopLoserData> = [
     {
       title: "Stock",
       dataIndex: "stock",
@@ -43,7 +41,7 @@ const TopGainers: React.FC = () => {
       key: "volume",
     },
     {
-      title: "Change",
+      title: "% Change",
       dataIndex: "percent_change",
       key: "percent_change",
       render: (value: number) => `${value}%`,
@@ -58,9 +56,8 @@ const TopGainers: React.FC = () => {
           page: currentPage,
           limit: pageSize,
         };
-
         const response = await jwtAxios.get(
-          "/api/market/prices/top-gainers/?limit=500",
+          "/api/market/prices/top-losers/?limit=500",
           { params }
         );
         setCount(response.data.pagination.count);
@@ -90,15 +87,12 @@ const TopGainers: React.FC = () => {
     setPageSize(pageSize);
   };
   return (
-    <AppCard>
-      <div className="font-semibold text-xl mr-4 my-2 text-green-600">
-        Top Gainers
-      </div>
+    <>
       <div>
-        <ReusableTable<TopGainerData>
+        <ReusableTable<TopLoserData>
           columns={columns}
-          data={data}
           loading={loading}
+          data={data}
           tableColor="pink-50"
           hoverColor
         />
@@ -113,7 +107,8 @@ const TopGainers: React.FC = () => {
           />
         </div>
       </div>
-    </AppCard>
+    </>
   );
 };
-export default TopGainers;
+
+export default TopLoser;

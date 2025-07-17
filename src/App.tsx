@@ -15,6 +15,7 @@ import { useThemeContext } from "@crema/context/AppContextProvider/ThemeContextP
 import { GlobalStyles } from "@crema/core/theme/GlobalStyle";
 
 import "./styles/index.css";
+import LiveData from "./modules/dashboards/Market/LiveMarket/LiveData";
 
 function App() {
   const { theme } = useThemeContext();
@@ -35,6 +36,7 @@ function App() {
                 {/* </AuthRoutes> */}
                 {/* </AppAuthProvider> */}
               </BrowserRouter>
+              <LiveData />
               {/* </Switch> */}
             </AppLocaleProvider>
           </AppThemeProvider>

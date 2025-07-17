@@ -31,6 +31,7 @@ export type NepseDataType = {
   volume: number;
   buyer: number;
   seller: number;
+  transaction: number;
 };
 
 export type InvestorType = {
@@ -61,6 +62,7 @@ export type PortfolioDataType = {
   buyDataBS: string;
   date: string;
   transaction_type: string;
+  stock__symbol: string;
 };
 
 export interface Stock {

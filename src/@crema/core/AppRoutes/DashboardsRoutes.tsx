@@ -32,6 +32,9 @@ const Expenses = React.lazy(() => import("@/modules/dashboards/Expenses"));
 const ExpensesReminder = React.lazy(
   () => import("@/modules/dashboards/ExpensesReminder")
 );
+const LiveMarket = React.lazy(
+  () => import("@/modules/dashboards/Market/LiveMarket")
+);
 
 export const dashboardConfig = [
   {
@@ -103,5 +106,10 @@ export const dashboardConfig = [
     permittedRole: RoutePermittedRole.User,
     path: "financial/dashboards",
     element: <FinancialDashboard />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "dashboards/live-market",
+    element: <LiveMarket />,
   },
 ];

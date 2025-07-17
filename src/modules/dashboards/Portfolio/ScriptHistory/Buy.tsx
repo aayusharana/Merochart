@@ -2,7 +2,7 @@ import ReusableTable from "@/shared/components/TableCompo";
 import { RootState } from "@/store/store";
 import { PortfolioDataType, SectorType } from "@/utils/type";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
-import jwtAxios from "@crema/services/auth/jwt-auth";
+
 import { Drawer, message, Popconfirm } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { useEffect, useState } from "react";
@@ -119,7 +119,7 @@ const Buy: React.FC = () => {
       const stockData = res?.data?.results || [];
 
       const idToSymbolMap = new Map(
-        stockData.map((item: SectorType) => [item.id, item.symbol]),
+        stockData.map((item: SectorType) => [item.id, item.symbol])
       );
 
       const requiredData: PortfolioDataType[] = response?.data?.results || [];
@@ -154,7 +154,7 @@ const Buy: React.FC = () => {
     const fetchData = async () => {
       try {
         const response = await jwtAxios.get(
-          `/api/portfolio/buy/histories/?investor=${investorId}`,
+          `/api/portfolio/buy/histories/?investor=${investorId}`
         );
         console.log({ response });
         setTableData(response?.data);

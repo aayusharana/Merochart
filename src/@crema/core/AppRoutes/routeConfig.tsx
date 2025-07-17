@@ -2,6 +2,7 @@ import { AiFillMoneyCollect } from "react-icons/ai";
 import { FaSortAmountUpAlt, FaTable } from "react-icons/fa";
 import { GiCapitol, GiCash } from "react-icons/gi";
 import { MdOutlineMoney } from "react-icons/md";
+
 import {
   RiBankCardFill,
   RiBankFill,
@@ -9,7 +10,7 @@ import {
   RiMoneyDollarBoxLine,
   RiMoneyDollarCircleFill,
 } from "react-icons/ri";
-
+import MarketStatusIcon from "../Widgets/MarketStatusIcon";
 const routesConfig = [
   {
     id: "NepseChart",
@@ -17,7 +18,18 @@ const routesConfig = [
     messageId: "sidebar.NepseChart",
     icon: <GiCash />,
     url: "/dashboards/market",
+    type: "collapse",
+    children: [
+      {
+        id: "LiveMarket",
+        title: "LiveMarket",
+        messageId: "sidebar.app.dashboard.LiveMarket",
+        url: "dashboards/live-market",
+        icon: <MarketStatusIcon />,
+      },
+    ],
   },
+
   {
     id: "NepseFloorSheets",
     title: "FloorSheets",
