@@ -57,7 +57,7 @@ const MarketTable: React.FC = () => {
 
   return (
     <div>
-      <div className="text-white bg-blue-400 font-thin text-lg">Top Buyer</div>
+      <div className="text-white bg-blue-400 font-thin text-lg mb-4">Top Buyer</div>
       <ReusableTable<BrokerData>
         columns={columns}
         data={data}

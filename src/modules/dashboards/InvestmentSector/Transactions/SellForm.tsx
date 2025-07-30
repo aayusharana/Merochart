@@ -68,16 +68,15 @@ const SellForm: React.FC<SellFormProps> = ({ editData, onCloseDrawer }) => {
   useEffect(() => {
     if (editData && chooseInvestor.length > 0 && investorData.length > 0) {
       const matchedInvestor = chooseInvestor.find(
-        (item) => item.value === editData.shareholder,
+        (item) => item.value === editData.investor,
       );
       const matchedStock = stockList.find(
-        (item) => item.id === editData.stockId,
+        (item) => item.symbol === editData?.stock__symbol,
       );
-      console.log("guu", matchedInvestor);
-
+   
       const initialData: SellDataItem = {
         shareholder: matchedInvestor ? matchedInvestor.value : "",
-        sellDataAD: editData.date || "",
+        sellDataAD: editData.transaction_date || "",
         sellDataBS: editData.date ? ADToBS(editData.date) : "",
         stock: matchedStock?.id ?? "",
         quantity: editData.quantity?.toString() || "0",

@@ -13,7 +13,7 @@ type ScriptHistoryType = {
 const scriptHistoryData: ScriptHistoryType[] = [
   {
     key: "1",
-    label: "Total Quantity Bought",
+    label: "Buy History",
     content: (
       <div>
         <Buy />
@@ -22,7 +22,7 @@ const scriptHistoryData: ScriptHistoryType[] = [
   },
   {
     key: "2",
-    label: " Total Quantity Sold",
+    label: "Sell History",
     content: (
       <div>
         <Sell />
@@ -77,5 +77,4 @@ const ScriptHistory: React.FC = () => {
     </AppCard>
   );
 };
-
 export default ScriptHistory;

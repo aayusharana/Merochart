@@ -15,7 +15,6 @@ import calculateTotal from "@/utils/calculateTotal";
 import { convertNepaliToEnglishDigits } from "@/utils/dateConversion";
 import type { InvestorType, PortfolioDataType, Stock } from "@/utils/type";
 import { Rules } from "./Rules";
-
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface BuyDataItem {
@@ -69,15 +68,15 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
   useEffect(() => {
     if (editData && chooseInvestor.length > 0 && investorData.length > 0) {
       const matchedInvestor = chooseInvestor.find(
-        (item) => item.value === editData.shareholder,
+        (item) => item.value === editData.investor,
       );
       const matchedStock = stockList.find(
-        (item) => item.id === editData?.stockId,
+        (item) => item.symbol === editData?.stock__symbol,
       );
 
       const initialData: BuyDataItem = {
         shareholder: matchedInvestor ? matchedInvestor.value : "",
-        buyDataAD: editData.date || "",
+        buyDataAD: editData.transaction_date || "",
         buyDataBS: editData.date ? ADToBS(editData.date) : "",
         stock: matchedStock?.id ?? "",
         quantity: editData.quantity?.toString() || "0",

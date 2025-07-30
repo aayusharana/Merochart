@@ -9,7 +9,6 @@ export const StyledCustomerHeader = styled.div`
   width: 100%;
   justify-content: space-between;
 `;
-
 export const StyledCustomerInputView = styled.div`
   max-width: 120px;
 
@@ -17,7 +16,6 @@ export const StyledCustomerInputView = styled.div`
     max-width: 150px;
   }
 `;
-
 export const StyledCustomerHeaderRight = styled.div`
   display: flex;
   flex-direction: row;
@@ -29,7 +27,6 @@ export const StyledCustomerHeaderRight = styled.div`
     padding-right: 10px;
   }
 `;
-
 export const StyledCustomerHeaderPagination = styled(AppsPagination)`
   display: none;
   padding-left: 12px;
@@ -59,6 +56,8 @@ export const StyledTable = styled(AppTableContainer)`
   & .ant-table-thead > tr > th {
     font-size: 13px;
     padding: 8px;
+    background-color: ${({ theme }) => theme.token?.colorPrimary || '#8db5ecff'};
+    color: white;
   & .ant-table-thead > tr > th {
     font-size: 13px;
     padding: 8px;
@@ -119,5 +118,4 @@ export const StyledTable = styled(AppTableContainer)`
       margin-left: 8px;
     }
   }
-   
 `;

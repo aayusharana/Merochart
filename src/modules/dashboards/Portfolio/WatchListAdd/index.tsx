@@ -165,8 +165,9 @@ const WatchListAddPage: React.FC = () => {
     },
   ];
 
-  return (
-    <AppCard className="mt-4">
+  return ( 
+    <AppCard>
+      <div className="text-xl font-semibold text-gray-700"> Add Watchlist</div>
       <div className="py-2">
         {loading ? (
           <div className="flex justify-center items-center mb-2 w-full ">
