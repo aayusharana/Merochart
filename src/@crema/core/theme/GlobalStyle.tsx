@@ -24,7 +24,7 @@ export const GlobalStyles = createGlobalStyle`
     font-weight: ${({ theme }: { theme: any }) => theme.font.weight.regular};
 
     @media screen and (min-width: ${({ theme }: { theme: any }) =>
-    theme.breakpoints.sm + 320}px ) {
+      theme.breakpoints.sm + 320}px ) {
       font-size: ${({ theme }: { theme: any }) => theme.font.size.lg};
     }
   }
@@ -107,16 +107,16 @@ export const GlobalStyles = createGlobalStyle`
 
   .ant-btn-primary {
     background: ${({ theme }: { theme: any }) =>
-    theme.palette.primary.main} !important;
+      theme.palette.primary.main} !important;
     border-color: ${({ theme }: { theme: any }) =>
-    theme.palette.primary.main} !important;
+      theme.palette.primary.main} !important;
 
     &:hover,
     &:focus {
       background: ${({ theme }: { theme: any }) =>
-    darken(0.08, theme.palette.primary.main)} !important;
+        darken(0.08, theme.palette.primary.main)} !important;
       border-color: ${({ theme }: { theme: any }) =>
-    darken(0.08, theme.palette.primary.main)} !important;
+        darken(0.08, theme.palette.primary.main)} !important;
     }
   }
     .ant-card {
@@ -128,7 +128,7 @@ export const GlobalStyles = createGlobalStyle`
      z-index: 0;
 
     @media screen and (max-width: ${({ theme }: { theme: any }) =>
-    theme.breakpoints.md}px) {
+      theme.breakpoints.md}px) {
       padding-inline: 20px;
 
     }
@@ -138,15 +138,15 @@ export const GlobalStyles = createGlobalStyle`
     color: ${({ theme }: { theme: any }) => theme.palette.primary.main} !important;
     background: transparent !important;
     border-color: ${({ theme }: { theme: any }) =>
-    theme.palette.primary.main} !important;
+      theme.palette.primary.main} !important;
 
     &:hover,
     &:focus {
       color: ${({ theme }: { theme: any }) =>
-    darken(0.08, theme.palette.primary.main)} !important;
+        darken(0.08, theme.palette.primary.main)} !important;
       background: transparent;
       border-color: ${({ theme }: { theme: any }) =>
-    darken(0.08, theme.palette.primary.main)} !important;
+        darken(0.08, theme.palette.primary.main)} !important;
     }
   }
   .ant-spin {
@@ -161,12 +161,12 @@ export const GlobalStyles = createGlobalStyle`
   .ant-spin-dot i,
   .ant-tabs-ink-bar {
     background: ${({ theme }: { theme: any }) =>
-    theme.palette.primary.main} !important;
+      theme.palette.primary.main} !important;
   }
 
   .ant-spin-dot-item {
     background-color: ${({ theme }: { theme: any }) =>
-    theme.palette.primary.main} !important;
+      theme.palette.primary.main} !important;
   }
 
   .ant-table {
@@ -227,9 +227,9 @@ export const GlobalStyles = createGlobalStyle`
 
     &:hover, &:focus {
       background-color: ${({ theme }: { theme: any }) =>
-    theme.palette.tooltipBg + "04"};
+        theme.palette.tooltipBg + "04"};
       border-color: ${({ theme }: { theme: any }) =>
-    theme.palette.tooltipBg + "04"};
+        theme.palette.tooltipBg + "04"};
       color: ${({ theme }: { theme: any }) => theme.palette.text.primary};
     }
 
@@ -240,32 +240,32 @@ export const GlobalStyles = createGlobalStyle`
 
   .btn-secondary {
     background-color: ${({ theme }: { theme: any }) =>
-    theme.palette.secondary.main};
+      theme.palette.secondary.main};
     border-color: ${({ theme }: { theme: any }) => theme.palette.secondary.main};
     color: ${({ theme }: { theme: any }) => theme.palette.white};
 
     &:hover, &:focus {
       background-color: ${({ theme }: { theme: any }) =>
-    darken(0.25, theme.palette.secondary.main)} !important;
+        darken(0.25, theme.palette.secondary.main)} !important;
       border-color: ${({ theme }: { theme: any }) =>
-    darken(0.25, theme.palette.secondary.main)} !important;
+        darken(0.25, theme.palette.secondary.main)} !important;
       color: ${({ theme }: { theme: any }) => theme.palette.white} !important;
     }
   }
 
   .btn-light-blue {
     background-color: ${({ theme }: { theme: any }) =>
-    rgba(theme.palette.primary.main, 0.1)};
+      rgba(theme.palette.primary.main, 0.1)};
     color: ${({ theme }: { theme: any }) => theme.palette.primary.main};
     border-color: ${({ theme }: { theme: any }) =>
-    rgba(theme.palette.primary.main, 0.1)};
+      rgba(theme.palette.primary.main, 0.1)};
 
     &:hover, &:focus {
       background-color: ${({ theme }: { theme: any }) =>
-    rgba(theme.palette.primary.main, 0.2)};
+        rgba(theme.palette.primary.main, 0.2)};
       color: ${({ theme }: { theme: any }) => theme.palette.primary.main};
       border-color: ${({ theme }: { theme: any }) =>
-    rgba(theme.palette.primary.main, 0.2)};
+        rgba(theme.palette.primary.main, 0.2)};
     }
   }
 
@@ -278,9 +278,9 @@ export const GlobalStyles = createGlobalStyle`
     &:hover, &:focus {
       background-color: transparent;
       border-color: darken(0.15, ${({ theme }: { theme: any }) =>
-    theme.palette.secondary.main});
+        theme.palette.secondary.main});
       color: darken(0.15, ${({ theme }: { theme: any }) =>
-    theme.palette.secondary.main});
+        theme.palette.secondary.main});
     }
   }
 
@@ -293,9 +293,9 @@ export const GlobalStyles = createGlobalStyle`
     &:hover, &:focus {
       background-color: transparent;
       border-color: darken(0.15, ${({ theme }: { theme: any }) =>
-    theme.palette.primary.main});
+        theme.palette.primary.main});
       color: darken(0.15, ${({ theme }: { theme: any }) =>
-    theme.palette.primary.main});
+        theme.palette.primary.main});
     }
   }
 
@@ -321,7 +321,7 @@ export const GlobalStyles = createGlobalStyle`
     width: 12px;
     display: block;
     border-radius: ${({ theme }: { theme: any }) =>
-    theme.sizes.borderRadius.circle};
+      theme.sizes.borderRadius.circle};
   }
 
   .close-btn {
@@ -416,7 +416,7 @@ export const GlobalStyles = createGlobalStyle`
     &:hover,
     &:focus {
       background-color: ${({ theme }: { theme: any }) =>
-    theme.palette.background.default};
+        theme.palette.background.default};
       color: ${({ theme }: { theme: any }) => theme.palette.text.primary};
 
     }
@@ -446,10 +446,10 @@ export const GlobalStyles = createGlobalStyle`
 
     &:hover {
       background-color: ${({ theme }: { theme: any }) =>
-    rgba(theme.palette.primary.main, 0.1)};
+        rgba(theme.palette.primary.main, 0.1)};
       transform: translateY(-2px);
       box-shadow: 0 3px 10px 0 ${({ theme }: { theme: any }) =>
-    rgba(theme.palette.primary.main, 0.1)};
+        rgba(theme.palette.primary.main, 0.1)};
     }
   }
 
@@ -461,13 +461,13 @@ export const GlobalStyles = createGlobalStyle`
     justify-content: center;
     align-items: center;
     border-radius: ${({ theme }: { theme: any }) =>
-    theme.sizes.borderRadius.circle};
+      theme.sizes.borderRadius.circle};
     color: ${({ theme }: { theme: any }) => rgba(theme.palette.tooltipBg, 0.84)};
     font-size: 20px;
 
     &:hover {
       background-color: ${({ theme }: { theme: any }) =>
-    rgba(theme.palette.tooltipBg, 0.1)};
+        rgba(theme.palette.tooltipBg, 0.1)};
     }
   }
 
@@ -509,7 +509,7 @@ export const GlobalStyles = createGlobalStyle`
    
 
     @media screen and (max-width: ${({ theme }: { theme: any }) =>
-    theme.breakpoints.md}px) {
+      theme.breakpoints.md}px) {
       padding-inline: 20px;
     }
   }
@@ -550,7 +550,7 @@ export const GlobalStyles = createGlobalStyle`
 
   .ant-input::placeholder {
     color: ${({ theme }: { theme: any }) =>
-    theme.palette.text.secondary} !important;
+      theme.palette.text.secondary} !important;
   }
 
   .ant-dropdown-trigger {
@@ -569,22 +569,22 @@ export const GlobalStyles = createGlobalStyle`
 
   .ant-modal-content {
     background: ${({ theme }: { theme: any }) =>
-    theme.palette.background.paper} !important;
+      theme.palette.background.paper} !important;
 
     & .ant-modal-header {
       background: ${({ theme }: { theme: any }) =>
-    theme.palette.background.paper} !important;
+        theme.palette.background.paper} !important;
       
 
       & .ant-modal-title {
         color: ${({ theme }: { theme: any }) =>
-    theme.palette.text.primary} !important;
+          theme.palette.text.primary} !important;
       }
     }
 
     & .ant-modal-close-icon {
       color: ${({ theme }: { theme: any }) =>
-    theme.palette.text.primary} !important;
+        theme.palette.text.primary} !important;
     }
   }
 
@@ -616,7 +616,7 @@ export const GlobalStyles = createGlobalStyle`
 
   .ant-checkbox-input {
     background-color: ${({ theme }: { theme: any }) =>
-    theme.palette.background.paper};
+      theme.palette.background.paper};
   }
 
   .rnc__notification-container--top-right {
@@ -635,7 +635,7 @@ export const GlobalStyles = createGlobalStyle`
 
   .boxedLayout {
     @media screen and (min-width: ${({ theme }: { theme: any }) =>
-    theme.breakpoints.xl + 80}px) {
+      theme.breakpoints.xl + 80}px) {
       max-width: 1260px;
       margin-left: auto;
       margin-right: auto;
@@ -693,7 +693,7 @@ export const GlobalStyles = createGlobalStyle`
     }
 
     @media screen and (min-width: ${({ theme }: { theme: any }) =>
-    theme.breakpoints.xxl}px) {
+      theme.breakpoints.xxl}px) {
       max-width: 1460px;
 
       & .appMainFixedFooter {
@@ -707,14 +707,14 @@ export const GlobalStyles = createGlobalStyle`
   //Framed Layout
   .framedLayout {
     @media screen and (min-width: ${({ theme }: { theme: any }) =>
-    theme.breakpoints.xl + 80}px) {
+      theme.breakpoints.xl + 80}px) {
       padding: ${({ theme }: { theme: any }) => theme.sizes.framed.base};
       background-color: ${({ theme }: { theme: any }) =>
-    theme.palette.secondary.main};
+        theme.palette.secondary.main};
 
       #root {
         height: calc(100vh - 2 * ${({ theme }: { theme: any }) =>
-    theme.sizes.framed.base});
+          theme.sizes.framed.base});
         overflow: hidden;
         box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.12);
         border-radius: 12px;
@@ -741,12 +741,12 @@ export const GlobalStyles = createGlobalStyle`
       & .drawerLayout-main-scrollbar,
       & .app-BitBucket-sidebar-scrollbar {
         max-height: calc(100vh - (71px + 2 * ${({ theme }: { theme: any }) =>
-    theme.sizes.framed.base}));
+          theme.sizes.framed.base}));
       }
 
       & .app-standard-sidebar-scrollbar {
         max-height: calc(100vh - (140px + 2 * ${({ theme }: { theme: any }) =>
-    theme.sizes.framed.base}));
+          theme.sizes.framed.base}));
       }
 
       & .app-userHeader-sidebar-scrollbar,
@@ -754,12 +754,12 @@ export const GlobalStyles = createGlobalStyle`
       & .bitBucket-main-scrollbar,
       & .bucket-minibar {
         max-height: calc(100vh - (2 * ${({ theme }: { theme: any }) =>
-    theme.sizes.framed.base}));
+          theme.sizes.framed.base}));
       }
 
       & .app-layout {
         height: calc(100vh - 2 * ${({ theme }: { theme: any }) =>
-    theme.sizes.framed.base});
+          theme.sizes.framed.base});
         min-height: 10px;
       }
 
@@ -774,7 +774,7 @@ export const GlobalStyles = createGlobalStyle`
 
       & .apps-container {
         height: calc(100vh - (153px + 2 * ${({ theme }: { theme: any }) =>
-    theme.sizes.framed.base}));
+          theme.sizes.framed.base}));
       }
 
       & .app-layout-mini-sidebar,
@@ -818,4 +818,3 @@ export const GlobalStyles = createGlobalStyle`
   }
 
 `;
-

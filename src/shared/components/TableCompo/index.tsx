@@ -15,6 +15,7 @@ type ReusableTableProps<T> = {
   rowSelection?: TableProps<T>["rowSelection"];
   customEmptyText?: string;
   className?: string;
+  rowClassName?: (record: T, index: number) => string;
 };
 
 const ReusableTable = <T extends object>({
@@ -28,6 +29,8 @@ const ReusableTable = <T extends object>({
   size = "small",
   tableColor,
   customEmptyText = "No Data",
+  rowClassName,
+  rowKey,
 }: ReusableTableProps<T>) => {
   return (
     <div className={`rounded-lg border shadow-sm bg-${tableColor}`}>
@@ -47,6 +50,8 @@ const ReusableTable = <T extends object>({
             : undefined
         }
         pagination={pagination}
+        rowKey={rowKey}
+        rowClassName={rowClassName}
         size={size}
         className={className}
       />

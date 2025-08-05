@@ -1,26 +1,22 @@
 import ReusableTable from "@/shared/components/TableCompo";
 import { NepseDataType } from "@/utils/type";
-import AppCard from "@crema/components/AppCard";
 import jwtAxios from "@crema/services/auth/jwt-auth";
-import { Pagination } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { useEffect, useState } from "react";
-import "../../Floorsheet/index.css";
-interface TopLoserData {
+import { Pagination } from "antd";
+interface TopGainerData {
   stock: string;
   close: number;
   difference: number;
-  volume: number;
   percent_change: number;
 }
-const TopLoser: React.FC = () => {
-  const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<TopLoserData[]>([]);
-  const [pageSize, setPageSize] = useState(10);
+const TopGainers: React.FC = () => {
+  const [data, setData] = useState<TopGainerData[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [count, setCount] = useState(0);
-
-  const columns: ColumnsType<TopLoserData> = [
+  const [loading, setLoading] = useState(false);
+  const columns: ColumnsType<TopGainerData> = [
     {
       title: "Stock",
       dataIndex: "stock",
@@ -32,23 +28,17 @@ const TopLoser: React.FC = () => {
       key: "close",
     },
     {
-      title: "Difference",
+      title: "Point Change",
       dataIndex: "difference",
       key: "difference",
     },
     {
-      title: "Volume",
-      dataIndex: "volume",
-      key: "volume",
-    },
-    {
-      title: "Change",
+      title: "% Change",
       dataIndex: "percent_change",
       key: "percent_change",
       render: (value: number) => `${value}%`,
     },
   ];
-
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -58,7 +48,7 @@ const TopLoser: React.FC = () => {
           limit: pageSize,
         };
         const response = await jwtAxios.get(
-          "/api/market/prices/top-losers/?limit=500",
+          "/api/market/prices/top-gainers/?limit=500",
           { params }
         );
         setCount(response.data.pagination.count);
@@ -67,10 +57,8 @@ const TopLoser: React.FC = () => {
           stock: item.stock.symbol,
           close: item.close,
           difference: item.difference,
-          volume: item.volume,
           percent_change: item.percent_change,
         }));
-
         if (transformedData.length > 0) {
           setData(transformedData);
         }
@@ -82,21 +70,17 @@ const TopLoser: React.FC = () => {
     };
     fetchData();
   }, [currentPage, pageSize]);
-
   const handlePageChange = (current: number, pageSize: number) => {
     setCurrentPage(current);
     setPageSize(pageSize);
   };
   return (
-    <AppCard>
-      <div className="font-semibold text-xl mr-4 my-2 text-red-600">
-        Top Losers
-      </div>
+    <>
       <div>
-        <ReusableTable<TopLoserData>
+        <ReusableTable<TopGainerData>
           columns={columns}
-          data={data}
           loading={loading}
+          data={data}
           tableColor="pink-50"
           hoverColor
         />
@@ -104,15 +88,13 @@ const TopLoser: React.FC = () => {
           <Pagination
             current={currentPage}
             pageSize={pageSize}
-            pageSizeOptions={["10", "20", "30"]}
             total={count}
-            showSizeChanger={true}
+            showSizeChanger={false}
             onChange={handlePageChange}
           />
         </div>
       </div>
-    </AppCard>
+    </>
   );
 };
-
-export default TopLoser;
+export default TopGainers;

@@ -3,10 +3,12 @@ import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import authSlice from "./authSlice";
 import dataSlice from "./portfolioSlice";
+import marketStatusSlice from "./marketStatusSlice";
 
 const rootReducer = combineReducers({
   auth: authSlice,
   data: dataSlice,
+  marketStatus: marketStatusSlice,
 });
 
 const persistConfig = {

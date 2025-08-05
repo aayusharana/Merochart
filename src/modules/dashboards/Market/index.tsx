@@ -5,13 +5,14 @@ import NepseChart from "@/shared/components/charts/PriceLineChart";
 import AppCard from "@crema/components/AppCard";
 import Card from "./card/Card";
 import MarketTable from "./markettable/MarketTable";
-import TopGainers from "./markettable/TopGainers";
-import TopLoser from "./markettable/TopLoser";
 import MarketBarChart from "./MarketBarChart";
 
 import jwtAxios from "@crema/services/auth/jwt-auth";
 import { Time } from "lightweight-charts";
 import StockScrollBanner from "./StockScrollBanner";
+
+import MarketTabs from "./markettable/MarketTabs";
+import Tabs from "./markettable/GainerLoser";
 
 type ResolutionOption = "D" | "W" | "M" | "3M" | "12M";
 
@@ -100,12 +101,7 @@ const NepseLineChart = () => {
                     <div key={res} className="relative group mt-8">
                       <Button
                         key={res}
-                        type="default"
-                        className={`!px-3 !py-1.5 !text-sm ${
-                          resolution === res
-                            ? "bg-green-600 border-green-500 text-white"
-                            : "bg-white text-black"
-                        }`}
+                        type={resolution === res ? "primary" : "default"}
                         size="small"
                         onClick={() => handleResolution(res)}
                       >
@@ -130,7 +126,7 @@ const NepseLineChart = () => {
               href="https://chart.nepsetrends.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-4 py-2 text-lg font-base text-white bg-green-600 hover:bg-gray-300 rounded-md shadow-sm"
+              className="inline-block px-4 py-2 text-lg font-base text-white bg-blue-400 hover:bg-gray-100 rounded-md shadow-sm"
             >
               View full chart →
             </a>
@@ -138,17 +134,17 @@ const NepseLineChart = () => {
         </AppCard>
 
         <div className="flex flex-col md:flex-row gap-2">
-          <AppCard className="flex-1 md:max-w-xs min-h-[560px]">
+          <AppCard className="flex-1 md:max-w-xs min-h-[555px]">
             <MarketTable />
           </AppCard>
         </div>
       </div>
-      <div className="flex flex-col md:flex-row gap-2 w-full">
-        <div className="flex-1 mt-2">
-          <TopGainers />
+      <div className="flex gap-4">
+        <div className="w-1/2">
+          <Tabs />
         </div>
-        <div className="flex-1 mt-2">
-          <TopLoser />
+        <div className="w-1/2 ">
+          <MarketTabs />
         </div>
       </div>
       <div>
