@@ -1,14 +1,11 @@
 import ReusableTable from "@/shared/components/TableCompo";
 import { RootState } from "@/store/store";
-import { PortfolioDataType, SectorType } from "@/utils/type";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
-
 import { Drawer, message, Popconfirm } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import BuyForm from "../../InvestmentSector/Transactions/BuyForm";
-
 import jwtAxios from "@crema/services/auth/jwt-auth";
 
 interface BuyStocksType {
@@ -32,7 +29,6 @@ const Buy: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [tableData, setTableData] = useState<BuyStocksType[]>([]);
   const investorId = useSelector((state: RootState) => state.data.investor);
-
   const pageSize = 10;
 
   const handleDelete = async (id: number) => {
@@ -47,13 +43,13 @@ const Buy: React.FC = () => {
   };
   const handleEdit = (record: BuyStocksType) => {
     setEditRecord(record);
+    
   };
   const closeDrawer = () => setEditRecord(null);
   const handleEditSuccess = () => {
     closeDrawer();
     fetchData();
   };
-
   const columns: ColumnsType<BuyStocksType> = [
     {
       title: <span>SN</span>,
@@ -67,8 +63,8 @@ const Buy: React.FC = () => {
       dataIndex: "transaction_type",
       key: "transaction_type",
     },
-    { title: "Date", dataIndex: "date", key: "date" },
-    { title: "Stock", dataIndex: "stock", key: "stock" },
+    { title: "Date", dataIndex: "transaction_date", key: "transaction_date" },
+    { title: "Stock", dataIndex: "stock__symbol", key: "stock__symbol" },
     { title: "Quantity", dataIndex: "quantity", key: "quantity" },
     { title: "Price", dataIndex: "price", key: "price" },
     { title: "DP Charge ", dataIndex: "dp_charge", key: "dp_charge" },
@@ -108,60 +104,20 @@ const Buy: React.FC = () => {
       ),
     },
   ];
-
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const response = await jwtAxios.get("/api/portfolio/buy/?limit=100");
-
-      const res = await jwtAxios.get("/api/stock/?limit=880");
-
-      const stockData = res?.data?.results || [];
-
-      const idToSymbolMap = new Map(
-        stockData.map((item: SectorType) => [item.id, item.symbol])
-      );
-
-      const requiredData: PortfolioDataType[] = response?.data?.results || [];
-      const filteredData = requiredData
-        .filter((item) => item.transaction_type === "BUY")
-        .map((item) => ({
-          id: item.id,
-          transaction_type: item.transaction_type,
-          stock: idToSymbolMap.get(item.stock) as string,
-          stockId: item.stock,
-          quantity: item.quantity,
-          price: item.price,
-          remarks: item.remarks || "-",
-          date: item.transaction_date,
-          wacc: item.wacc,
-          sebon_commission: item.sebon_commission,
-          dp_charge: item.dp_charge,
-          total: item.total,
-          shareholder: item.investor,
-        }));
-      setData(filteredData);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!investorId) return;
-
-    const fetchData = async () => {
+ const fetchData = async () => {
       try {
         const response = await jwtAxios.get(
           `/api/portfolio/buy/histories/?investor=${investorId}`
         );
-        console.log({ response });
+        const data = response?.data;
         setTableData(response?.data);
+        setData(response?.data);
       } catch (error) {
         console.error("Error fetching buy histories:", error);
       }
     };
+  useEffect(() => {
+    if (!investorId) return;
 
     fetchData();
   }, [investorId]);
@@ -172,7 +128,7 @@ const Buy: React.FC = () => {
         columns={columns}
         data={tableData}
         loading={loading}
-        tableColor="pink-50"
+        tableColor="green-900"
         hoverColor
         pagination={{
           current: currentPage,
@@ -196,5 +152,4 @@ const Buy: React.FC = () => {
     </>
   );
 };
-
 export default Buy;

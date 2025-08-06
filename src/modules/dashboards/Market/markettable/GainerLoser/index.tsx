@@ -8,7 +8,7 @@ const Tabs = () => {
 
   return (
     <AppCard className="mt-4 h-full flex flex-col">
-      <div className="flex space-x-2 mb-2 mt-2">
+      <div className="flex space-x-2 mb-4 mt-2">
         <button
           onClick={() => setActiveTab("gainers")}
           className={`px-4 py-2 text-sm font-semibold rounded-t ${

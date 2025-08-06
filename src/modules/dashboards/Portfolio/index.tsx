@@ -13,11 +13,11 @@ import AppRowContainer from "@crema/components/AppRowContainer";
 import AppSelect from "@crema/components/AppSelect";
 import StatusMiniCard from "../CommonComponents/StatusMiniCard";
 import MyHolding from "./Holding";
-import OverAllPortfolio from "./OverAllPortfolio";
+// import OverAllPortfolio from "./OverAllPortfolio";
 import InvestmentAllocationChart from "./PortfolioCharts/InvestmentAllocationChart";
 import ProgressBarPage from "./ProgressBarPage";
 import ScriptHistory from "./ScriptHistory";
-import SystemGiven from "./SystemGiven";
+// import SystemGiven from "./SystemGiven";
 import WatchListAddPage from "./WatchListAdd";
 
 import { investorSet } from "@/store/portfolioSlice";
@@ -240,8 +240,8 @@ const PortfolioPage = () => {
             <InvestmentAllocationChart investorId={selectedInvestor?.id ?? 0} />
 
             <div className="w-full flex gap-4 p-4">
-              <OverAllPortfolio />
-              <SystemGiven />
+              {/* <OverAllPortfolio /> */}
+              {/* <SystemGiven /> */}
             </div>
             <ProgressBarPage />
           </AppRowContainer>

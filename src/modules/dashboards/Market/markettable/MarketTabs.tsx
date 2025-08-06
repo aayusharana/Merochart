@@ -11,7 +11,7 @@ const MarketTabs = () => {
 
   return (
     <AppCard className="mt-4 h-full flex flex-col">
-      <div className="flex space-x-2 mb-2 mt-2">
+      <div className="flex space-x-2 mb-4 mt-2">
         <button
           onClick={() => setActiveTab("turnover")}
           className={`px-4 py-2 text-sm font-semibold rounded-t ${
@@ -44,7 +44,7 @@ const MarketTabs = () => {
         </button>
       </div>
 
-      <div className="flex-grow min-h-[300px] p-2">
+      <div className="flex-grow min-h-[300px]">
         {activeTab === "turnover" && <TurnoverTable />}
         {activeTab === "volume" && <VolumeTable />}
         {activeTab === "transaction" && <TransactionTable />}
