@@ -1,19 +1,19 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchMarketStatus } from "@/store/marketStatusSlice";
-import { RootState } from "@/store/store";
+import type { RootState, AppDispatch } from "@/store/store";
+import { fetchMarketData } from "@/store/marketSlice";
 
 const LiveData = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const user = useSelector((state: RootState) => state.auth.user);
 
   useEffect(() => {
     if (user) {
-      dispatch(fetchMarketStatus());
+      dispatch(fetchMarketData()); 
     }
   }, [dispatch, user]);
 
-  return null;
+  return null; 
 };
 
 export default LiveData;

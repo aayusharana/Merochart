@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import NepseChart from "@/shared/components/charts/PriceLineChart";
 import AppCard from "@crema/components/AppCard";
 import Card from "./card/Card";
-import MarketTable from "./markettable/MarketTable";
+
 import MarketBarChart from "./MarketBarChart";
 
 import jwtAxios from "@crema/services/auth/jwt-auth";
@@ -13,6 +13,7 @@ import StockScrollBanner from "./StockScrollBanner";
 
 import MarketTabs from "./markettable/MarketTabs";
 import Tabs from "./markettable/GainerLoser";
+import TopBuyers from "./TopBuyers";
 
 type ResolutionOption = "D" | "W" | "M" | "3M" | "12M";
 
@@ -135,7 +136,7 @@ const NepseLineChart = () => {
 
         <div className="flex flex-col md:flex-row gap-2">
           <AppCard className="flex-1 md:max-w-xs min-h-[555px]">
-            <MarketTable />
+            <TopBuyers/>
           </AppCard>
         </div>
       </div>

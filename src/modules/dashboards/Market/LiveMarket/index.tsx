@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { ColumnsType } from "antd/es/table";
 import clsx from "clsx";
 import AppCard from "@crema/components/AppCard";
-import jwtAxios from "@crema/services/auth/jwt-auth";
-import { RootState } from "@/store/store";
+import { RootState, AppDispatch } from "@/store/store";
 import ReusableTable from "@/shared/components/TableCompo";
+import { fetchMarketData } from "@/store/marketSlice";
+
 
 interface LiveMarketProps {
   stock: {
@@ -18,46 +19,29 @@ interface LiveMarketProps {
   percent_change: number;
   previous_close: number;
   difference: number;
-  sum: number;
 }
 
 const LiveMarket: React.FC = () => {
-  const { status: marketStatus, isLoading } = useSelector(
-    (state: RootState) => state.marketStatus
+  const dispatch = useDispatch<AppDispatch>();
+
+  const { status: marketStatus, loading, stocks } = useSelector(
+    (state: RootState) => state.market
   );
 
-  const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<LiveMarketProps[]>([]);
-  const [allData, setAllData] = useState<LiveMarketProps[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
 
+  useEffect(() => {
+    if (!stocks.length) {
+      dispatch(fetchMarketData());
+    }
+  }, [dispatch, stocks.length]);
+
   const columns: ColumnsType<LiveMarketProps> = [
-    {
-      title: "Symbol",
-      dataIndex: ["stock", "symbol"],
-      key: "symbol",
-      className: "font-semibold text-sm text-gray-700",
-    },
-    {
-      title: "Point change",
-      dataIndex: "difference",
-      key: "difference",
-    },
-    {
-      title: "High",
-      dataIndex: "high",
-      key: "high",
-    },
-    {
-      title: "Low",
-      dataIndex: "low",
-      key: "low",
-    },
-    {
-      title: "LTP",
-      dataIndex: "close",
-      key: "close",
-    },
+    { title: "Symbol", dataIndex: ["stock", "symbol"], key: "symbol", className: "font-semibold text-sm text-gray-700" },
+    { title: "Point change", dataIndex: "difference", key: "difference" },
+    { title: "High", dataIndex: "high", key: "high" },
+    { title: "Low", dataIndex: "low", key: "low" },
+    { title: "LTP", dataIndex: "close", key: "close" },
     {
       title: "Volume",
       dataIndex: "volume",
@@ -70,61 +54,29 @@ const LiveMarket: React.FC = () => {
       key: "percent_change",
       render: (value: number) => `${value.toFixed(2)}%`,
     },
-    {
-      title: "Previous Close",
-      dataIndex: "previous_close",
-      key: "previous_close",
-    },
+    { title: "Previous Close", dataIndex: "previous_close", key: "previous_close" },
   ];
 
-  useEffect(() => {
-    const fetchAllMarketData = async () => {
-      setLoading(true);
-      try {
-        const response = await jwtAxios.get(
-          `/api/market/prices/latest/?limit=500`
-        );
-        const apiData = response.data;
-        const transformedData = apiData.results.map(
-          (item: LiveMarketProps) => ({
-            stock: { symbol: item.stock.symbol },
-            high: item.high,
-            low: item.low,
-            close: item.close,
-            volume: item.volume,
-            percent_change: item.percent_change,
-            difference: item.difference,
-            previous_close: parseFloat(
-              (item.close - item.difference).toFixed(2)
-            ),
-          })
-        );
-
-        setAllData(transformedData);
-        setData(transformedData);
-      } catch (error) {
-        console.error("Error fetching market data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchAllMarketData();
-  }, []);
+  const filteredData = stocks
+    .map((item) => ({
+      stock: { symbol: item.stock.symbol },
+      high: item.high,
+      low: item.low,
+      close: item.close,
+      volume: item.volume,
+      percent_change: item.percent_change,
+      difference: item.close - (item.close / (1 + item.percent_change / 100)),
+      previous_close: item.close - (item.close - (item.close / (1 + item.percent_change / 100))),
+    }))
+    .filter((item) =>
+      item.stock.symbol.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
   const rowClassName = (record: LiveMarketProps) =>
     clsx({
-      "bg-green-600": record.difference > 0,
-      "bg-red-600": record.difference < 0,
+      "bg-green-500": record.difference > 0,
+      "bg-red-500": record.difference < 0,
     });
-
-  const handleSearch = (value: string) => {
-    const searchTerm = value.toLowerCase();
-    const filtered = allData.filter((item) =>
-      item.stock.symbol.toLowerCase().includes(searchTerm)
-    );
-    setData(filtered);
-  };
 
   return (
     <div>
@@ -134,20 +86,14 @@ const LiveMarket: React.FC = () => {
           <input
             type="text"
             placeholder="Search stocks"
-            className="rounded px-4 py-2 text-sm focus:outline-none focus:ring-0 bg-white pr-8 shadow-none border-2 rou"
+            className="rounded px-4 py-2 text-sm focus:outline-none focus:ring-0 bg-white pr-8 shadow-none border-2"
             value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              handleSearch(e.target.value);
-            }}
+            onChange={(e) => setSearchTerm(e.target.value)}
           />
           {searchTerm && (
             <button
               className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-800 hover:text-gray-700"
-              onClick={() => {
-                setSearchTerm("");
-                setData(allData);
-              }}
+              onClick={() => setSearchTerm("")}
               aria-label="Clear search"
               type="button"
             >
@@ -161,7 +107,7 @@ const LiveMarket: React.FC = () => {
         <div>
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-sm font-thin flex items-center gap-2">
-              {isLoading ? (
+              {loading ? (
                 <span className="text-xs text-gray-500 animate-pulse">
                   Loading status...
                 </span>
@@ -190,12 +136,12 @@ const LiveMarket: React.FC = () => {
 
           <ReusableTable<LiveMarketProps>
             columns={columns}
-            data={data}
-            loading={loading}
+            data={filteredData}
+            loading={loading.prices}
             rowClassName={rowClassName}
             tableColor="pink-50"
             hoverColor
-            rowKey="stock.symbol"
+            rowKey={(record) => record.stock.symbol}
           />
         </div>
       </AppCard>
@@ -204,3 +150,4 @@ const LiveMarket: React.FC = () => {
 };
 
 export default LiveMarket;
+

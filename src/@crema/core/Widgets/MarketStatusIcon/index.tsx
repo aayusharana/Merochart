@@ -1,18 +1,18 @@
 import { useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState, AppDispatch } from "@/store/store";
 import { GoDotFill } from "react-icons/go";
-import { fetchMarketStatus } from "@/store/marketStatusSlice";
-import { RootState } from "@/store/store";
+import { fetchMarketData } from "@/store/marketSlice";
+
 
 const MarketStatusIcon = () => {
-  const dispatch = useDispatch();
-  const marketStatus = useSelector(
-    (state: RootState) => state.marketStatus.status
-  );
+  const dispatch = useDispatch<AppDispatch>();
+
+  const marketStatus = useSelector((state: RootState) => state.market.status);
 
   useEffect(() => {
-    dispatch(fetchMarketStatus());
-  }, []);
+    dispatch(fetchMarketData());
+  }, [dispatch]);
 
   const colorClass =
     marketStatus === "Open"
@@ -23,5 +23,4 @@ const MarketStatusIcon = () => {
 
   return <GoDotFill className={`${colorClass}`} />;
 };
-
 export default MarketStatusIcon;
