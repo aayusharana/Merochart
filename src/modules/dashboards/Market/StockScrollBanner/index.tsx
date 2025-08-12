@@ -1,41 +1,28 @@
 import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
-import jwtAxios from "@crema/services/auth/jwt-auth";
 import MarqueeItems from "./MarqueeItems";
 import StockDetail from "./StockDetail";
 import { StockItem } from "./types/stock";
+import { AppDispatch, RootState } from "@/store/store";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchMarketData } from "@/store/marketSlice";
+
 
 const StockScrollBanner = () => {
-  const [stocks, setStocks] = useState<StockItem[]>([]);
+  const dispatch = useDispatch<AppDispatch>();
+  const{stocks, loading} = useSelector((state: RootState) => state.market);
   const [hoveredStock, setHoveredStock] = useState<StockItem | null>(null);
   const [hoverPosition, setHoverPosition] = useState<{
     left: number;
     top: number;
   } | null>(null);
-  console.log("Stocks:", stocks);
-  const [loading, setLoading] = useState<boolean>(true);
-
+ 
   useEffect(() => {
-    const fetchStocks = async () => {
-      setLoading(true);
-      try {
-        const response = await jwtAxios.get(
-          `/api/market/prices/latest/?limit=500`
-        );
-        setStocks(response.data.results);
-      } catch (error) {
-        console.error("Error fetching stock data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchStocks();
+    dispatch(fetchMarketData());  
   }, []);
-
   return (
     <div className="mb-4 relative">
-      {loading ? (
+      {loading.prices ? (
         <div className="text-center py-4 text-gray-600">
           Loading stock data...
         </div>
@@ -67,7 +54,6 @@ const StockScrollBanner = () => {
           ))}
         </Marquee>
       )}
-
       {hoveredStock && hoverPosition && (
         <div
           className="absolute z-50 bg-white border border-gray-300 rounded-lg shadow-md p-4 w-72"

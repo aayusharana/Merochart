@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-
 import { StockItem } from "./types/stock";
 
 interface MarqueeItem {
@@ -8,14 +7,13 @@ interface MarqueeItem {
   };
   percent_change: number;
 }
-
 const MarqueeItems = ({
   item,
   onHover,
   onLeave,
 }: {
-  item: StockItem;
-  onHover: (item: MarqueeItem, rect: DOMRect) => void;
+  item: StockItem & { percent_change: number };
+  onHover: (item: StockItem & { percent_change: number }, rect: DOMRect) => void;
   onLeave: () => void;
 }) => {
   const itemRef = useRef<HTMLDivElement>(null);
@@ -48,5 +46,4 @@ const MarqueeItems = ({
     </div>
   );
 };
-
 export default MarqueeItems;

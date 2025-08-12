@@ -98,14 +98,14 @@ export const StyledHeaderSearch = styled(Search)`
     padding: 8px 14px;
     height: 36px;
     transition: all 0.2s ease;
-    width: 104px;
+    width: 200px;
 
     &:focus {
       width: 135px;
     }
 
     @media screen and (min-width: ${({theme}) => theme.breakpoints.sm}px) {
-      width: 129px;
+      width: 200px;
 
       &:focus {
         width: 165px;

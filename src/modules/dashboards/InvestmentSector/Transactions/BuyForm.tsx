@@ -404,5 +404,4 @@ const BuyForm: React.FC<BuyFormProps> = ({ editData, onCloseDrawer }) => {
     </div>
   );
 };
-
 export default BuyForm;

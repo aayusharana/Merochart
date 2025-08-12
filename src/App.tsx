@@ -13,12 +13,12 @@ import "@crema/mockapi";
 import { persistor, store } from "@/store/store";
 import { useThemeContext } from "@crema/context/AppContextProvider/ThemeContextProvider";
 import { GlobalStyles } from "@crema/core/theme/GlobalStyle";
-
 import "./styles/index.css";
 import LiveData from "./modules/dashboards/Market/LiveMarket/LiveData";
 
 function App() {
   const { theme } = useThemeContext();
+
 
   return (
     <ReduxProvider store={store}>
@@ -36,7 +36,7 @@ function App() {
                 {/* </AuthRoutes> */}
                 {/* </AppAuthProvider> */}
               </BrowserRouter>
-              <LiveData />
+              <LiveData/>
               {/* </Switch> */}
             </AppLocaleProvider>
           </AppThemeProvider>
