@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaPencil } from "react-icons/fa6";
-import { FaTrash } from "react-icons/fa";
-// import ReusableTable from "@components/ReusableTable";
+import { FaTrash, FaTh, FaList } from "react-icons/fa";
+import { CiEdit } from "react-icons/ci";
 import Buttons from "@/shared/components/Button";
 import { Modal } from "@/shared/components/Modal/ModelSize";
 import EditInvestorTable from "./EditInvestorTable";
@@ -11,7 +11,7 @@ import ReusableTable from "@/shared/components/TableCompo";
 interface Investor {
   id: number;
   first_name: string;
-  last_name: string;
+  last_name: string;  
   investor_type: string;
   remarks: string;
   is_primary: boolean;
@@ -37,6 +37,7 @@ const Investortable: React.FC<CustomTableProps> = ({
   const [isEditModalOpen, setIsEditModalOpen] = useState<boolean>(false);
   const [editRecord, setEditRecord] = useState<Investor | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const pageSize = 10;
 
   const handleEditClick = (investor: Investor) => {
@@ -80,15 +81,22 @@ const Investortable: React.FC<CustomTableProps> = ({
         return <div>{(currentPage - 1) * pageSize + index + 1}</div>;
       },
     },
-    { title: "First Name", dataIndex: "first_name", key: "firstNname" },
-    { title: "Last Name", dataIndex: "last_name", key: "lastName" },
-    { title: "Investor Type", dataIndex: "investor_type", key: "investorType" },
+    { title: "First Name", dataIndex: "first_name", key: "firstname" },
+    { title: "Last Name", dataIndex: "last_name", key: "lastname" },
+    { title: "Investor Type", dataIndex: "investor_type", key: "investortype" },
     { title: "Remarks", dataIndex: "remarks", key: "remarks" },
     {
       title: "Primary Investor",
       key: "is_primary",
       dataIndex: "is_primary",
-      render: (is_primary: boolean) => (is_primary ? "Yes" : "No"),
+      render: (is_primary: boolean) =>
+        is_primary ? (
+          <span className="bg-gray-300 text-black text-xs font-semibold px-2 py-1 rounded-full">
+            Primary
+          </span>
+        ) : (
+          "No"
+        ),
     },
     {
       title: "Actions",
@@ -96,17 +104,14 @@ const Investortable: React.FC<CustomTableProps> = ({
       render: (investor: Investor) => (
         <div className="flex gap-2">
           <Buttons
-            color="success"
             icon={<AiOutlineEye />}
             onClick={() => handleViewClick(investor)}
           />
           <Buttons
-            color="success"
-            icon={<FaPencil />}
+            icon={<CiEdit />}
             onClick={() => handleEditClick(investor)}
           />
           <Buttons
-            color="danger"
             icon={<FaTrash />}
             onClick={() => handleDeleteClick(investor?.id)}
           />
@@ -117,18 +122,80 @@ const Investortable: React.FC<CustomTableProps> = ({
 
   return (
     <>
-      <ReusableTable
-        columns={columns}
-        data={data}
-        pagination={{
-          current: currentPage,
-          pageSize: pageSize,
-          onChange: (page) => {
-            setCurrentPage(page);
-          },
-        }}
-        hoverColor
-      />
+      <div className="flex justify-end mb-2 gap-3">
+        <button
+          onClick={() => setViewMode("list")}
+          className={`p-2 rounded ${
+            viewMode === "list" ? "bg-blue-400 text-white" : "bg-gray-200"
+          }`}
+        >
+          <FaList size={12} />
+        </button>
+        <button
+          onClick={() => setViewMode("grid")}
+          className={`p-2 rounded ${
+            viewMode === "grid" ? "bg-blue-400 text-white" : "bg-gray-200"
+          }`}
+        >
+          <FaTh size={12} />
+        </button>
+      </div>
+
+      {viewMode === "list" ? (
+        <ReusableTable
+          columns={columns}
+          data={data}
+          pagination={{
+            current: currentPage,
+            pageSize: pageSize,
+            onChange: (page) => {
+              setCurrentPage(page);
+            },
+          }}
+          hoverColor
+        />
+      ) : (
+      
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {data.map((investor) => (
+            <div
+              key={investor.id}
+              className="border border-gray-300 rounded-lg p-4 bg-white flex flex-col justify-between relative shadow-lg hover:shadow-3xl hover:scale-105 transition-transform duration-300 cursor-pointer"
+            >
+              {investor.is_primary && (
+                <span className="absolute top-2 right-2 bg-gray-300 text-black text-xs font-semibold px-2 py-1 rounded-full shadow hover:bg-green-200">
+                  Primary
+                </span>
+              )}
+
+              <h3 className="text-lg font-bold mt-4">
+                {investor.first_name} {investor.last_name}
+              </h3>
+              <p>
+                <strong>Type:</strong> {investor.investor_type}
+              </p>
+              <p>
+                <strong>Remarks:</strong> {investor.remarks}
+              </p>
+
+              <div className="flex gap-2 mt-3">
+                <Buttons
+                  icon={<AiOutlineEye />}
+                  onClick={() => handleViewClick(investor)}
+                />
+                <Buttons
+                  icon={<FaPencil />}
+                  onClick={() => handleEditClick(investor)}
+                />
+                <Buttons
+                  icon={<FaTrash />}
+                  onClick={() => handleDeleteClick(investor.id)}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       <Modal isOpen={isSecondModelOpen} onClose={cancelDelete}>
         <div>
@@ -186,16 +253,14 @@ const Investortable: React.FC<CustomTableProps> = ({
           </div>
         </Modal>
       )}
+
       {isEditModalOpen && editRecord && (
         <Modal
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
           size="large"
         >
-          <EditInvestorTable
-            investor={editRecord}
-            onSubmit={handleEditSubmit}
-          />
+          <EditInvestorTable investor={editRecord} onSubmit={handleEditSubmit} />
         </Modal>
       )}
     </>
@@ -203,3 +268,5 @@ const Investortable: React.FC<CustomTableProps> = ({
 };
 
 export default Investortable;
+
+

@@ -67,14 +67,16 @@ const EditInvestorTable: React.FC<EditInvestorTableProps> = ({
         <InputField
           label="first name"
           name="first_name"
-          onChange={(value: string) => handleInputChange("first_name", value)}
+          value={formData.first_name}
+          onChange={(value) => handleInputChange("first_name", value as string)}
           placeholder=""
           required
         />
         <InputField
           label="last name"
           name="last_name"
-          onChange={(value) => handleInputChange("last_name", value)}
+          value={formData.last_name}
+          onChange={(value) => handleInputChange("last_name", value as string)}
           placeholder=""
           required
         />
@@ -82,7 +84,7 @@ const EditInvestorTable: React.FC<EditInvestorTableProps> = ({
           label="Investor Type"
           placeholder="select Investor Type"
           value={formData.investor_type}
-          onChange={(value) => handleSelectChange("investor_type", value)}
+          onChange={(value) => handleSelectChange("investor_type", value as string)}
           options={investorType}
           onAddNewOption={handleAddNewOption}
           showSearch={true}
@@ -101,7 +103,7 @@ const EditInvestorTable: React.FC<EditInvestorTableProps> = ({
         name="remarks"
         type="textarea"
         value={formData.remarks}
-        onChange={(value) => handleInputChange("remarks", value)}
+        onChange={(value) => handleInputChange("remarks", value as string)}
       />
 
       <div className="flex justify-end">
