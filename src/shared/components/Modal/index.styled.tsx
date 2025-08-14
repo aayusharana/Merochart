@@ -52,7 +52,7 @@ export const StyledModal = styled.div<ModalStyleProps>`
   ${(props) =>
     props.size === "large" &&
     css`
-      width: 750px;
+      width: 500px;
       height: auto;
     `}
 
