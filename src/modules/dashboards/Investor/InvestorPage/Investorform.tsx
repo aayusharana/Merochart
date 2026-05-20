@@ -121,7 +121,7 @@ const InvestorForm: React.FC<InvestorFormProps> = ({ addInvestorModal }) => {
             <Selects
               label="Investor Type"
               value={formData.investor_type}
-              onChange={(value) => handleSelectChange("investor_type", value)}
+              onChange={(value) => handleSelectChange("investor_type", value as string)}
               options={investorType}
               placeholder={"select Investor Type"}
               showSearch={true}

@@ -5,13 +5,19 @@ import Sell from "./Sell";
 import Bonus from "./Bonus";
 
 type ScriptHistoryType = {
+
   key: string;
   label: string;
   content: React.ReactNode;
 };
 
+interface ScriptHistoryProps {
+  investorId: number;
+}
+
 const scriptHistoryData: ScriptHistoryType[] = [
   {
+
     key: "1",
     label: "Buy History",
     content: (
@@ -70,7 +76,7 @@ const scriptHistoryData: ScriptHistoryType[] = [
   // },
 ];
 
-const ScriptHistory: React.FC = () => {
+const   ScriptHistory: React.FC<ScriptHistoryProps> = ({ investorId }) => {
   return (
     <AppCard className=" my-8">
       <CustomTabs items={scriptHistoryData} />

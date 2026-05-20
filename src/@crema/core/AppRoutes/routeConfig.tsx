@@ -2,6 +2,7 @@ import { AiFillMoneyCollect } from "react-icons/ai";
 import { FaSortAmountUpAlt, FaTable } from "react-icons/fa";
 import { GiCapitol, GiCash } from "react-icons/gi";
 import { MdOutlineMoney } from "react-icons/md";
+import { TfiDashboard } from "react-icons/tfi";
 
 import {
   RiBankCardFill,
@@ -87,13 +88,20 @@ const routesConfig = [
   },
 
   {
-    id: "investor-dashboards",
-    title: "Investor",
+    id: "investor-overview",
+    title: "Investor-Overview",
+    messageId: "sidebar.app.dashboard.investorOverview",
+    icon: <TfiDashboard />,
+    url: "/investor-overview",
+    type: "collapse",
+    children: [     
+      {
+      id: "investor-dashboards",
+    title: "Investor ",
     messageId: "sidebar.investor",
     icon: <RiMoneyDollarBoxLine />,
     url: "/investor/dashboards",
-    type: "collapse",
-    children: [
+      },
       {
         id: "Expenses",
         title: "Expenses",

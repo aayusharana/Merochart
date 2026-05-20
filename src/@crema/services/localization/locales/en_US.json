@@ -486,6 +486,7 @@
   "sidebar.app.dashboard.datepicker": "Datepicker",
   "sidebar.app.dashboard.normalinput": "Normal Input",
   "sidebar.app.dashboard.Investor": "Investor",
+  "sidebar.app.dashboard.investorOverview": "Investor",
   "sidebar.app.dashboard.Capital": "Capital",
   "sidebar.app.dashboard.Expenses": "Expenses",
   "sidebar.app.dashboard.ExpensesReminder": "Expenses Reminder",

@@ -107,7 +107,7 @@ const LiveMarket: React.FC = () => {
         <div>
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-sm font-thin flex items-center gap-2">
-              {loading ? (
+              {loading.marketStatus ? (
                 <span className="text-xs text-gray-500 animate-pulse">
                   Loading status...
                 </span>

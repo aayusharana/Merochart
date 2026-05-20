@@ -122,7 +122,7 @@ const Investortable: React.FC<CustomTableProps> = ({
 
   return (
     <>
-      <div className="flex justify-end mb-2 gap-3">
+      <div className="flex justify-end mb-2">
         <button
           onClick={() => setViewMode("list")}
           className={`p-2 rounded ${

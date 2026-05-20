@@ -21,13 +21,12 @@ import ScriptHistory from "./ScriptHistory";
 import WatchListAddPage from "./WatchListAdd";
 
 import { investorSet } from "@/store/portfolioSlice";
-import { RootState } from "@/store/store";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
-
 import jwtAxios from "@crema/services/auth/jwt-auth";
-
 import type { CRMType } from "@crema/types/models/dashboards/CRM";
 import { InvestorType, NepseDataType, PortfolioDataType } from "src/utils/type";
+
+
 
 const PortfolioPage = () => {
   const [{ loading }] = useGetDataApi<CRMType>("/dashboard/crm");

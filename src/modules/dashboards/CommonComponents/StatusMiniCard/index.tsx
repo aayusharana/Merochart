@@ -14,9 +14,10 @@ import {
   StyledTitleWrapper,
   StyledToggleContainer,
 } from "../index.styled";
+import MiniPieChart from "../../InvestorOverview/RadarChart/MiniPieChart";
 
 type Props = {
-  data: PortfolioDataType;
+  data: PortfolioDataType & { chartValue?: number };
 };
 
 const StatusMiniCard = ({ data }: Props) => {
@@ -41,6 +42,13 @@ const StatusMiniCard = ({ data }: Props) => {
             <StyledTitleWrapper>{data?.label}</StyledTitleWrapper>
           </div>
         </StyledFlexContainer>
+         
+         {data.chartValue !== undefined && (
+          <div style={{ width: 60, height: 60 }}>
+            <MiniPieChart value={data.chartValue} />
+          </div>
+        )}
+
         <StyledToggleContainer>
           <StyledFlexSuccessContainer>
             {!data?.hidePercent && data?.percentageChange && (
